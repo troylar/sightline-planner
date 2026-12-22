@@ -211,7 +211,7 @@ button.lchip{padding:2px 9px;cursor:pointer}
 #dragtip .d{font-family:var(--font-ui);font-weight:600}
 #dragtip .w{color:var(--tip-warn)}#dragtip .g{color:var(--tip-ok)}
 #dragtip small{display:block;opacity:.65;font-size:11px;margin-top:2px}
-.welcome{padding:36px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.welcome{padding:36px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;position:sticky;left:0;box-sizing:border-box}
 .welcome h2{font-size:22px}
 .welcome p{margin:0;color:var(--ink-2);max-width:52ch}
 .welcome .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -3593,8 +3593,9 @@ function jiraOwnedOp(o){
   const x = o.type === "task" ? taskById(o.id)?.t : o.type === "bars" ? barById(o.id) : null, L = x && jiraLockOf(x);
   return !!L && (o.field === "status" || o.field === "abandoned" ? L.status : L.dates);
 }
+const loggedOps = ops => (ops || []).filter(o=>o.type !== "changes" && !(o.op === "set" && (o.field === "edited" || o.field === "added")) && !jiraOwnedOp(o));
 function changeRecord(what, ops, via){
-  const mine = (ops || []).filter(o=>o.type !== "changes" && !(o.op === "set" && (o.field === "edited" || o.field === "added")) && !jiraOwnedOp(o));
+  const mine = loggedOps(ops);
   if (!mine.length) return null;
   const rec = {id:newId("chg"), by:meId() || "", at:new Date().toISOString(), what:String(what || "").slice(0, 200), ...(normVia(via) ? {via:normVia(via)} : {}), ops:mine};
   if (JSON.stringify(mine).length > 98304){ rec.ops = null; rec.cut = true; rec.n = mine.length; }      // over 96 KB: kept as a summary, and Activity says it can't be undone from there
@@ -4178,6 +4179,7 @@ function installPlan(plan, text, hd){
     showLockBanner();
   }
   interruptedLink = null; locked = false; clearBanner("link"); histRestore();
+  if (hd) scheduleSaveCheck();
 }
 // One always-visible line that says who can edit, whether your changes are saved, and when your lock runs out.
 let stripTimer = null, stripKey = "";
@@ -4399,7 +4401,7 @@ function quickSave(what, mutate, tries = 0, ops = null, isUndo = false, fromSayg
       render(); return false; }                                         // refused (a blackout, a limit): the edit stays unsaved here
     const myOps = ops || diffPlans(before, S);
     if (!realOps(myOps).length){ installPlan(plan, now, hd); sel = keepSel; render(); planChanged("quick"); setStatus(`Nothing changed, so nothing was saved: ${what}`); return true; }   // never a new revision for nothing
-    const out = clone(S); { const rec = changeRecord(what, myOps, mutate && mutate.via); if (rec) out.changes = pruneChanges([...(out.changes || []), rec]); } out.meta.revision = (plan.meta.revision||0) + 1; out.meta.savedAt = new Date().toISOString(); out.meta.lock = theirLock;
+    const rec = changeRecord(what, myOps, mutate && mutate.via), out = clone(S); { if (rec) out.changes = pruneChanges([...(out.changes || []), rec]); } out.meta.revision = (plan.meta.revision||0) + 1; out.meta.savedAt = new Date().toISOString(); out.meta.lock = theirLock;
     const text = serialize(out, hd.name);
     { const n = overLimit(text, 64, now); if (n){ installPlan(plan, now, hd); sel = keepSel; render(); setStatus(n); return false; } }
     let res; try { res = await FileStore.apply(hd, now, text, cur=>backupBeforeUpgrade(hd, cur)); }
@@ -4409,6 +4411,7 @@ function quickSave(what, mutate, tries = 0, ops = null, isUndo = false, fromSayg
       render(); setStatus("Couldn't save: the file keeps changing. Try again in a moment."); return false; }
     S.meta.revision = out.meta.revision; S.meta.savedAt = out.meta.savedAt; S.meta.lock = theirLock; S.changes = out.changes;
     file.baseText = text; file.baseHash = hashText(text); file.dirty = false; markFileChecked(hd, file.gen); resetHistory(); flushPersist();
+    noteMySave(hd, plan, rec, what, myOps, (ops && ops.tries) || 0);
     if (!isUndo) rememberQuick(what, myOps, mutate && mutate.via);
     planChanged("quick"); setStatus(withMergeNote(`Saved to local file: ${what}`));
     verifyLater(hd, myOps, what, out.meta.revision, 1500, putBacks, hashText(text));
@@ -4438,16 +4441,99 @@ function verifyLater(hd, ops, what, rev, delay = 1500, putBacks = 0, wrote = nul
     const decided = new Set(ops.filter(o=>o.op === "set" && GROUP.includes(o.field) && !missing(o) && !present(o)).map(o=>o.type + ":" + o.id));
     const redo = ops.filter(o=>missing(o) && !(GROUP.includes(o.field) && decided.has(o.type + ":" + o.id)));
     if (!redo.length) return;
-    if (putBacks >= 1){ putBackGaveUp(p, redo, what); return; }
+    if (putBacks >= 1){ forgetGone(p); putBackGaveUp(p, redo, what); return; }
     quickSave(what, null, 0, redo, false, false, putBacks + 1).then(ok=>{ if (ok) setStatus(`Put back your update (${what}): a save at the same moment had overwritten it.`); });
   }, delay);
 }
-function putBackGaveUp(p, redo, what){
+// A sync service (OneDrive, Google Drive) settles two saves made close together by keeping one file, minutes later if a
+// computer was offline. The other person's file is then replaced on their own disk, and their change survives only in a
+// conflict copy. So each browser remembers its own saves for a week (MYSAVES_KEY: the change record's id, the record it
+// was made after, and what it changed). When a file arrives without one of them, the change is put back, merged with the
+// file as a teammate's edit would be. The record's id is the proof: a file that lists it was written by someone who had
+// my change, so whatever it says now was decided after seeing it, and is left alone.
+const MYSAVES_KEY = "sightline-my-saves", MYSAVES_DAYS = 7, MYSAVES_MAX = 60, MYSAVES_CHARS = 524288, PUTBACK_TRIES = 5;
+let mySavesMem = null, saveCheckT = null;                        // mySavesMem: used when this browser won't store them
+function mySaves(){ if (mySavesMem) return mySavesMem; try { const L = JSON.parse(localStorage.getItem(MYSAVES_KEY) || "[]"); return Array.isArray(L) ? L.filter(x=>x && x.id) : []; } catch(e){ return []; } }
+function putMySaves(list){
+  let out = list.filter(x=>Date.now() - Date.parse(x.at) < MYSAVES_DAYS * 864e5).slice(-MYSAVES_MAX), text = JSON.stringify(out);
+  while (out.length > 1 && text.length > MYSAVES_CHARS){ out = out.slice(1); text = JSON.stringify(out); }
+  try { localStorage.setItem(MYSAVES_KEY, text); mySavesMem = null; } catch(e){ mySavesMem = out; }
+}
+// base: the plan this save was written on top of.
+function noteMySave(hd, base, rec, what, ops, tries = 0){
+  if (!rec) return;
+  const mine = loggedOps(ops).filter(o=>o.op !== "order" && !(o.type === "meta" && ["histParts","histGone"].includes(o.field)));
+  putMySaves([...mySaves(), {id:rec.id, planId:S.meta.planId, name:hd.name, after:((base.changes || []).slice(-1)[0] || {}).id || "", at:rec.at, what:String(what || "").replace(/^(put back|saved): /, "").slice(0, 200), ops:mine, tries}]);
+}
+const forgetSaves = ids => { if (ids.length) putMySaves(mySaves().filter(x=>!ids.includes(x.id))); };
+const mySavesFor = (hd, p) => mySaves().filter(x=>x.planId === p.meta.planId && x.name === hd.name);
+const goneFrom = (hd, p) => { const has = new Set((p.changes || []).map(c=>c.id)); return mySavesFor(hd, p).filter(x=>!has.has(x.id)); };
+function forgetGone(p){ if (file.handle) forgetSaves(goneFrom(file.handle, p).map(x=>x.id)); }
+function scheduleSaveCheck(ms = 2500){ clearTimeout(saveCheckT); saveCheckT = file.handle && mySavesFor(file.handle, S).length ? setTimeout(checkMySaves, ms) : null; }   // after verifyLater has had its look
+// What putting these saves back would change in p: the same three-way merge as any other edit, from p with my changes taken out.
+function putBackPlan(p, saves){
+  const withKeys = o => o.op === "set" ? {...o, value:o.value, prev:o.prev} : o;      // a missing value or prev was undefined before it was stored
+  const ops = saves.flatMap(x=>x.ops || []).map(withKeys).filter(o=>o.op !== "add" || !syncEntities(p, o.type).some(y=>y.id === o.id));   // already there: a teammate may have changed it since
+  const base = applyOps(p, invertOps(ops)).plan, my = applyOps(base, ops), m = mergePlans(base, my.plan, p);
+  if (!m) return null;
+  const redo = diffPlans(p, m.plan).filter(o=>o.type !== "changes" && !(o.op === "set" && (o.field === "edited" || o.field === "added")));
+  const real = o => o.field !== "edited" && o.field !== "added", clash = [...m.kept, ...m.keptDel, ...m.skipped, ...my.skipped].filter(real);
+  return {redo, mine:my.plan, clashes:new Set(clash.map(o=>o.type + ":" + o.id)).size};
+}
+async function checkMySaves(){
+  const hd = file.handle, gen = file.gen; if (!hd || tooNew()) return;
+  if (present || op.busy || saygBusy || (file.dirty && !file.holdLock) || !sharedInteractionIdle() || document.querySelector("dialog[open]")){ scheduleSaveCheck(5000); return; }
+  let text, p; try { text = await readFile(hd); p = parseText(text); } catch(e){ return; }
+  if (file.handle !== hd || file.gen !== gen || p.meta.planId !== S.meta.planId || tooNew(p)) return;
+  let gone = goneFrom(hd, p);
+  if (!gone.length){ clearBanner("lostsaves"); return; }
+  const log = p.changes || [], full = log.length >= 1000 || JSON.stringify(log).length > 262144 - 98304;
+  // An older Sightline keeps no list, and a long list drops its oldest entries: neither says my save was lost.
+  const unknown = gone.filter(x=>!p.meta.savedWith || (full && log[0].at > x.at)); if (unknown.length){ forgetSaves(unknown.map(x=>x.id)); gone = gone.filter(x=>!unknown.includes(x)); }
+  if (!gone.length){ clearBanner("lostsaves"); return; }
+  const plan = putBackPlan(p, gone); if (!plan) return;
+  if (!plan.redo.length && !plan.clashes){ forgetSaves(gone.map(x=>x.id)); clearBanner("lostsaves"); return; }      // everything I changed is there anyway
+  // Someone else's save, or their edit lock, on top of the same version I saved on: two saves crossed. Otherwise the file
+  // simply went back to an older version, perhaps on purpose, so ask.
+  const mineIds = new Set(mySavesFor(hd, p).map(x=>x.id)), l = lockOf(p), crossed = new Set();
+  gone.forEach(x=>{ const i = x.after ? log.findIndex(c=>c.id === x.after) : -1;
+    if (crossed.has(x.after) || ((i >= 0 || !x.after) && (log.slice(i + 1).some(c=>!mineIds.has(c.id)) || (l && !l.mine && !l.expired)))) crossed.add(x.id); });
+  if (gone.every(x=>crossed.has(x.id)) && await hasPerm(hd, "readwrite")){ if (!await putBackSaves(p, text, gone)) askPutBack(gone); }
+  else askPutBack(gone);
+}
+function askPutBack(gone){
+  const ids = gone.map(x=>x.id), n = gone.length;
+  setBanner("lostsaves", "warn", [h("b",{}, n === 1 ? "One of your saves isn't in the shared file anymore." : `${n} of your saves aren't in the shared file anymore.`),
+    ` An older version of the file may have been put back. What you saved: ${gone.slice(0, 3).map(x=>x.what).join("; ")}${n > 3 ? ` and ${n - 3} more` : ""}. `,
+    h("button",{type:"button",class:"btn",id:"savesPutBack",onclick:async ()=>{ const hd = file.handle; let text, p; try { text = await readFile(hd); p = parseText(text); } catch(e){ setStatus("The file can't be read: " + e.message); return; }
+      if (file.handle !== hd) return; await putBackSaves(p, text, goneFrom(hd, p).filter(x=>ids.includes(x.id))); }}, "Put them back"), " ",
+    h("button",{type:"button",class:"btn",id:"savesDismiss",onclick:()=>{ forgetSaves(ids); clearBanner("lostsaves"); }}, "Leave the file as it is")]);
+}
+async function putBackSaves(p, text, gone){
+  const plan = gone.length ? putBackPlan(p, gone) : null, ids = gone.map(x=>x.id), n = gone.length;
+  if (!plan){ clearBanner("lostsaves"); return true; }
+  const what = n === 1 ? gone[0].what : `${n} saves`, tries = Math.max(...gone.map(x=>x.tries || 0)) + 1;
+  if (plan.redo.length && tries > PUTBACK_TRIES){ forgetSaves(ids); clearBanner("lostsaves"); putBackGaveUp(p, plan.redo, what, PUTBACK_TRIES); return true; }
+  if (plan.redo.length && file.holdLock){                       // I'm editing: they join my unsaved edits, and my next Save shares them
+    if (text !== file.baseText){ scheduleSaveCheck(5000); return true; }
+    const use = stillMine(S, plan.redo).ops;
+    if (use.length && !commit(st=>{ const r = applyOps(st, use).plan; for (const k of Object.keys(st)) delete st[k]; Object.assign(st, r); }, {grow:true})) return false;
+  } else if (plan.redo.length){ plan.redo.tries = tries; if (!await quickSave(`put back: ${what}`.slice(0, 200), null, 0, plan.redo)) return false; }
+  forgetSaves(ids); clearBanner("lostsaves");
+  if (plan.redo.length) setStatus(`Put back what you saved (${what}): someone else's save had replaced it in the shared file.${file.holdLock ? " Click Save to share it." : ""}`);
+  if (plan.clashes){ backup(plan.mine, "mine");
+    setBanner("savesclash", "warn", [h("b",{}, `A teammate changed ${plan.clashes === 1 ? "one item" : plan.clashes + " items"} you had also changed, in a save that crossed yours.`), " Theirs stands. Your version was downloaded as a backup. ",
+      h("button",{type:"button",class:"btn",id:"savesClashDismiss",onclick:()=>clearBanner("savesclash")}, "Dismiss")]); }
+  return true;
+}
+// Replacing the file on purpose: keep the file's list of changes, so nobody's Sightline takes theirs for lost and puts them back.
+const allChanges = (first, then) => { const has = new Set((first || []).map(c=>c.id)); return pruneChanges([...(first || []), ...(then || []).filter(c=>!has.has(c.id))]); };
+function putBackGaveUp(p, redo, what, times = 1){
   let mine = null; try { mine = applyOps(clone(p), redo).plan; } catch(e){}
   if (mine) backup(mine, "mine");
   const last = (p.changes || []).slice(-1)[0], by = last && last.by && last.by !== meId() ? (p.people || []).find(x=>x.id === last.by) || personById(last.by) : null;
   const who = by ? ` The file's last save was by ${by.name}: ask them to close the plan and open it again.` : " Check for another open copy of this plan (another tab, browser or computer) or a sync tool such as OneDrive putting back an older version.";
-  setBanner("putback", "bad", [h("b",{}, `Your update (${what}) didn't stay saved.`), ` It was put back once, and the file changed back again, so Sightline stopped trying.${who}`,
+  setBanner("putback", "bad", [h("b",{}, `Your update (${what}) didn't stay saved.`), ` It was put back ${times === 1 ? "once" : times + " times"}, and the file changed back again, so Sightline stopped trying.${who}`,
     mine ? " Your version was downloaded as a backup; make the change again once that's fixed." : " Make the change again once that's fixed.", " ",
     h("button",{type:"button",class:"btn",id:"putBackDismiss",onclick:()=>clearBanner("putback")}, "Dismiss")]);
   setStatus(`Not saved: your update (${what}) keeps being overwritten. Stopped putting it back.`);
@@ -4517,7 +4603,7 @@ function rebaseOnto(theirs, text){
   const keepSel = sel; merged.meta.revision = theirs.meta.revision || 0; merged.meta.lock = S.meta.lock;
   const backedUp = !!(kept.length || keptDel.length || res.skipped.length);
   if (backedUp) backup(S, "mine");                 // some of my edits lose to a teammate's: keep a copy of my version first
-  S = merged; jiraShadow.clear(); rollup(S); sel = keepSel; file.baseText = text; file.baseHash = hashText(text);
+  S = merged; jiraShadow.clear(); rollup(S); sel = keepSel; file.baseText = text; file.baseHash = hashText(text); scheduleSaveCheck();
   resetHistory();                                  // older undo steps predate teammates' updates; undoing them could erase their work
   const lost = res.skipped.length;
   const woKept = kept.some(o=>o.type === "meta" && o.field === "workOrder");
@@ -4577,6 +4663,7 @@ async function writeMine(hd, keepLock){
   catch(e){ setStatus("Couldn't save: " + e.message); return false; }
   S.meta.revision = out.meta.revision; S.meta.savedAt = out.meta.savedAt; S.meta.lock = out.meta.lock; S.changes = out.changes;
   histBackupFirst(hd, before, out);
+  try { const base = parseText(file.baseText); noteMySave(hd, base, rec, rec && rec.what, diffPlans(base, planOfRecord(S))); } catch(e){}      // before what moved to the history files leaves S
   { const keep = k => new Set((out[k] || []).map(x=>x && x.id)); if (moved) HIST_MOVE.forEach(k=>{ const ids = keep(k); S[k] = (S[k] || []).filter(x=>!x || ids.has(x.id)); });   // what moved to the history files, as written
     ["histParts", "histGone"].forEach(k=>{ if (out.meta[k]) S.meta[k] = clone(out.meta[k]); else delete S.meta[k]; }); }
   file.baseText = text; file.baseHash = hashText(text); file.dirty = false; file.holdLock = !!keepLock; markFileChecked(hd, file.gen); flushPersist();
@@ -4600,6 +4687,7 @@ function showConflict(theirPlan, theirText, why){
       if (stale()) return; const now = await latest(); if (now == null) return;
       if (now !== theirText){ let plan = null; try { plan = parseText(now); } catch(e){} showConflict(plan, now, "The file changed again. Check before overwriting."); return; }
       download(now, backupName("theirs", hd.name), "application/json");
+      try { S.changes = allChanges(parseText(now).changes, S.changes); } catch(e){}
       file.baseText = now; await writeMine(hd, true);
     })},"Overwrite with mine (back up theirs)"),
     h("button",{class:"linkish",onclick:()=>clearBanner("remote")},"Decide later")]);
@@ -4683,7 +4771,7 @@ async function reviewAnotherCopy(){
         if (!useCurrent() || verified !== lockedText){ await abortLock("The review was cancelled or the shared file changed after the edit lock was acquired."); return; }
       } catch(e){ await abortLock("The edit lock couldn't be verified: " + e.message); return; }
       installPlan(plan, lockedText, hd);
-      recovered.meta = clone(plan.meta); S = recovered; jiraShadow.clear(); resetHistory(); file.dirty = true; file.holdLock = true;
+      recovered.meta = clone(plan.meta); recovered.changes = allChanges(plan.changes, recovered.changes); S = recovered; jiraShadow.clear(); resetHistory(); file.dirty = true; file.holdLock = true;
       startHeartbeat(); flushPersist(); dialog.close(); render();
       setStatus("Copy loaded as unsaved edits; both originals were downloaded. Review everything before Save. Only the edit lock has been written to the shared file.");
     });
@@ -10847,7 +10935,7 @@ function emptyPlan(){
 }
 function welcome(){
   const local = ()=>{ UI.noWelcome = true; saveUI(); render(); setTimeout(()=>askWhoOnStart(), 50); };
-  return h("div",{class:"welcome"},
+  return h("div",{class:"welcome",style:{width:chartW + "px",maxWidth:"100%"}},      // the part of the chart on screen, not the whole year
     h("h2",{},"Welcome to Sightline"),
     h("p",{class:"tagline"}, APP_TAGLINE),
     h("p",{},"Lay out the team's work by week, break it into daily tasks, see what's blocked or late each morning, and share one plan file through OneDrive."),

@@ -9,7 +9,7 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit
 const wait = ms => new Promise(r=>setTimeout(r, ms));
 (async()=>{
   try {
-    const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){
+    const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){ require("./today").pinDate(w, "2026-11-10"); 
       w.indexedDB = undefined; w.confirm = ()=>true; w.alert = ()=>{ w.alerted = true; }; w.prompt = ()=>""; w.Element.prototype.scrollIntoView = ()=>{};
       w.HTMLCanvasElement.prototype.getContext = ()=>null; w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; };
       w.HTMLDialogElement.prototype.close = function(){ this.open = false; }; w.CSS = w.CSS || {}; w.CSS.escape = s=>s;

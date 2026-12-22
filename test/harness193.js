@@ -8,7 +8,7 @@ const html = fs.readFileSync(DIST, "utf8").replace(/<link[^>]+fonts[^>]+>/, "");
 const sample = fs.readFileSync(path.join(__dirname, "fixtures", "sample-plan.json"), "utf8");
 const R = []; let f = 0; const ok = (n, c, x = "") => { if (!c) f++; R.push(`${c ? "PASS" : "FAIL"}  ${n}${x ? "  (" + String(x).slice(0, 600) + ")" : ""}`); };
 setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 85000).unref();
-const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){
+const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){ require("./today").pinDate(w, "2026-11-10"); 
   w.indexedDB = undefined; w.Element.prototype.scrollIntoView = ()=>{}; w.CSS = {escape:s=>s};
   w.HTMLCanvasElement.prototype.getContext = ()=>({font:"", measureText:t=>({width:String(t).length * 7})}); }});
 setTimeout(()=>{
