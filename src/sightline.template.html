@@ -1480,6 +1480,172 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
   :is(input,select,textarea):focus-visible{outline:2px solid Highlight;outline-offset:1px}
   .snp[aria-current="page"]{outline:2px solid Highlight}
 }
+/* ---- The simple pages (Coming up, Projects, People, More): the shared "Color blocks" look. Color only says this is
+   Sightline; a status is a black or white shape with a word. Existing pages keep their own look. ---- */
+.ez{--ez-tool:#2f4bff;--ez-on:#fff;--ez-soft:#5268ff;--ez-grid:#6f82ff;--ez-bg:#fff;--ez-ink:#111114;--ez-inv:#fff;--ez-muted:#55555c;--ez-line:#d9d9de;--ez-field:#2b2b31;--ez-gut:clamp(16px,4vw,48px);
+  font-family:"Rethink Sans","Segoe UI",system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.4;font-variant-numeric:normal;background:var(--ez-bg);color:var(--ez-ink);display:flex;flex-direction:column;min-height:calc(100vh - var(--toph,64px))}
+:root[data-theme="dark"] .ez{--ez-bg:#111114;--ez-ink:#fff;--ez-inv:#111114;--ez-muted:#b9b9c2;--ez-line:#3a3a42}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ez{--ez-bg:#111114;--ez-ink:#fff;--ez-inv:#111114;--ez-muted:#b9b9c2;--ez-line:#3a3a42}}
+.ez h1,.ez h2,.ez h3{font-family:inherit;font-stretch:normal}
+.ez :focus-visible{outline:3px solid var(--ez-ink);outline-offset:2px}
+.ez .ezslab :focus-visible,.ez .ezask :focus-visible{outline-color:#fff}
+.ez button{font:inherit;border-radius:0}
+.ez svg.ezi{flex:none;width:20px;height:20px}
+.ezslab{background:var(--ez-tool);color:var(--ez-on);padding:14px var(--ez-gut) 34px}
+.ezslab h1{margin:0;font-size:clamp(32px,4.6vw,60px);line-height:1;font-weight:800;letter-spacing:-.035em;max-width:36ch;text-wrap:balance;overflow-wrap:anywhere}
+.ezslab h1.long{font-size:clamp(26px,3.2vw,40px);line-height:1.06;max-width:34ch}
+.ezslab .sub{margin:10px 0 0;font-size:16px;max-width:70ch}
+.ezbody{padding:24px var(--ez-gut) 32px;display:flex;flex-direction:column;gap:26px}
+.ezbody h2{font-size:20px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.ezbody p{margin:0}
+.ez .muted{color:var(--ez-muted)}
+.ez .ezbtn{min-height:44px;padding:0 18px;border:0;background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
+.ez .ezbtn.second{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
+.ez .ezlink{border:0;background:transparent;padding:4px 0;min-height:32px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
+.ez .ezacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* six weeks at a glance */
+.eztl{margin-top:20px}
+.ezrow{display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid var(--ez-grid);position:relative}
+.ezrow.weeks{border-top:0;font-size:15px}
+.ezrow>.nm{padding:12px 8px 6px 0;font-size:15px;font-weight:600;line-height:1.2}
+.ezrow.weeks .t{height:32px}
+.ezrow.weeks .t span{position:absolute;top:4px;white-space:nowrap}
+.ezrow.weeks .t .on{font-weight:700}
+.ezrow .t{position:relative;min-width:0}
+.ezrow .t>i{position:absolute;top:0;bottom:-1px;width:2px;background:#fff;pointer-events:none}
+.ez .ezit{position:absolute;height:32px;border:0;padding:0;background:transparent;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;text-align:left;min-width:12px}
+.ezit .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ezit.full{padding:0 12px;overflow:hidden}
+.ezit .bx{align-self:stretch;flex:none}
+.ezit.bar.full,.ezit.bar .bx{background:#fff;color:#111114}
+.ezit.soft.full,.ezit.soft .bx{background:var(--ez-soft);color:#fff}
+.ezit.look.full,.ezit.look .bx{background:#111114;color:#fff}
+.ezit.off.full,.ezit.off .bx{box-shadow:inset 0 0 0 2px #fff}
+.ezit.flip{flex-direction:row-reverse}
+.ezit:hover .lb{text-decoration:underline;text-underline-offset:3px}
+.ezit[aria-pressed="true"]{outline:3px solid #fff;outline-offset:2px;z-index:2}
+.ezit .mk{flex:none;width:11px;height:11px}
+.ezit.pt .lb{background:var(--ez-tool)}
+.ezit .mk.ring{border:2px solid #fff;border-radius:50%}
+.ezit .mk.dia{background:#fff;transform:rotate(45deg)}
+.ezrow .ezmore{position:absolute;left:0;color:#fff;font-size:15px;min-height:32px;padding:0}
+.ezfoot{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:1px solid var(--ez-grid);padding-top:6px;font-size:14px}
+.ezfoot fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.ezfoot label{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
+.ezfoot input{accent-color:#111114;width:16px;height:16px}
+/* what needs a person */
+.ezneed{background:var(--ez-ink);color:var(--ez-inv);padding:12px 18px}
+.ezneed .hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ezneed .hd>.tx{flex:1 1 260px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.ezneed .hd>.tx button{border:0;background:transparent;color:inherit;font-weight:700;padding:6px 0;text-align:left;cursor:pointer}
+.ezneed button:hover{text-decoration:underline;text-underline-offset:3px}
+.ez .ezneed .ezbtn{background:var(--ez-inv);color:var(--ez-ink)}
+.ezneed ul{list-style:none;margin:6px 0 2px;padding:8px 0 0 34px;border-top:1px solid color-mix(in srgb,var(--ez-inv) 35%,transparent)}
+.ezneed li button{border:0;background:transparent;color:inherit;padding:6px 0;min-height:32px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.ez .ezneed :focus-visible{outline-color:var(--ez-inv)}
+/* next up */
+.eznext{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px 24px}
+.eznext button{border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;overflow-wrap:anywhere}
+.eznext .d{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.eznext .n{font-weight:700}
+.eznext .s{color:var(--ez-muted);font-size:14px}
+.eznext button:hover .n{text-decoration:underline;text-underline-offset:3px}
+/* one item, in plain words */
+.ezitem{border:2px solid var(--ez-ink);padding:20px;scroll-margin:84px 0 84px}
+.ezitem .tophd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.ez .ezitem h2{font-size:26px;line-height:1.12;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;outline:none}
+.ezitem dl{display:grid;grid-template-columns:minmax(84px,max-content) minmax(0,1fr);gap:8px 22px;margin:16px 0 0}
+.ezitem dt{color:var(--ez-muted)}
+.ezitem dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ezst{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+/* lists */
+.ezlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ez-line)}
+.ezlist>li{border-bottom:1px solid var(--ez-line)}
+.ez .ezp{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:13px 0;display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,200px) 104px;gap:4px 18px;align-items:center}
+.ezp .n{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.ezp .w{display:block;font-weight:500;font-size:14px;color:var(--ez-muted)}
+.ezp .o{color:var(--ez-muted);overflow-wrap:anywhere}
+.ezp .e{font-weight:700;text-align:right;white-space:nowrap}
+.ezp:hover .n>b{text-decoration:underline;text-underline-offset:3px}
+.ezp .n>b{font-weight:700}
+.ezlist li>.ezitem{margin:4px 0 18px}
+.ezwho{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) minmax(0,1.2fr);gap:6px 26px;padding:16px 0;align-items:start}
+.ezwho h3{font-size:19px;font-weight:800;margin:0;overflow-wrap:anywhere}
+.ezmeter{height:16px;background:var(--ez-line);margin:4px 0 6px;position:relative}
+.ezmeter>i{display:block;height:100%;background:var(--ez-ink)}
+.ezwho .ps{display:flex;flex-direction:column;align-items:flex-start}
+.ezwho .ps button{border:0;background:transparent;color:inherit;padding:3px 0;min-height:28px;text-align:left;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.ezwho .ps button:hover{text-decoration:underline;text-underline-offset:3px}
+.ezcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 34px}
+.ezcols ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ez-line)}
+.ezcols li button{width:100%;border:0;border-bottom:1px solid var(--ez-line);background:transparent;color:inherit;text-align:left;padding:11px 0;cursor:pointer;display:block}
+.ezcols li b{display:block;font-weight:700}
+.ezcols li span{color:var(--ez-muted);font-size:14px}
+.ezcols li button:hover b{text-decoration:underline;text-underline-offset:3px}
+/* ask */
+.ezask{margin-top:auto;background:#111114;color:#fff;padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
+:root[data-theme="dark"] .ezask{border-top:1px solid var(--ez-line)}
+.ezask form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ezask label{font-weight:700;font-size:17px}
+.ez .ezask input{flex:1 1 150px;min-width:0;height:44px;border:0;border-radius:0;background:var(--ez-field);color:#fff;padding:0 16px;font:inherit}
+.ezask input::placeholder{color:#b9b9c2;opacity:1}
+.ez .ezask .ezbtn{background:var(--ez-tool);color:#fff;min-height:44px;padding:0 24px}
+.ezask .rs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px}
+/* the top bar on the simple pages: brand, four pages, the file, you */
+.eznav{display:none}
+body.simple .top{background:#2f4bff;color:#fff;border-bottom:0;padding:16px clamp(16px,4vw,48px) 6px;gap:6px 26px;font-family:"Rethink Sans","Segoe UI",system-ui,sans-serif;font-size:16px}
+body.simple .top :focus-visible{outline-color:#fff}
+body.simple .top .menu :focus-visible{outline-color:var(--accent)}
+body.simple .top .brand{border:0;margin:0;padding:0;gap:12px}
+.brand .ezmark{display:none}
+body.simple .top .brand svg{display:none}
+body.simple .top .brand .ezmark{display:block;width:30px;height:30px;color:#fff}
+body.simple .top .menu{color:var(--ink);font-family:var(--font-ui);font-size:13px}
+body.simple .top .brand b{color:#fff;font-size:24px;font-weight:800;letter-spacing:-.02em}
+body.simple .eznav{display:flex;flex-wrap:wrap;gap:0 24px}
+.eznav button{border:0;background:transparent;color:#fff;font-size:16px;font-weight:500;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;text-decoration-thickness:3px;text-underline-offset:8px}
+.eznav button:hover,.eznav button[aria-current="page"]{text-decoration-line:underline;text-decoration-thickness:3px}
+.eznav button[aria-current="page"]{font-weight:700}
+body.simple .top .title,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .top .sep,body.simple .editstrip:not(.mine),body.simple .sidenav,body.simple #wsbar{display:none!important}
+body.simple.presenting #present{display:inline-flex!important}
+body.simple .top .status{color:#fff;font-size:14px;order:5}
+body.simple .top .btn,body.simple .top .chip{background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;font-family:inherit;font-size:15px;font-weight:600}
+body.simple .top .tools>*>.btn:hover,body.simple .top .chip:hover{text-decoration:underline;text-underline-offset:4px;background:transparent}
+body.simple.viewonly{padding:0;border-radius:0}
+body.simple #startEdit:not([hidden]){display:inline-flex!important}
+body.simple:has(.editstrip.mine) #startEdit:not([hidden]){display:none!important}
+body.simple .top #startEdit{background:transparent;color:#fff}
+body.simple .editstrip{margin:0;border:0;border-radius:0;padding:8px clamp(16px,4vw,48px)}
+body.simple .editstrip.mine:not(.soon){background:var(--surface)}
+body.simple .top .chip{order:4;max-width:min(300px,40vw)}
+body.simple .top .tools{order:6;margin-left:0}
+body.simple .top .eznav{margin-right:auto}
+body.simple #banners{background:#2f4bff;display:flow-root;padding-bottom:10px}
+body.simple #banners:empty{display:none}
+body.simple .top .chip i{background:#fff}
+@media (max-width:900px){body.simple .top .status{display:none}}
+@media (max-width:700px){
+  body.simple .top{position:static}
+  body.simple .top .brand b{display:inline;font-size:21px}
+  body.simple .eznav{order:7;flex:1 1 100%;gap:0 20px}
+  .ezrow{grid-template-columns:minmax(0,1fr)}
+  .ezrow>.nm{padding:8px 0 0}
+  .ezrow.weeks>.nm{display:none}
+  .ez .ezp{grid-template-columns:minmax(0,1fr) auto}
+  .ezp .n{grid-column:1/-1;order:-1}
+  .ezp .o{display:none}
+  .ezwho{grid-template-columns:minmax(0,1fr)}
+  .ezask{position:static}
+  .ezask form{flex-wrap:nowrap;gap:10px}
+  .ezask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.simple .top .chip{margin-left:auto}
+}
+.snhome{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:0 8px 6px;min-height:36px;padding:0 10px;border:0;background:#2f4bff;color:#fff;font-weight:700;text-align:left;cursor:pointer}
+.snhome svg{width:18px;height:18px;flex:none}
+body.navrail .snhome{width:40px;margin:0 auto 6px;padding:0;justify-content:center}
+body.navrail .snhome span{display:none}
+@media print{body.simple .top,.ezask,.ezfoot fieldset{display:none!important}.ez,.ez *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (forced-colors:active){.ezit.full,.ezit .bx,.ezmeter,.ezneed{border:1px solid CanvasText}.ezit .mk{forced-color-adjust:none;background:CanvasText}.ezmeter>i{background:Highlight;forced-color-adjust:none}}
 /* The code removes #bootfail as it starts; while it's still here, the code was blocked and nothing else works */
 body:has(> #bootfail) > :not(#bootfail){display:none !important}
 #bootfail code{white-space:nowrap}
@@ -1496,7 +1662,8 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 </div>
 
 <div class="top">
-  <span class="brand" title="Sightline: your team's work, in plain sight"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M6 20h20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 20l9-7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><circle cx="23" cy="11" r="3.6" fill="#ffd54a"/></svg><b>Sightline</b></span>
+  <span class="brand" title="Sightline: your team's work, in plain sight"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="var(--brand)"/><path d="M6 20h20" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 20l9-7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><circle cx="23" cy="11" r="3.6" fill="#ffd54a"/></svg><svg class="ezmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><b>Sightline</b></span>
+  <nav class="eznav" id="ezNav" aria-label="Pages"></nav>
   <input class="title" id="title" aria-label="Plan title">
   <button type="button" class="chip" id="source" aria-haspopup="menu" title="Where this plan lives. Click for file options."><i></i><span id="sourceText">Starting…</span></button>
   <span class="status" id="status" role="status" aria-live="polite"></span>
@@ -1564,6 +1731,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 
 <nav class="sidenav" id="sidenav" aria-label="Main navigation">
   <div class="snbar"><button type="button" class="sntoggle" id="navToggle" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button></div>
+  <button type="button" class="snhome" id="navHome" title="Coming up: the next few weeks at a glance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><span>Coming up</span></button>
   <div class="snpins" id="snpins" role="group" aria-label="Pinned pages" hidden></div>
   <div class="snpins snstars" id="snstars" role="group" aria-label="Starred" hidden></div>
   <div class="sngroup" data-group="work">
@@ -1694,6 +1862,10 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 </div>
 
 </div>
+<div id="ws-upcoming" role="region" aria-label="Coming up" hidden><div id="upcomingWs"></div></div>
+<div id="ws-projects" role="region" aria-label="Projects" hidden><div id="projectsWs"></div></div>
+<div id="ws-team" role="region" aria-label="People" hidden><div id="teamWs"></div></div>
+<div id="ws-more" role="region" aria-label="More" hidden><div id="moreWs"></div></div>
 <div id="ws-today" role="region" aria-labelledby="tab-today" hidden><div id="today"></div></div>
 <div id="ws-list" role="region" aria-labelledby="tab-list" hidden><div class="panel listws" id="listWs"></div></div>
 <div id="ws-standup" role="region" aria-labelledby="tab-standup" hidden><div class="panel standup" id="standupWs"></div></div>
@@ -5047,6 +5219,7 @@ function drawBanners(){
       h("div",{class:"noticeline",id:"noticeLine"}, h("span",{class:"hint"}, `${routine.length} setup note${routine.length === 1 ? "" : "s"} for whoever runs this plan`), " · ",
         h("button",{type:"button",class:"linkish",id:"noticeShow",onclick:()=>{ noticesOpen = true; drawBanners(); }}, "Show")));
   } else host.replaceChildren(...banners.values());
+  if (isEasy()){ host.replaceChildren(...[...banners.entries()].filter(([k])=>!ROUTINE_BANNERS.has(k)).map(([, v])=>v)); return; }       // Coming up says what needs a look in its own words
   host.append(...viewStrips());
   const late = S.bars.filter(isLate), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
   const pick = b => h("button",{class:"linkish",onclick:()=>select(b.isBlock ? "block" : b.isTask ? "task" : "bar",b.id)}, (b.label||"Untitled").slice(0,40));
@@ -6453,7 +6626,7 @@ const HELP = [
     h("h3",{},"Two ways to change things"),
     h("ul",{}, h("li",{}, h("b",{},"Quick updates"), " (anyone, any time): mark something in progress, done or blocked, write an update, stick a note on it, or move late work. Each one saves to the file straight away."),
       h("li",{}, h("b",{},"Editing the plan"), " (one person at a time): click ", h("b",{},"Start editing"), ", change dates, add work, rearrange, then ", h("b",{},"Save"), " and ", h("b",{},"Done editing"), ". Quick updates teammates make meanwhile are merged in when you save.")),
-    h("p",{class:"hint"},"New here? Open the Today tab first. It's what you'd check each morning.")]],
+    h("p",{class:"hint"},h("b",{}, "Coming up"), " is what it opens on: sprints, holidays, dates, ceremonies, projects and who's away for the next few weeks, with what's next below. Click anything for its details. ", h("b",{}, "Projects"), " and ", h("b",{}, "People"), " sit beside it, and ", h("b",{}, "More"), " has every other page. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
   ["daily", "Every day", ()=>[
     h("h3",{},"The Today tab"),
     h("p",{}, "What needs attention, for you (Mine) or the whole team: ", h("b",{},"blocked"), " work (oldest first), ", h("b",{},"stale"), " work (past due, nobody's said anything), ", h("b",{},"late"), " work (past due, but updated), work that ", h("b",{},"should have started"), ", what's ", h("b",{},"due soon"), " and, for the team, captures ", h("b",{},"waiting in triage"), " over 30 days. On the right: today's meetings, decisions due this week, who's out, and what got done."),
@@ -6773,7 +6946,7 @@ function openEpicLink(){
 // ================= zoom (per-browser view settings, not saved in the file) =================
 const UI = {ws:"timeline", zoom:"weeks", focus:null, collapsed:{}};
 try { Object.assign(UI, JSON.parse(localStorage.getItem("timeline-planner-ui") || "{}")); } catch(e){}
-if (!["today","timeline","list","people","plan","standup","roadmap","settings"].includes(UI.ws)) UI.ws = "timeline";
+if (!["today","timeline","list","people","plan","standup","roadmap","settings","upcoming","projects","team","more"].includes(UI.ws)) UI.ws = "timeline";
 UI.rmHorizon = UI.rmHorizon === "long" ? "long" : "four";
 UI.filter = normFilter(UI.filter); UI.pinTop = UI.pinTop === true; UI.timeOpen = UI.timeOpen === true; UI.charKeys = UI.charKeys !== false; UI.hiddenOpen = UI.hiddenOpen === true; UI.labelW = normLW(UI.labelW); UI.notes = ["all","mine","others","none"].includes(UI.notes) ? UI.notes : "all"; UI.rows = ["people","epics"].includes(UI.rows) ? UI.rows : "lanes"; if (!UI.epicOpen || typeof UI.epicOpen !== "object") UI.epicOpen = {};
 UI.view = UI.view && typeof UI.view === "object" && ["team","personal"].includes(UI.view.src) ? {src:UI.view.src, id:str(UI.view.id)} : null;
@@ -7056,15 +7229,16 @@ const parkedNoteOff = () => { try { const n = (JSON.parse(localStorage.getItem(P
 let navApplying = false, navPending = typeof location !== "undefined" ? parseNav(location.hash) : null;   // the link the page was opened with
 setTimeout(()=>{ navPending = null; }, 8000);      // if its plan never opens, stop holding the address for it
 // Start with (yours, in this browser): the page Sightline opens on when it's opened fresh. A link or a reload still opens
-// where it points; left unset, Sightline opens where you left off.
-const START_WITH = [["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
-function applyStartWith(){ const k = UI.startWith; if (!k || !START_WITH.some(x=>x[0] === k)) return;
+// where it points; left unset, Sightline opens on Coming up.
+const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
+const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "upcoming";
+function applyStartWith(){ const k = startChoice(); if (!k || !START_WITH.some(x=>x[0] === k)) return;
   UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team";
   if (k === "capacity") setTimeout(()=>{ const el = document.querySelector("#suCap"); if (el) el.scrollIntoView({block:"start"}); }, 700); }
 if (!navPending) applyStartWith();
 function openStartWith(){
   let dlg = document.querySelector("#dlgStart"); if (dlg) dlg.remove();
-  const cur = UI.startWith || "";
+  const cur = startChoice();
   dlg = h("dialog",{id:"dlgStart",class:"dlg","aria-labelledby":"dlgStartH"},
     h("h2",{id:"dlgStartH"}, "Start Sightline with"), h("p",{class:"hint"}, "The page it opens on, in this browser. Links and reloads still open where they point."),
     h("div",{class:"swlist",role:"radiogroup","aria-labelledby":"dlgStartH"}, ...START_WITH.map(([k, t])=>h("label",{class:"swopt"},
@@ -8141,6 +8315,10 @@ function focusSel(key){
 }
 const undoable = redo => quickUndoable() ? quickStack(redo ? quickUndone : quickDone).length > 0 : editable() && (redo ? future : past).length > 0;
 const COMMANDS = [
+  {id:"go-upcoming", label:"Go to Coming up", also:"home start overview next weeks holidays sprints ceremonies releases away", run:()=>goWs("upcoming")},
+  {id:"go-projects", label:"Go to Projects", also:"initiatives finish status owners", run:()=>goWs("projects")},
+  {id:"go-team", label:"Go to People", also:"team who away capacity time off holiday vacation", run:()=>goWs("team")},
+  {id:"go-more", label:"Go to More: every other page", also:"menu settings all pages", run:()=>goWs("more")},
   {id:"go-today", label:"Go to Today", keys:["T"], run:()=>goWs("today")},
   {id:"go-timeline", label:"Go to Timeline", keys:["2"], run:()=>goWs("timeline")},
   {id:"go-list", label:"Go to List", keys:["L"], run:()=>goWs("list")},
@@ -8721,7 +8899,7 @@ function renderMainNav(){
   const group = workspaceGroup();
   UI.groupLast = {...(UI.groupLast || {}), [group]:{ws:UI.ws, section:UI.planTab}};
   const rail = navRail(), open = UI.navOpen || {};
-  MAIN_NAV.nav.hidden = present; document.body.classList.toggle("hasnav", !present); document.body.classList.toggle("navrail", rail);
+  MAIN_NAV.nav.hidden = present || isEasy(); document.body.classList.toggle("hasnav", !present && !isEasy()); document.body.classList.toggle("navrail", rail);
   const tg = $("#navToggle"), tl = rail ? "Pin the menu open" : "Collapse the menu"; tg.setAttribute("aria-pressed", String(rail)); tg.setAttribute("aria-label", tl); tg.title = tl + " (\\)";
   const pinnedHere = curPinned();     // groups start closed; the one you're in opens unless its page is pinned
   MAIN_NAV.groups.forEach(g=>{ const k = g.dataset.group, here = k === group, isOpen = rail ? g.classList.contains("fly") : here && !pinnedHere || (k in open ? !!open[k] : false);
@@ -8746,7 +8924,7 @@ function renderMainNav(){
     const fresh = !$("#meBtn .wn-dot").hidden, name = (me ? label : "Choose yourself") + ". Text size, theme, what's new and help" + (fresh ? ". Something new to see" : "");
     mb.setAttribute("aria-label", name); mb.title = (me ? label : "Choose who you are") + ", text size, theme, what's new and help"; }
 }
-const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list"];   // the order is the number keys 1-6
+const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more"];   // the order is the number keys 1-6
 function setWs(ws){ if (ws === "settings"){ UI.planTab = "jira"; ws = "plan"; }   // Jira setup lives in Settings, then Jira connection
   if (!WS_LIST.includes(ws)) return; UI.ws = ws; saveUI(); render(); }
 // Picking another tab yourself closes what you had open, so it doesn't cover the new page. (Jumps like "show in the Gates list" use setWs.)
@@ -8759,6 +8937,7 @@ function revealWs(){
     if (ws === "timeline"){ if (side.parentElement !== home) home.append(side); side.classList.remove("floating"); }
     else { if (side.parentElement !== document.body) document.body.append(side); side.classList.add("floating"); } }
   WS_LIST.forEach(k=>{ $("#ws-"+k).hidden = k !== ws; });
+  document.body.classList.toggle("simple", isEasy());
   return ws;
 }
 function renderWs(){
@@ -8766,6 +8945,7 @@ function renderWs(){
   renderMainNav();
   $("#timeControls").hidden = ws !== "timeline"; $("#zoomSeg").hidden = ws !== "timeline"; $("#zoomBar").hidden = ws !== "timeline"; $("#rowsSeg").hidden = ws !== "timeline";
   { const c = todayCounts(); const b = $("#todayBadge"); b.hidden = !c; b.textContent = c ? String(c) : ""; b.title = c ? `${c} blocked, late or to escalate` : ""; }
+  if (isEasy()){ drawEzNav(); renderEasyKept(); }
   if (ws === "today"){ renderToday(); setTimeout(restoreTodayFocus, 0); }
   if (ws === "standup") renderStandup();
   if (ws === "roadmap") renderRoadmap();
@@ -12216,13 +12396,14 @@ function openAddMenu(rect, ctx){
   const PAGE = UI.ws === "plan" ? ({team:[["person","Person","P"],["group","Group","O"]], meetings:[["meeting","Meeting","E"]], milestones:[["milestone","Milestone","M"]], gates:[["gate","Gate","G"]], decisions:[["decision","Decision","D"]], risks:[["risk","Risk","R"]], calendar:[["holiday","Holiday","H"]]})[PLAN_TABS.some(x=>x[0]===UI.planTab) ? UI.planTab : "milestones"] || []
     : UI.ws === "people" ? [["timeoff","Time off","T"],["person","Person","P"]] : UI.ws === "roadmap" ? [["capture","Capture a request or idea","C"]] : [];
   if (UI.ws === "plan" && UI.planTab === "types"){ PAGE.length = 0; PAGE.push(["ceremony","Ceremony","C"], ["type","Process block type","B"], ["sprint","Sprint","S"]); }
-  const pageName = UI.ws === "plan" ? (PLAN_TABS.find(x=>x[0]===UI.planTab)?.[1] || "Settings") : UI.ws === "roadmap" ? "the Roadmap" : "People";
+  if (isEasy()) PAGE.push(["initiative","Project","I"],["milestone","Date to hit","M"],["holiday","Holiday","H"],["timeoff","Time off","T"]);
+  const pageName = isEasy() ? "the plan" : UI.ws === "plan" ? (PLAN_TABS.find(x=>x[0]===UI.planTab)?.[1] || "Settings") : UI.ws === "roadmap" ? "the Roadmap" : "People";
   KIND_ICON.capture = "note"; KIND_ICON.ceremony = "retro"; KIND_ICON.type = "flag"; KIND_ICON.sprint = "hourglass";
   const used = new Set(), keyed = list => list.map(([t,label,key])=>{ const k = key && !used.has(key) ? key : ""; if (k) used.add(k); return [t,label,k]; });
-  const first = ctx.chart ? [] : keyed(PAGE), rest = keyed(items.filter(x=>!PAGE.some(p=>p[0]===x[0])));
+  const first = ctx.chart ? [] : keyed(PAGE), rest = isEasy() ? [] : keyed(items.filter(x=>!PAGE.some(p=>p[0]===x[0])));
   const run = t => { closeAddMenu(false);
     if (t === "person") return $("#addPerson").click();
-    if (t === "holiday") return $("#addHoliday").click();
+    if (t === "holiday"){ if (isEasy()){ UI.planTab = "calendar"; goWs("plan"); } return $("#addHoliday").click(); }
     if (t === "timeoff"){ setWs("people"); return setTimeout(()=>{ $("#offFrom")?.focus(); $("#sec-off")?.scrollIntoView({block:"nearest"}); }, 0); }
     if (t === "type") return createAt("type");
     if (t === "ceremony") return $("#addCeremony").click();
@@ -12233,7 +12414,7 @@ function openAddMenu(rect, ctx){
   const where = `${WD_SHORT[dow(lands)]} ${fmtDay(lands)}` + (laneName ? ` in ${laneName}` : "");
   const btn = ([t,label,key]) => h("button",{type:"button",role:"menuitem","data-key":key || null,onclick:()=>run(t)}, typeIcon(t), h("span",{class:"ml"}, label), key ? h("kbd",{}, key) : null);
   addMenu.replaceChildren(...nonNull(
-    ...(first.length ? [h("div",{class:"mh"}, `Add to ${pageName}`), ...first.map(btn), h("div",{class:"mh sub"}, `On the timeline: ${where}`)] : [h("div",{class:"mh"}, `New item: ${where}`)]),
+    ...(first.length ? [h("div",{class:"mh"}, `Add to ${pageName}`), ...first.map(btn), rest.length ? h("div",{class:"mh sub"}, `On the timeline: ${where}`) : null] : [h("div",{class:"mh"}, `New item: ${where}`)]),
     ctx.chart || selBar || (sel && sel.type === "lane") || first.length ? null : h("div",{class:"mhint"}, "To put it somewhere else, click a workstream or item first, or hover the chart and use +."),
     ...rest.map(btn)));
   addMenu.hidden = false;
@@ -18451,6 +18632,251 @@ document.addEventListener("visibilitychange", ()=>{ if (document.hidden) flushPe
 window.addEventListener("focus", checkSharedWhenReady);
 window.addEventListener("pagehide", flushPersist);
 window.addEventListener("beforeunload", e=>{ flushPersist(); if (!refreshing && file.handle && (file.dirty || file.holdLock)){ e.preventDefault(); e.returnValue = ""; } });
+
+// ================= the simple pages: Coming up, Projects, People, More =================
+// Computed from the plan and the last Jira sync, never stored: the next few weeks at a glance, the projects in the order
+// they finish, who has room and who's away, and every other page by name. Sightline opens here (see START_WITH). They only
+// read: a change goes through your assistant, or through the item's full details on the Timeline. What this browser keeps:
+// which rows you turned on or off (UI.upRows).
+const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = EASY.map(x=>x[0]);
+const isEasy = () => EASY_WS.includes(UI.ws);
+const EZ_ROWS = [["sprints","Sprints"],["holidays","Holidays"],["dates","Dates"],["ceremonies","Ceremonies"],["projects","Projects"],["away","Away"]];
+let ezSel = null, ezNeedOpen = false, ezNextAll = false, ezDoneOpen = false, ezRowsOpen = false, ezRowOpen = {}, ezAsk = "", ezAskNote = false;    // this visit only
+const EZ_ICON = {
+  done:[["circle",{cx:10,cy:10,r:9,fill:"currentColor"}],["path",{d:"M5.8 10.3l2.9 2.9 5.6-6",fill:"none",stroke:"var(--ez-inv)","stroke-width":"2.2"}]],
+  working:[["circle",{cx:10,cy:10,r:8,fill:"none",stroke:"currentColor","stroke-width":2}],["path",{d:"M10 2a8 8 0 0 1 0 16z",fill:"currentColor"}]],
+  stuck:[["path",{d:"M10 1.5 19 18H1z",fill:"none",stroke:"currentColor","stroke-width":2}],["path",{d:"M10 7v5M10 14v1.8",stroke:"currentColor","stroke-width":2}]],
+  todo:[["circle",{cx:10,cy:10,r:8,fill:"none",stroke:"currentColor","stroke-width":2}]],
+  need:[["path",{d:"M10 0 20 10 10 20 0 10z",fill:"currentColor"}],["path",{d:"M10 5v6M10 13v2",stroke:"var(--ez-mark,var(--ez-ink))","stroke-width":"2.2"}]]};
+function ezIcon(k, mark){ const N = "http://www.w3.org/2000/svg", s = document.createElementNS(N, "svg"); s.setAttribute("viewBox", "0 0 20 20"); s.setAttribute("class", "ezi"); s.setAttribute("aria-hidden", "true");
+  if (mark) s.style.setProperty("--ez-mark", mark);
+  EZ_ICON[k].forEach(([t, a])=>{ const e = document.createElementNS(N, t); Object.entries(a).forEach(([n, v])=>e.setAttribute(n, v)); s.append(e); }); return s; }
+// Four words for where work stands. At risk is said under Needs a look, not as a fifth word.
+function ezStatus(b){ const st = effStatus(b); return st === "done" ? ["done","Done"] : isBlocked(b) ? ["stuck","Stuck"] : st === "notstarted" ? ["todo","Not started"] : ["working","Working"]; }
+const ezStatusEl = b => { const [k, w] = ezStatus(b); return h("span",{class:"ezst","data-status":k}, ezIcon(k), w); };
+const ezDate = n => { const t = todayDay(); return n === t ? "Today" : n === t + 1 ? "Tomorrow" : fmtDay(n); };
+const ezLong = n => { const d = dayToDate(n); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+const ezSpan = (s, e) => e > s ? `${fmtDay(s)} to ${fmtDay(e)}` : fmtDay(s);
+const ezCut = (v, n) => { const t = String(v == null ? "" : v), c = cutText(t, n); return c === t ? t : c.trimEnd() + "\u2026"; };
+const ezN = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+const ezFriday = n => { while (isWeekend(n)) n--; return n; };
+// Someone's days off as stretches, a weekend or a holiday inside one not breaking it.
+function ezAway(pp, from = -Infinity, to = Infinity){ const hs = HS(), days = [...personOff(pp)].sort((a, b)=>a - b), out = [];
+  days.forEach(d=>{ const last = out.at(-1); let gap = false; if (last) for (let x = last.e + 1; x < d && !gap; x++) gap = isWork(x, hs); if (last && !gap) last.e = d; else out.push({s:d, e:d}); });
+  return out.filter(r=>r.e >= from && r.s <= to); }
+// Every plan gets sprints when it's made (S0, S1…). They count as used once someone names one, gives it a goal, follows
+// Jira's, or ties a ceremony or a meeting to them; until then the row is off, and Rows can turn it on.
+const ezSprintsUsed = () => (S.sprints || []).some(x=>x.jira || (x.goal || "").trim() || !/^S\d+$/.test(x.name || "")) || (S.types || []).some(t=>t.rule) || (S.meetings || []).some(m=>m.recur && m.recur.freq === "sprint");
+const ezProjects = () => S.bars.filter(b=>!b.parent && !b.parked);
+const ezEnd = b => barEndDay(b), ezStart = b => wkDay(b.start);
+// Why a project needs a person, most pressing first; the first is what the page says about it.
+function ezWhy(b){ const t = todayDay(), out = [], name = chartLabel(b); if (effStatus(b) === "done") return out;
+  const end = ezEnd(b), hs = HS();
+  if (isBlocked(b)) out.push({rank:0, short:"Stuck", text:`${name} is stuck: ${ezCut(b.blocked.reason, 120)}`});
+  else { const n = blockedInside(b); if (n) out.push({rank:1, short:`${n} stuck`, text:`${name} has ${ezN(n, "stuck item")}`}); }
+  if (b.kind !== "waiting" && t > end) out.push({rank:2, short:"Late", text:`${name} was due ${fmtDay(end)}`});
+  else if (isLate(b)) out.push({rank:3, short:"Late work inside", text:`Some work in ${name} is late`});
+  if (end >= t){ let from = ezFriday(end); for (let i = 0; i < 2; i++) from = prevWork(from - 1, hs);       // the last three working days
+    effOwnerIds(b).map(personById).filter(p=>p && !p.external).forEach(p=>{ const off = personOff(p); let n = 0; for (let d = from; d <= end; d++) if (off.has(d)) n++;
+      if (n) out.push({rank:4, short:`${p.name} away`, text:`${p.name} is away when ${name} finishes`}); }); }
+  if (effStatus(b) === "atrisk") out.push({rank:5, short:"At risk", text:`${name} is at risk`});
+  if (depProblems(b).length) out.push({rank:6, short:"Starts too early", text:`${name} starts before what it waits for finishes`});
+  return out.sort((a, b)=>a.rank - b.rank); }
+function ezNeeds(D){
+  const out = ezProjects().filter(b=>ezStart(b) <= D.z).map(b=>({b, w:ezWhy(b)[0]})).filter(x=>x.w).map(x=>({rank:x.w.rank, end:ezEnd(x.b), text:x.w.text, kind:"bar", id:x.b.id}));
+  todayData("team").escalate.forEach(x=>out.push({rank:3.5, end:x.by, text:`${x.kind === "decision" ? "Decision" : "Risk"} to settle since ${fmtDay(x.by)}: ${ezCut(x.x.text, 110)}`, kind:x.kind, id:x.x.id}));
+  return out.sort((a, b)=>a.rank - b.rank || a.end - b.end); }
+// What's on in [a, z], row by row. src says where each one comes from.
+function ezData(a, z){
+  const D = {a, z, rows:{sprints:[], holidays:[], dates:[], ceremonies:[], projects:[], away:[]}, daily:[]}, R = D.rows, inW = (s, e = s) => e >= a && s <= z, t = todayDay();
+  const js = (JIRA && JIRA.sprints || []).filter(x=>x.start && x.end && !(x.state === "future" && isoToDay(x.end) < t));
+  if (js.length) js.forEach(x=>{ const s = isoToDay(x.start), e = ezFriday(isoToDay(x.end)); if (inW(s, e)) R.sprints.push({kind:"sprint", id:"j" + x.id, name:x.name, s, e, src:"jira", goal:x.goal || ""}); });
+  else sprintRanges().filter(r=>!gapSprint(r.sp) && inW(r.s, r.e)).forEach(r=>R.sprints.push({kind:"sprint", id:r.sp.id, name:r.sp.name, s:r.s, e:r.e, src:r.sp.jira ? "jira" : "plan", goal:r.sp.goal || ""}));
+  (S.holidays || []).forEach((x, i)=>{ if (!validIso(x.date)) return; const s = isoToDay(x.date); if (inW(s)) R.holidays.push({kind:"holiday", id:x.date, name:x.name || "Holiday", s, e:s, src:"plan"}); });
+  (JIRA && JIRA.releases || []).forEach(r=>{ if (!r.date) return; const s = isoToDay(r.date); if (inW(s)) R.dates.push({kind:"release", id:r.id, name:/release/i.test(r.name) ? r.name : `Release ${r.name}`, s, e:s, src:"jira", out:!!r.released}); });
+  S.milestones.forEach(m=>{ if (m.at == null) return; const s = atToDay(m.at); if (inW(s)) R.dates.push({kind:"ms", id:m.id, name:m.what || "Milestone", s, e:s, src:"plan"}); });
+  S.gates.forEach(g=>{ if (!validIso(g.date)) return; const s = isoToDay(g.date); if (inW(s)) R.dates.push({kind:"gate", id:g.id, name:g.gate || "Gate", s, e:s, src:"plan"}); });
+  liveBlocks().filter(i=>i.status !== "canceled" && inW(i.s, i.e)).forEach(i=>R.ceremonies.push({kind:"block", id:i.id, name:i.label, s:i.s, e:i.e, src:"plan"}));
+  S.meetings.forEach(m=>{ const at = occurrences(m, a, z); if (!at.length) return;
+    if (at.length > (z - a + 1) / 7 * 1.5){ D.daily.push(m); return; }         // more often than weekly: named under the chart, not drawn day after day
+    at.forEach(s=>R.ceremonies.push({kind:"meeting", id:m.id, name:m.title || "Meeting", s, e:s, src:"plan", time:m.time || ""})); });
+  ezProjects().forEach(b=>{ const s = ezStart(b), e = ezEnd(b); if (effStatus(b) !== "done" && inW(s, e)) R.projects.push({kind:"bar", id:b.id, name:chartLabel(b), s, e, src:sideOf(b, "bar"), b, look:ezWhy(b)[0] || null}); });
+  team().forEach(pp=>ezAway(pp, a, z).forEach(r=>R.away.push({kind:"away", id:pp.id + "@" + r.s, name:pp.name, s:r.s, e:r.e, src:"plan", pp})));
+  Object.values(R).forEach(xs=>xs.sort((x, y)=>x.s - y.s || y.e - x.e || String(x.name).localeCompare(String(y.name))));
+  return D; }
+const ezRowOn = k => { const v = UI.upRows && typeof UI.upRows === "object" ? UI.upRows[k] : null; return typeof v === "boolean" ? v : k !== "sprints" || !!(JIRA && JIRA.sprints || []).length || ezSprintsUsed(); };
+// The one line at the top: the next release or date, else the next project to finish.
+function ezHeadline(D){
+  const t = todayDay(), when = n => n === t ? "today" : n === t + 1 ? "tomorrow" : ezLong(n), nx = D.rows.dates.filter(x=>x.s >= t && !x.out);
+  const r = nx.find(x=>x.kind === "release"), d = r && r.s <= (nx[0] ? nx[0].s : Infinity) + 14 ? r : nx[0];
+  if (d) return d.kind === "release" ? `${ezCut(d.name, 70)} goes out ${when(d.s)}` : `Next: ${ezCut(d.name, 80)}, ${when(d.s)}`;
+  const p = D.rows.projects.filter(x=>x.e >= t && x.e <= D.z).sort((a, b)=>a.e - b.e)[0];
+  if (p) return `${ezCut(p.name, 80)} finishes ${when(p.e)}`;
+  return D.rows.projects.length ? `${ezN(D.rows.projects.length, "project")} under way` : "Nothing due in the next few weeks"; }
+const ezWeeks = () => { const w = $("#ws-upcoming").clientWidth || 1200; return w < 520 ? 2 : w < 860 ? 4 : 6; };
+const ezLabelW = s => { const n = String(s).length; return tsSize(15) * .56 * n + 4; };
+// Put each item in the first line it fits, its words included; a name too long for its bar is written beside it.
+function ezPlace(xs, D, W){ const px = W / (D.z - D.a + 1), ends = [];
+  return xs.map(x=>{ const a = Math.max(0, (Math.max(x.s, D.a) - D.a) * px), bar = ["bar","away","sprint"].includes(x.kind) || x.e > x.s, w = bar ? Math.max(12, (Math.min(x.e, D.z) + 1 - Math.max(x.s, D.a)) * px - 3) : 11;
+    const lw = ezLabelW(x.name) + (x.look ? 27 : 0), full = bar && lw + 24 <= w || bar && w >= 170, right = a + w + (full ? 0 : 7 + lw), flip = !full && right > W && a - 7 - lw >= 0;
+    const l = flip ? a - 7 - lw : a, r = flip ? a + w : Math.min(W, right); let line = ends.findIndex(e=>e <= l - 8); if (line < 0) line = ends.length; ends[line] = r;
+    return {x, l, w, bar, full, flip, line, room:r - l}; }); }
+const EZ_LINES = {projects:8, ceremonies:3, dates:4};
+const ezKey = x => x.kind + ":" + x.id + "@" + x.s;
+function ezTrack(k, label, xs, D, W){
+  const all = ezPlace(xs, D, W), cap = ezRowOpen[k] ? Infinity : EZ_LINES[k] || 4, over = all.filter(p=>p.line >= cap), lines = Math.min(cap, Math.max(...all.map(p=>p.line)) + 1);
+  // what needs a look is never folded away: say how many of the hidden ones do
+  const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= (EZ_LINES[k] || 4)), t = todayDay();
+  return h("div",{class:"ezrow","data-row":k,role:"group","aria-label":label}, h("span",{class:"nm","aria-hidden":"true"}, label),
+    h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%"}}) : null,
+      ...all.filter(p=>p.line < cap).map(p=>{ const x = p.x, cls = x.kind === "bar" ? x.look ? "look" : "bar" : x.kind === "away" ? "off" : p.bar ? "soft" : "pt", said = `${x.kind === "away" ? x.name + " away" : x.name}, ${ezSpan(x.s, x.e)}${x.look ? ". Needs a look: " + x.look.short : ""}`;
+        const lb = h("span",{class:"lb"}, x.name), ic = x.look ? ezIcon("need", p.full ? "#111114" : "#2f4bff") : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
+        return h("button",{type:"button",class:`ezit ${cls}${p.full ? " full" : ""}${p.flip ? " flip" : ""}`,"data-ez":ezKey(x),"aria-pressed":String(!!ezSel && ezSel.key === ezKey(x)),"aria-label":said,title:said,
+          style:{left:p.l + "px", top:p.line * LH + 5 + "px", ...(p.full ? {width:p.w + "px"} : {maxWidth:Math.max(p.room, p.w) + "px"})},onclick:()=>ezPick(x)}, ...(p.full ? [ic, lb] : [mk, ic, lb])); }),
+      more ? h("button",{type:"button",class:"ezlink ezmore","data-more":k,"aria-expanded":String(!!ezRowOpen[k]),style:{top:lines * LH + 3 + "px"},onclick:()=>{ ezRowOpen[k] = !ezRowOpen[k]; ezRedraw(`[data-more="${k}"]`); }},
+        ezRowOpen[k] ? "Show fewer" : `Show ${over.length} more${hot ? `, ${hot} needing a look` : ""}`) : null)); }
+function ezRedraw(focus){ renderEasy(); if (focus) document.querySelector(focus)?.focus({preventScroll:true}); }
+function ezPick(x){ const key = ezKey(x), same = ezSel && ezSel.key === key; ezSel = same ? null : {key, x}; ezRedraw(same ? `[data-ez="${CSS.escape(key)}"]` : null);
+  if (!same){ const el = $("#ezItemH"); if (el){ el.focus({preventScroll:true}); el.closest(".ezitem").scrollIntoView?.({block:"nearest", behavior:calmMotion() ? "auto" : "smooth"}); } } }
+const ezPickBar = id => { const b = barById(id); if (b) ezPick({kind:"bar", id, name:chartLabel(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar"), b}); };
+function ezClose(){ const k = ezSel && ezSel.key; ezSel = null; ezRedraw(k ? `[data-ez="${CSS.escape(k)}"]` : null); }
+// The item again from the plan as it is now, so an edit, an undo or a new sync can't leave old words on screen.
+function ezFresh(x){ if (x.kind === "bar"){ const b = barById(x.id); return b ? {...x, b, name:barTitle(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar")} : null; }
+  if (x.kind === "ms"){ const m = S.milestones.find(y=>y.id === x.id); return m && m.at != null ? {...x, m, name:m.what || "Milestone", s:atToDay(m.at), e:atToDay(m.at)} : null; }
+  if (x.kind === "gate"){ const g = S.gates.find(y=>y.id === x.id); return g && validIso(g.date) ? {...x, g, name:g.gate || "Gate", s:isoToDay(g.date), e:isoToDay(g.date)} : null; }
+  if (x.kind === "holiday") return (S.holidays || []).some(y=>y.date === x.id) ? x : null;
+  if (x.kind === "block"){ const i = instById(x.id); return i && !i.skip ? {...x, name:i.label, s:i.s, e:i.e} : null; }
+  if (x.kind === "meeting") return S.meetings.some(m=>m.id === x.id) ? x : null;
+  if (x.kind === "release") return relById(x.id) ? x : null;
+  if (x.kind === "away"){ const pp = personById(x.id.slice(0, x.id.lastIndexOf("@"))); return pp && personOff(pp).has(x.s) ? x : null; }
+  return x; }
+function ezProgress(b){ const e = epicRollup(b), r = rollupOf(b); return e && e.total ? `${e.done} of ${ezN(e.total, "story", "stories")} done` : r && r.n ? `${r.done} of ${r.n} done` : ""; }
+const ezNames = ids => ids.map(personById).filter(Boolean).map(p=>p.name).join(", ");
+const ezSource = src => src === "jira" ? "From Jira" + (jiraAge() ? `, synced ${jiraAge()}` : "") : "Added here";
+function ezItem(tag = "section"){
+  const x = ezSel && ezFresh(ezSel.x); if (!x){ ezSel = null; return null; } const rows = [], row = (k, v) => { if (v) rows.push(h("dt",{}, k), h("dd",{}, v)); };
+  row("When", ezSpan(x.s, x.e) + (x.time ? `, ${fmtClock(x.time)}` : ""));
+  if (x.kind === "bar"){ row("Status", ezStatusEl(x.b)); row("Owner", ezNames(effOwnerIds(x.b))); row("Progress", ezProgress(x.b)); ezWhy(x.b).forEach((w, i)=>row(i ? "" : "Needs a look", w.text));
+    const u = updatesFor("bar:" + x.b.id)[0]; if (u) row("Last update", ezCut(u.text || "", 240)); }
+  if (x.kind === "sprint") row("Goal", x.goal);
+  if (x.kind === "ms"){ row("Waiting on", x.m.dep); row("Status", x.m.status === "commit" ? "" : x.m.status === "gated" ? "Depends on a gate" : "Not confirmed yet"); }
+  if (x.kind === "gate"){ row("Holds up", x.g.blocks); row("Owner", ezNames(own(x.g))); }
+  if (x.kind === "release") row("Status", x.out ? h("span",{class:"ezst"}, ezIcon("done"), "Out") : "Not out yet");
+  row("Source", ezSource(x.src));
+  const open = {bar:"Open full details", ms:"Open full details", gate:"Open full details", block:"Open full details", meeting:"Open full details", release:"Open full details", holiday:"Open the work calendar", sprint:"Open the sprint", away:"Open Capacity"}[x.kind];
+  return h(tag,{class:"ezitem","aria-labelledby":"ezItemH"}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.kind === "away" ? `${x.name} is away` : x.name), h("button",{type:"button",class:"ezlink",id:"ezItemClose",onclick:ezClose}, "Close")),
+    h("dl",{}, ...rows), h("div",{class:"ezacts"},
+      h("button",{type:"button",class:"ezbtn",id:"ezItemOpen",onclick:()=>ezOpen(x)}, open),
+      h("button",{type:"button",class:"ezbtn second",id:"ezItemAsk",onclick:()=>{ ezAsk = `About ${x.kind === "away" ? x.name + "'s time off" : `"${x.name}"`} (${ezSpan(x.s, x.e)}): `; ezAskNote = false; ezRedraw(); const i = $("#ezAskIn"); if (i){ i.focus(); i.setSelectionRange?.(i.value.length, i.value.length); } }}, "Ask for a change"))); }
+function ezOpen(x){
+  if (["bar","ms","gate","block","meeting","release"].includes(x.kind)) return goTo(x.kind, x.id);
+  if (x.kind === "holiday"){ UI.planTab = "calendar"; return goWs("plan"); }
+  if (x.kind === "sprint") return goWs("standup");
+  if (x.kind === "away") return goWs("people");
+  UI.planTab = x.kind === "risk" ? "risks" : "decisions"; goWs("plan"); }
+function ezNeedBar(D){
+  const list = ezNeeds(D), n = assistantStatus().pending, sugg = n && !present ? h("button",{type:"button",class:"ezbtn",id:"ezChanges",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null;
+  if (!list.length && !sugg) return null; const go = x => x.kind === "bar" ? ezPickBar(x.id) : ezOpen(x), [first, ...rest] = list;
+  return h("section",{class:"ezneed",id:"ezNeed","aria-label":"Needs a look"}, h("div",{class:"hd"}, ezIcon("need", "var(--ez-ink)"),
+      h("span",{class:"tx"}, first ? h("button",{type:"button","data-need":"0",onclick:()=>go(first)}, first.text) : `Your assistant suggests ${ezN(n, "change")}`),
+      rest.length ? h("button",{type:"button",class:"ezlink",id:"ezNeedMore","aria-expanded":String(ezNeedOpen),onclick:()=>{ ezNeedOpen = !ezNeedOpen; ezRedraw("#ezNeedMore"); }}, ezNeedOpen ? "Show fewer" : `${rest.length} more to look at`) : null, sugg),
+    rest.length && ezNeedOpen ? h("ul",{}, ...rest.map((x, i)=>h("li",{}, h("button",{type:"button","data-need":String(i + 1),onclick:()=>go(x)}, x.text)))) : null); }
+// The next things with a day on them. A repeated meeting is listed once; a project counts on the day it finishes.
+function ezNext(D){ const t = todayDay(), seen = new Set(), R = D.rows, on = k => ezRowOn(k) ? R[k] : [];
+  return [...on("holidays"), ...on("dates").filter(x=>!x.out), ...on("ceremonies"), ...on("away").map(x=>({...x, label:`${x.name} away`, day:Math.max(x.s, t)})), ...on("projects").map(x=>({...x, label:`${x.name} finishes`, day:x.e})), ...on("sprints").filter(x=>x.s >= t).map(x=>({...x, label:`${x.name} starts`}))]
+    .map(x=>({...x, label:x.label || x.name, day:x.day ?? x.s})).filter(x=>x.day >= t && x.day <= D.z).sort((a, b)=>a.day - b.day)
+    .filter(x=>{ const k = x.kind === "meeting" ? "m" + x.id : x.kind === "block" ? "b" + x.name : ezKey(x); if (seen.has(k)) return false; seen.add(k); return true; }); }
+function ezNextList(D){ const all = ezNext(D), list = ezNextAll ? all : all.slice(0, 5); if (!all.length) return null;
+  return h("section",{"aria-labelledby":"ezNextH"}, h("h2",{id:"ezNextH"}, "Next up"), h("ul",{class:"eznext",id:"ezNext"}, ...list.map(x=>h("li",{}, h("button",{type:"button","data-next":ezKey(x),onclick:()=>ezPick(x)}, h("span",{class:"d"}, ezDate(x.day)), h("span",{class:"n"}, x.label), h("span",{class:"s"}, x.src === "jira" ? "From Jira" : "Added here"))))),
+    all.length > 5 ? h("button",{type:"button",class:"ezlink",id:"ezNextAll","aria-expanded":String(ezNextAll),style:{marginTop:"14px"},onclick:()=>{ ezNextAll = !ezNextAll; ezRedraw("#ezNextAll"); }}, ezNextAll ? "Show fewer" : `Show all ${all.length}`) : null); }
+const ezSlab = (title, ...kids) => h("header",{class:"ezslab"}, h("h1",{class:title.length > 44 ? "long" : null}, title), ...kids);
+const ezPage = (slab, ask, ...body) => h("div",{class:"ez"}, slab, h("div",{class:"ezbody"}, ...nonNull(...body)), ask && !present ? ezAskBar() : null);
+// Before there's anything to show: the same three ways to start as the Timeline's welcome, or the setup steps.
+function ezEmpty(){
+  if (locked && !file.handle) return reconnectHd ? ["Reconnect your plan to see what's coming up", h("p",{}, "The browser needs your OK to open the shared file again. Use Reconnect above.")] : ["Opening your plan", null];
+  if (S.bars.length || S.milestones.length || S.gates.length || (S.holidays || []).length || S.meetings.length || S.people.some(p=>(p.off || []).length) || (JIRA && (JIRA.sprints || []).length)) return null;
+  if (!file.handle && !UI.noWelcome) return ["See what your team has coming up", h("div",{},
+    h("p",{}, FS_OK ? "Sprints, dates, projects and who's away, from one plan file your team shares." : "Sprints, dates, projects and who's away, in one plan. Sharing it through a file needs Edge or Chrome; you can still plan here and download the result."),
+    h("div",{class:"ezacts"}, FS_OK ? h("button",{type:"button",class:"ezbtn",id:"ezOpenPlan",onclick:()=>pickFile()}, "Open your team's plan") : null,
+      FS_OK && window.showSaveFilePicker ? h("button",{type:"button",class:"ezbtn second",id:"ezNewPlan",onclick:async ()=>{ await newSharedPlan(); }}, "Start a new shared plan") : null,
+      h("button",{type:"button",class:"ezbtn second",id:"ezLocal",onclick:()=>{ UI.noWelcome = true; saveUI(); render(); setTimeout(()=>askWhoOnStart(), 50); }}, "Just this browser")))];
+  return ["Nothing planned yet", h("div",{}, h("p",{}, "Tell your assistant what's coming up, or add the first things yourself."),
+    h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezSetup",onclick:()=>goWs("timeline")}, "Set up this plan")))]; }
+function renderUpcoming(){
+  const host = $("#upcomingWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
+  const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n];
+  const has = EZ_ROWS.filter(([k])=>D.rows[k].length), W = Math.max(200, ($("#ws-upcoming").clientWidth || 1200) - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (innerWidth <= 700 ? 0 : 92));
+  const rows = has.filter(([k])=>ezRowOn(k)).map(([k, l])=>ezTrack(k, l, D.rows[k], D, W));
+  const tl = h("div",{class:"eztl",id:"ezTl",role:"region","aria-label":`The next ${words} weeks`},
+    h("div",{class:"ezrow weeks","aria-hidden":"true"}, h("span",{class:"nm"}), h("div",{class:"t"}, ...Array.from({length:n}, (_, i)=>h("span",{class:i ? null : "on",style:{left:i / n * 100 + "%"}}, i ? fmtDay(a + i*7) : "This week")))),
+    ...rows, h("div",{class:"ezfoot"}, D.daily.length ? h("span",{id:"ezDaily"}, `Not drawn, because ${D.daily.length === 1 ? "it happens" : "they happen"} so often: ${D.daily.map(m=>m.title || "Meeting").join(", ")}`) : null,
+      has.length > 1 && !present ? h("button",{type:"button",class:"ezlink",id:"ezRowsBtn","aria-expanded":String(ezRowsOpen),"aria-controls":"ezRows",onclick:()=>{ ezRowsOpen = !ezRowsOpen; ezRedraw("#ezRowsBtn"); }}, ezRowsOpen ? "Done choosing rows" : "Choose rows") : null,
+      has.length > 1 && !present && ezRowsOpen ? h("fieldset",{id:"ezRows","aria-label":"Rows to show"}, ...has.map(([k, l])=>h("label",{}, h("input",{type:"checkbox","data-rowon":k,checked:ezRowOn(k),onchange:e=>{ UI.upRows = {...(UI.upRows || {}), [k]:e.target.checked}; saveUI(); ezRedraw(`[data-rowon="${k}"]`); }}), l))) : null));
+  host.replaceChildren(ezPage(ezSlab(ezHeadline(D6), has.length ? tl : null), true, ezNeedBar(D6), ezItem(), ezNextList(D6))); }
+function ezProjectRow(b){ const key = ezKey({kind:"bar", id:b.id, s:ezStart(b)}), on = !!ezSel && ezSel.x.kind === "bar" && ezSel.x.id === b.id, why = ezWhy(b)[0];
+  return h("li",{}, h("button",{type:"button",class:"ezp","data-ez":key,"data-project":b.id,"aria-expanded":String(on),onclick:()=>on ? ezClose() : ezPickBar(b.id)}, ezStatusEl(b),
+      h("span",{class:"n"}, h("b",{}, chartLabel(b)), why ? h("span",{class:"w"}, `Needs a look: ${why.short}`) : null), h("span",{class:"o"}, ezNames(effOwnerIds(b)) || "No owner yet"), h("span",{class:"e"}, fmtDay(ezEnd(b)))),
+    on ? ezItem("div") : null); }
+function renderProjects(){
+  const t = todayDay(), all = ezProjects().sort((a, b)=>ezEnd(a) - ezEnd(b) || ezStart(a) - ezStart(b)), open = all.filter(b=>effStatus(b) !== "done"), done = all.filter(b=>effStatus(b) === "done").reverse();
+  const now = open.filter(b=>ezStart(b) <= t || effStatus(b) !== "notstarted"), next = open.filter(b=>!now.includes(b)), used = new Set(S.bars.flatMap(b=>b.delivers || []));
+  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length;
+  const sec = (id, title, list) => list.length ? h("section",{"aria-labelledby":id}, h("h2",{id}, title), h("ul",{class:"ezlist"}, ...list)) : null, host = $("#projectsWs");
+  const title = !open.length ? done.length ? "Every project is done" : "No projects yet" : `${ezN(now.length, "project")} in progress`;
+  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or add it on the Timeline.")), true,
+    sec("ezNowH", "Now", now.map(ezProjectRow)), sec("ezLaterH", "Starting later", next.map(ezProjectRow)),
+    later.length ? h("section",{"aria-labelledby":"ezIdeaH"}, h("h2",{id:"ezIdeaH"}, "On the roadmap, not started"), h("ul",{class:"ezlist"}, ...later.slice(0, 8).map(d=>h("li",{}, h("button",{type:"button",class:"ezp","data-outcome":d.id,onclick:()=>goTo("deliverable", d.id)},
+        h("span",{class:"ezst"}, ezIcon("todo"), d.stage === "idea" ? "Idea" : "Planned"), h("span",{class:"n"}, h("b",{}, d.name)), h("span",{class:"o"}, ezNames(d.owners || []) || "No owner yet"), h("span",{class:"e"}, (dvWhen(d) || {}).label || "No date")))) ),
+      later.length > 8 ? h("button",{type:"button",class:"ezlink",id:"ezRoadmap",onclick:()=>goWs("roadmap")}, `See all ${later.length} on the Roadmap`) : null) : null,
+    done.length ? h("section",{"aria-label":"Done"}, h("button",{type:"button",class:"ezlink",id:"ezDone","aria-expanded":String(ezDoneOpen),onclick:()=>{ ezDoneOpen = !ezDoneOpen; ezRedraw("#ezDone"); }}, ezDoneOpen ? "Hide what's done" : `Show ${done.length} done`), ezDoneOpen ? h("ul",{class:"ezlist"}, ...done.map(ezProjectRow)) : null) : null)); }
+// People: points against capacity in the sprint that matters now, where the plan has both; else the days they're here.
+function ezSprint(){ const sp = capSprints(), t = todayDay(); return sp.length > 1 && isoToDay(sp[0].end) - t <= 3 ? sp[1] : sp[0] || null; }
+function renderPeople2(){
+  const t = todayDay(), z = mondayOf(t) + 41, hs = HS(), all = team(), sp = ezSprint(), pointed = !!sp && all.some(pp=>capOf(pp, sp) != null), load = new Map(), host = $("#teamWs");
+  if (pointed) sprintIssues(sp.id).forEach(({j})=>{ const who = personForIssue(j); if (who) load.set(who.id, (load.get(who.id) || 0) + pts(j)); });
+  const end = mondayOf(t) + 11, days = workBetween(t, end, hs), work = ezProjects().filter(b=>effStatus(b) !== "done" && ezStart(b) <= z);
+  const rows = all.map(pp=>{ const cap = pointed ? capOf(pp, sp) : null, n = Math.round((load.get(pp.id) || 0) * 2) / 2, here = haveDays(pp, t, end), off = ezAway(pp, t, z), on = work.filter(b=>effOwnerIds(b).includes(pp.id) || storiesOf(b).some(x=>x.state !== "done" && x.state !== "abandoned" && !x.off && personForIssue(x.j)?.id === pp.id)).sort((a, b)=>ezEnd(a) - ezEnd(b)), lists = ownLists(pp.id), own = lists.top.length + lists.rest.length;
+    return {over:cap != null && n > cap, el:h("li",{class:"ezwho","data-who":pp.id}, h("div",{}, h("h3",{}, pp.name), pp.role ? h("span",{class:"muted"}, pp.role) : null),
+      h("div",{}, cap != null ? [h("div",{class:"ezmeter","aria-hidden":"true"}, h("i",{style:{width:Math.min(100, cap ? n / cap * 100 : n ? 100 : 0) + "%"}})), h("div",{}, h("b",{}, `${n} of ${ezN(cap, "point")}`), n > cap ? ", too much" : "")] : h("div",{}, h("b",{}, `Here ${here} of ${ezN(days, "day")}`), h("span",{class:"muted"}, ` through ${fmtDay(ezFriday(end))}`)),
+        off.length ? h("div",{}, "Away ", off.map(r=>ezSpan(Math.max(r.s, t), r.e)).join(", ")) : null, own ? h("div",{class:"muted"}, `${own} on their own list`) : null),
+      h("div",{class:"ps"}, ...(on.length ? on.slice(0, 4).map(b=>h("button",{type:"button","data-ez":ezKey({kind:"bar", id:b.id, s:ezStart(b)}),onclick:()=>{ UI.ws = "projects"; saveUI(); render(); ezPickBar(b.id); }}, chartLabel(b))) : [h("span",{class:"muted"}, "No project yet")]), on.length > 4 ? h("span",{class:"muted"}, `and ${on.length - 4} more`) : null))}; });
+  const out = all.filter(pp=>personOff(pp).has(t)).map(p=>p.name), over = rows.filter(r=>r.over).length;
+  const title = !all.length ? "No one's on the team yet" : out.length ? out.length > 2 ? `${out.length} people are away today` : `${out.join(" and ")} ${out.length === 1 ? "is" : "are"} away today` : over ? `${ezN(over, "person", "people")} ${over === 1 ? "has" : "have"} too much` : "Everyone's here today";
+  host.replaceChildren(ezPage(ezSlab(title, all.length ? h("p",{class:"sub"}, pointed ? `Points in ${sp.name}, ${ezSpan(isoToDay(sp.start), ezFriday(isoToDay(sp.end)))}` : "Working days here, projects, and time off in the next six weeks") : null), true,
+    all.length ? h("ul",{class:"ezlist",id:"ezPeople"}, ...rows.map(r=>r.el)) : h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezTeamGo",onclick:()=>{ UI.planTab = "team"; goWs("plan"); }}, "Add the team")),
+    all.length ? h("div",{class:"ezacts",style:{marginTop:"0"}}, h("button",{type:"button",class:"ezbtn second",id:"ezCapGo",onclick:()=>goWs("people")}, "Open Capacity")) : null)); }
+// More: every other page, straight from the side menu, so a page added there can't go missing here.
+const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","tab-standup":"This sprint's work as cards","work-sort":"Put Jira's epics and stories into the plan","work-cards":"The team's work as cards","work-proposals":"Changes to copy into Jira",
+  "tab-timeline":"The whole plan by week or day, to move things around","tab-list":"The plan's work as rows","tab-people":"Each person's load, week by week","delivery-status":"Write the update you send out","delivery-milestones":"The dates you've promised","delivery-gates":"What has to be true before work can go on",
+  "delivery-decisions":"What's decided, and what isn't","delivery-risks":"What could go wrong","delivery-snapshots":"The plan as it was","delivery-activity":"Who changed what","tab-roadmap":"What you plan to ship, by quarter","updates-notes":"What to tell customers",
+  "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"How your team plans, for your assistant","set-team":"Who's on the team","set-calendar":"Holidays","set-meetings":"Meetings that repeat","set-types":"Sprints, ceremonies and other set times","set-jira":"Where Jira's work comes from"};
+function renderMore(){ const host = $("#moreWs"), act = (id, label, about, run) => h("li",{}, h("button",{type:"button",id,onclick:run}, h("b",{}, label), h("span",{}, about)));
+  host.replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, "Every page of the full planner is here. Coming up, at the top of its menu, brings you back.")), true,
+    h("div",{class:"ezcols",id:"ezMore"}, ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))),
+      h("section",{}, h("h2",{}, "Sightline"), h("ul",{}, act("ezFind", "Find", "Anything in the plan, or an action by name", ()=>openFind()), act("ezAssistant", "Your assistant", "Connect it, or review what it suggests", ()=>openAssistant()), act("ezStart", "Start Sightline with", "Pick the page it opens on", ()=>openStartWith()), act("ezNews", "What's new", "What changed in Sightline", ()=>$("#whatsNew").click()), act("ezHelp", "Help and shortcuts", "How it all works", ()=>openHelp()))))));  }
+// Ask: your assistant answers in the private folder you connected. Not connected, the question can be copied to it.
+const ezAskCopy = () => [`Use the sightline-plan skill. ${ezAsk.trim()}`, "", askFresh(), "Propose the changes for me to review in Sightline. Don't edit the plan file directly."].join("\n");
+async function ezSend(){
+  const q = ezAsk.trim(); if (!q){ $("#ezAskIn")?.focus(); return; }
+  if (!AM || !AM.dir){ ezAskNote = true; ezRedraw("#ezCopy"); setStatus("No assistant is connected here yet. Copy your question, or connect one."); return; }
+  const st = chatState(), had = st.draft.trim(); st.draft = had && had !== q ? had + "\n\n" + q : q; st.generatedDraft = ""; st.selection = null; st.pendingSelection = null; ezAsk = ""; ezAskNote = false; openAssistant();
+  if (had && had !== q){ setStatus("Added to the message you were writing. Send it when it's ready."); return; }
+  await chatSend(); }
+function ezAskBar(){
+  return h("section",{class:"ezask","aria-label":"Ask Sightline"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask Sightline"),
+      h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, "Send")),
+    ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet."), h("button",{type:"button",class:"ezlink",id:"ezCopy",onclick:()=>copyText(ezAskCopy(), "your question for your assistant")}, "Copy it for your assistant"), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
+function renderEasy(){
+  if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
+  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); }
+// A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
+function renderEasyKept(){ const a = document.activeElement, root = $("#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && a.id === "ezAskIn" ? [a.selectionStart, a.selectionEnd] : null;
+  const attr = inIt && !a.id ? ["data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+  renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
+function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === UI.ws) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+$("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
+$("#navHome").onclick = ()=>goWs("upcoming");
+window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming") renderEasyKept(); }, 150); }; })());
 
 // ================= startup =================
 function loadLocal(){

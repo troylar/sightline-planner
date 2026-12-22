@@ -6,7 +6,7 @@ const fixture = fs.readFileSync(path.join(__dirname,'fixtures/sample-plan.json')
 const ok = (name, pass, x='')=>checks.push(`${pass ? 'PASS' : 'FAIL'} ${name}${x ? '  (' + x + ')' : ''}`);
 setTimeout(()=>{console.log(checks.join('\n'));console.log('TIMEOUT');process.exit(1);},45000).unref();
 (async()=>{
-  const dom = new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://local.test/',virtualConsole:new VirtualConsole(),beforeParse(w){
+  const dom = new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://local.test/#ws=timeline',virtualConsole:new VirtualConsole(),beforeParse(w){
     const D = w.Date; w.Date = class extends D {constructor(...a){super(...(a.length ? a : ['2026-10-24T14:00:00Z']));} static now(){return new D('2026-10-24T14:00:00Z').getTime();}};
     w.indexedDB=undefined;w.alert=()=>{};w.confirm=()=>true;w.prompt=()=>'';
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;};

@@ -2,7 +2,7 @@ const {JSDOM} = require("jsdom"); const fs = require("fs");
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || require("path").join(__dirname,"..","dist","sightline.html"),"utf8").replace(/<link[^>]+fonts[^>]+>/,"");
 const plan = JSON.parse(fs.readFileSync(require("path").join(__dirname,"fixtures","sample-plan.json"),"utf8"));
 const R=[]; const ok=(n,c,x="")=>R.push(`${c?"PASS":"FAIL"}  ${n}${x?"  ("+x+")":""}`);
-const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/",beforeParse(w){
+const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/#ws=timeline",beforeParse(w){
   // Keep the October time-off and meeting exercises on an explicit working day.
   const RealDate = w.Date, now = new RealDate('2026-10-07T14:00:00Z').getTime();
   w.Date = class extends RealDate {constructor(...args){args.length ? super(...args) : super(now);} static now(){return now;}};

@@ -14,7 +14,7 @@ const near = (a, b) => Math.abs(a - b) <= 3;
   const b = await pw.chromium.launch();
   try {
     const errs = [], page = await b.newPage({viewport:{width:1400, height:700}}); page.on("pageerror", e=>errs.push(String(e)));
-    await page.goto("file://" + HTML); await page.waitForTimeout(300);
+    await page.goto("file://" + HTML + "#ws=timeline"); await page.waitForTimeout(300);
     await page.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); S = normalize(JSON.parse(FIX), false); file.handle = null;
       // enough rows and weeks that the chart, the list and the page all have room to scroll
       for (let i = 0; i < 30; i++) S.bars.push({...clone(S.bars[0]), id:"bx" + i, label:"Extra initiative " + i, tasks:[], jira:"", epics:[]});
@@ -107,7 +107,7 @@ const near = (a, b) => Math.abs(a - b) <= 3;
     // carry a way back stays out from under it, whole: in the linked-work strip and in a visit's strip, light and dark
     for (const scheme of ["light", "dark"]) for (const vw of [1300, 1180, 1100, 900]){
       const p2 = await b.newPage({viewport:{width:vw, height:900}, colorScheme:scheme}); p2.on("pageerror", e=>errs.push(String(e)));
-      await p2.goto("file://" + HTML); await p2.waitForTimeout(250);
+      await p2.goto("file://" + HTML + "#ws=timeline"); await p2.waitForTimeout(250);
       await p2.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); localStorage.clear(); S = normalize(JSON.parse(FIX), false); file.handle = null;
         for (let i = 0; i < 30; i++) S.bars.push({...clone(S.bars[0]), id:"bx" + i, label:"Extra initiative " + i, tasks:[], jira:"", epics:[]});
         goWs("timeline"); select("bar", "c3"); render(); }, FIX); await p2.waitForTimeout(300);
@@ -130,7 +130,7 @@ const near = (a, b) => Math.abs(a - b) <= 3;
       await p2.close(); }
     // Off the Timeline the details panel floats at any width: on a wide window in the List, the warning stays clear of it too
     { const p3 = await b.newPage({viewport:{width:1500, height:900}}); p3.on("pageerror", e=>errs.push(String(e)));
-      await p3.goto("file://" + HTML); await p3.waitForTimeout(250);
+      await p3.goto("file://" + HTML + "#ws=timeline"); await p3.waitForTimeout(250);
       const w = await p3.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); localStorage.clear(); S = normalize(JSON.parse(FIX), false); file.handle = null;
         goWs("list"); setHiddenQuiet(["gate"]); render(); select("bar", "c3"); render(); scrollTo(0, 0);
         const s = $("#side"), side = s.getBoundingClientRect(), els = [...document.querySelectorAll("#banners .banner.warn button, #banners .banner.warn b, #hiddenStrip button, #hiddenStrip b")].filter(e=>e.getClientRects().length);
@@ -140,7 +140,7 @@ const near = (a, b) => Math.abs(a - b) <= 3;
       await p3.close(); }
     // A chart that draws late (a busy machine): Back keeps trying to put the scroll back for longer than a second
     { const p4 = await b.newPage({viewport:{width:1400, height:700}}); p4.on("pageerror", e=>errs.push(String(e)));
-      await p4.goto("file://" + HTML); await p4.waitForTimeout(250);
+      await p4.goto("file://" + HTML + "#ws=timeline"); await p4.waitForTimeout(250);
       await p4.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); localStorage.clear(); S = normalize(JSON.parse(FIX), false); file.handle = null;
         for (let i = 0; i < 30; i++) S.bars.push({...clone(S.bars[0]), id:"bx" + i, label:"Extra initiative " + i, tasks:[], jira:"", epics:[]});
         goWs("timeline"); render(); select("bar", S.bars[1].id); }, FIX);
@@ -166,7 +166,7 @@ const near = (a, b) => Math.abs(a - b) <= 3;
     // Back straight after opening an item (or J, or .), before the chart has scrolled to it: that scroll doesn't land afterwards
     { const p5 = await b.newPage({viewport:{width:1400, height:700}}); p5.on("pageerror", e=>errs.push(String(e)));
       await p5.clock.install({time:new Date("2026-10-28T12:00:00")});   // B24's . goes to the sprint we're in: one inside the sample plan
-      await p5.goto("file://" + HTML); await p5.waitForTimeout(250);
+      await p5.goto("file://" + HTML + "#ws=timeline"); await p5.waitForTimeout(250);
       await p5.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); localStorage.clear(); S = normalize(JSON.parse(FIX), false); file.handle = null;
         for (let i = 0; i < 30; i++) S.bars.push({...clone(S.bars[0]), id:"bx" + i, label:"Extra initiative " + i, tasks:[], jira:"", epics:[]});
         goWs("timeline"); render(); select("bar", S.bars[1].id); }, FIX);

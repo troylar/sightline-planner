@@ -36,7 +36,7 @@ function contrast(sel){
     const errs = [];
     for (const [w, theme] of [[1500, "light"], [1500, "dark"], [900, "light"]]){
       const page = await b.newPage({viewport:{width:w, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
-      await page.goto("file://" + HTML); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.reload(); await page.waitForTimeout(300);
       const A = await page.evaluate(setup, FIX); await page.waitForTimeout(150);
       const tag = `${w}px ${theme}`, c = await page.evaluate(chipAt, '#showStrip [data-show="bar:m2"]');
       if (w >= 1500) ok(`L1 ${tag}: with room on the row, a chip shows its whole name`, c && !c.clip && c.title.endsWith(c.text), JSON.stringify(c));
@@ -167,7 +167,7 @@ function contrast(sel){
       const page = await b.newPage({viewport:{width:1400, height:800}}); page.on("pageerror", e=>errs.push(String(e)));
       // a weekday inside the sample plan's S2, so the status text says where in the sprint today is (on a weekend or past the plan it's empty)
       await page.clock.install({time:new Date("2026-10-28T12:00:00")});
-      await page.goto("file://" + HTML); await page.evaluate(t=>{ localStorage.clear(); localStorage.setItem("timeline-planner-theme", t); }, theme); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>{ localStorage.clear(); localStorage.setItem("timeline-planner-theme", t); }, theme); await page.reload(); await page.waitForTimeout(300);
       await page.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); loadExternal(FIX, "sample"); }, FIX); await page.waitForTimeout(200); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
       const bar = () => page.evaluate(()=>{ const w = document.querySelector("#wsbar"), sl = document.querySelector("#scopeLine"), wr = document.querySelector("#wsright"), r = x => x.getBoundingClientRect();
         const tops = [...wr.querySelectorAll("button,select")].filter(e=>e.getClientRects().length).map(e=>r(e).top).sort((a, z)=>a - z);
@@ -188,7 +188,7 @@ function contrast(sel){
     // 900 nothing runs off the side and Details shows a focus ring. The late warning stays in view throughout.
     for (const [w, theme] of [[1400, "light"], [1400, "dark"], [900, "light"], [900, "dark"]]){
       const page = await b.newPage({viewport:{width:w, height:800}}); page.on("pageerror", e=>errs.push(String(e)));
-      await page.goto("file://" + HTML); await page.evaluate(t=>{ localStorage.clear(); localStorage.setItem("timeline-planner-theme", t); }, theme); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>{ localStorage.clear(); localStorage.setItem("timeline-planner-theme", t); }, theme); await page.reload(); await page.waitForTimeout(300);
       await page.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); loadExternal(FIX, "sample"); }, FIX); await page.waitForTimeout(200); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
       await page.evaluate(()=>{ setHiddenKinds(["gate"]); S.bars.find(x=>x.id === "c6").parked = true; S.milestones[0].added = {by:S.people[0].id, at:"2026-10-01T00:00:00Z"}; UI.filter.authors = ["unknown"]; render(); }); await page.waitForTimeout(200);
       const strip = () => page.evaluate(()=>{ const s = document.querySelector("#hiddenStrip"), g = document.querySelector("#gscroll"), late = [...document.querySelectorAll("#banners *")].find(e=>/\d+ late/.test(e.textContent));
@@ -216,7 +216,7 @@ function contrast(sel){
       const page = await b.newPage({viewport:{width:1400, height:800}}); page.on("pageerror", e=>errs.push(String(e)));
       // a weekday inside the sample plan, so the Today line is on the chart (past the plan it isn't drawn)
       await page.clock.install({time:new Date("2026-10-28T12:00:00")});
-      await page.goto("file://" + HTML); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.reload(); await page.waitForTimeout(300);
       const out = await page.evaluate(([FIX, z])=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); S = normalize(JSON.parse(FIX), false);
         const c4 = S.bars.find(b=>b.id === "c4"); c4.tasks = [{id:"tk1", label:"Wire the tools", start:dayToIso(wkDay(c4.start) + 1), days:3}];
         S = normalize(S, false); file.handle = null; UI.filter = normFilter({}); UI.ws = "timeline"; render(); if (z === "days") setZoom("days"); else render();
@@ -252,7 +252,7 @@ function contrast(sel){
     // a kind of process ends in … instead of wrapping.
     for (const [w, theme] of [[1500, "light"], [1500, "dark"], [1100, "light"], [1100, "dark"]]){
       const page = await b.newPage({viewport:{width:w, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
-      await page.goto("file://" + HTML); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.reload(); await page.waitForTimeout(300);
       const res = await page.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); S = normalize(JSON.parse(FIX), false);
         const c4 = S.bars.find(b=>b.id === "c4"); c4.epics = ["ABC-10"]; c4.tasks = [{id:"tk1", label:"Wire the tools", start:"2026-11-02", days:3, jira:"ABC-1"}];
         S.types = [...(S.types || []), {id:"tx", name:"Check", shape:"window", days:2}, {id:"tl", name:"Quarterly compliance and security review with the platform group", shape:"window", days:2}];

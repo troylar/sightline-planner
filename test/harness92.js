@@ -13,7 +13,7 @@ function makeHandle(name, text){ const h = {name,_text:text,writes:0,
   async queryPermission(){ return "granted"; }, async requestPermission(){ return "granted"; } }; return h; }
 async function page(fileText){
   const handle = makeHandle("plan.json", fileText || plan);
-  const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/",virtualConsole:new (require("jsdom").VirtualConsole)(),beforeParse(w){
+  const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/#ws=timeline",virtualConsole:new (require("jsdom").VirtualConsole)(),beforeParse(w){
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;}; w.HTMLDialogElement.prototype.close=function(){this.open=false;};
     w.showOpenFilePicker = async()=>[handle]; w.indexedDB = undefined; w.confirm = ()=>true; w.prompt = ()=>"Tester"; w.alert=()=>{};
     w.URL.createObjectURL=()=>"blob:x"; w.URL.revokeObjectURL=()=>{}; w.Element.prototype.scrollIntoView=function(){}; w.HTMLAnchorElement.prototype.click=function(){};
