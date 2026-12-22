@@ -18890,6 +18890,10 @@ function loadLocal(){
   if (!S.sprints.length) S.sprints = evenSprints(S.meta.weeks, S.meta.sprintWeeks, 0), syncWeeks(S);
   resetHistory();
 }
+// The Timeline measures names to place its labels, and the simple pages use another font, so its font would first load
+// as the Timeline opens and the labels would be placed for the wrong widths. Load it now, and place them again if the
+// Timeline was drawn before it arrived.
+if (document.fonts && document.fonts.load) Promise.all(["", "italic "].map(st=>document.fonts.load(st + '11px "Instrument Sans"'))).then(()=>{ if (UI.ws === "timeline") renderGantt(); }, ()=>{});
 (async function init(){
   S = blankPlan(); S.sprints = evenSprints(12,2,0); syncWeeks(S); locked = true; render();   // nothing editable until we know what to show
   const auto = (await kvGet("auto")) !== false; $("#auto").checked = auto;
