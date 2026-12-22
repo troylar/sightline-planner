@@ -29,6 +29,9 @@ const chart = (t, id) => (JSON.parse(t).bars.find(b=>b.id === id) || {}).chartNa
 const name = (p, id, v) => p.ev(`quickSave("chart name", s=>{ s.bars.find(b=>b.id === ${JSON.stringify(id)}).chartName = ${JSON.stringify(v)}; })`);
 // A plan someone has already saved with this Sightline, so there's a version both people saw.
 async function seeded(){ const h = disk(FIX), p = await open(h, 0); await name(p, bars[2].id, "Seen by both"); p.w.close(); return h._text; }
+// The page looks at the file again 1.5s after a save, on its own. Let that look finish before anything else touches the file:
+// short waits after it, so a busy machine that runs both timers late still finishes the look first.
+const settled = async () => { await wait(1800); for (let i = 0; i < 12; i++) await wait(50); };
 const crossed = async (seed, sayg) => { const A = await open(disk(seed), 0, sayg), B = await open(disk(seed), 1, sayg); return {A, B}; };
 // The service replaces the file on their disk. The page looks at its own saves a few seconds later; until: what to wait for
 // beyond that, since a busy machine takes longer. Without it, the check is that nothing happens.
@@ -38,7 +41,7 @@ const T = [];
   try {
     const seed = await seeded();
     T.push((async()=>{ // quick updates
-      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b1, "From B"); await wait(1800);
+      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b1, "From B"); await settled();
       await arrives(B, A.hd._text, ()=>/Put back what/.test(B.status()));
       ok("C1 a quick update that lost to a crossed save is put back beside the teammate's", chart(B.hd._text, b0) === "From A" && chart(B.hd._text, b1) === "From B", [chart(B.hd._text, b0), chart(B.hd._text, b1)]);
       ok("C2 …and says so, with nothing to download", /Put back what you saved \(chart name\)/.test(B.status()) && !B.J("_dl").length, B.status());
@@ -55,7 +58,7 @@ const T = [];
       ok("S1 with Save as you go on for both, all of the losing side's saves are put back", chart(B.hd._text, b0) === "A one" && chart(B.hd._text, b1) === "B two" && P.risks.filter(x=>x.id === "risk-b").length === 1, [chart(B.hd._text, b0), chart(B.hd._text, b1), P.risks.length]);
     })());
     T.push((async()=>{ // the same field
-      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b0, "From B"); await wait(1800); const n = B.hd.writes; await arrives(B, A.hd._text, ()=>/also changed/.test(B.banner()));
+      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b0, "From B"); await settled(); const n = B.hd.writes; await arrives(B, A.hd._text, ()=>/also changed/.test(B.banner()));
       const dl = B.J("_dl").filter(x=>/mine/.test(x.n));
       ok("K1 when both changed the same thing, the teammate's stands and mine is downloaded", chart(B.hd._text, b0) === "From A" && B.hd.writes === n && dl.length === 1 && chart(dl[0].t, b0) === "From B", [chart(B.hd._text, b0), dl.length]);
       ok("K2 …with a notice that says so", /A teammate changed one item you had also changed/.test(B.banner()) && B.click("#savesClashDismiss") && !/also changed/.test(B.banner()), B.banner());
@@ -71,20 +74,20 @@ const T = [];
       ok("E2 …and the next Save shares it with the teammate's change", chart(B.hd._text, b0) === "From A" && chart(B.hd._text, b1) === "From B" && chart(B.hd._text, bars[2].id) === "Still typing", [chart(B.hd._text, b0), chart(B.hd._text, b1), B.status()]);
     })());
     T.push((async()=>{ // rolled back, nobody else saved
-      const {B} = await crossed(seed); await name(B, b1, "From B"); await wait(1800); const n = B.hd.writes, asks = ()=>/isn't in the shared file/.test(B.banner()); await arrives(B, seed, asks);
+      const {B} = await crossed(seed); await name(B, b1, "From B"); await settled(); const n = B.hd.writes, asks = ()=>/isn't in the shared file/.test(B.banner()); await arrives(B, seed, asks);
       ok("O1 a file that went back to an older version isn't changed on its own: it asks", B.hd.writes === n && /One of your saves isn't in the shared file anymore/.test(B.banner()) && /chart name/.test(B.banner()), B.banner());
       const had = B.click("#savesPutBack"); for (let i = 0; i < 50 && asks(); i++) await wait(100);
       ok("O2 …Put them back does it, and the notice goes away", had && chart(B.hd._text, b1) === "From B" && !/isn't in the shared file/.test(B.banner()), chart(B.hd._text, b1));
-      await wait(1800); await arrives(B, seed, asks); const n2 = B.hd.writes, had2 = B.click("#savesDismiss"); await arrives(B, seed.replace(/\n/, "\n ")); 
+      await settled(); await arrives(B, seed, asks); const n2 = B.hd.writes, had2 = B.click("#savesDismiss"); await arrives(B, seed.replace(/\n/, "\n ")); 
       ok("O3 …and Leave the file as it is drops it for good", had2 && B.hd.writes === n2 && !/isn't in the shared file/.test(B.banner()), B.banner());
     })());
     T.push((async()=>{ // the teammate had my change and changed it on purpose
-      const {A, B} = await crossed(seed); await name(B, b1, "From B"); await wait(1800); await A.ev("0"); A.hd._text = B.hd._text; await A.ev("refresh(true)"); await name(A, b1, bars[1].chartName || ""); const n = B.hd.writes; await arrives(B, A.hd._text);
+      const {A, B} = await crossed(seed); await name(B, b1, "From B"); await settled(); await A.ev("0"); A.hd._text = B.hd._text; await A.ev("refresh(true)"); await name(A, b1, bars[1].chartName || ""); const n = B.hd.writes; await arrives(B, A.hd._text);
       ok("D1 a teammate who had my change and undid it is left alone", B.hd.writes === n && chart(B.hd._text, b1) !== "From B" && !/isn't in the shared file/.test(B.banner()), chart(B.hd._text, b1));
     })());
     T.push((async()=>{ // Overwrite with mine keeps the file's list of changes
       const {A, B} = await crossed(seed); await A.ev("startEditing()"); A.ev(`commit(s=>{ s.bars.find(b=>b.id === ${JSON.stringify(b0)}).chartName = "From A"; })`);
-      await name(B, b1, "From B"); await wait(1800); const theirs = B.hd._text; A.hd._text = theirs;
+      await name(B, b1, "From B"); await settled(); const theirs = B.hd._text; A.hd._text = theirs;
       A.ev(`showConflict(parseText(${JSON.stringify(theirs)}), ${JSON.stringify(theirs)}, "test")`); [...A.w.document.querySelectorAll("#banners button")].find(x=>/Overwrite with mine/.test(x.textContent)).click(); await wait(400);
       const over = A.hd._text, n = B.hd.writes; await arrives(B, over);
       ok("D2 a file a teammate chose to overwrite stays overwritten", chart(over, b0) === "From A" && chart(over, b1) !== "From B" && B.hd.writes === n && B.hd._text === over, [chart(over, b1), n, B.hd.writes]);
@@ -95,7 +98,7 @@ const T = [];
       ok("R1 it works after closing the plan and opening it again", chart(h._text, b0) === "From A" && chart(h._text, b1) === "From B", chart(h._text, b1));
     })());
     T.push((async()=>{ // always losing: it stops
-      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b1, "From B"); await wait(1800);
+      const {A, B} = await crossed(seed); await name(A, b0, "From A"); await name(B, b1, "From B"); await settled();
       if (B.ev("typeof mySaves") === "function") B.ev("putMySaves(mySaves().map(x=>({...x, tries:PUTBACK_TRIES})))"); const n = B.hd.writes; await arrives(B, A.hd._text, ()=>/stay saved/.test(B.banner()));
       ok("G1 after five tries it stops, keeps a copy and says so", B.hd.writes === n && /didn't stay saved/.test(B.banner()) && /put back 5 times/.test(B.banner()) && B.J("_dl").some(x=>/mine/.test(x.n) && chart(x.t, b1) === "From B"), B.banner());
     })());
