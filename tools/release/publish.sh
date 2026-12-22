@@ -52,6 +52,8 @@ if [ -s "$TF" ]; then pat=$(grep -v '^\s*$' "$TF" | sed 's/[][\.*^$|?+(){}]/\\&/
 else echo "--- PRIVATE TERMS FILE MISSING ($TF): not checked"; fi
 echo "--- paths and placeholders:"; grep -rnIiE "github\.com/troylar/sightline([^-]|$)|/Users/|/home/[a-z]|customfield_12345" "$P" | cut -c1-160
 echo "--- broken links:"; (cd "$P" && grep -rhoE "\]\(([^)#h][^)]*)\)" README.md docs/*.md | sed 's/^](//;s/)$//' | sort -u | while read -r l; do f=${l%%#*}; [ -e "$f" ] || [ -e "docs/$f" ] || echo "missing: $l"; done)
+echo "--- python package (built and checked, never uploaded):"; python3 tools/build-python-package.py "$N" > "$N/wheel.log" 2>&1 || { echo "PYTHON PACKAGE FAILED"; tail -5 "$N/wheel.log"; }
+W=$(ls "$N"/*.whl 2>/dev/null); [ -n "$W" ] && python3 -m venv "$N/venv" && "$N/venv/bin/python" -m pip install -q --no-index "$W" && shasum -a 256 "$W" && "$N/venv/bin/python" test/test_python_package.py --installed
 echo "--- smoke:"; mkdir -p "$N/smoke" && cd "$N/smoke" && npm init -y >/dev/null && npm install --no-audit --no-fund "$T" 2>&1 | tail -1 && npx sightline --version && npx sightline install out >/dev/null && HP=$(npx sightline helpers)
 for f in sightline-app.py sightline-jira-sync.py; do a=$(shasum -a 256 < "$HP/$f"|cut -c1-64); b=$(shasum -a 256 < "$D/$f"|cut -c1-64); echo "$f $([ "$a" = "$b" ] && echo matches-published || echo DIFFERS)"; done
 a=$(shasum -a 256 < out/sightline.html|cut -c1-64); b=$(shasum -a 256 < "$D/sightline.html"|cut -c1-64); echo "sightline.html $([ "$a" = "$b" ] && echo matches-published || echo DIFFERS)"

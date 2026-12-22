@@ -22,6 +22,7 @@ change that doesn't fit the charter changes `vision.md` first, in its own PR.
 | `dist/sightline.html` | Build output. Generated — **never edit by hand**, it is overwritten. |
 | `test/harness*.js` | jsdom test harnesses. |
 | `test/fixtures/sample-plan.json` | Synthetic plan the tests load. |
+| `python/` | The Python package: the npm CLI's twin for people without Node. `tools/build-python-package.py` builds it. |
 | `tools/sightline-jira-sync.py` | Optional read-only Jira Data Center sync (stdlib only). |
 
 ## Commands

@@ -1,0 +1,35 @@
+# The Python package: the same built app, skill, example and helpers as the npm package, for people without Node.
+# tools/build-python-package.py stages this folder with the built files and fills in VERSION; it never uploads anything.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calvinware-sightline"
+dynamic = ["version"]
+description = "Your team's work, in plain sight. One HTML delivery planner, Jira context, and human-reviewed AI planning."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["roadmap", "delivery-planning", "jira", "agent-skills", "ai-assistant", "offline"]
+# PyPI refuses an upload that carries this classifier. Remove it when the package name is approved, not before.
+classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Homepage = "https://github.com/troylar/sightline-planner"
+Issues = "https://github.com/troylar/sightline-planner/issues"
+
+[project.scripts]
+sightline = "sightline_planner.cli:main"
+
+[tool.setuptools]
+packages = ["sightline_planner"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.package-data]
+sightline_planner = ["assets/**/*"]
