@@ -54,6 +54,17 @@ Inspect the draft, restore any newer work you intend to keep, then use normal **
 
 After a quick update, Sightline reads the file again. If a save at the same moment overwrote the update, it is put back, once. If the file changes back again, something keeps restoring an older version: another open copy of the plan (another tab, browser or computer) or a sync tool such as OneDrive. Sightline stops, downloads your version as a backup and says so in a red notice, naming whoever saved the file last when the file says. Close the other copies, let OneDrive finish syncing, open the plan in one tab and make the change again.
 
+## When two people save close together
+
+OneDrive and Google Drive settle two saves that cross by keeping one file. The other save then exists only in a conflict copy, if the service keeps one. Each person's Sightline remembers that person's own saves for a week, in that browser. When the shared file arrives without one of them, it does one of these:
+
+- **A teammate's save crossed yours:** your change is put back beside theirs, as a new save.
+- **You both changed the same thing:** theirs stands, your version is downloaded as a backup, and a notice says how many items that covers.
+- **The file went back to an older version:** Sightline asks before putting anything back, since someone may have restored it on purpose.
+- **You're editing:** your change joins your unsaved edits, and your next **Save** shares it.
+
+It stops after five tries and keeps a copy. This works only for people using Sightline 1.188.1 or later, in the browser they saved from, with that browser's storage kept. It checks when the plan is open or next opened. It doesn't replace taking turns, and a conflict copy is still worth keeping until you've checked the plan.
+
 ## Two-device check before a team rollout
 
 **Not executed:** no real OneDrive two-device environment was available for this change. The matrix below is a manual check to perform on your organization's actual computers and sync configuration. Browser file-operation tests use simulated file handles; they do not prove cloud synchronization or conflict-copy behavior.

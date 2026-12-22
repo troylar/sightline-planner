@@ -1,5 +1,28 @@
 [
 {
+  "version": "1.188.1",
+  "date": "2026-12-22",
+  "headline": "A first screen you can see, and saves that stay",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Saving",
+      "title": "Two people saving close together no longer loses one of their changes",
+      "before": "When two people saved before OneDrive or Google Drive had passed the first save on, the service kept one file. The other person's change disappeared from the plan, and Sightline didn't say so.",
+      "now": "Each person's Sightline remembers what they saved for a week. When the shared file arrives without it, Sightline puts the change back beside the teammate's and says so. If you both changed the same thing, theirs stands and your version is downloaded. If the file went back to an older version, Sightline asks first. Everyone needs this version for their own saves to be protected.",
+      "where": "Happens on its own while the plan is open, or the next time you open it"
+    },
+    {
+      "kind": "fixed",
+      "area": "Getting started",
+      "title": "The welcome shows when you first open Sightline",
+      "before": "On a first visit, the welcome and its buttons were drawn off the right edge of the window, so the page looked like an empty chart.",
+      "now": "The welcome sits in the middle of the chart, whatever the window's width.",
+      "where": "Opening Sightline for the first time"
+    }
+  ]
+},
+{
   "version": "1.188.0",
   "date": "2026-11-09",
   "headline": "The Jira sync names where its facts come from",

@@ -261,6 +261,7 @@ main(){
     "harness197 60 node harness197.js"
     "harness198 60 node harness198.js"
     "harness199 60 node harness199.js"
+    "harness200 240 node harness200.js"
     "compat-old 180 node compat-old-page.js"
     "harness188 60 node harness188.js"
     "harness144 90 node harness144.js"
@@ -303,7 +304,7 @@ main(){
 # is installed (npm ci, then npx playwright install chromium, or PLAYWRIGHT=/path/to/node_modules/playwright). A skip fails
 # the run, so a local pass means what CI's does, unless SIGHTLINE_NO_BROWSER=1 says the skip is on purpose.
 browser_checks(){
-  local t suites=(layout-shelves layout-labels layout-avatars side-scroll capture-dialog layout-chips back-place layout-nav)
+  local t suites=(layout-shelves layout-labels layout-avatars side-scroll capture-dialog layout-chips back-place layout-nav layout-welcome)
   if node -e 'require(process.env.PLAYWRIGHT || "playwright")' 2>/dev/null || [[ -n "$CI" ]]; then
     for t in "${suites[@]}"; do run_suite "$t" 180 node "$t.js"; done
     return
