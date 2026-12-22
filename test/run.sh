@@ -276,6 +276,7 @@ main(){
     "repo 30 node repo-files.js"
     "app 90 python3 test_app.py"
     "package 30 node test_package.js"
+    "pip-package 60 python3 test_python_package.py"
     "bundled-skills 60 node harness-bundled-skills.js"
   )
   local jobs=${SIGHTLINE_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)} dir spec name i=0 k=1 n=1 mine=()

@@ -7,6 +7,7 @@ repository, a customized skill folder, or a downloaded plan.
 | --- | --- |
 | npm: `npx @troylar/sightline install <folder>` | The released app, the **sightline-plan** skill, example plan, and Python helpers, all of one version. |
 | Public source: [troylar/sightline-planner](https://github.com/troylar/sightline-planner) | The latest merged source. Build it to get the same files. |
+| pip | Not published. A built checkout can make the package; see [Make the Python package](#make-the-python-package). |
 | GitHub release HTML download | Not published. Use npm or a source build. |
 
 To see what a version added, open **What's new** in the app, or read [CHANGELOG.md](../CHANGELOG.md).
@@ -49,6 +50,19 @@ in the same checkout. To make a separate app and example folder from a built che
 ```sh
 node bin/sightline.js install ../my-plan
 ```
+
+## Make the Python package
+
+For people who have Python but not Node.js. From a built checkout, with Python 3.10+ and pip:
+
+```sh
+python3 tools/build-python-package.py
+python3 -m pip install dist/python/*.whl
+sightline install my-sightline
+```
+
+It installs the same files as npm, and its `sightline` command takes the same arguments. The package needs no other
+packages. If the command isn't found, use `python3 -m sightline_planner` instead.
 
 ## Before changing an install route
 
