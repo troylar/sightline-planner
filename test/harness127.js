@@ -39,10 +39,15 @@ async function page(opts = {}){
     const decl = (selRe, prop) => rules.filter(r=>selRe.test(r.sel)).map(r=>(new RegExp(`(?:^|[;{\\s])${prop}:\\s*([^;}]+)`).exec(r.text) || [])[1]).filter(Boolean);
 
     // ---- type ----
-    ok("T1 the interface font is Instrument Sans, embedded, with tabular figures", /--font-ui:\s*"Instrument Sans"/.test(css) && /@font-face\{font-family:"Instrument Sans"[^}]*src:url\(data:font\/woff2;base64,/.test(css.replace(/\s+/g, " ").replace(/: /g, ":")) && decl(/^body$/, "font-variant-numeric").includes("tabular-nums"));
+    ok("T1 the interface font is Rethink Sans, embedded, with tabular figures", /--font-ui:\s*"Rethink Sans"/.test(css) && /@font-face\{font-family:"Rethink Sans"[^}]*src:url\(data:font\/woff2;base64,/.test(css.replace(/\s+/g, " ").replace(/: /g, ":")) && decl(/^body$/, "font-variant-numeric").includes("tabular-nums"));
     ok("T1 …and nothing names IBM Plex or a font server", !/IBM Plex/.test(html) && !/fonts\.(googleapis|gstatic)\.com/.test(html));
-    ok("T2 headings, the title and sprint names use its narrow width", ["h1, h2, h3", ".top input.title", ".gsprint"].every(sel=>decl(new RegExp("^" + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"), "font-stretch").length));
-    ok("T2 bar labels use it too, and the label fit is measured in the same face", decl(/^\.bar, \.tbar$/, "font-stretch").includes("87.5%") && /\$\{tsSize\(11\)\}px "Instrument Sans"/.test(html) && /fontStretch = "semi-condensed"/.test(html));
+    ok("T2 one family everywhere: no other interface font is embedded, and nothing asks for a width it doesn't have", !/Instrument Sans/.test(css) && !rules.some(r=>/font-stretch/.test(r.text) && !/normal/.test(r.text)));
+    ok("T2 the label fit is measured in the same face", /\$\{tsSize\(11\)\}px "Rethink Sans"/.test(html));
+    // ---- Color blocks: one look on every page ----
+    ok("B1 square corners: only circles are round", !rules.some(r=>/border-radius:\s*(?!\s|0|50%|inherit)[^;}]/.test(r.text)), rules.filter(r=>/border-radius:\s*(?!\s|0|50%|inherit)[^;}]/.test(r.text)).slice(0, 3).map(r=>r.sel).join(" | "));
+    ok("B2 the top bar is the blue block on every page, not only the simple ones", rules.some(r=>/(^|, )\.top(,|$)/.test(r.sel) && /background:\s*var\(--brand\)/.test(r.text)) && (css.match(/--brand:\s*#2f4bff/g) || []).length === 3);
+    ok("B3 a warning is the solid black bar", rules.some(r=>/^\.banner\.bad, \.banner\.warn$/.test(r.sel) && /background:\s*var\(--ink\)/.test(r.text)));
+    ok("B4 no page writes a missing part as the word null", (()=>{ const out = []; for (const id of ["tab-today", "tab-timeline", "tab-list", "tab-people", "delivery-snapshots", "delivery-activity", "delivery-status", "delivery-risks", "tab-roadmap", "tab-standup"]){ d.getElementById(id).click(); const t = d.createTreeWalker(d.body, 4); while (t.nextNode()) if (/^(null|undefined|false)$/.test(t.currentNode.data)) out.push(id); } ev('goWs("timeline")'); return !out.length || out.join(); })() === true);
     ok("T3 code-like text (Jira keys, commands, key hints) uses the system monospace", /--font-code:\s*ui-monospace/.test(css) && decl(/^\.jkey$/, "font-family").some(v=>/var\(--font-code\)/.test(v)) && decl(/^\.jcmd$/, "font-family").some(v=>/var\(--font-code\)/.test(v)));
 
     // ---- tokens ----

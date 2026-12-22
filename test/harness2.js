@@ -71,7 +71,7 @@ const otherLock = (by="Hank") => { const j=fileJson(); j.meta.lock={by,id:"other
   let yerr=""; try{ ev(`parseText("lanes:\\n  - id: a\\n    name: 'A & B *not alias*'\\nbars: []")`); }catch(e){ yerr=e.message; }
   ok("YAML with & inside quotes allowed", yerr==="", yerr);
   // contrast
-  ok("dark text on light lane", ev('textOn("#f0e68c")')==="#1b2231" && ev('textOn("#1f5fa8")')==="#ffffff");
+  ok("dark text on light lane", ev('textOn("#f0e68c")')==="#111114" && ev('textOn("#1f5fa8")')==="#ffffff");
   ok("negative milestone clamped", ev(`normalize({lanes:[{id:"a"}],milestones:[{id:"m",lane:"a",at:-3}]},false).milestones[0].at`)===0);
   const future5 = new Date(Date.now()+5*60e3).toISOString(), future2h = new Date(Date.now()+2*3600e3).toISOString();
   ok("lock 5 min in future still active (clock skew)", ev(`lockOf({meta:{lock:{id:"o",by:"x",at:"${future5}"}}}).expired`)===false);
