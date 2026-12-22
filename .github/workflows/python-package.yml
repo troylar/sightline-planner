@@ -1,5 +1,5 @@
 name: Python package
-# Builds the wheel once, then installs it with pip on each system people use. It never publishes.
+# Builds the wheel once, then installs it with pip on each system people use. It never publishes: publish-python.yml does.
 on:
   push:
     branches: [main]

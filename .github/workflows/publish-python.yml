@@ -1,0 +1,55 @@
+name: Publish Python package
+# Uploads the wheel to PyPI as sightline-planner. Runs only when a maintainer starts it on main and types the version.
+# PyPI trusts this file by name (a trusted publisher: this repository, publish-python.yml, environment pypi), so there
+# is no token to store. Renaming this file or the environment breaks publishing until PyPI's setting is changed too.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to publish. It must be the newest release on main.
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: ./build.sh
+      - run: python3 tools/build-python-package.py wheel
+      # The installed wheel must be the version that was asked for, and pass the same checks as on every pull request.
+      - run: |
+          python3 -m venv check
+          check/bin/pip install --no-index wheel/*.whl
+          test "$(check/bin/sightline --version)" = "$VERSION" || { echo "main holds $(check/bin/sightline --version), not $VERSION"; exit 1; }
+          check/bin/python test/test_python_package.py --installed
+        env:
+          VERSION: ${{ inputs.version }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish-wheel
+          path: wheel/*.whl
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    # Only this job can ask for the short-lived upload permission, and it runs nothing from the repository.
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: publish-wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

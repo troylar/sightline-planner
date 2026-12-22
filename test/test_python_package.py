@@ -7,6 +7,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -106,6 +107,10 @@ with tempfile.TemporaryDirectory() as t:
         ok("the package holds the license and notices", all((temp / "stage" / n).read_bytes() == (ROOT / n).read_bytes() for n in ("LICENSE", "THIRD-PARTY-NOTICES.md")))
         project = (ROOT / "python/pyproject.toml").read_text(encoding="utf-8")
         ok("it needs no other packages", "\ndependencies = []\n" in project)
+        ok("PyPI won't refuse the upload", "Do Not Upload" not in project and '\nname = "sightline-planner"\n' in project)
+        flows = {p.name: p.read_text(encoding="utf-8") for p in (ROOT / ".github/workflows").glob("*.yml")}
+        ok("only the workflow a person starts can publish", [n for n, y in flows.items() if "id-token: write" in y or "pypi-publish@" in y] == ["publish-python.yml"]
+           and re.search(r"^on:\n  workflow_dispatch:\n(    .*\n)+permissions:", flows["publish-python.yml"], re.M) is not None)
         old = shutil.copytree(ROOT / "python", temp / "old/python").parent
         (old / "src").mkdir(), (old / "dist").mkdir(), (old / "tools").mkdir()
         shutil.copy(ROOT / "tools/build-python-package.py", old / "tools")
