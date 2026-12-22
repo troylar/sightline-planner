@@ -45,7 +45,7 @@ function setup([FIX, z]){
     for (const [w, ts, z = 2] of [[1200, "1"], [1600, "1"], [1440, "1.5"], [1440, "1", "days"]]) {
       const page = await b.newPage({viewport:{width:w, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
       await page.addInitScript(() => { const RD = Date, now = new RD("2026-10-07T14:00:00").getTime(); window.Date = class extends RD { constructor(...a){ a.length ? super(...a) : super(now); } static now(){ return now; } }; });
-      await page.goto("file://" + HTML); await page.evaluate(v=>localStorage.setItem("timeline-planner-textsize", v), ts); await page.goto("file://" + HTML); await page.waitForTimeout(300);
+      await page.goto("file://" + HTML); await page.evaluate(v=>localStorage.setItem("timeline-planner-textsize", v), ts); await page.goto("file://" + HTML); await page.waitForTimeout(300); await page.evaluate(()=>document.fonts.ready.then(()=>1));
       const tag = `${z === "days" ? "Days" : "Weeks"}, ${w}px, text ${ts * 100}%`;
       await page.evaluate(setup, [FIX, z]); await page.keyboard.press("Escape"); await page.waitForTimeout(200);
       const steps = [];
@@ -68,6 +68,16 @@ function setup([FIX, z]){
       ok(`B4 ${tag}: scrolled back, nothing stays pinned or hidden`, await page.evaluate(()=>!document.querySelector("#gantt .pinl, #gantt .pingone") && [...document.querySelectorAll("#gantt .bin")].every(x=>!x.style.transform)));
       await page.close();
     }
+    { // The app opens on Coming up, which uses another font. Labels placed before the Timeline's font arrives overlap.
+      const page = await b.newPage({viewport:{width:1440, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
+      await page.goto("file://" + HTML); await page.waitForTimeout(300); await page.evaluate(()=>document.fonts.ready.then(()=>1));
+      const st = await page.evaluate(()=>({ws:UI.ws, faces:[...document.fonts].filter(f=>/Instrument/.test(f.family) && /^U\+0-/i.test(f.unicodeRange)).map(f=>`${f.style} ${f.status}`)}));
+      ok("F1 on Coming up, the Timeline's font is already loaded, so its labels are measured right the first time", st.ws === "upcoming" && st.faces.length === 2 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
+      const late = await b.newPage({viewport:{width:1440, height:900}}); late.on("pageerror", e=>errs.push(String(e)));
+      await late.addInitScript(()=>{ const real = document.fonts.load; document.fonts.load = function(...a){ return new Promise(r=>{ (window.__go = window.__go || []).push(()=>real.apply(document.fonts, a).then(r)); }); }; });
+      await late.goto("file://" + HTML + "#ws=timeline"); await late.waitForTimeout(300);
+      const n = await late.evaluate(async ()=>{ let n = 0; const real = renderGantt; renderGantt = (...a)=>{ n++; return real(...a); }; (window.__go || []).forEach(f=>f()); await new Promise(r=>setTimeout(r, 300)); return {ws:UI.ws, n}; });
+      ok("F2 a Timeline drawn before its font arrived places its labels again, once", n.ws === "timeline" && n.n === 1, JSON.stringify(n)); await late.close(); }
     for (const rows of ["lanes", "people"]){   // Fit squeezes short bars hardest: the peer saw "late" cut to "lat" here
       const page = await b.newPage({viewport:{width:1200, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
       await page.addInitScript(() => { const RD = Date, now = new RD("2026-10-07T14:00:00").getTime(); window.Date = class extends RD { constructor(...a){ a.length ? super(...a) : super(now); } static now(){ return now; } }; });

@@ -18,7 +18,7 @@ change that doesn't fit the charter changes `vision.md` first, in its own PR.
 |------|-----------|
 | `src/sightline.template.html` | **The source.** All HTML, CSS and JS (~18,000 lines). Edit this. |
 | `src/js-yaml.min.js` | Vendored js-yaml 4.1.0 (MIT). Embedded at build time. Do not edit. |
-| `src/fonts/` | Vendored Instrument Sans (SIL OFL 1.1), pinned in `fonts.json`, embedded as data URIs. Do not edit. |
+| `src/fonts/` | Vendored Instrument Sans, and Rethink Sans for the simple pages (both SIL OFL 1.1), pinned in `fonts.json` and `rethink-sans.json`, embedded as data URIs. Do not edit. |
 | `dist/sightline.html` | Build output. Generated — **never edit by hand**, it is overwritten. |
 | `test/harness*.js` | jsdom test harnesses. |
 | `test/fixtures/sample-plan.json` | Synthetic plan the tests load. |

@@ -1,5 +1,5 @@
 // Start with: a personal choice of the page Sightline opens on when it's opened fresh; links and reloads still open where
-// they point, and unset it opens where you left off. Fails on the build before this.
+// they point, and unset it opens on Coming up. Fails on the build before this.
 const {JSDOM} = require("jsdom"); const fs = require("fs"); const path = require("path");
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || path.join(__dirname,"..","dist","sightline.html"),"utf8").replace(/<link[^>]+fonts[^>]+>/,"");
 const R = []; const ok = (n,c,x="") => R.push(`${c?"PASS":"FAIL"}  ${n}${x?"  ("+x+")":""}`);
@@ -18,13 +18,15 @@ async function page(ui, hash){
 (async()=>{
   const sec = async fn => { try { await fn(); } catch(e){ ok("section crashed", false, String(e.message).slice(0,140)); } };
   await sec(async ()=>{ const {d, ev} = await page({ws:"timeline"});
-    ok("W1 unset, it opens where you left off", ev("UI.ws") === "timeline");
+    ok("W1 unset, it opens on Coming up", ev("UI.ws") === "upcoming");
     d.querySelector("#startWith").click(); await wait(10);
     const opts = [...d.querySelectorAll("#dlgStart input[name=startWith]")];
-    ok("W2 File, Start with lists the pages, with where you left off chosen", opts.length === 7 && opts[0].checked, String(opts.length));
+    ok("W2 File, Start with lists the pages, with Coming up chosen", opts.length === 8 && opts[0].checked && opts[0].value === "upcoming", String(opts.length));
     const road = opts.find(x=>x.value === "roadmap"); road.checked = true; road.dispatchEvent(new d.defaultView.Event("change")); await wait(5);
     ok("W3 picking one keeps it for this browser", JSON.parse(ev("localStorage.getItem('timeline-planner-ui')")).startWith === "roadmap");
   });
+  await sec(async ()=>{ const {ev} = await page({ws:"timeline", startWith:""});
+    ok("W3b where you left off is still a choice", ev("UI.ws") === "timeline", ev("UI.ws")); });
   await sec(async ()=>{ const {ev} = await page({ws:"timeline", startWith:"roadmap"});
     ok("W4 opened fresh, it starts with the chosen page", ev("UI.ws") === "roadmap", ev("UI.ws")); });
   await sec(async ()=>{ const {ev} = await page({ws:"timeline", startWith:"roadmap"}, "#ws=standup");

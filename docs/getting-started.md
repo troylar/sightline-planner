@@ -28,7 +28,10 @@ In a source build, open **dist/sightline.html** in desktop Chrome or Edge. Choos
 select **examples/northstar/plan.json**. This is synthetic work, safe to explore. Choose Avery Stone for the example author stamps if asked; this is not a login. Your HTML is the app; the JSON is the plan.
 Release downloads aren't published; [check which version each install route gives you](availability.md).
 
-Choose **Product updates → Roadmap**. Select **Four quarters**, starting **Q4 2026**. Find:
+Sightline opens on **Coming up**, the short view of the next few weeks. Every other page is under **More**, and has the full menu
+down its left side, which is what these guides mean by names like **Settings → Jira connection**.
+
+Choose **More → Roadmap**. Select **Four quarters**, starting **Q4 2026**. Find:
 
 - **Bring customer context into everyday work**, currently targeted for Q2 2027.
 - **Explore a workspace for partners**, an idea for Later. Keep it there throughout this exercise.

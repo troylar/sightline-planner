@@ -4,7 +4,30 @@ Start with the [launch instructions](../README.md#try-it-with-an-invented-team-p
 plan file from Sightline's **File** menu. The source template is not the runnable release, and a plan link alone does
 not grant access to its file.
 
-The menu runs down the left side. At the top are your pinned pages: Today, Sprint, Timeline and Capacity until you
+## The simple pages
+
+Sightline opens on **Coming up**. It shows the next six weeks in rows: sprints, holidays, dates (releases, milestones and
+gates), ceremonies, projects and who's away. A narrow window shows four weeks, and a phone two. A row with nothing in it
+isn't drawn, and a plan that never named its sprints has no sprint row. **Choose rows** turns rows on and off for you, in
+this browser. A meeting that happens more than about once a week is named under the chart instead of drawn each time.
+
+A black bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. The most
+pressing one is spelled out below the chart, with the rest a click away. **Next up** lists what comes next, by date. Click
+anything to see its details, whether it's **From Jira** or **Added here**, and a way to its full page.
+
+- **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started.
+- **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
+- **More** lists every other page. Those pages have the full menu, with **Coming up** at the top to come back.
+- **Ask Sightline**, at the bottom, sends what you type to your connected assistant. Without one, it copies the question for the assistant you use.
+
+These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
+page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar. To open
+Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices.
+Links still open the page they point to.
+
+## The full menu
+
+The menu runs down the left side of every other page. At the top are your pinned pages: Today, Sprint, Timeline and Capacity until you
 change them. Below them, every page has one home in a group:
 
 - **Work**: Today starts with your own list, then shows attention and next actions. Sprint shows the current sprint by person, workstream or epic. Sort Jira work places synced issues on the plan. Cards shows the plan's Jira work as cards by workstream. Jira change proposals reviews what the sync suggests.
@@ -21,7 +44,7 @@ never change the plan. The button at the top of the menu, or the `\` key, collap
 icons, and hovering or focusing an icon opens that group beside it. Sightline remembers the choice in this browser.
 On a narrow window the menu starts as a rail.
 
-Each group remembers your last page. Existing saved startup choices and links still open their original destinations. The browser's Back and Forward buttons step through the pages and items you opened, and bring each back as you left it: the same item open, and the page, chart and details panel scrolled where they were. Where you'd scrolled stays in this browser's history, so a copied link opens clean. Views express audience preferences; file permissions control access.
+Each group remembers your last page. Saved startup choices and links still open their original destinations. The browser's Back and Forward buttons step through the pages and items you opened, and bring each back as you left it: the same item open, and the page, chart and details panel scrolled where they were. Where you'd scrolled stays in this browser's history, so a copied link opens clean. Views express audience preferences; file permissions control access.
 
 Saved views and filters apply to Timeline, List and Capacity. To look at one initiative or one person's work, select it and click **Show only this initiative** or **Show Avery's work** on its card, or press **Z** (double-clicking an initiative does the same). It shows as a chip above the chart, such as **Initiative: Search** or **Person: Avery**; show an initiative and a person together to see that person's work in it. Click a chip to take it off, or **Show all work** to clear every filter. The browser's Back button undoes each of these. A person's work is the tasks and Jira stories assigned to them, plus initiatives they lead. Showing a person takes the place of any people you picked in Filters, and showing an initiative takes the place of any initiatives you picked; your other filters still apply, and the zoom stays as it was. If none of what's shown is in the dates on screen, a line under the chips says when it is, and **Go to it** scrolls there; if nothing matches at all, it says so. Chips are your own view in this browser and never go in the plan; links carry them. To look at several initiatives at once, pick them under **Filters > Initiatives**. Each shows with everything inside it and the initiatives that hold it, plus the milestones done when a shown initiative is. Gates are hidden while you're picking. Roadmap and Status update use the whole plan and say so. Your filters remain available when you return to Timeline.
 
