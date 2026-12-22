@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     # The suite is about 15 CPU-minutes of jsdom; one 2-job runner took 11-18 minutes. Four runners take a quarter each.
     strategy:
