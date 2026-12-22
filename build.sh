@@ -52,12 +52,11 @@ y = open("src/js-yaml.min.js", encoding="utf-8").read()
 t = s.replace("<script>/*__JSYAML__*/</script>",
   "<script>/* js-yaml 4.1.0 · MIT · embedded so the app works offline and loads no remote code */\n" + y + "\n</script>")
 assert t != s, "js-yaml placeholder not found in template"
-# The interface fonts (Instrument Sans, and Rethink Sans on the simple pages; both SIL OFL 1.1), embedded so the page makes
+# The interface font (Rethink Sans, SIL OFL 1.1), embedded so the page makes
 # no font request and looks the same everywhere. Each file is pinned by its SHA-256 in its manifest; a changed or missing
 # file fails the build.
 font_css = ""
-for manifest, notice in (("fonts.json", "Instrument Sans, Copyright 2022 The Instrument Sans Project Authors (github.com/Instrument/instrument-sans)"),
-                         ("rethink-sans.json", "Rethink Sans, Copyright 2022 The Rethink Sans Project Authors (github.com/hans-thiessen/Rethink-Sans)")):
+for manifest, notice in (("rethink-sans.json", "Rethink Sans, Copyright 2022 The Rethink Sans Project Authors (github.com/hans-thiessen/Rethink-Sans)"),):
     fm = json.load(open("src/fonts/" + manifest, encoding="utf-8"))
     faces = []
     for f in fm["files"]:

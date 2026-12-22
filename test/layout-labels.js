@@ -68,11 +68,11 @@ function setup([FIX, z]){
       ok(`B4 ${tag}: scrolled back, nothing stays pinned or hidden`, await page.evaluate(()=>!document.querySelector("#gantt .pinl, #gantt .pingone") && [...document.querySelectorAll("#gantt .bin")].every(x=>!x.style.transform)));
       await page.close();
     }
-    { // The app opens on Coming up, which uses another font. Labels placed before the Timeline's font arrives overlap.
+    { // Labels placed before the font arrives overlap.
       const page = await b.newPage({viewport:{width:1440, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
       await page.goto("file://" + HTML); await page.waitForTimeout(300); await page.evaluate(()=>document.fonts.ready.then(()=>1));
-      const st = await page.evaluate(()=>({ws:UI.ws, faces:[...document.fonts].filter(f=>/Instrument/.test(f.family) && /^U\+0-/i.test(f.unicodeRange)).map(f=>`${f.style} ${f.status}`)}));
-      ok("F1 on Coming up, the Timeline's font is already loaded, so its labels are measured right the first time", st.ws === "upcoming" && st.faces.length === 2 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
+      const st = await page.evaluate(()=>({ws:UI.ws, faces:[...document.fonts].filter(f=>/Rethink/.test(f.family) && /^U\+0-/i.test(f.unicodeRange)).map(f=>`${f.style} ${f.status}`)}));
+      ok("F1 on Coming up, the font is already loaded, so its labels are measured right the first time", st.ws === "upcoming" && st.faces.length === 1 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
       const late = await b.newPage({viewport:{width:1440, height:900}}); late.on("pageerror", e=>errs.push(String(e)));
       await late.addInitScript(()=>{ const real = document.fonts.load; document.fonts.load = function(...a){ return new Promise(r=>{ (window.__go = window.__go || []).push(()=>real.apply(document.fonts, a).then(r)); }); }; });
       await late.goto("file://" + HTML + "#ws=timeline"); await late.waitForTimeout(300);

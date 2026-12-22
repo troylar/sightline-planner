@@ -1,5 +1,33 @@
 [
 {
+  "version": "1.190.0",
+  "date": "2026-12-22",
+  "headline": "One look on every page",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Everywhere",
+      "title": "Every page now looks like Coming up",
+      "before": "Coming up, Projects, People and More had the new look, and the rest of the planner had the old one.",
+      "now": "The Timeline, Today, Capacity, Settings and every other page share the same blue top, type, square corners and plain labels, in light and dark. Your workstream and people colors haven't changed, and nothing moved.",
+      "where": "Every page"
+    },
+    {
+      "kind": "improved",
+      "area": "Warnings",
+      "title": "What needs someone is one black bar",
+      "now": "Late work and other warnings show as a solid black bar across the page (white in dark mode), the same as on Coming up.",
+      "where": "Under the top bar"
+    },
+    {
+      "kind": "fixed",
+      "area": "Today, Snapshots and Activity",
+      "title": "The stray word \"null\" is gone",
+      "now": "These pages showed \"null\" where a part had nothing to say. Now they leave it out."
+    }
+  ]
+},
+{
   "version": "1.189.0",
   "date": "2026-12-22",
   "headline": "Coming up: one simple page to open on",
