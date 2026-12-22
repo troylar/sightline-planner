@@ -91,6 +91,20 @@ async function open({ui, hash, plan, jira} = {}){
     p.$("#addBtn").click(); const kinds = p.$$("#addMenu button").map(b=>b.textContent); ok("A3 + Add offers the four things people add here", ["Project","Date to hit","Holiday","Time off"].every(k=>kinds.some(x=>x.includes(k))) && kinds.length === 4, kinds.join(" | "));
     ok("A4 the fixture plan draws without errors", (p.w.__f = JSON.stringify(FIX), p.ev("S = normalize(JSON.parse(__f), false); ['upcoming','projects','team','more'].forEach(k=>goWs(k)); errs.length") === 0), p.w.errs.join(" | "));
   });
+  await sec("V", async()=>{ // found in review
+    const p = await open({plan:PLAN(), jira:JIRA}); p.item("Release 1.5").click();
+    p.ev(`JIRA = parseJiraStatus(${JSON.stringify(JSON.stringify({...JIRA, releases:[{...JIRA.releases[0], released:true, date:day(17)}]}))}); render()`);
+    ok("V1 an open release follows a new sync", /StatusOut/.test(p.text(".ezitem")) && !/Not out yet/.test(p.text(".ezitem")), p.text(".ezitem"));
+    p.go("projects"); p.$('[data-project="b1"]').click(); const vis = p.$("#projectsWs");
+    ok("V2 opening an item on Projects after Coming up puts focus on it", vis.contains(p.d.activeElement) && p.d.activeElement.id === "ezItemH", p.d.activeElement.id);
+    p.$('#projectsWs #ezItemAsk').click(); ok("V3 …and Ask for a change reaches the box on screen", vis.contains(p.d.activeElement) && p.d.activeElement.id === "ezAskIn" && p.$$("#ezAskIn").length === 1, p.$$("#ezAskIn").length);
+    const bare = {people:[], holidays:[], bars:[], milestones:[], meetings:[]}, q = await open({plan:PLAN(bare), jira:{...JIRA, sprints:[]}}); ok("V4 a plan with only Jira releases shows them, not an empty page", !!q.item("Release 1.5"), q.text(".ezslab h1"));
+    const u = await open({plan:PLAN({...bare, sprints:sprints(["Sprint 1","Sprint 2","Sprint 3","Sprint 4"])})}); ok("V5 …and so does one with only named sprints", !!u.item("Sprint 2"), u.text(".ezslab h1"));
+    const n = await open({plan:PLAN(bare)}); ok("V6 …but a new, blank plan still says nothing is planned", /Nothing planned yet|See what your team/.test(n.text(".ezslab h1")), n.text(".ezslab h1"));
+    const pp = PLAN(); pp.people[0].jira = {key:"u1", user:"avery", name:"Avery Stone"}; const c = await open({plan:pp, jira:JIRA}); c.ev("capOf = () => 8"); c.go("team");
+    ok("V7 points show only for someone linked to Jira; for anyone else they're not known, never zero", /0 of 8 points/.test(c.text('[data-who="pa"]')) && !/of 8 points/.test(c.text('[data-who="pb"]')) && /Points not known/.test(c.text('[data-who="pb"]')), c.text("#ezPeople"));
+    c.ev("epicRollup = () => ({total:4, done:1, cut:true}); goWs('projects')"); c.$('[data-project="b1"]').click(); ok("V8 a partial count of stories says it's partial", /1 of 4 stories done \(partial\)/.test(c.text(".ezitem")), c.text(".ezitem"));
+  });
   await sec("E", async()=>{ // a shared file: read-only until someone starts editing, and the buttons to save and finish are there while they do
     const p = await open(), t = {v:JSON.stringify(PLAN())}, shown = s => { const e = p.$(s); return !!e && !e.hidden && p.w.getComputedStyle(e).display !== "none"; };
     p.w.__hd = {name:"sample-plan.json", async getFile(){ const x = t.v; return {size:x.length, lastModified:1, text:async()=>x}; }, async createWritable(){ let b = ""; return {write:async x=>{ b += x; }, close:async()=>{ t.v = b; }}; }, async queryPermission(){ return "granted"; }, async requestPermission(){ return "granted"; }};

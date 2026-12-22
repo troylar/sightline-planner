@@ -18686,6 +18686,7 @@ function ezNeeds(D){
   const out = ezProjects().filter(b=>ezStart(b) <= D.z).map(b=>({b, w:ezWhy(b)[0]})).filter(x=>x.w).map(x=>({rank:x.w.rank, end:ezEnd(x.b), text:x.w.text, kind:"bar", id:x.b.id}));
   todayData("team").escalate.forEach(x=>out.push({rank:3.5, end:x.by, text:`${x.kind === "decision" ? "Decision" : "Risk"} to settle since ${fmtDay(x.by)}: ${ezCut(x.x.text, 110)}`, kind:x.kind, id:x.x.id}));
   return out.sort((a, b)=>a.rank - b.rank || a.end - b.end); }
+const ezRelName = r => /release/i.test(r.name) ? r.name : `Release ${r.name}`;
 // What's on in [a, z], row by row. src says where each one comes from.
 function ezData(a, z){
   const D = {a, z, rows:{sprints:[], holidays:[], dates:[], ceremonies:[], projects:[], away:[]}, daily:[]}, R = D.rows, inW = (s, e = s) => e >= a && s <= z, t = todayDay();
@@ -18693,7 +18694,7 @@ function ezData(a, z){
   if (js.length) js.forEach(x=>{ const s = isoToDay(x.start), e = ezFriday(isoToDay(x.end)); if (inW(s, e)) R.sprints.push({kind:"sprint", id:"j" + x.id, name:x.name, s, e, src:"jira", goal:x.goal || ""}); });
   else sprintRanges().filter(r=>!gapSprint(r.sp) && inW(r.s, r.e)).forEach(r=>R.sprints.push({kind:"sprint", id:r.sp.id, name:r.sp.name, s:r.s, e:r.e, src:r.sp.jira ? "jira" : "plan", goal:r.sp.goal || ""}));
   (S.holidays || []).forEach((x, i)=>{ if (!validIso(x.date)) return; const s = isoToDay(x.date); if (inW(s)) R.holidays.push({kind:"holiday", id:x.date, name:x.name || "Holiday", s, e:s, src:"plan"}); });
-  (JIRA && JIRA.releases || []).forEach(r=>{ if (!r.date) return; const s = isoToDay(r.date); if (inW(s)) R.dates.push({kind:"release", id:r.id, name:/release/i.test(r.name) ? r.name : `Release ${r.name}`, s, e:s, src:"jira", out:!!r.released}); });
+  (JIRA && JIRA.releases || []).forEach(r=>{ if (!r.date) return; const s = isoToDay(r.date); if (inW(s)) R.dates.push({kind:"release", id:r.id, name:ezRelName(r), s, e:s, src:"jira", out:!!r.released}); });
   S.milestones.forEach(m=>{ if (m.at == null) return; const s = atToDay(m.at); if (inW(s)) R.dates.push({kind:"ms", id:m.id, name:m.what || "Milestone", s, e:s, src:"plan"}); });
   S.gates.forEach(g=>{ if (!validIso(g.date)) return; const s = isoToDay(g.date); if (inW(s)) R.dates.push({kind:"gate", id:g.id, name:g.gate || "Gate", s, e:s, src:"plan"}); });
   liveBlocks().filter(i=>i.status !== "canceled" && inW(i.s, i.e)).forEach(i=>R.ceremonies.push({kind:"block", id:i.id, name:i.label, s:i.s, e:i.e, src:"plan"}));
@@ -18744,13 +18745,14 @@ function ezClose(){ const k = ezSel && ezSel.key; ezSel = null; ezRedraw(k ? `[d
 function ezFresh(x){ if (x.kind === "bar"){ const b = barById(x.id); return b ? {...x, b, name:barTitle(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar")} : null; }
   if (x.kind === "ms"){ const m = S.milestones.find(y=>y.id === x.id); return m && m.at != null ? {...x, m, name:m.what || "Milestone", s:atToDay(m.at), e:atToDay(m.at)} : null; }
   if (x.kind === "gate"){ const g = S.gates.find(y=>y.id === x.id); return g && validIso(g.date) ? {...x, g, name:g.gate || "Gate", s:isoToDay(g.date), e:isoToDay(g.date)} : null; }
-  if (x.kind === "holiday") return (S.holidays || []).some(y=>y.date === x.id) ? x : null;
+  if (x.kind === "holiday"){ const y = (S.holidays || []).find(y=>y.date === x.id); return y ? {...x, name:y.name || "Holiday"} : null; }
   if (x.kind === "block"){ const i = instById(x.id); return i && !i.skip ? {...x, name:i.label, s:i.s, e:i.e} : null; }
   if (x.kind === "meeting") return S.meetings.some(m=>m.id === x.id) ? x : null;
-  if (x.kind === "release") return relById(x.id) ? x : null;
+  if (x.kind === "release"){ const y = relById(x.id); return y && y.date ? {...x, name:ezRelName(y), s:isoToDay(y.date), e:isoToDay(y.date), out:!!y.released} : null; }
+  if (x.kind === "sprint" && x.src === "jira" && x.id.startsWith("j")){ const y = (JIRA && JIRA.sprints || []).find(y=>"j" + y.id === x.id); if (y && y.start && y.end) return {...x, name:y.name, s:isoToDay(y.start), e:ezFriday(isoToDay(y.end)), goal:y.goal || ""}; }
   if (x.kind === "away"){ const pp = personById(x.id.slice(0, x.id.lastIndexOf("@"))); return pp && personOff(pp).has(x.s) ? x : null; }
   return x; }
-function ezProgress(b){ const e = epicRollup(b), r = rollupOf(b); return e && e.total ? `${e.done} of ${ezN(e.total, "story", "stories")} done` : r && r.n ? `${r.done} of ${r.n} done` : ""; }
+function ezProgress(b){ const e = epicRollup(b), r = rollupOf(b); return e && e.total ? `${e.done} of ${ezN(e.total, "story", "stories")} done${e.cut ? " (partial)" : ""}` : r && r.n ? `${r.done} of ${r.n} done` : ""; }
 const ezNames = ids => ids.map(personById).filter(Boolean).map(p=>p.name).join(", ");
 const ezSource = src => src === "jira" ? "From Jira" + (jiraAge() ? `, synced ${jiraAge()}` : "") : "Added here";
 function ezItem(tag = "section"){
@@ -18794,7 +18796,7 @@ const ezPage = (slab, ask, ...body) => h("div",{class:"ez"}, slab, h("div",{clas
 // Before there's anything to show: the same three ways to start as the Timeline's welcome, or the setup steps.
 function ezEmpty(){
   if (locked && !file.handle) return reconnectHd ? ["Reconnect your plan to see what's coming up", h("p",{}, "The browser needs your OK to open the shared file again. Use Reconnect above.")] : ["Opening your plan", null];
-  if (S.bars.length || S.milestones.length || S.gates.length || (S.holidays || []).length || S.meetings.length || S.people.some(p=>(p.off || []).length) || (JIRA && (JIRA.sprints || []).length)) return null;
+  if (S.bars.length || S.milestones.length || S.gates.length || (S.holidays || []).length || S.meetings.length || S.people.some(p=>(p.off || []).length) || (JIRA && ((JIRA.sprints || []).length || (JIRA.releases || []).some(r=>r.date))) || ezSprintsUsed() || liveBlocks().length) return null;
   if (!file.handle && !UI.noWelcome) return ["See what your team has coming up", h("div",{},
     h("p",{}, FS_OK ? "Sprints, dates, projects and who's away, from one plan file your team shares." : "Sprints, dates, projects and who's away, in one plan. Sharing it through a file needs Edge or Chrome; you can still plan here and download the result."),
     h("div",{class:"ezacts"}, FS_OK ? h("button",{type:"button",class:"ezbtn",id:"ezOpenPlan",onclick:()=>pickFile()}, "Open your team's plan") : null,
@@ -18832,12 +18834,13 @@ function renderProjects(){
 // People: points against capacity in the sprint that matters now, where the plan has both; else the days they're here.
 function ezSprint(){ const sp = capSprints(), t = todayDay(); return sp.length > 1 && isoToDay(sp[0].end) - t <= 3 ? sp[1] : sp[0] || null; }
 function renderPeople2(){
-  const t = todayDay(), z = mondayOf(t) + 41, hs = HS(), all = team(), sp = ezSprint(), pointed = !!sp && all.some(pp=>capOf(pp, sp) != null), load = new Map(), host = $("#teamWs");
+  const t = todayDay(), z = mondayOf(t) + 41, hs = HS(), all = team(), sp = ezSprint(), linked = pp => !!(pp.jira && pp.jira.key), pointed = !!JIRA && !!sp && all.some(pp=>linked(pp) && capOf(pp, sp) != null), load = new Map(), host = $("#teamWs");
   if (pointed) sprintIssues(sp.id).forEach(({j})=>{ const who = personForIssue(j); if (who) load.set(who.id, (load.get(who.id) || 0) + pts(j)); });
   const end = mondayOf(t) + 11, days = workBetween(t, end, hs), work = ezProjects().filter(b=>effStatus(b) !== "done" && ezStart(b) <= z);
-  const rows = all.map(pp=>{ const cap = pointed ? capOf(pp, sp) : null, n = Math.round((load.get(pp.id) || 0) * 2) / 2, here = haveDays(pp, t, end), off = ezAway(pp, t, z), on = work.filter(b=>effOwnerIds(b).includes(pp.id) || storiesOf(b).some(x=>x.state !== "done" && x.state !== "abandoned" && !x.off && personForIssue(x.j)?.id === pp.id)).sort((a, b)=>ezEnd(a) - ezEnd(b)), lists = ownLists(pp.id), own = lists.top.length + lists.rest.length;
+  const rows = all.map(pp=>{ const known = pointed && linked(pp), cap = known ? capOf(pp, sp) : null, n = Math.round((load.get(pp.id) || 0) * 2) / 2, here = haveDays(pp, t, end), off = ezAway(pp, t, z), on = work.filter(b=>effOwnerIds(b).includes(pp.id) || storiesOf(b).some(x=>x.state !== "done" && x.state !== "abandoned" && !x.off && personForIssue(x.j)?.id === pp.id)).sort((a, b)=>ezEnd(a) - ezEnd(b)), lists = ownLists(pp.id), own = lists.top.length + lists.rest.length;
     return {over:cap != null && n > cap, el:h("li",{class:"ezwho","data-who":pp.id}, h("div",{}, h("h3",{}, pp.name), pp.role ? h("span",{class:"muted"}, pp.role) : null),
       h("div",{}, cap != null ? [h("div",{class:"ezmeter","aria-hidden":"true"}, h("i",{style:{width:Math.min(100, cap ? n / cap * 100 : n ? 100 : 0) + "%"}})), h("div",{}, h("b",{}, `${n} of ${ezN(cap, "point")}`), n > cap ? ", too much" : "")] : h("div",{}, h("b",{}, `Here ${here} of ${ezN(days, "day")}`), h("span",{class:"muted"}, ` through ${fmtDay(ezFriday(end))}`)),
+        pointed && !known ? h("div",{class:"muted"}, "Points not known: not linked to Jira yet") : null,
         off.length ? h("div",{}, "Away ", off.map(r=>ezSpan(Math.max(r.s, t), r.e)).join(", ")) : null, own ? h("div",{class:"muted"}, `${own} on their own list`) : null),
       h("div",{class:"ps"}, ...(on.length ? on.slice(0, 4).map(b=>h("button",{type:"button","data-ez":ezKey({kind:"bar", id:b.id, s:ezStart(b)}),onclick:()=>{ UI.ws = "projects"; saveUI(); render(); ezPickBar(b.id); }}, chartLabel(b))) : [h("span",{class:"muted"}, "No project yet")]), on.length > 4 ? h("span",{class:"muted"}, `and ${on.length - 4} more`) : null))}; });
   const out = all.filter(pp=>personOff(pp).has(t)).map(p=>p.name), over = rows.filter(r=>r.over).length;
@@ -18866,7 +18869,9 @@ function ezAskBar(){
   return h("section",{class:"ezask","aria-label":"Ask Sightline"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask Sightline"),
       h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, "Send")),
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet."), h("button",{type:"button",class:"ezlink",id:"ezCopy",onclick:()=>copyText(ezAskCopy(), "your question for your assistant")}, "Copy it for your assistant"), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
+const EZ_HOSTS = {upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs"};
 function renderEasy(){
+  Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
   if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
