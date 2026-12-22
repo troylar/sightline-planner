@@ -28,7 +28,7 @@ const JS = JSON.stringify({kind:"sightline-jira-status", generatedAt:"2026-09-30
   rollups:{"ABC-1":{total:1, todo:1, children:["ABC-2"]}, "ABC-10":{total:2, todo:2, children:["ABC-11","ABC-12"]}, "ABC-20":{total:1, todo:1, children:["ABC-21"]}, "ABC-30":{total:1, todo:1, children:["ABC-31"]}, "ABC-40":{total:1, todo:1, children:["ABC-41"]}}});
 async function page(opts = {}){
   const handle = makeHandle("plan.json", opts.text || plan);
-  const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/",virtualConsole:new (require("jsdom").VirtualConsole)(),beforeParse(w){
+  const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://local.test/#ws=timeline",virtualConsole:new (require("jsdom").VirtualConsole)(),beforeParse(w){
     const RD = w.Date, NOW = new RD(2026, 8, 30, 10).getTime();
     w.Date = class extends RD { constructor(...a){ a.length ? super(...a) : super(NOW); } static now(){ return NOW; } };
     if (opts.session) w.sessionStorage.setItem("sightline-session", opts.session);

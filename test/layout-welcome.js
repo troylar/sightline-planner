@@ -1,4 +1,4 @@
-// The first screen a new person sees, in a real browser (jsdom has no layout): the welcome and its buttons are inside the
+// The Timeline a new person sees, in a real browser (jsdom has no layout): the welcome and its buttons are inside the
 // part of the chart on screen, and centered in it, at every window width, light and dark. run.sh runs it when Playwright
 // is installed, and CI always does. By hand: node test/layout-welcome.js. No plan is loaded.
 const path = require("path");
@@ -15,7 +15,7 @@ const where = () => { const w = document.querySelector(".welcome"), sc = documen
     const errs = [];
     for (const theme of ["light", "dark"]) for (const width of [600, 900, 1280, 1440, 1920, 2560]){
       const ctx = await b.newContext({viewport:{width, height:900}}), page = await ctx.newPage(); page.on("pageerror", e=>errs.push(String(e)));
-      await page.addInitScript(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.goto("file://" + HTML); await page.waitForTimeout(250);
+      await page.addInitScript(t=>localStorage.setItem("timeline-planner-theme", t), theme); await page.goto("file://" + HTML + "#ws=timeline"); await page.waitForTimeout(250);
       const a = await page.evaluate(where);
       ok(`W1 ${theme} ${width}px: the welcome and its buttons are on screen, in the middle of the chart`, !!a && a.n >= 2 && a.inside && Math.abs(a.off) <= 24, JSON.stringify(a));
       if (width === 1440){ await page.setViewportSize({width:1000, height:900}); await page.waitForTimeout(500); const c = await page.evaluate(where);

@@ -21,11 +21,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-The built HTML embeds the [Instrument Sans](https://github.com/Instrument/instrument-sans) font (Latin and Latin
-Extended), Copyright 2022 The Instrument Sans Project Authors, under the SIL Open Font License, Version 1.1:
+The built HTML embeds two fonts (Latin and Latin Extended), both under the SIL Open Font License, Version 1.1:
+[Instrument Sans](https://github.com/Instrument/instrument-sans), Copyright 2022 The Instrument Sans Project Authors,
+and [Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans), Copyright 2022 The Rethink Sans Project Authors:
 
 ```
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Copyright 2022 The Rethink Sans Project Authors (https://github.com/hans-thiessen/Rethink-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,5 +1,41 @@
 [
 {
+  "version": "1.189.0",
+  "date": "2026-12-22",
+  "headline": "Coming up: one simple page to open on",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "Coming up",
+      "title": "Sightline opens on one page that shows what's coming up",
+      "before": "Sightline opened on the full planner, with every page in a side menu.",
+      "now": "Coming up shows the next six weeks: sprints, holidays, dates, ceremonies, projects and who's away. One line at the top says what's next, and a black bar means a project needs a look. Click anything for its details. Rows your team doesn't use don't show.",
+      "where": "Opens by default. To open somewhere else, choose Start Sightline with in your menu; Where I left off is one of the choices. Links still open the page they point to"
+    },
+    {
+      "kind": "new",
+      "area": "Projects and People",
+      "title": "Two short lists: what's under way, and who's on what",
+      "now": "Projects lists the work by when it finishes, with its status in a word. People shows each person's projects, time off, and points or days available.",
+      "where": "At the top, beside Coming up"
+    },
+    {
+      "kind": "new",
+      "area": "Ask Sightline",
+      "title": "Ask your assistant from the bottom of the simple pages",
+      "now": "Type what you want to know or change, and it goes to your connected assistant. Without one, copy the question to the assistant you use. You review its changes before they join the plan, unless you've set some to apply on their own.",
+      "where": "The bar at the bottom of Coming up, Projects, People and More"
+    },
+    {
+      "kind": "improved",
+      "area": "More",
+      "title": "Every other page is still here",
+      "now": "More lists the full planner's pages with a line on what each is for. Nothing was removed and your plan file is unchanged. Coming up, at the top of the full menu, brings you back.",
+      "where": "More, at the top"
+    }
+  ]
+},
+{
   "version": "1.188.1",
   "date": "2026-12-22",
   "headline": "A first screen you can see, and saves that stay",
