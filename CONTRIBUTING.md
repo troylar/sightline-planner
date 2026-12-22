@@ -60,7 +60,7 @@ deliberate action after validation.
 
 The Python package in **python/** holds the same files. `python3 tools/build-python-package.py` builds its wheel from a
 built checkout, and CI installs that wheel on Windows, macOS and Linux. It isn't published: its `Private :: Do Not Upload`
-classifier makes PyPI refuse it until the package name is approved. A change to **bin/sightline.js** needs the same change in
+classifier makes PyPI refuse it until someone decides to publish it. A change to **bin/sightline.js** needs the same change in
 **python/sightline_planner/cli.py**; test_python_package.py compares what the two install.
 
 ## Keep the first-session promise
