@@ -74,7 +74,7 @@ function setup([FIX, z]){
       const st = await page.evaluate(()=>({ws:UI.ws, faces:[...document.fonts].filter(f=>/Instrument/.test(f.family) && /^U\+0-/i.test(f.unicodeRange)).map(f=>`${f.style} ${f.status}`)}));
       ok("F1 on Coming up, the Timeline's font is already loaded, so its labels are measured right the first time", st.ws === "upcoming" && st.faces.length === 2 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
       const late = await b.newPage({viewport:{width:1440, height:900}}); late.on("pageerror", e=>errs.push(String(e)));
-      await late.addInitScript(()=>{ const real = FontFaceSet.prototype.load; FontFaceSet.prototype.load = function(...a){ return new Promise(r=>{ (window.__go = window.__go || []).push(()=>real.apply(this, a).then(r)); }); }; });
+      await late.addInitScript(()=>{ const real = document.fonts.load; document.fonts.load = function(...a){ return new Promise(r=>{ (window.__go = window.__go || []).push(()=>real.apply(document.fonts, a).then(r)); }); }; });
       await late.goto("file://" + HTML + "#ws=timeline"); await late.waitForTimeout(300);
       const n = await late.evaluate(async ()=>{ let n = 0; const real = renderGantt; renderGantt = (...a)=>{ n++; return real(...a); }; (window.__go || []).forEach(f=>f()); await new Promise(r=>setTimeout(r, 300)); return {ws:UI.ws, n}; });
       ok("F2 a Timeline drawn before its font arrived places its labels again, once", n.ws === "timeline" && n.n === 1, JSON.stringify(n)); await late.close(); }
