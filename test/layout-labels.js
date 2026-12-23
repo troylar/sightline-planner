@@ -64,8 +64,11 @@ function setup([FIX, z]){
       await page.emulateMedia({media:"print"}); await page.waitForTimeout(50);
       const printed = await page.evaluate(()=>[...document.querySelectorAll("#gantt .pinl, #gantt .pinl .bin")].every(e=>getComputedStyle(e).transform === "none"));
       ok(`P1 ${tag}: print puts every label back where it starts`, printed); await page.emulateMedia({media:"screen"});
-      await page.evaluate(()=>{ $("#gscroll").scrollLeft = 0; }); await page.waitForTimeout(80);
-      ok(`B4 ${tag}: scrolled back, nothing stays pinned or hidden`, await page.evaluate(()=>!document.querySelector("#gantt .pinl, #gantt .pingone") && [...document.querySelectorAll("#gantt .bin")].every(x=>!x.style.transform)));
+      await page.evaluate(()=>{ $("#gscroll").scrollLeft = 0; });
+      // The labels let go on the next frame, and a busy machine can take longer than any fixed wait.
+      const settled = ()=>!document.querySelector("#gantt .pinl, #gantt .pingone") && [...document.querySelectorAll("#gantt .bin")].every(x=>!x.style.transform);
+      await page.waitForFunction(settled, null, {timeout:5000}).catch(()=>{});
+      ok(`B4 ${tag}: scrolled back, nothing stays pinned or hidden`, await page.evaluate(settled));
       await page.close();
     }
     { // Labels placed before the font arrives overlap.

@@ -184,8 +184,8 @@ SIGHTLINE_HTML=/path/to/old.html node test/harnessN.js
   template's `script-src 'unsafe-inline'` is a build placeholder, not the shipped
   policy. The build expects two script blocks; update its validation and tests if
   that structure changes.
-- Do not add remote scripts, remote fonts or a backend. The interface font (Rethink Sans) is embedded at
-  build time from `src/fonts/`, pinned by SHA-256 in `src/fonts/rethink-sans.json`; the page itself makes no network
+- Do not add remote scripts, remote fonts or a backend. The interface font (Rethink Sans) and the headline font (Fraunces) are
+  embedded at build time from `src/fonts/`, pinned by SHA-256 in `rethink-sans.json` and `fraunces.json` there; the page itself makes no network
   requests, and `font-src` is `data:` only.
 - Jira requests remain read-only GETs over verified HTTPS. Keep redirects refused
   and authorization headers protected. The helper reads more endpoints than search

@@ -86,8 +86,8 @@ async function open({ui, hash, plan, jira} = {}){
   });
   await sec("A", async()=>{
     const p = await open({plan:PLAN()}); p.ev("window._copied = ''; copyText = t => { _copied = t; };"); const i = p.$("#ezAskIn"); i.value = "Add a holiday on Friday"; i.dispatchEvent(new p.w.Event("input")); p.$("#ezAskGo").click(); await wait(20);
-    ok("A1 with no assistant connected, Ask says so and keeps the question", /No assistant is connected here yet/.test(p.text("#ezAskNote")) && p.$("#ezAskIn").value === "Add a holiday on Friday");
-    p.$("#ezCopy").click(); ok("A2 …and copies it, asking for changes to review", /sightline-plan skill\. Add a holiday on Friday/.test(p.ev("_copied")) && /for me to review/.test(p.ev("_copied")), p.ev("_copied"));
+    ok("A1 with no assistant connected, Ask says so and keeps the question", /No assistant is connected here yet/.test(p.text("#ezAskNote")) && !!p.$("#ezConnect") && p.$("#ezAskIn").value === "Add a holiday on Friday");
+    ok("A2 …and copies it, asking for changes to review", /sightline-plan skill\. Add a holiday on Friday/.test(p.ev("_copied")) && /for me to review/.test(p.ev("_copied")), p.ev("_copied"));
     p.$("#addBtn").click(); const kinds = p.$$("#addMenu button").map(b=>b.textContent); ok("A3 + Add offers the four things people add here", ["Project","Date to hit","Holiday","Time off"].every(k=>kinds.some(x=>x.includes(k))) && kinds.length === 4, kinds.join(" | "));
     ok("A4 the fixture plan draws without errors", (p.w.__f = JSON.stringify(FIX), p.ev("S = normalize(JSON.parse(__f), false); ['upcoming','projects','team','more'].forEach(k=>goWs(k)); errs.length") === 0), p.w.errs.join(" | "));
   });
@@ -113,6 +113,18 @@ async function open({ui, hash, plan, jira} = {}){
     await p.ev("startEditing()"); p.ev("commit(s=>{ s.bars[0].chartName = 'Better search'; })"); await wait(50);
     const acts = p.$$("#editstrip button").map(b=>b.textContent); ok("E2 …and while editing, Save and Done editing are on the page", shown("#editstrip") && acts.includes("Save") && acts.includes("Done editing"), acts.join(" | "));
     p.$('#editstrip [data-act="Save"]').click(); await wait(300); ok("E3 …and Save saves", /Better search/.test(t.v), p.text("#status"));
+  });
+  await sec("F", async()=>{
+    const plan = PLAN(), one = plan.bars[0]; plan.bars = Array.from({length:140}, (_, i)=>({...one, id:"f" + i, label:`Project ${i} with a name long enough to be cut`, chartName:"", status:"notstarted"}));
+    const p = await open({plan}); p.go("projects"); const n = ()=>p.$$(".ezp").length;
+    ok("F1 140 projects: one line each, and 50 drawn at first", n() === 50 && !!p.$(".ezlist.compact") && !!p.$(".ez.full"), n());
+    const all = p.$("#projectsWs [data-all]"); ok("F2 …with a button that says how many there are", /^Show all 1\d\d$/.test(all.textContent), all.textContent);
+    all.click(); ok("F3 …that shows them all, and can put them back", n() === 140 && p.$("#projectsWs [data-all]").getAttribute("aria-expanded") === "true", n());
+    ok("F4 a cut name is whole in its tooltip", /cut$/.test(p.$(".ezp .n").title), p.$(".ezp .n").title);
+    p.$("#projectsWs [data-all]").click(); ok("F5 …back to 50", n() === 50, n());
+    ok("F6 a small team keeps the roomy rows", await (async()=>{ const q = await open({plan:PLAN()}); q.go("projects"); return !q.$(".ez.full") && !q.$("#ezFindProject"); })());
+    ok("F7 the arcs are decoration: hidden from screen readers, and they rise once, not on every redraw", p.$(".ezarcs").getAttribute("aria-hidden") === "true" && !p.$(".ezarcs").classList.contains("rise"));
+    ok("F8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   console.log(R.join("\n")); const f = R.filter(r=>r.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

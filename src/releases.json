@@ -1,5 +1,43 @@
 [
 {
+  "version": "1.191.0",
+  "date": "2026-12-23",
+  "headline": "A warmer look, and a way between your tools",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Everywhere",
+      "title": "A 1970s-inspired look on every page",
+      "before": "The top of every page was a large block of bright blue, with square corners.",
+      "now": "Olive, cream and warm stripes, chunky headlines, rounded corners and a set of arcs that rises when a page opens. The colored area is smaller, so Coming up gives more room to your plan. Your workstream and people colors stay the same, in light and dark. If your computer asks for less motion, nothing moves.",
+      "where": "Every page"
+    },
+    {
+      "kind": "improved",
+      "area": "Projects and People",
+      "title": "Long lists stay quick and easy to scan",
+      "before": "Every project was drawn at full height, however many there were.",
+      "now": "With more than 20 projects or people, each gets one short line and the first 50 show, with a button for the rest and one to find a project.",
+      "where": "Projects, or People"
+    },
+    {
+      "kind": "new",
+      "area": "Top bar",
+      "title": "Go to Dailies or Flightdeck from the top corner",
+      "now": "Link the other tools you use and a small switcher shows in the top corner of every page. Each square has its tool's own color, and the outlined one is where you are. Links are kept in this browser, never in the plan. Nothing shows until you link one.",
+      "where": "More, then Your other tools"
+    },
+    {
+      "kind": "improved",
+      "area": "Ask your assistant",
+      "title": "The dark bar copies your question in one step",
+      "before": "With no assistant connected, Send only said so, and you had to choose Copy next.",
+      "now": "The button says Copy when no assistant is connected here, and Send when one is. The bar is now called Ask your assistant, the same as in Dailies.",
+      "where": "The bottom of Coming up, Projects, People and More"
+    }
+  ]
+},
+{
   "version": "1.190.0",
   "date": "2026-12-22",
   "headline": "One look on every page",
