@@ -43,6 +43,12 @@ const look = () => { const de = document.documentElement, W = de.clientWidth, bo
       await page.evaluate(()=>{ goWs("upcoming"); window.scrollTo(0, 0); }); await page.locator("#ezTl .ezit.look").first().click(); await page.waitForTimeout(150);
       const c = await page.evaluate(()=>{ const i = document.querySelector(".ezitem").getBoundingClientRect(), k = document.querySelector(".ezask"), a = k.getBoundingClientRect(), stuck = getComputedStyle(k).position === "sticky"; return {top:Math.round(i.top), bottom:Math.round(i.bottom), limit:Math.round(stuck ? Math.min(a.top, innerHeight) : innerHeight)}; });
       ok(`L4 ${theme} ${width}px: what you pick opens in full view, clear of the Ask bar`, c.top >= 0 && c.bottom <= c.limit + 1, JSON.stringify(c));
+      if (width === 1440){ // ten times the projects: the keyboard never lands behind the Ask bar, and a finished bar's held name keeps its color
+        await page.evaluate(p=>{ const one = p.bars[0]; p.bars = Array.from({length:60}, (_, i)=>({...one, id:"k" + i, label:"Project " + i, start:0, span:i % 3 ? 9 : 6, status:i % 3 ? "inprogress" : "done"})); S = normalize(p, false); sel = null; goWs("projects"); render(); window.scrollTo(0, 0); }, plan(true)); await page.waitForTimeout(100);
+        const hid = []; for (let i = 0; i < 60; i++){ await page.keyboard.press("Tab"); const n = await page.evaluate(()=>{ const e = document.activeElement, a = document.querySelector("#ws-projects .ezask"), r = e.getBoundingClientRect(), k = a.getBoundingClientRect(); return !a.contains(e) && e.closest("#ws-projects") && r.bottom > k.top + 1 ? e.textContent.slice(0, 30) : ""; }); if (n) hid.push(n); }
+        ok(`L5 ${theme}: what the keyboard reaches is never behind the Ask bar`, !hid.length, hid.join(" | "));
+        const w = await page.evaluate(async()=>{ goWs("timeline"); await new Promise(r=>setTimeout(r, 300)); const g = document.querySelector(".gscroll"); g.scrollLeft = 260; await new Promise(r=>setTimeout(r, 300)); const xs = [...document.querySelectorAll(".bar.st-done.pinl > .bin")]; return {n:xs.length, over:xs.filter(e=>getComputedStyle(e).zIndex === "1").length}; });
+        ok(`L6 ${theme}: a finished bar's name held at the edge is drawn over the bar's wash`, w.n > 0 && w.over === w.n, JSON.stringify(w)); }
       await ctx.close();
     }
     ok("no page errors, and nothing the page's own rules block", !errs.length, errs.slice(0, 2).join(" | "));

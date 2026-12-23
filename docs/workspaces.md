@@ -11,11 +11,12 @@ gates), ceremonies, projects and who's away. A narrow window shows four weeks, a
 isn't drawn, and a plan that never named its sprints has no sprint row. **Choose rows** turns rows on and off for you, in
 this browser. A meeting that happens more than about once a week is named under the chart instead of drawn each time.
 
-A dark bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. The most
-pressing one is spelled out below the chart, with the rest a click away. **Next up** lists what comes next, by date. Click
+A dark bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. Those are listed
+above the chart, the first three at once and the rest a click away, and the line under the headline counts late projects. When more projects
+than fit are going on, the ones that need a look or finish soonest are drawn. A flat right end means the work carries on past these weeks. **Next up** lists what comes next, by date. Click
 anything to see its details, whether it's **From Jira** or **Added here**, and a way to its full page.
 
-- **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started.
+- **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started. Its headline counts only work that has started.
 - **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
 - **More** lists every other page. Those pages have the full menu, with **Coming up** at the top to come back.
 - **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.

@@ -126,5 +126,21 @@ async function open({ui, hash, plan, jira} = {}){
     ok("F7 the arcs are decoration: hidden from screen readers, and they rise once, not on every redraw", p.$(".ezarcs").getAttribute("aria-hidden") === "true" && !p.$(".ezarcs").classList.contains("rise"));
     ok("F8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
+  await sec("N", async()=>{ // ten times the size: late work comes first, and the project bars say something
+    const plan = PLAN(), one = {...plan.bars[1]}, bar = (i, over) => ({...one, id:"n" + i, label:"Work " + i, chartName:"", ...over}); plan.meta.weeks = 40;
+    plan.bars = [...Array.from({length:20}, (_, i)=>bar(i, {start:0, span:20 + i % 5, status:"inprogress"})), ...Array.from({length:5}, (_, i)=>bar(100 + i, {start:0, span:1, status:"inprogress"})), bar(200, {start:3, span:1.6, label:"Ends soon", owners:["pa"], status:"inprogress"}), bar(201, {start:0, span:20, status:"notstarted"})];
+    const p = await open({plan}), before = (a, b) => !!(p.$(a).compareDocumentPosition(p.$(b)) & 4), n = ()=>p.$$("#ezNeed [data-need]").length;
+    ok("N1 what needs a look comes before the weeks, and says how many", before("#ezNeed", "#ezTl") && p.text("#ezNeed h2") === "5 need a look", p.text("#ezNeed"));
+    ok("N2 …three at first, with a button for the rest", n() === 3 && p.text("#ezNeedMore") === "Show all 5", n() + " " + p.text("#ezNeedMore"));
+    p.$("#ezNeedMore").click(); ok("N3 …that shows them all, keeps your place, and can put them back", n() === 5 && p.d.activeElement.id === "ezNeedMore" && p.text("#ezNeedMore") === "Show fewer", n());
+    ok("N4 the top of the page says how many projects are late", p.text("#upcomingWs .ezslab .sub") === "5 projects are late", p.text("#upcomingWs .ezslab .sub"));
+    const soon = p.item("Ends soon"); ok("N5 a project that finishes in these weeks is drawn ahead of ones that run right through", !!soon && soon.matches('[data-row="projects"] *'), p.$$('[data-row="projects"] .lb').map(x=>x.textContent).join());
+    const more = p.$('[data-more="projects"]').textContent; ok("N6 …and the rest are counted, with when they finish", /^Show \d+ more that finish after \w+ \d+$/.test(more), more);
+    ok("N7 a project's bar says its status and when it finishes", !!soon && /\. Working/.test(soon.getAttribute("aria-label")) && !!p.$('[data-row="projects"] .ezit.past svg') && /^to \w+ \d/.test(p.text('[data-row="projects"] .ezit.past .to')), soon && soon.getAttribute("aria-label"));
+    p.go("projects"); ok("N8 Projects counts only started work as in progress, and says what hasn't started", p.text("#projectsWs h1") === "26 projects in progress" && /1 past its start date and not started/.test(p.text("#projectsWs .sub")), p.text("#projectsWs .ezslab"));
+    p.$("#ezFindProject").click(); ok("N9 Find a project opens the search box, and it stays open", !p.$("#findPop").hidden); await wait(30);
+    p.$("#projectsWs h1").click(); ok("N10 …until you click somewhere else", p.$("#findPop").hidden);
+    ok("N11 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
   console.log(R.join("\n")); const f = R.filter(r=>r.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();
