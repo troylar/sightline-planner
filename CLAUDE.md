@@ -12,6 +12,10 @@ the UI. Every PR states
 which side of the wall it touches: Jira facts, the plan, a viewer's preferences, or something computed from both. A
 change that doesn't fit the charter changes `vision.md` first, in its own PR.
 
+**Read [DESIGN.md](DESIGN.md) before you add or change a screen or its words.** It has the exact colors and fonts for
+light and dark, what goes where, the words to use, do and don't examples, and what changes with ten times more on the
+page. `python3 tools/design.py` fails on a color or font outside it, and `./test/run.sh` runs the same check.
+
 ## Layout
 
 | Path | What it is |
