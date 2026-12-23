@@ -18,7 +18,12 @@ anything to see its details, whether it's **From Jira** or **Added here**, and a
 - **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started.
 - **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
 - **More** lists every other page. Those pages have the full menu, with **Coming up** at the top to come back.
-- **Ask Sightline**, at the bottom, sends what you type to your connected assistant. Without one, it copies the question for the assistant you use.
+- **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
+
+If you also use Dailies or Flightdeck, choose **Your other tools** on **More** and paste each one's address. A small switcher
+then shows in the top corner of every page, with one square per tool. The outlined square is where you are. The links open in
+a new tab and are kept in this browser, never in the plan. Until you link one there is no switcher. Dailies picks a new
+address each time it starts, so start it with `dailies web --port 8765` and link `http://127.0.0.1:8765/now`.
 
 These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
 page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar. To open

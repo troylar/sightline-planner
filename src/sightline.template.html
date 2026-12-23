@@ -1623,6 +1623,16 @@ body.simple .top .title,body.simple #undo,body.simple #redo,body.simple #present
 body.simple.presenting #present{display:inline-flex!important}
 body.simple .top .status{font-size:14px;order:5}
 body.simple .top .btn,body.simple .top .chip{font-size:15px}
+/* The switcher: one square per tool in that tool's color, the outlined one is this tool. Hidden until a tool is linked. */
+.othertools{display:flex;gap:6px;margin-left:8px}
+.othertools[hidden],body.presenting .othertools{display:none}
+.othertools>*{display:grid;place-items:center;width:36px;height:36px;border:2px solid #fff;color:#fff}
+.othertools svg{width:22px;height:22px;fill:currentColor}
+.othertools>[data-tool="flightdeck"]{background:#ffc400;color:#111114}
+.othertools>[data-tool="dailies"]{background:#ff7a59;color:#111114}
+.othertools>a:hover{outline:2px solid #fff;outline-offset:2px}
+.othertools>a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dlgTools{max-width:480px}#dlgTools label{display:block;margin-top:12px;font-weight:600}#dlgTools input{display:block;width:100%;min-height:40px;margin-top:5px;padding:0 10px;border:1px solid var(--ink);border-radius:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:400}#toolsMsg{margin-top:12px}#toolsMsg:empty{display:none}
 /* The menu carries the blue across the corner; the page you're on has a solid blue edge. */
 .sidenav{padding-top:0;border-right-color:var(--rule)}
 .snbar{align-items:center;min-height:var(--toph,60px);margin:0 -8px 10px;padding:0 10px;background:var(--brand);flex:none}
@@ -1651,7 +1661,8 @@ body.simple .top #startEdit{background:transparent;color:#fff}
 body.simple .editstrip{margin:0;border:0;border-radius:0;padding:8px clamp(16px,4vw,48px)}
 body.simple .editstrip.mine:not(.soon){background:var(--surface)}
 body.simple .top .chip{order:4;max-width:min(300px,40vw)}
-body.simple .top .tools{order:6;margin-left:0}
+body.simple .top .tools{order:6;margin-left:auto}
+body.simple #status:empty{flex:0 0 0;margin-left:-26px}   /* with nothing to say it leaves its room to the buttons */
 body.simple .top .eznav{margin-right:auto}
 body.simple #banners{display:flow-root;padding-bottom:10px}
 body.simple #banners:empty{display:none}
@@ -1671,13 +1682,14 @@ body.simple #banners:empty{display:none}
   .ezask form{flex-wrap:nowrap;gap:10px}
   .ezask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   body.simple .top .chip{margin-left:auto}
+  .othertools{gap:4px}
 }
 .snhome{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:0 8px 6px;min-height:36px;padding:0 10px;border:0;background:#2f4bff;color:#fff;font-weight:700;text-align:left;cursor:pointer}
 .snhome svg{width:18px;height:18px;flex:none}
 body.navrail .snhome{width:40px;margin:0 auto 6px;padding:0;justify-content:center}
 body.navrail .snhome span{display:none}
 @media print{body.simple .top,.ezask,.ezfoot fieldset{display:none!important}.ez,.ez *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-@media (forced-colors:active){.ezit.full,.ezit .bx,.ezmeter,.ezneed{border:1px solid CanvasText}.ezit .mk{forced-color-adjust:none;background:CanvasText}.ezmeter>i{background:Highlight;forced-color-adjust:none}}
+@media (forced-colors:active){.ezit.full,.ezit .bx,.ezmeter,.ezneed,.othertools>*{border:1px solid CanvasText}.ezit .mk{forced-color-adjust:none;background:CanvasText}.ezmeter>i{background:Highlight;forced-color-adjust:none}}
 /* The code removes #bootfail as it starts; while it's still here, the code was blocked and nothing else works */
 body:has(> #bootfail) > :not(#bootfail){display:none !important}
 #bootfail code{white-space:nowrap}
@@ -1758,6 +1770,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
         <button type="button" role="menuitem" id="help" title="Help and shortcuts (?)" aria-label="Help">Help and shortcuts</button>
       </div>
     </div>
+    <nav class="othertools" id="otherTools" aria-label="Your tools" hidden></nav>
   </div>
 </div>
 
@@ -6659,7 +6672,7 @@ const HELP = [
     h("h3",{},"Two ways to change things"),
     h("ul",{}, h("li",{}, h("b",{},"Quick updates"), " (anyone, any time): mark something in progress, done or blocked, write an update, stick a note on it, or move late work. Each one saves to the file straight away."),
       h("li",{}, h("b",{},"Editing the plan"), " (one person at a time): click ", h("b",{},"Start editing"), ", change dates, add work, rearrange, then ", h("b",{},"Save"), " and ", h("b",{},"Done editing"), ". Quick updates teammates make meanwhile are merged in when you save.")),
-    h("p",{class:"hint"},h("b",{}, "Coming up"), " is what it opens on: sprints, holidays, dates, ceremonies, projects and who's away for the next few weeks, with what's next below. Click anything for its details. ", h("b",{}, "Projects"), " and ", h("b",{}, "People"), " sit beside it, and ", h("b",{}, "More"), " has every other page. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
+    h("p",{class:"hint"},h("b",{}, "Coming up"), " is what it opens on: sprints, holidays, dates, ceremonies, projects and who's away for the next few weeks, with what's next below. Click anything for its details. ", h("b",{}, "Projects"), " and ", h("b",{}, "People"), " sit beside it, and ", h("b",{}, "More"), " has every other page. The black bar at the bottom of these four sends what you type to your assistant, or copies it when none is connected here. If you also use Dailies or Flightdeck, link them with ", h("b",{}, "Your other tools"), " on More. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
   ["daily", "Every day", ()=>[
     h("h3",{},"The Today tab"),
     h("p",{}, "What needs attention, for you (Mine) or the whole team: ", h("b",{},"blocked"), " work (oldest first), ", h("b",{},"stale"), " work (past due, nobody's said anything), ", h("b",{},"late"), " work (past due, but updated), work that ", h("b",{},"should have started"), ", what's ", h("b",{},"due soon"), " and, for the team, captures ", h("b",{},"waiting in triage"), " over 30 days. On the right: today's meetings, decisions due this week, who's out, and what got done."),
@@ -7278,6 +7291,30 @@ function openStartWith(){
       h("input",{type:"radio",name:"startWith",value:k,checked:k === cur,onchange:()=>{ UI.startWith = k; saveUI(); setStatus(k ? `Sightline will start with ${t}.` : "Sightline will open where you left off."); }}), " ", t))),
     h("div",{class:"row",style:{justifyContent:"flex-end",marginTop:"12px"}}, h("button",{type:"button",class:"btn primary",onclick:()=>{ dlg.close(); dlg.remove(); }}, "Done")));
   document.body.append(dlg); dlg.showModal(); (dlg.querySelector("input:checked") || dlg.querySelector("input")).focus(); }
+// Your other tools (yours, in this browser): Sightline, Flightdeck and Dailies install separately, so the switcher in the
+// top corner shows only the ones linked here, and nothing at all until there is one. The page only links to them.
+const TOOLS_KEY = "sightline-other-tools", TOOL_MARKS = [["sightline", "Sightline", ["M4 15a8 8 0 0 1 16 0z", "M2 17.5h20v3H2z"]], ["flightdeck", "Flightdeck", ["M3 16h18v4H3zM9 10h12v4H9zM15 4h6v4h-6z"]], ["dailies", "Dailies", ["M3 9h4v11H3zM10 3h4v17h-4zM17 12h4v8h-4z"]]];
+function toolAddress(v){ try { const u = new URL(String(v).trim()); return (["http:", "https:"].includes(u.protocol) && u.hostname || u.protocol === "file:" && /\.html?$/i.test(u.pathname)) && !u.username && !u.password ? u.href : ""; } catch(e){ return ""; } }
+function otherTools(){ let o = {}; try { o = JSON.parse(localStorage.getItem(TOOLS_KEY) || "{}") || {}; } catch(e){} return {flightdeck:toolAddress(o.flightdeck), dailies:toolAddress(o.dailies)}; }
+function drawOtherTools(){
+  const at = otherTools(), nav = $("#otherTools"); nav.hidden = !at.flightdeck && !at.dailies;
+  nav.replaceChildren(...TOOL_MARKS.filter(([k])=>k === "sightline" || at[k]).map(([k, name, paths])=>{
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), here = k === "sightline", say = here ? "You're in Sightline" : `Open ${name}`; svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    paths.forEach(d=>{ const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); svg.append(p); });
+    return here ? h("span",{"data-tool":k,role:"img",title:say,"aria-label":say}, svg) : h("a",{"data-tool":k,href:at[k],target:"_blank",rel:"noopener noreferrer",title:say,"aria-label":say}, svg); })); }
+function openOtherTools(){
+  let dlg = document.querySelector("#dlgTools"); if (dlg) dlg.remove();
+  const at = otherTools(), field = (k, name, eg) => h("label",{}, name, h("input",{type:"text",id:"tool-" + k,maxlength:"2000",autocomplete:"off",spellcheck:"false",placeholder:eg,value:at[k]}));
+  const save = e => { e.preventDefault(); const next = {};
+    for (const k of ["dailies", "flightdeck"]){ const i = dlg.querySelector("#tool-" + k), v = i.value.trim(); next[k] = toolAddress(v);
+      if (v && !next[k]){ dlg.querySelector("#toolsMsg").textContent = "That isn't an address Sightline can open. Open the tool, then copy what its address bar shows."; i.focus(); return; } }
+    try { localStorage.setItem(TOOLS_KEY, JSON.stringify(next)); } catch(x){ dlg.querySelector("#toolsMsg").textContent = "Couldn't save: this browser's storage is full or switched off."; return; }
+    drawOtherTools(); dlg.close(); dlg.remove(); setStatus(next.dailies || next.flightdeck ? "Your other tools are in the top corner." : "No other tools are linked."); $("#ezTools")?.focus(); };
+  dlg = h("dialog",{id:"dlgTools",class:"dlg","aria-labelledby":"dlgToolsH"}, h("form",{onsubmit:save,novalidate:true},
+    h("h2",{id:"dlgToolsH"}, "Your other tools"), h("p",{class:"hint"}, "Link a tool to reach it from the top corner. Open it, then copy its address from the address bar. Kept in this browser, never in the plan."),
+    field("dailies", "Dailies", "http://127.0.0.1:8765/now"), field("flightdeck", "Flightdeck", "https://"), h("p",{id:"toolsMsg",class:"hint",role:"alert"}),
+    h("div",{class:"dlg-actions"}, h("button",{type:"button",class:"btn",onclick:()=>{ dlg.close(); dlg.remove(); }}, "Cancel"), h("button",{type:"submit",class:"btn primary",id:"toolsSave"}, "Save"))));
+  document.body.append(dlg); dlg.showModal(); dlg.querySelector("input").focus(); }
 const NAV_SEL = ["bar","task","ms","gate","note","meeting","lane","story","release","person","block","deliverable"];
 function navState(){
   const st = {ws: UI.ws, plan: S.meta.planId};
@@ -8946,6 +8983,7 @@ function renderMainNav(){
   const a = assistantStatus(), btn = MAIN_NAV.assistant;
   const idle = !a.connected && !a.pending;            // nothing to show until it's connected: set it up from your name menu
   btn.hidden = present || idle; $("#meAssistant").hidden = present || !idle; btn.textContent = a.connected ? a.paused ? "Assistant paused" : a.error ? "Assistant needs attention" : a.pending ? `Changes (${a.pending})` : "Assistant connected" : "Connect assistant";
+  { const go = $("#ezAskGo"), say = AM && AM.dir ? "Send" : "Copy"; if (go && go.textContent !== say) go.textContent = say; }
   btn.title = a.label; btn.setAttribute("aria-label", a.pending ? `${a.pending} assistant changes waiting for review` : btn.textContent);
   const identity = $("#identityBtn"), me = meId(), label = me ? `You: ${personName(me)}` : "Choose yourself";
   identity.hidden = present; if (identity.textContent !== label) identity.textContent = label;
@@ -18889,19 +18927,19 @@ const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","ta
 function renderMore(){ const host = $("#moreWs"), act = (id, label, about, run) => h("li",{}, h("button",{type:"button",id,onclick:run}, h("b",{}, label), h("span",{}, about)));
   host.replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, "Every page of the full planner is here. Coming up, at the top of its menu, brings you back.")), true,
     h("div",{class:"ezcols",id:"ezMore"}, ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))),
-      h("section",{}, h("h2",{}, "Sightline"), h("ul",{}, act("ezFind", "Find", "Anything in the plan, or an action by name", ()=>openFind()), act("ezAssistant", "Your assistant", "Connect it, or review what it suggests", ()=>openAssistant()), act("ezStart", "Start Sightline with", "Pick the page it opens on", ()=>openStartWith()), act("ezNews", "What's new", "What changed in Sightline", ()=>$("#whatsNew").click()), act("ezHelp", "Help and shortcuts", "How it all works", ()=>openHelp()))))));  }
-// Ask: your assistant answers in the private folder you connected. Not connected, the question can be copied to it.
+      h("section",{}, h("h2",{}, "Sightline"), h("ul",{}, act("ezFind", "Find", "Anything in the plan, or an action by name", ()=>openFind()), act("ezAssistant", "Your assistant", "Connect it, or review what it suggests", ()=>openAssistant()), act("ezStart", "Start Sightline with", "Pick the page it opens on", ()=>openStartWith()), act("ezTools", "Your other tools", "Link Dailies or Flightdeck to the top corner", ()=>openOtherTools()), act("ezNews", "What's new", "What changed in Sightline", ()=>$("#whatsNew").click()), act("ezHelp", "Help and shortcuts", "How it all works", ()=>openHelp()))))));  }
+// Ask: your assistant answers in the private folder you connected. Not connected, the button copies the question for it.
 const ezAskCopy = () => [`Use the sightline-plan skill. ${ezAsk.trim()}`, "", askFresh(), "Propose the changes for me to review in Sightline. Don't edit the plan file directly."].join("\n");
 async function ezSend(){
   const q = ezAsk.trim(); if (!q){ $("#ezAskIn")?.focus(); return; }
-  if (!AM || !AM.dir){ ezAskNote = true; ezRedraw("#ezCopy"); setStatus("No assistant is connected here yet. Copy your question, or connect one."); return; }
+  if (!AM || !AM.dir){ ezAskNote = true; ezRedraw("#ezAskGo"); askCopy(ezAskCopy(), "your question. Paste it into your assistant"); return; }
   const st = chatState(), had = st.draft.trim(); st.draft = had && had !== q ? had + "\n\n" + q : q; st.generatedDraft = ""; st.selection = null; st.pendingSelection = null; ezAsk = ""; ezAskNote = false; openAssistant();
   if (had && had !== q){ setStatus("Added to the message you were writing. Send it when it's ready."); return; }
   await chatSend(); }
 function ezAskBar(){
-  return h("section",{class:"ezask","aria-label":"Ask Sightline"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask Sightline"),
-      h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, "Send")),
-    ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet."), h("button",{type:"button",class:"ezlink",id:"ezCopy",onclick:()=>copyText(ezAskCopy(), "your question for your assistant")}, "Copy it for your assistant"), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
+  return h("section",{class:"ezask","aria-label":"Ask your assistant"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask your assistant"),
+      h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, AM && AM.dir ? "Send" : "Copy")),
+    ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
 const EZ_HOSTS = {upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs"};
 function renderEasy(){
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
@@ -18913,6 +18951,7 @@ function renderEasyKept(){ const a = document.activeElement, root = $("#ws-" + U
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
 function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === UI.ws) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
 $("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
+drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KEY) drawOtherTools(); });      // linked in another tab
 $("#navHome").onclick = ()=>goWs("upcoming");
 window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming") renderEasyKept(); }, 150); }; })());
 

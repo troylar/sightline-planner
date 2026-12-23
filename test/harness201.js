@@ -86,8 +86,8 @@ async function open({ui, hash, plan, jira} = {}){
   });
   await sec("A", async()=>{
     const p = await open({plan:PLAN()}); p.ev("window._copied = ''; copyText = t => { _copied = t; };"); const i = p.$("#ezAskIn"); i.value = "Add a holiday on Friday"; i.dispatchEvent(new p.w.Event("input")); p.$("#ezAskGo").click(); await wait(20);
-    ok("A1 with no assistant connected, Ask says so and keeps the question", /No assistant is connected here yet/.test(p.text("#ezAskNote")) && p.$("#ezAskIn").value === "Add a holiday on Friday");
-    p.$("#ezCopy").click(); ok("A2 …and copies it, asking for changes to review", /sightline-plan skill\. Add a holiday on Friday/.test(p.ev("_copied")) && /for me to review/.test(p.ev("_copied")), p.ev("_copied"));
+    ok("A1 with no assistant connected, Ask says so and keeps the question", /No assistant is connected here yet/.test(p.text("#ezAskNote")) && !!p.$("#ezConnect") && p.$("#ezAskIn").value === "Add a holiday on Friday");
+    ok("A2 …and copies it, asking for changes to review", /sightline-plan skill\. Add a holiday on Friday/.test(p.ev("_copied")) && /for me to review/.test(p.ev("_copied")), p.ev("_copied"));
     p.$("#addBtn").click(); const kinds = p.$$("#addMenu button").map(b=>b.textContent); ok("A3 + Add offers the four things people add here", ["Project","Date to hit","Holiday","Time off"].every(k=>kinds.some(x=>x.includes(k))) && kinds.length === 4, kinds.join(" | "));
     ok("A4 the fixture plan draws without errors", (p.w.__f = JSON.stringify(FIX), p.ev("S = normalize(JSON.parse(__f), false); ['upcoming','projects','team','more'].forEach(k=>goWs(k)); errs.length") === 0), p.w.errs.join(" | "));
   });
