@@ -1,6 +1,7 @@
 {
   "screens": [
-    "src/*.html"
+    "src/*.html",
+    "tools/design-example.html"
   ],
   "known": {
     "src/sightline.template.html": {
