@@ -11,7 +11,7 @@ gates), ceremonies, projects and who's away. A narrow window shows four weeks, a
 isn't drawn, and a plan that never named its sprints has no sprint row. **Choose rows** turns rows on and off for you, in
 this browser. A meeting that happens more than about once a week is named under the chart instead of drawn each time.
 
-A black bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. The most
+A dark bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. The most
 pressing one is spelled out below the chart, with the rest a click away. **Next up** lists what comes next, by date. Click
 anything to see its details, whether it's **From Jira** or **Added here**, and a way to its full page.
 

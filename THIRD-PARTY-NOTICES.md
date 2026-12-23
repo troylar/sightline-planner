@@ -21,8 +21,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-The built HTML embeds one font (Latin and Latin Extended), under the SIL Open Font License, Version 1.1:
-[Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans), Copyright 2022 The Rethink Sans Project Authors:
+The built HTML embeds two fonts, both under the SIL Open Font License, Version 1.1:
+[Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans), Copyright 2022 The Rethink Sans Project Authors, and
+[Fraunces](https://github.com/undercasetype/Fraunces), Copyright 2020 The Fraunces Project Authors, cut to one weight and
+Latin letters for headlines (`src/fonts/OFL-fraunces.txt` has its copy of the license). The license for Rethink Sans:
 
 ```
 Copyright 2022 The Rethink Sans Project Authors (https://github.com/hans-thiessen/Rethink-Sans)

@@ -114,5 +114,17 @@ async function open({ui, hash, plan, jira} = {}){
     const acts = p.$$("#editstrip button").map(b=>b.textContent); ok("E2 …and while editing, Save and Done editing are on the page", shown("#editstrip") && acts.includes("Save") && acts.includes("Done editing"), acts.join(" | "));
     p.$('#editstrip [data-act="Save"]').click(); await wait(300); ok("E3 …and Save saves", /Better search/.test(t.v), p.text("#status"));
   });
+  await sec("F", async()=>{
+    const plan = PLAN(), one = plan.bars[0]; plan.bars = Array.from({length:140}, (_, i)=>({...one, id:"f" + i, label:`Project ${i} with a name long enough to be cut`, chartName:"", status:"notstarted"}));
+    const p = await open({plan}); p.go("projects"); const n = ()=>p.$$(".ezp").length;
+    ok("F1 140 projects: one line each, and 50 drawn at first", n() === 50 && !!p.$(".ezlist.compact") && !!p.$(".ez.full"), n());
+    const all = p.$("#projectsWs [data-all]"); ok("F2 …with a button that says how many there are", /^Show all 1\d\d$/.test(all.textContent), all.textContent);
+    all.click(); ok("F3 …that shows them all, and can put them back", n() === 140 && p.$("#projectsWs [data-all]").getAttribute("aria-expanded") === "true", n());
+    ok("F4 a cut name is whole in its tooltip", /cut$/.test(p.$(".ezp .n").title), p.$(".ezp .n").title);
+    p.$("#projectsWs [data-all]").click(); ok("F5 …back to 50", n() === 50, n());
+    ok("F6 a small team keeps the roomy rows", await (async()=>{ const q = await open({plan:PLAN()}); q.go("projects"); return !q.$(".ez.full") && !q.$("#ezFindProject"); })());
+    ok("F7 the arcs are decoration: hidden from screen readers, and they rise once, not on every redraw", p.$(".ezarcs").getAttribute("aria-hidden") === "true" && !p.$(".ezarcs").classList.contains("rise"));
+    ok("F8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
   console.log(R.join("\n")); const f = R.filter(r=>r.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

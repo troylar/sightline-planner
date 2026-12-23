@@ -4,7 +4,7 @@
 
 ## 1.191.0 · Dec 23, 2026
 
-Move between your tools.
+A warmer look, and a way between your tools.
 
 ### New
 
@@ -12,7 +12,9 @@ Move between your tools.
 
 ### Improved
 
-- **The black bar copies your question in one step** (Ask your assistant). The button says Copy when no assistant is connected here, and Send when one is. The bar is now called Ask your assistant, the same as in Dailies. *Where:* The bottom of Coming up, Projects, People and More
+- **A 1970s-inspired look on every page** (Everywhere). Olive, cream and warm stripes, chunky headlines, rounded corners and a set of arcs that rises when a page opens. The colored area is smaller, so Coming up gives more room to your plan. Your workstream and people colors stay the same, in light and dark. If your computer asks for less motion, nothing moves. *Where:* Every page
+- **Long lists stay quick and easy to scan** (Projects and People). With more than 20 projects or people, each gets one short line and the first 50 show, with a button for the rest and one to find a project. *Where:* Projects, or People
+- **The dark bar copies your question in one step** (Ask your assistant). The button says Copy when no assistant is connected here, and Send when one is. The bar is now called Ask your assistant, the same as in Dailies. *Where:* The bottom of Coming up, Projects, People and More
 
 ## 1.190.0 · Dec 22, 2026
 

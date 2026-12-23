@@ -1,0 +1,16 @@
+{
+  "family": "Fraunces Headline",
+  "version": "@fontsource-variable/fraunces 5.3.2, at weight 800, SOFT 100, WONK 1, opsz 100, cut to Latin letters",
+  "license": "SIL Open Font License 1.1 (OFL-fraunces.txt)",
+  "source": "https://github.com/undercasetype/Fraunces",
+  "weight": "800",
+  "stretch": "100%",
+  "files": [
+    {
+      "file": "fraunces-headline.woff2",
+      "style": "normal",
+      "unicodeRange": "U+0020-017F, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2122, U+2192",
+      "sha256": "f73f0923b460a21c8efdf1babb66ce04b8e3d16dbbc23dd9f71f867b85cda231"
+    }
+  ]
+}
