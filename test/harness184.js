@@ -7,8 +7,10 @@ const {JSDOM, VirtualConsole} = require("jsdom"), fs = require("fs"), path = req
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || path.join(__dirname, "..", "dist", "sightline.html"), "utf8").replace(/<link[^>]+fonts[^>]+>/, "");
 const FIX = fs.readFileSync(path.join(__dirname, "fixtures", "sample-plan.json"), "utf8");
 const R = []; const ok = (n, c, x = "") => R.push(`${c ? "PASS" : "FAIL"}  ${n}${x ? "  (" + x + ")" : ""}`);
-setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 60000).unref();
-const wait = ms => new Promise(r=>setTimeout(r, ms));
+setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 110000).unref();
+// Waits in 10 ms turns, so a slow draw on a busy machine counts as one turn and the page's own timers still get theirs. One long
+// timer ran out during the draw itself, before the page had finished going Back or Forward.
+const wait = async ms => { for (let t = 0; t < ms; t += 10) await new Promise(r=>setTimeout(r, 10)); };
 (async()=>{
   try {
     const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){ require("./today").pinDate(w, "2026-10-28");   // a weekday in the sample plan's S2: these checks read today against it
