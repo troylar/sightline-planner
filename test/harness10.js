@@ -92,7 +92,7 @@ const emoji = /\p{Extended_Pictographic}/u;
     const main = d.querySelector("#today .tcol:not(.side)"), heads = [...d.querySelectorAll("#today .tsec h3")].map(x=>x.textContent);
     ok("U6a: empty sections don't each get a card", !/Nothing here/.test(main.textContent), String((main.textContent.match(/Nothing here/g)||[]).length));
     ok("U6a: they're named on one line instead", /Nothing else is .*blocked/.test(main.querySelector(".tclear")?.textContent || ""), main.querySelector(".tclear")?.textContent);
-    ok("U6b: the section with work in it still shows", /Should have started/.test(main.textContent));
+    ok("U6b: the section with work in it still shows", /Should have started/.test(d.querySelector("#today .tsec.hot").textContent));
     ok("U7: section titles use line icons, not emoji", heads.length && heads.every(t=>!emoji.test(t)) && d.querySelectorAll("#today .tsec h3 .ic svg").length === heads.length, heads.join(" | ")); });
   await sec(async ()=>{ const {d, ev} = await page();
     ev(`select("bar", S.bars.find(b=>isLeafBar(b)).id)`);

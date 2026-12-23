@@ -76,7 +76,7 @@ async function page(){
     ev(`JIRA = null; JIRA_ISSUES = null; window.asked = 0; jiraDir = {name:"jira", queryPermission: async()=>"prompt", requestPermission: async()=>{ asked++; return "denied"; }}; UI.planTab = "epics"; setWs("plan");`); await wait(20);
     d.querySelector("#jiraWs #jiraReconnect").click(); await wait(40);
     ok("Q6: if you refuse the browser's prompt, it says what's needed and Reconnect stays", ev("asked") === 1 && /needs permission to read jira/.test(ev("$('#status').textContent")) && !!d.querySelector("#jiraWs #jiraReconnect"));
-    ev("setWs('settings')"); await wait(20);
+    ev("openJiraSetup()"); await wait(20);
     ok("Q6: Plan, then Jira names the same action Reconnect", d.querySelector("#jiraSetupWs #jiraDirReload")?.textContent === "Reconnect"); });
 
   await sec(async ()=>{ const {d, ev} = await page();

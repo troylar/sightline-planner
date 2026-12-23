@@ -18,7 +18,7 @@ anything to see its details, whether it's **From Jira** or **Added here**, and a
 
 - **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started. Its headline counts only work that has started.
 - **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
-- **More** lists every other page. Those pages have the full menu, with **Coming up** at the top to come back.
+- **More** lists every other page. Each one has the same top: its answer in a headline, then a row of the pages you keep.
 - **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
 
 If you also use Dailies or Flightdeck, choose **Your other tools** on **More** and paste each one's address. A small switcher
@@ -31,10 +31,11 @@ page. In a shared plan, click **Start editing** first; Save and Done editing the
 Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices.
 Links still open the page they point to.
 
-## The full menu
+## Every other page
 
-The menu runs down the left side of every other page. At the top are your pinned pages: Today, Sprint, Timeline and Capacity until you
-change them. Below them, every page has one home in a group:
+A row under the headline holds the pages you keep: Today, Sprint, Timeline and Capacity until you change them, then
+**Settings**. When you open another page, it joins the row while you're on it. **Change**, or the `\` key, opens the menu of every
+page; Esc or a click outside closes it. In the menu, every page has one home in a group:
 
 - **Work**: Today starts with your own list, then shows attention and next actions. Sprint shows the current sprint by person, workstream or epic. Sort Jira work places synced issues on the plan. Cards shows the plan's Jira work as cards by workstream. Jira change proposals reviews what the sync suggests.
 - **Delivery**, in three parts. Plan: Timeline shows planned work. List shows the same work as rows. Capacity shows the forecast, people and time off. Review: Status update, Milestones, Gates, Decisions and Risks support delivery reviews. History: Snapshots and Activity. Activity also shows how full the plan file is and is where you connect the plan's folder for its history files.
@@ -46,9 +47,14 @@ A number shows only when something needs you, such as high risks on Risks or wha
 closed group shows a dot when something inside it does. To pin a page, point at it in its group and click the pin, or
 focus it in the menu and press P (the arrow keys move through the menu). A filled pin means it's pinned. Unpin it the
 same way, from its group or from the top. You can pin up to five pages; pins stay in this browser and
-never change the plan. The button at the top of the menu, or the `\` key, collapses the menu to a rail of
-icons, and hovering or focusing an icon opens that group beside it. Sightline remembers the choice in this browser.
-On a narrow window the menu starts as a rail.
+never change the plan.
+
+Four of these pages say how things stand first:
+
+- **Today** counts what needs someone. The most pressing list is the dark card, longest overdue first. A long list shows five; **Show all** opens the rest. **Whole team** and **Just mine** are at the right of the row.
+- **Sprint** says how many points ahead or behind an even pace the sprint is. What to settle before you commit is the dark card, with the checks that passed folded under it. Next to the chart, each person's points are measured against what they can take; **Every sprint and allocation** opens the full table.
+- **Timeline** opens on a simple view: each workstream's projects on up to three lines, late work first. Choose rows by workstream or person, and 4, 12 or 26 weeks. Press a project to see the work inside it, with each piece's status, person and sprint. A late project that was due before these weeks shows as a stub at the left edge. **Full chart** has every task and date, and is where you move things; **Simple view** goes back. Sightline remembers which you use, and anything that points at an item or a date opens the full chart. A plan with no projects opens the full chart.
+- **Settings** says where the plan is kept and whether Jira is up to date, then lists each setting with what it's set to now. **Status words** opens what each Jira status means.
 
 Each group remembers your last page. Saved startup choices and links still open their original destinations. The browser's Back and Forward buttons step through the pages and items you opened, and bring each back as you left it: the same item open, and the page, chart and details panel scrolled where they were. Where you'd scrolled stays in this browser's history, so a copied link opens clean. Views express audience preferences; file permissions control access.
 
