@@ -252,7 +252,7 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   ok("K3: every help topic renders", ev(`HELP.every(t=>{ const n = t[2](); return Array.isArray(n) && n.length > 0; })`));
   key("1"); ok("K4: 1 opens Today", ev("UI.ws") === "today");
   key("2"); ok("K5: 2 back to Timeline", ev("UI.ws") === "timeline");
-  key("j"); const first = ev("sel && sel.type + ':' + sel.id"); key("j"); const second = ev("sel && sel.type + ':' + sel.id");
+  ev(`openTimeline("chart")`); key("j"); const first = ev("sel && sel.type + ':' + sel.id"); key("j"); const second = ev("sel && sel.type + ':' + sel.id");
   ok("K6: J steps through items", !!first && !!second && first !== second, first + " → " + second);
   key("k"); ok("K7: K steps back", ev("sel && sel.type + ':' + sel.id") === first);
   ev(`setMe("p1"); commit(s=>{ s.bars.push({id:"LEAF",lane:"a",start:3,span:1,label:"Leaf item",kind:"work",owners:["p1"],jira:"",status:"notstarted",dependsOn:[],tasks:[],datesFrom:"manual"}); }); select("bar","LEAF")`); key("x"); await wait(30);

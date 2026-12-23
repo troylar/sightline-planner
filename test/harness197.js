@@ -131,7 +131,7 @@ const until = async (f, ms = 5000) => { const t = Date.now(); while (Date.now() 
       {id:"t-theirs", text:"Someone else's", owner:"${other}", added:{by:"${other}", at:"2026-11-08T10:00Z"}},
       {id:"t-gone", text:"Closed last week", owner:"${me}", closed:{as:"done", by:"${me}", at:"2026-10-01T09:00:00Z"}}]; S = normalize(S, false); resetHistory(); render();`); await wait(20);
     const rows = () => [...d.querySelectorAll("#ownList > li[data-own]")].map(x=>x.dataset.own), top = () => [...d.querySelectorAll("#today > *")].map(x=>x.id || x.className);
-    ok("T1 in Mine, the list comes first on Today: right under the heading, above the summary and What matters now", top().indexOf("ownGrid") === 1 && top().indexOf("todaySum") === 2 && !!d.getElementById("ownSec") && !!d.getElementById("ownAdd"), JSON.stringify(top().slice(0, 4)));
+    ok("T1 in Mine, the list comes first on Today, above what needs you, the summary and What matters now", top().indexOf("ownGrid") === 0 && top().indexOf("todaySum") > 0 && !!d.getElementById("ownSec") && !!d.getElementById("ownAdd"), JSON.stringify(top().slice(0, 4)));
     ok("T2 pinned to a passed day or today first, then open items newest first; someone else's and old closed ones aren't here", JSON.stringify(rows()) === '["t-passed","t-today","t-new","t-later","t-old"]', JSON.stringify(rows()));
     const pinOf = id => d.querySelector(`[data-own="${id}"] [data-opin]`);
     ok("T3 a passed pin is marked with its day; today's says Today; a later one shows its day", pinOf("t-passed").dataset.opin === "passed" && pinOf("t-passed").textContent.includes("Since") && pinOf("t-passed").textContent.includes(X(`fmtDay(todayDay() - 6)`))

@@ -49,7 +49,7 @@ const show = (ev, mins, sync) => { ev(`JIRA = parseJiraStatus(MK(${mins}, ${JSON
     ev("JIRA = parseJiraStatus(MK(5, {by:'<b>x</b>', every:99999, plan:'x'.repeat(500)}));");
     ok("H5: untrusted sync info is checked", ev("JSON.stringify([JIRA.sync.by, JIRA.sync.every, JIRA.sync.plan.length])") === JSON.stringify(["", 0, 200])); });
 
-  await sec(async ()=>{ const {d, ev} = await page(); show(ev, 90, {by:"watch", every:15, plan:"team.json"}); ev("setWs('settings')");
+  await sec(async ()=>{ const {d, ev} = await page(); show(ev, 90, {by:"watch", every:15, plan:"team.json"}); ev("openJiraSetup()");
     ok("H6: Plan, then Jira shows the same health", !!d.querySelector("#jiraSetupWs #jiraOverdue")); });
 
   await sec(async ()=>{ const {w} = await page(); ok("no page errors", !w.errs.length, w.errs.join("; ")); });

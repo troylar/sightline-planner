@@ -57,11 +57,11 @@ function ringOf(rowSel){
           ok(`R6 ${theme}: the idea's mark takes in its quarter buttons too, clear of them on the right, top and bottom`, !!acts && acts.inside && acts.clearRight >= 5 && acts.clearY >= 2, JSON.stringify(acts));
         }
       }
-      // Long titles on Today end in an ellipsis, and the whole title is there on hover
-      await page.evaluate(FIX=>{ const P = JSON.parse(FIX); S = normalize(P, false); const t = S.bars.flatMap(b=>b.tasks || [])[0]; if (t) t.title = "A very long task title that keeps going well past the width of its column on Today"; sel = null; goWs("today"); render(); }, FIX);
+      // Long titles on Today wrap, so the whole title is always readable
+      await page.evaluate(FIX=>{ const P = JSON.parse(FIX); S = normalize(P, false); const long = "A very long title that keeps going well past the width of its column on Today, and then goes on a little more"; S.bars.forEach(b=>{ b.label = long; (b.tasks || []).forEach(t=>{ t.title = long; }); }); sel = null; goWs("today"); render(); }, FIX);
       await page.setViewportSize({width:1100, height:800}); await page.waitForTimeout(200);
-      const clip = await page.evaluate(()=>{ const xs = [...document.querySelectorAll("#today li.trow .tname")].filter(x=>x.scrollWidth > x.clientWidth + 1); return {n:xs.length, all:xs.every(x=>{ const cs = getComputedStyle(x); return cs.textOverflow === "ellipsis" && cs.display !== "flex" && x.title === x.textContent; })}; });
-      ok(`R7 ${theme}: a Today title too long for its column ends in an ellipsis and shows in full on hover`, clip.n > 0 && clip.all, JSON.stringify(clip));
+      const wrap = await page.evaluate(()=>{ const xs = [...document.querySelectorAll("#today li.trow .tname")].filter(x=>/A very long title/.test(x.textContent) && x.getClientRects().length); return {n:xs.length, all:xs.every(x=>x.scrollWidth <= x.clientWidth + 1 && x.scrollHeight <= x.clientHeight + 1 && x.title === x.textContent), wide:document.documentElement.scrollWidth <= innerWidth}; });
+      ok(`R7 ${theme}: a long title on Today wraps, so all of it can be read`, wrap.n > 0 && wrap.all && wrap.wide, JSON.stringify(wrap));
       await page.setViewportSize({width:1400, height:800});
       // O on a selected initiative: its owner picker has the cursor, and the names it offers are on screen
       await page.setViewportSize({width:1300, height:760});

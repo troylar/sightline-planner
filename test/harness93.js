@@ -41,10 +41,10 @@ async function page(fileText){
     ev(`window.__scrolled = null; Element.prototype.scrollIntoView = function(){ __scrolled = this.dataset.tsec || this.id; };`);
     sum().querySelector('[data-tchip="Blocked"]').click(); await wait(5);
     ok("T4 a chip jumps to its list", ev("__scrolled") === "Blocked", String(ev("__scrolled")));
-    [...sum().querySelectorAll(".tsum-acts button")].find(b=>b.textContent === "Roadmap").click(); await wait(10);
-    ok("T5 Go to opens the Roadmap", ev("UI.ws") === "roadmap");
+    [...sum().querySelectorAll("button")].find(b=>/deliverables? this quarter/.test(b.textContent)).click(); await wait(10);
+    ok("T5 this quarter's deliverables open the Roadmap", ev("UI.ws") === "roadmap");
     ev(`UI.ws = "today"; S.bars.forEach(b=>{ delete b.blocked; }); S.decisions = []; render();`); await wait(10);
-    ok("T6 the heading stays sensible with or without items (the fixture always has some that should have started)", /Nothing needs attention right now/.test(sum().textContent) || /Needs attention/.test(sum().textContent));
+    ok("T6 the heading stays sensible with or without items (the fixture always has some that should have started)", /^(\d+ things? needs? (you|someone)|Nothing needs you) today$/.test(d.querySelector("#pageTop h1").textContent));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

@@ -58,7 +58,7 @@ async function page(opts = {}){
     ok("P1: the burndown covers the active Jira sprint's working days", B.days.length === 10 && B.total === 16 && B.count === 4 && B.unest === 1);
     ok("P1: points left: the sync's note for its day, resolved dates otherwise", B.left[0].left === 12 && B.left[0].scope === 12 && B.left[1].left === 11 && B.left[2].left === 11 && B.left[3] === null, JSON.stringify(B.left.slice(0, 4)));
     const t = d.querySelector("#suBurn")?.textContent || "";
-    ok("P2: Cards shows it with units", /11 of 16 points left/.test(t) && /5 done/.test(t) && /2 pts ahead of ideal/.test(t) && /4 added since the sprint started/.test(t) && /1 of 4 stories not estimated/.test(t) && !!d.querySelector("#suBurn svg polyline.bleft"), t.slice(0, 120)); });
+    ok("P2: Cards shows it with units", /11 of 16 points left/.test(t) && /5 done/.test(t) && /2 pts ahead of an even pace/.test(t) && /4 added since the sprint started/.test(t) && /1 of 4 stories not estimated/.test(t) && !!d.querySelector("#suBurn svg polyline.bleft"), t.slice(0, 120)); });
 
   await sec(async ()=>{ const {d, ev} = await page({jira:false}); ev(prep); await wait(10);
     const rows = [...d.querySelectorAll("#suCap tbody tr[data-cap]")].map(r=>[...r.querySelectorAll("td.capc")].map(c=>c.textContent.trim()));
