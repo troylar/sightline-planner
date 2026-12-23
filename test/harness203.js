@@ -66,6 +66,10 @@ async function open({ui, hash, plan, jira} = {}){
     p.ev("goWs('today')"); p.$("#pg-tab-timeline").click(); ok("L12 …and is what opens next time", p.ev("tlSimple()") === false); p.$("#tlSimpleGo").click(); ok("L13 Simple view goes back", p.ev("tlSimple()") === true);
     p.ev("select('bar','b1')"); ok("L14 anything that points at an item opens the full chart", p.ev("UI.ws === 'timeline' && !tlSimple()") === true);
     const e = await open({plan:PLAN({bars:[]})}); e.ev("goWs('today')"); e.$("#pg-tab-timeline").click(); ok("L15 a plan with no projects opens the full chart", e.ev("tlSimple()") === false);
+    const dup = PLAN(); const par = dup.bars.find(b=>b.id === "b1"); par.epics = ["ABC-10"]; dup.bars.push({id:"leaf", lane:par.lane, parent:par.id, start:0, span:1, label:"Leaf for a story", jira:"ABC-20", status:"inprogress", kind:"work"});
+    const q = await open({plan:dup, jira:{...JIRA, issues:{"ABC-20":{summary:"Story twenty", status:"In Progress", category:"inprogress"}, "ABC-21":{summary:"Story twenty-one", status:"In Progress", category:"inprogress"}}, rollups:{[par.epics[0]]:{total:2, todo:0, inprogress:2, done:0, unknown:0, points:0, pointsDone:0, unestimated:2, byState:{}, childrenCut:false, children:["ABC-20", "ABC-21"]}}}});
+    const inside = q.ev(`(b => { const el = tlInside(b); return el ? [...el.querySelectorAll("li .g > :first-child")].map(x=>x.textContent) : []; })(S.bars.find(b=>b.id === "${par.id}"))`);
+    ok("L15a a story that's already a piece of the project is listed once", inside.filter(x=>/Leaf for a story|Story twenty$/.test(x)).length === 1 && inside.includes("Story twenty-one"), inside.join(" | "));
     ok("L16 no page errors", !p.w.errs.length && !e.w.errs.length, p.w.errs.concat(e.w.errs).join());
   });
   await sec("T", async()=>{
@@ -75,6 +79,10 @@ async function open({ui, hash, plan, jira} = {}){
     ok("T3 a long list shows five, then a button for the rest", hot().querySelectorAll("li").length === 5 && /Show all 12/.test(hot().textContent)); hot().querySelector(".tmore").click(); ok("T4 …which shows them all, and keeps focus on it", hot().querySelectorAll("li").length === 12 && p.d.activeElement === hot().querySelector(".tmore"));
     ok("T5 the late strip isn't repeated above it", !/12 late:/.test(p.text("#banners")));
     const q = await open({plan:PLAN({bars:[]})}); q.ev("goWs('today')"); ok("T6 with nothing waiting it says so", /Nothing needs you today/.test(q.text("#pageTop h1")), q.text("#pageTop h1"));
+    const iso = n => p.ev(`dayToIso(todayDay() + ${n})`), dec = async n => { const x = await open({plan:PLAN({bars:[], decisions:[{id:"d1", text:"Pick a vendor", state:"open", due:iso(n)}]})}); x.ev("UI.todayScope = 'team'; goWs('today')"); return x; };
+    const d0 = await dec(0), d3 = await dec(3);
+    ok("T6a a decision due today counts in the headline", /^1 thing needs someone today$/.test(d0.text("#pageTop h1")) && /1 decision due/.test(d0.text("#pageTop")), d0.text("#pageTop h1"));
+    ok("T6b one due later this week is named, not called clear", /Nothing needs you today/.test(d3.text("#pageTop h1")) && /1 decision is due in the next week/.test(d3.text("#pageTop")) && !/waiting on a decision/.test(d3.text("#pageTop")) && !!d3.$("#todaySum [data-tchip='Decisions due']"), d3.text("#pageTop"));
     ok("T7 no page errors", !p.w.errs.length && !q.w.errs.length, p.w.errs.concat(q.w.errs).join());
   });
   await sec("S", async()=>{
@@ -83,6 +91,8 @@ async function open({ui, hash, plan, jira} = {}){
     ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /2 people on the team/.test(p.text("[data-set=team]")) && /1 holiday/.test(p.text("[data-set=calendar]")) && /Coming up/.test(p.text("[data-set=start]")), p.text("#setCols"));
     p.$("[data-set=details]").click(); ok("S3 a setting opens where you change it", p.ev("UI.ws") === "plan" && p.ev("UI.planTab") === "details");
     const n = p.$("#planName"); ok("S4 Plan details has the plan's name", n.value === "Sample"); n.value = "New name"; n.dispatchEvent(new p.w.Event("input", {bubbles:true})); ok("S5 …and typing there renames it", p.ev("S.meta.title") === "New name", p.ev("S.meta.title"));
+    p.ev("jiraDir = {name:'jira', queryPermission:async()=>'granted', getFileHandle:async()=>{ throw new Error('gone'); }}; goWs('settings')"); p.$("#setJiraReload").click(); await new Promise(r=>setTimeout(r, 60));
+    ok("S5a when a reload fails, Settings says why instead of saying it worked", /has no Sightline Jira files/.test(p.ev("$('#status').textContent")), p.ev("$('#status').textContent"));
     ok("S6 no page errors", !p.w.errs.length, p.w.errs.join());
   });
   await sec("N", async()=>{

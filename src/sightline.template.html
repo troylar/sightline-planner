@@ -17532,10 +17532,10 @@ function todayAssessment(){
 }
 // The headline: how many things need someone, then what they are.
 function todayHead(){
-  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
+  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length + now, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
   if (A.empty) return {title:"Nothing planned yet", sub:day};
-  if (!n) return A.missing ? {title:"Connect Jira to see what needs you", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing needs you today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late, stuck or waiting on a decision.`};
-  const parts = [[D.escalate.length, "to escalate"], [D.blocked.length, "blocked"], [late, "late"], [D.notStarted.length, "should have started"]].filter(x=>x[0]);
+  if (!n) return A.missing ? {title:"Connect Jira to see what needs you", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing needs you today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late or stuck${soon.length ? `. ${ezN(soon.length, "decision is", "decisions are")} due in the next week` : ", or waiting on a decision"}.`};
+  const parts = [[D.escalate.length, "to escalate"], [now, now === 1 ? "decision due" : "decisions due"], [D.blocked.length, "blocked"], [late, "late"], [D.notStarted.length, "should have started"]].filter(x=>x[0]);
   return {title:`${ezN(n, "thing needs", "things need")} ${todayScope() === "me" ? "you" : "someone"} today`, sub:`${day} ${parts.map(([k, w])=>`${k} ${w}`).join(", ")}.`}; }
 function todaySummary(D, scope){
   const t0 = D.t0, hs = HS();
@@ -17553,7 +17553,7 @@ function todaySummary(D, scope){
     rel ? h("li",{}, `Release ${rel.name} · ${fmtDay(isoToDay(rel.date))}`, h("span",{class:"hint"}, ` (in ${wd(workBetween(t0 + 1, isoToDay(rel.date), hs))})`)) : null,
     dvs.length ? h("li",{}, h("button",{type:"button",class:"linkish",onclick:()=>goWs("roadmap")}, `${dvs.length} deliverable${dvs.length === 1 ? "" : "s"} this quarter`), dvRisk ? h("span",{class:"tsum-risk"}, ` · ${dvRisk} at risk`) : "") : null].filter(Boolean);
   return h("section",{class:"tsum",id:"todaySum","aria-label":"Summary"},
-    chips.length === 1 ? null : h("div",{class:"tsum-col"}, h("h3",{}, chips.length ? "Needs attention" : assessment.empty ? "No work to assess yet" : assessment.missing ? "Jira data needed" : assessment.incomplete ? "Check data coverage" : "Nothing needs attention right now"),
+    chips.length === 1 && !D.decisions.length && !D.oldCaps.length ? null : h("div",{class:"tsum-col"}, h("h3",{}, chips.length ? "Needs attention" : assessment.empty ? "No work to assess yet" : assessment.missing ? "Jira data needed" : assessment.incomplete ? "Check data coverage" : "Nothing needs attention right now"),
       chips.length ? h("div",{class:"tchips"}, ...chips) : h("p",{class:"hint"}, assessment.empty ? "Open your team plan or start with the outcomes you want to deliver." : assessment.missing ? "Jira-linked work cannot be fully assessed until its status data is connected." : assessment.incomplete ? "No attention flags in the available data. Check freshness and coverage before relying on this summary." : scope === "me" ? "Nothing of yours is blocked, late or waiting on a decision." : "Nothing is blocked, late or waiting on a decision."),
       assessment.empty ? h("button",{type:"button",class:"btn",id:"tStartRoadmap",onclick:()=>goWs("roadmap")},"Start with Roadmap") : null,
       assessment.missing ? h("button",{type:"button",class:"btn",id:"tConnectJira",onclick:()=>openJiraSetup()},"Connect Jira data") : null),
@@ -19206,7 +19206,7 @@ function tlInside(b){
   const st = k => k === "done" ? ["done", "Done"] : k === "inprogress" ? ["working", "Working"] : k === "blocked" ? ["stuck", "Stuck"] : ["todo", "Not started"], hs = HS(), out = [];
   kidsOf(b.id).filter(x=>!x.parked).forEach(x=>out.push({at:ezEnd(x), st:ezStatus(x), name:chartLabel(x), who:ezNames(effOwnerIds(x)), when:fmtDay(ezEnd(x)), go:()=>goTo("bar", x.id)}));
   (b.tasks || []).forEach(t=>{ const e = taskSpan(t, hs).e; out.push({at:e, st:st(isBlocked(t) ? "blocked" : t.status), name:taskTitle(t), who:ezNames(own(t)), when:fmtDay(e), go:()=>goTo("task", t.id)}); });
-  storiesOf(b).filter(x=>!x.off && !x.task && x.state !== "abandoned").forEach(x=>out.push({at:x.when ? x.when.e : 1e9, st:st(x.status), name:x.j.summary || x.key, who:x.j.assignee || "", when:x.j.sprint || "No sprint yet", go:()=>goTo("story", x.key), href:x.real || x.inPlan ? "" : jiraUrl(x.key)}));
+  storiesOf(b).filter(x=>!x.off && !x.real && x.state !== "abandoned").forEach(x=>out.push({at:x.when ? x.when.e : 1e9, st:st(x.status), name:x.j.summary || x.key, who:x.j.assignee || "", when:x.j.sprint || "No sprint yet", go:()=>goTo("story", x.key), href:x.real || x.inPlan ? "" : jiraUrl(x.key)}));
   if (!out.length) return null; out.sort((p, q)=>p.at - q.at); const all = tlInsideAll === b.id, MAX = 6;
   return h("div",{id:"tlInside"}, h("ul",{class:"ezlist tlin"}, ...(all ? out : out.slice(0, MAX)).map(x=>h("li",{}, h("span",{class:"ezst"}, ezIcon(x.st[0]), x.st[1]),
       h("div",{class:"g"}, x.href ? h("a",{href:x.href,target:"_blank",rel:"noopener noreferrer"}, x.name) : h("button",{type:"button",onclick:x.go}, x.name), h("span",{class:"muted"}, x.who || "No one yet")), h("span",{class:"e"}, x.when)))),
@@ -19226,7 +19226,7 @@ function setJiraCard(){
   row("Synced", ageOf(src.generatedAt) + (H && H.every ? `, then every ${H.every} minutes` : "")); row("From", [String(src.jiraBase || S.meta.jiraBase || "").replace(/^https?:\/\//, "").replace(/\/.*$/, ""), JIRA && JIRA.board && JIRA.board.name].filter(Boolean).join(", "));
   row("Found", JIRA_ISSUES ? JIRA_ISSUES.searches.map(x=>`${x.total} in ${x.name}`).join(", ") : ezN(Object.keys(JIRA.issues).length, "issue")); row("To check", C.problems.map(cap1).join(". "));
   return h("section",{class:"ezitem","aria-labelledby":"setJiraH"}, h("div",{class:"tophd"}, h("h2",{id:"setJiraH"}, "Jira is connected"), h("span",{class:"ezst"}, ezIcon(C.level === "ok" ? "done" : "need", C.level === "ok" ? null : "var(--ez-bg)"), C.level === "ok" ? "Up to date" : "Needs a look")),
-    h("dl",{}, ...rows), h("div",{class:"ezacts"}, jiraDir ? b("setJiraReload", "Reload", async ()=>{ await readJiraDir(jiraDir); setStatus(`Jira reloaded: synced ${jiraAge()}.`); render(); }, true) : null,
+    h("dl",{}, ...rows), h("div",{class:"ezacts"}, jiraDir ? b("setJiraReload", "Reload", async ()=>{ try { if ((await jiraDir.queryPermission({mode:"read"})) !== "granted") await jiraDir.requestPermission({mode:"read"}); } catch(e){} await readJiraDir(jiraDir); render(); }, true) : null,
       b("setJiraWords", "Status words", ()=>{ openJiraSetup(); setTimeout(()=>{ const el = $("#jiraMap"); if (el){ el.open = true; el.scrollIntoView({block:"start"}); } }, 50); }), b("setJiraGo", "Change or disconnect", openJiraSetup))); }
 function renderSettings(){
   const host = $("#settingsWs"), m = S.meta, page = sec => () => { UI.planTab = sec; goWs("plan"); }, off = (S.holidays || []).length, ppl = team().length, lanes = S.lanes.map(l=>l.name).filter(Boolean), pins = navPins().map(id=>$("#" + id).querySelector(".snl").textContent), o = otherTools(), linked = [o.flightdeck && "Flightdeck", o.dailies && "Dailies"].filter(Boolean);
