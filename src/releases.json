@@ -1,5 +1,60 @@
 [
 {
+  "version": "1.192.0",
+  "date": "2026-12-23",
+  "headline": "Late work comes first, however big the plan",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Coming up",
+      "title": "What needs a look is at the top",
+      "before": "It sat below the weeks, so in a big plan you had to scroll to find late or stuck work.",
+      "now": "Late, stuck and at-risk work comes before the weeks: how many there are, the first three, and a button for the rest. The line under the headline says how many projects are late.",
+      "where": "Coming up"
+    },
+    {
+      "kind": "improved",
+      "area": "Coming up",
+      "title": "Project bars say more",
+      "before": "In a big plan, the bars could all look the same and run off the edge.",
+      "now": "With more projects than fit, the ones that need a look or finish soonest are drawn first. Each bar shows its status, and its finish date where there's room. A flat right end means the work carries on past these weeks.",
+      "where": "Coming up, in the Projects row"
+    },
+    {
+      "kind": "improved",
+      "area": "Projects",
+      "title": "\"In progress\" counts only work that has started",
+      "before": "Projects past their start date but not started were counted as in progress.",
+      "now": "The headline counts started projects, and the line under it says how many are past their start date and not started.",
+      "where": "Projects"
+    },
+    {
+      "kind": "fixed",
+      "area": "Find",
+      "title": "Find a project opens the search box again",
+      "before": "The search box closed as soon as it opened, so what you typed could jump to another page.",
+      "now": "The search box stays open until you pick something or click away. Find on the More page works again too.",
+      "where": "Projects, then Find a project"
+    },
+    {
+      "kind": "fixed",
+      "area": "Keyboard",
+      "title": "The bottom bar no longer hides what you've reached",
+      "before": "Moving with the Tab key could put the selected item behind the bar at the bottom.",
+      "now": "The page scrolls far enough to keep it in view.",
+      "where": "Coming up, Projects, People and More, and the Timeline"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Finished work's names are easy to read again",
+      "before": "When you scrolled sideways, the names of finished bars looked washed out.",
+      "now": "The name keeps its full color while the bar stays faded.",
+      "where": "Timeline"
+    }
+  ]
+},
+{
   "version": "1.191.0",
   "date": "2026-12-23",
   "headline": "A warmer look, and a way between your tools",

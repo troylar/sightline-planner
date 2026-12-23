@@ -313,6 +313,7 @@ td.spname input{width:100%}
 .bar.st-done,.tbar.st-done{opacity:1}
 .bar.st-done::after,.tbar.st-done::after{content:"";position:absolute;inset:0;background:var(--surface);opacity:.5;pointer-events:none;border-radius:inherit}
 .bar.st-done .nm,.bar.st-done .tags,.tbar.st-done .nm,.tbar.st-done .tags,.tbar.st-done .who{position:relative;z-index:1;color:var(--ink)}
+.bar.st-done>.bin{position:relative;z-index:1}   /* a name held at the edge is moved with a transform, which would put it under the wash */
 .bar.st-atrisk{border-left-color:var(--warn)}
 .bar.late{box-shadow:0 0 0 2px var(--bad)}
 .bar.selected,.flag.selected{outline:2px solid var(--sel);outline-offset:1px;z-index:5}
@@ -1527,6 +1528,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ez .ezit.full,.ezit .bx{border-radius:var(--rad-card)}
 .ezit .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ezit.full{padding:0 12px;overflow:hidden}
+.ezit .to{margin-left:auto;padding-left:10px;flex:none;white-space:nowrap}
+.ez .ezit.past.full,.ezit.past .bx{border-top-right-radius:0;border-bottom-right-radius:0}
 .ezit .bx{align-self:stretch;flex:none}
 .ezit.bar.full,.ezit.bar .bx{background:var(--ez-tool);color:var(--ez-on);box-shadow:inset 0 0 0 2px var(--block-edge)}
 .ezit.soft.full,.ezit.soft .bx{background:var(--ez-soft);color:var(--ez-ink)}
@@ -1551,6 +1554,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezneed .hd>.tx button{border:0;background:transparent;color:inherit;font-weight:700;padding:6px 0;text-align:left;cursor:pointer}
 .ezneed button:hover{text-decoration:underline;text-underline-offset:3px}
 .ez .ezneed .ezbtn{background:var(--ez-inv);color:var(--ez-ink)}
+.ez .ezneed h2{margin:0;font-size:18px}
 .ezneed ul{list-style:none;margin:6px 0 2px;padding:8px 0 0 34px;border-top:1px solid color-mix(in srgb,var(--ez-inv) 35%,transparent)}
 .ezneed li button{border:0;background:transparent;color:inherit;padding:6px 0;min-height:32px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .ez .ezneed :focus-visible{outline-color:var(--ez-inv)}
@@ -1599,7 +1603,9 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezlist.compact .ezp .n>b,.ezlist.compact .ezp .o{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ezlist.compact .ezp .w{flex:none;white-space:nowrap}
 .ezlist.compact .ezwho{padding:8px 0}.ezlist.compact .ezwho .ps{flex-direction:row;flex-wrap:wrap;gap:0 14px}.ezlist.compact .ezwho h3{font-size:16px}
-/* ask */
+/* ask. The bar stays at the bottom, so what the keyboard reaches stops above it. */
+@media (min-width:701px){html:has(body.simple){scroll-padding-bottom:90px}}
+.gscroll{scroll-padding-bottom:48px}
 .ezask{margin-top:auto;background:#1a2e1a;color:var(--ez-on);padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
 :root[data-theme="dark"] .ezask{border-top:1px solid var(--ez-line)}
 .ezask form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
@@ -8488,10 +8494,12 @@ let findHits = [], findIdx = 0, findSel = null;
 // For <it> lists them in this order, most used first.
 const CMD_SEL = ["star","unstar","copy-ask","update","copy-link","copy-ask-details","show-only","in-progress","done","blocked","owners","linked","linked-add","linked-remove","link-epic","sticky","leads-here-sel","milestone-runway","week-later","week-earlier","next-sprint"];
 const CMD_APP = ["copy-ask-stars","assistant","add","edit","edit-done","undo","redo","present","present-off","menu","back-where","clear-recent"];
+let findFresh = false;
 function openFind(){
   closeViewMenu(); closeFilterPop(); closeNotesMenu(); closeAddMenu(false);
   const p = $("#findPop"); p.hidden = false; placePop(p, $("#findBtn")); $("#findBtn").setAttribute("aria-expanded","true");
   findSel = sel ? {type:sel.type, id:sel.id} : null;
+  findFresh = true; setTimeout(()=>{ findFresh = false; }, 0);   // the click that opened it goes on to the page: it isn't a click away
   const inp = $("#findIn"); inp.value = ""; renderFind(""); setTimeout(()=>{ if (!p.hidden) inp.focus(); }, 0);   // not if it closed meanwhile
 }
 function closeFind(){ const p = $("#findPop"); if (p.hidden) return; p.hidden = true; $("#findBtn").setAttribute("aria-expanded","false"); }
@@ -8636,7 +8644,7 @@ $("#findIn").addEventListener("keydown", e=>{
   else if (e.key === "Enter"){ if (e.isComposing || e.keyCode === 229) return; e.preventDefault(); const x = findHits[findIdx]; if (x){ if (x.kind === "cmd") findCmd(x.id); else if (x.kind === "star" || x.kind === "recent"){ closeFind(); starGo(x.s); } else { closeFind(); goTo(x.kind, x.id); } } }
   else if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeFind(); $("#findBtn").focus(); }
 });
-document.addEventListener("click", e=>{ if (!$("#findPop").hidden && !e.target.closest("#findPop,#findBtn")) closeFind(); });
+document.addEventListener("click", e=>{ if (!$("#findPop").hidden && !findFresh && !e.target.closest("#findPop,#findBtn")) closeFind(); });
 document.addEventListener("keydown", e=>{
   if (e.isComposing || e.keyCode === 229) return;
   const typing = e.target.closest?.("input, textarea, select, [contenteditable]") || e.target.isContentEditable;
@@ -18810,23 +18818,34 @@ const ezLabelW = s => { const n = String(s).length; return tsSize(15) * .56 * n 
 // Put each item in the first line it fits, its words included; a name too long for its bar is written beside it.
 function ezPlace(xs, D, W){ const px = W / (D.z - D.a + 1), ends = [];
   return xs.map(x=>{ const a = Math.max(0, (Math.max(x.s, D.a) - D.a) * px), bar = ["bar","away","sprint"].includes(x.kind) || x.e > x.s, w = bar ? Math.max(12, (Math.min(x.e, D.z) + 1 - Math.max(x.s, D.a)) * px - 3) : 11;
-    const lw = ezLabelW(x.name) + (x.look ? 27 : 0), full = bar && lw + 24 <= w || bar && w >= 170, right = a + w + (full ? 0 : 7 + lw), flip = !full && right > W && a - 7 - lw >= 0;
+    const lw = ezLabelW(x.name) + (x.look || x.b ? 27 : 0), full = bar && lw + 24 <= w || bar && w >= 170, right = a + w + (full ? 0 : 7 + lw), flip = !full && right > W && a - 7 - lw >= 0;
     const l = flip ? a - 7 - lw : a, r = flip ? a + w : Math.min(W, right); let line = ends.findIndex(e=>e <= l - 8); if (line < 0) line = ends.length; ends[line] = r;
     return {x, l, w, bar, full, flip, line, room:r - l}; }); }
 const EZ_LINES = {projects:8, ceremonies:3, dates:4};
+// With more projects than lines, the ones with something to say come first: needs a look, then finishing in these weeks,
+// then starting in them. Work that runs right through is counted under them.
+function ezTell(xs, D, W, cap){
+  const rank = x => x.look ? 0 : x.e <= D.z ? 1 : x.s >= D.a ? 2 : 3, keep = new Set();
+  [...xs].sort((a, b)=>rank(a) - rank(b) || a.e - b.e || a.s - b.s).some(x=>{ keep.add(x); if (ezPlace(xs.filter(y=>keep.has(y)), D, W).every(p=>p.line < cap)) return false; keep.delete(x); return true; });
+  return keep; }
 const ezKey = x => x.kind + ":" + x.id + "@" + x.s;
 function ezTrack(k, label, xs, D, W){
-  const all = ezPlace(xs, D, W), cap = ezRowOpen[k] ? Infinity : EZ_LINES[k] || 4, over = all.filter(p=>p.line >= cap), lines = Math.min(cap, Math.max(...all.map(p=>p.line)) + 1);
+  const cap = ezRowOpen[k] ? Infinity : EZ_LINES[k] || 4;
+  if (k === "projects") xs = [...xs].sort((x, y)=>Math.max(x.s, D.a) - Math.max(y.s, D.a) || x.e - y.e);
+  let all = ezPlace(xs, D, W), over = all.filter(p=>p.line >= cap);
+  if (k === "projects" && over.length){ const keep = ezTell(xs, D, W, cap); over = all.filter(p=>!keep.has(p.x)); all = ezPlace(xs.filter(x=>keep.has(x)), D, W); }
+  const lines = Math.min(cap, Math.max(...all.map(p=>p.line)) + 1), past = over.length && over.every(p=>p.x.kind === "bar" && p.x.e > D.z);
   // what needs a look is never folded away: say how many of the hidden ones do
-  const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= (EZ_LINES[k] || 4)), t = todayDay();
+  const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= (EZ_LINES[k] || 4)), t = todayDay(), end = more ? "38px" : null;
   return h("div",{class:"ezrow","data-row":k,role:"group","aria-label":label}, h("span",{class:"nm","aria-hidden":"true"}, label),
-    h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%"}}) : null,
-      ...all.filter(p=>p.line < cap).map(p=>{ const x = p.x, cls = x.kind === "bar" ? x.look ? "look" : "bar" : x.kind === "away" ? "off" : p.bar ? "soft" : "pt", said = `${x.kind === "away" ? x.name + " away" : x.name}, ${ezSpan(x.s, x.e)}${x.look ? ". Needs a look: " + x.look.short : ""}`;
-        const lb = h("span",{class:"lb"}, x.name), ic = x.look ? ezIcon("need", p.full ? "var(--ez-ink)" : "var(--ez-bg)") : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
-        return h("button",{type:"button",class:`ezit ${cls}${p.full ? " full" : ""}${p.flip ? " flip" : ""}`,"data-ez":ezKey(x),"aria-pressed":String(!!ezSel && ezSel.key === ezKey(x)),"aria-label":said,title:said,
-          style:{left:p.l + "px", top:p.line * LH + 5 + "px", ...(p.full ? {width:p.w + "px"} : {maxWidth:Math.max(p.room, p.w) + "px"})},onclick:()=>ezPick(x)}, ...(p.full ? [ic, lb] : [mk, ic, lb])); }),
+    h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%", bottom:end}}) : null,
+      ...all.filter(p=>p.line < cap).map(p=>{ const x = p.x, cls = x.kind === "bar" ? x.look ? "look" : "bar" : x.kind === "away" ? "off" : p.bar ? "soft" : "pt", said = `${x.kind === "away" ? x.name + " away" : x.name}, ${ezSpan(x.s, x.e)}${x.b ? ". " + ezStatus(x.b)[1] : ""}${x.look ? ". Needs a look: " + x.look.short : ""}`;
+        const lb = h("span",{class:"lb"}, x.name), ic = x.look ? ezIcon("need", p.full ? "var(--ez-ink)" : "var(--ez-bg)") : x.b ? ezIcon(ezStatus(x.b)[0]) : null,
+          to = x.b && p.full && p.w >= ezLabelW(x.name) + 130 ? h("span",{class:"to"}, x.e > D.z ? `to ${fmtDay(x.e)}` : fmtDay(x.e)) : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
+        return h("button",{type:"button",class:`ezit ${cls}${p.full ? " full" : ""}${x.b && x.e > D.z ? " past" : ""}${p.flip ? " flip" : ""}`,"data-ez":ezKey(x),"aria-pressed":String(!!ezSel && ezSel.key === ezKey(x)),"aria-label":said,title:said,
+          style:{left:p.l + "px", top:p.line * LH + 5 + "px", ...(p.full ? {width:p.w + "px"} : {maxWidth:Math.max(p.room, p.w) + "px"})},onclick:()=>ezPick(x)}, ...nonNull(...(p.full ? [ic, lb, to] : [mk, ic, lb]))); }),
       more ? h("button",{type:"button",class:"ezlink ezmore","data-more":k,"aria-expanded":String(!!ezRowOpen[k]),style:{top:lines * LH + 3 + "px"},onclick:()=>{ ezRowOpen[k] = !ezRowOpen[k]; ezRedraw(`[data-more="${k}"]`); }},
-        ezRowOpen[k] ? "Show fewer" : `Show ${over.length} more${hot ? `, ${hot} needing a look` : ""}`) : null)); }
+        ezRowOpen[k] ? "Show fewer" : `Show ${over.length} more${past ? ` that finish after ${fmtDay(ezFriday(D.z))}` : ""}${hot ? `, ${hot} needing a look` : ""}`) : null)); }
 function ezRedraw(focus){ renderEasy(); if (focus) document.querySelector(focus)?.focus({preventScroll:true}); }
 function ezPick(x){ const key = ezKey(x), same = ezSel && ezSel.key === key; ezSel = same ? null : {key, x}; ezRedraw(same ? `[data-ez="${CSS.escape(key)}"]` : null);
   if (!same){ const el = $("#ezItemH"); if (el){ el.focus({preventScroll:true}); el.closest(".ezitem").scrollIntoView?.({block:"nearest", behavior:calmMotion() ? "auto" : "smooth"}); } } }
@@ -18867,13 +18886,14 @@ function ezOpen(x){
   if (x.kind === "sprint") return goWs("standup");
   if (x.kind === "away") return goWs("people");
   UI.planTab = x.kind === "risk" ? "risks" : "decisions"; goWs("plan"); }
+const EZ_NEED = 3;      // how many show before you ask for the rest
 function ezNeedBar(D){
-  const list = ezNeeds(D), n = assistantStatus().pending, sugg = n && !present ? h("button",{type:"button",class:"ezbtn",id:"ezChanges",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null;
-  if (!list.length && !sugg) return null; const go = x => x.kind === "bar" ? ezPickBar(x.id) : ezOpen(x), [first, ...rest] = list;
+  const list = ezNeeds(D), many = list.length > 1, shown = ezNeedOpen ? list : list.slice(0, EZ_NEED), n = assistantStatus().pending, sugg = n && !present ? h("button",{type:"button",class:"ezbtn",id:"ezChanges",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null;
+  if (!list.length && !sugg) return null; const go = x => x.kind === "bar" ? ezPickBar(x.id) : ezOpen(x), item = (x, i)=>h("button",{type:"button","data-need":String(i),onclick:()=>go(x)}, x.text);
   return h("section",{class:"ezneed",id:"ezNeed","aria-label":"Needs a look"}, h("div",{class:"hd"}, ezIcon("need", "var(--ez-ink)"),
-      h("span",{class:"tx"}, first ? h("button",{type:"button","data-need":"0",onclick:()=>go(first)}, first.text) : `Your assistant suggests ${ezN(n, "change")}`),
-      rest.length ? h("button",{type:"button",class:"ezlink",id:"ezNeedMore","aria-expanded":String(ezNeedOpen),onclick:()=>{ ezNeedOpen = !ezNeedOpen; ezRedraw("#ezNeedMore"); }}, ezNeedOpen ? "Show fewer" : `${rest.length} more to look at`) : null, sugg),
-    rest.length && ezNeedOpen ? h("ul",{}, ...rest.map((x, i)=>h("li",{}, h("button",{type:"button","data-need":String(i + 1),onclick:()=>go(x)}, x.text)))) : null); }
+      many ? h("h2",{class:"tx"}, `${list.length} need a look`) : h("span",{class:"tx"}, list.length ? item(list[0], 0) : `Your assistant suggests ${ezN(n, "change")}`),
+      list.length > EZ_NEED ? h("button",{type:"button",class:"ezlink",id:"ezNeedMore","aria-expanded":String(ezNeedOpen),onclick:()=>{ ezNeedOpen = !ezNeedOpen; ezRedraw("#ezNeedMore"); }}, ezNeedOpen ? "Show fewer" : `Show all ${list.length}`) : null, sugg),
+    many ? h("ul",{}, ...shown.map((x, i)=>h("li",{}, item(x, i)))) : null); }
 // The next things with a day on them. A repeated meeting is listed once; a project counts on the day it finishes.
 function ezNext(D){ const t = todayDay(), seen = new Set(), R = D.rows, on = k => ezRowOn(k) ? R[k] : [];
   return [...on("holidays"), ...on("dates").filter(x=>!x.out), ...on("ceremonies"), ...on("away").map(x=>({...x, label:`${x.name} away`, day:Math.max(x.s, t)})), ...on("projects").map(x=>({...x, label:`${x.name} finishes`, day:x.e})), ...on("sprints").filter(x=>x.s >= t).map(x=>({...x, label:`${x.name} starts`}))]
@@ -18903,7 +18923,7 @@ function ezEmpty(){
     h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezSetup",onclick:()=>goWs("timeline")}, "Set up this plan")))]; }
 function renderUpcoming(){
   const host = $("#upcomingWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
-  const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n];
+  const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n], t = todayDay(), late = ezProjects().filter(b=>effStatus(b) !== "done" && b.kind !== "waiting" && ezEnd(b) < t).length;
   const has = EZ_ROWS.filter(([k])=>D.rows[k].length), W = Math.max(200, ($("#ws-upcoming").clientWidth || 1200) - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (innerWidth <= 700 ? 0 : 92));
   const rows = has.filter(([k])=>ezRowOn(k)).map(([k, l])=>ezTrack(k, l, D.rows[k], D, W));
   const tl = h("div",{class:"eztl",id:"ezTl",role:"region","aria-label":`The next ${words} weeks`},
@@ -18911,7 +18931,7 @@ function renderUpcoming(){
     ...rows, h("div",{class:"ezfoot"}, D.daily.length ? h("span",{id:"ezDaily"}, `Not drawn, because ${D.daily.length === 1 ? "it happens" : "they happen"} so often: ${D.daily.map(m=>m.title || "Meeting").join(", ")}`) : null,
       has.length > 1 && !present ? h("button",{type:"button",class:"ezlink",id:"ezRowsBtn","aria-expanded":String(ezRowsOpen),"aria-controls":"ezRows",onclick:()=>{ ezRowsOpen = !ezRowsOpen; ezRedraw("#ezRowsBtn"); }}, ezRowsOpen ? "Done choosing rows" : "Choose rows") : null,
       has.length > 1 && !present && ezRowsOpen ? h("fieldset",{id:"ezRows","aria-label":"Rows to show"}, ...has.map(([k, l])=>h("label",{}, h("input",{type:"checkbox","data-rowon":k,checked:ezRowOn(k),onchange:e=>{ UI.upRows = {...(UI.upRows || {}), [k]:e.target.checked}; saveUI(); ezRedraw(`[data-rowon="${k}"]`); }}), l))) : null));
-  host.replaceChildren(ezPage(ezSlab(ezHeadline(D6)), true, has.length ? tl : null, ezNeedBar(D6), ezItem(), ezNextList(D6))); }
+  host.replaceChildren(ezPage(ezSlab(ezHeadline(D6), late ? h("p",{class:"sub"}, `${ezN(late, "project is", "projects are")} late`) : null), true, ezNeedBar(D6), has.length ? tl : null, ezItem(), ezNextList(D6))); }
 function ezProjectRow(b){ const key = ezKey({kind:"bar", id:b.id, s:ezStart(b)}), on = !!ezSel && ezSel.x.kind === "bar" && ezSel.x.id === b.id, why = ezWhy(b)[0];
   return h("li",{}, h("button",{type:"button",class:"ezp","data-ez":key,"data-project":b.id,"aria-expanded":String(on),onclick:()=>on ? ezClose() : ezPickBar(b.id)}, ezStatusEl(b),
       h("span",{class:"n",title:chartLabel(b)}, h("b",{}, chartLabel(b)), why ? h("span",{class:"w"}, `Needs a look: ${why.short}`) : null), h("span",{class:"o"}, ezNames(effOwnerIds(b)) || "No owner yet"), h("span",{class:"e"}, fmtDay(ezEnd(b)))),
@@ -18922,10 +18942,10 @@ function ezRowList(id, items, draw){ const far = !!ezSel && ezSel.x.kind === "ba
 function renderProjects(){
   const t = todayDay(), all = ezProjects().sort((a, b)=>ezEnd(a) - ezEnd(b) || ezStart(a) - ezStart(b)), open = all.filter(b=>effStatus(b) !== "done"), done = all.filter(b=>effStatus(b) === "done").reverse();
   const now = open.filter(b=>ezStart(b) <= t || effStatus(b) !== "notstarted"), next = open.filter(b=>!now.includes(b)), used = new Set(S.bars.flatMap(b=>b.delivers || []));
-  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length;
+  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length, going = now.filter(b=>effStatus(b) !== "notstarted").length, wait = now.length - going;
   const sec = (id, title, list) => list.length ? h("section",{"aria-labelledby":id}, h("h2",{id}, title), ...ezRowList(id, list, ezProjectRow)) : null, host = $("#projectsWs");
-  const title = !open.length ? done.length ? "Every project is done" : "No projects yet" : `${ezN(now.length, "project")} in progress`;
-  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or add it on the Timeline.")), true,
+  const title = !open.length ? done.length ? "Every project is done" : "No projects yet" : `${going ? ezN(going, "project") : "No projects"} in progress`;
+  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${wait ? `. ${wait} past ${wait === 1 ? "its" : "their"} start date and not started` : ""}${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or add it on the Timeline.")), true,
     all.length > EZ_FULL && !present ? h("div",{}, h("button",{type:"button",class:"ezbtn second",id:"ezFindProject",onclick:()=>openFind()}, "Find a project")) : null,
     sec("ezNowH", "Now", now), sec("ezLaterH", "Starting later", next),
     later.length ? h("section",{"aria-labelledby":"ezIdeaH"}, h("h2",{id:"ezIdeaH"}, "On the roadmap, not started"), h("ul",{class:"ezlist"}, ...later.slice(0, 8).map(d=>h("li",{}, h("button",{type:"button",class:"ezp","data-outcome":d.id,onclick:()=>goTo("deliverable", d.id)},
