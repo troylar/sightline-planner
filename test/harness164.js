@@ -52,9 +52,8 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     $("#pin-delivery-gates").dispatchEvent(new w.KeyboardEvent("keydown", {key:"P", bubbles:true})); await wait(10);
     ok("P10a and P on a pinned page unpins it", pins() === "Today,Timeline,Capacity,Risks", pins());
     ok("P11 pins never reach the plan", !/navPins|snpins/.test(ev("JSON.stringify(planOfRecord(S))")));
-    ev(`UI.navRail = true; render()`); await wait(10);
-    ok("P12 the collapsed menu (the rail) shows group icons only, no pins", $("#snpins").hidden);
-    ev(`UI.navRail = false; UI.navPins = []; render()`); await wait(10);
+    ok("P12 the row at the top holds the pinned pages, then Settings", [...d.querySelectorAll("#pgTabs button:not(.ezlink)")].map(b=>b.firstChild.textContent).join().startsWith("Today,Timeline,Capacity,Risks,") && !!$("#pg-settings"), $("#pgTabs").textContent);
+    ev(`UI.navPins = []; render()`); await wait(10);
     ok("P13 with nothing pinned the pinned area goes away and the group you're in opens", $("#snpins").hidden && $('.sngroup[data-group="delivery"]').classList.contains("open"));
     ok("E1 no page errors", !JSON.parse(ev("JSON.stringify(errs)")).length, ev("errs.join('; ')"));
   } catch(e){ R.push("FAIL  harness threw: " + e.stack); }

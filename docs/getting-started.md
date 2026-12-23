@@ -28,8 +28,8 @@ In a source build, open **dist/sightline.html** in desktop Chrome or Edge. Choos
 select **examples/northstar/plan.json**. This is synthetic work, safe to explore. Choose Avery Stone for the example author stamps if asked; this is not a login. Your HTML is the app; the JSON is the plan.
 Release downloads aren't published; [check which version each install route gives you](availability.md).
 
-Sightline opens on **Coming up**, the short view of the next few weeks. Every other page is under **More**, and has the full menu
-down its left side, which is what these guides mean by names like **Settings → Jira connection**.
+Sightline opens on **Coming up**, the short view of the next few weeks. Every other page is under **More**. Choose **Settings** in the row at the
+top of any of them, or **Change** for the menu of every page, which is what these guides mean by names like **Settings → Jira connection**.
 
 Choose **More → Roadmap**. Select **Four quarters**, starting **Q4 2026**. Find:
 
@@ -90,7 +90,7 @@ Do not connect both batches at once.
 
 Preserve any example edits you want first. Choose **File → Open a copy…** and select
 **examples/northstar/blank-plan.json**. This opens an empty, detached plan rather than linking writes to the
-example file. Type your plan title at the top of the page, then in **Settings → Plan details** choose **Edit plan
+example file. In **Settings → Plan details**, type your plan name, then choose **Edit plan
 details…** to set its start date and sprint length before scheduling work. On Roadmap, add an outcome in **New
 roadmap idea**, such as “New teams can create their first shared plan.” Keep unknown timing and owners unknown. A
 request someone raised goes to **+ Capture a request or idea** instead; it waits in **To triage** with who asked.

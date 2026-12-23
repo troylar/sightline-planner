@@ -39,7 +39,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
       {id:"gd-d", text:"Say no to new dashboards", from:day(-60), reviewOn:day(-1)},
       {id:"gd-old", text:"Freeze the old importer", from:day(-90), through:day(-5)}];
     X(`S.guidance = G.map(g=>({...g})); S = normalize(S, false); goWs("today"); render();`); await wait(20);
-    ok("M4 live entries are listed in their own section, above Sightline noticed", !!sec() && order().indexOf("What matters now") >= 0 && order()[0] === "What matters now" && order().indexOf("Sightline noticed") === 1, JSON.stringify(order()));
+    ok("M4 live entries are listed in their own section, above Sightline noticed", !!sec() && order().filter(x=>x !== (d.querySelector("#today .tsec.hot") || {dataset:{}}).dataset.tsec)[0] === "What matters now" && order().filter(x=>x !== (d.querySelector("#today .tsec.hot") || {dataset:{}}).dataset.tsec).indexOf("Sightline noticed") === 1, JSON.stringify(order()));
     ok("M5 …active first, then upcoming by start date; an ended entry isn't listed", JSON.stringify([...sec().querySelectorAll("[data-matters]")].map(x=>x.dataset.matters)) === '["gd-a","gd-b","gd-d","gd-e","gd-c"]',
       JSON.stringify([...sec().querySelectorAll("[data-matters]")].map(x=>x.dataset.matters)));
     ok("M6 each shows its words, why, scope and dates", /Reduce cloud cost this quarter/.test(row("gd-a").textContent) && /Why: The budget was cut/.test(row("gd-a").textContent) && /Whole plan/.test(row("gd-a").textContent)

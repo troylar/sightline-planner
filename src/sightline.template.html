@@ -1189,10 +1189,9 @@ td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearan
 .rmf-idea input{width:min(100vw - 64px, 360px)}.rmf #rmFrom{width:180px}
 .rmtools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:12.5px;color:var(--ink-2);margin:10px 0}
 .rmtools select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--rad);padding:5px 8px}.rmoutside{margin:8px 0 12px;font-size:13px;color:var(--ink-2)}.rmoutside button{margin-left:8px}
-/* The menu: groups as headings, pages under them, pinned open or a rail of icons whose pages fly out. */
-:root{--navw:236px}body.navrail{--navw:56px}
-body.hasnav{padding-left:var(--navw)}
-.sidenav{position:fixed;left:0;top:0;bottom:0;width:var(--navw);z-index:22;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px 8px 20px;background:var(--surface);border-right:1px solid var(--rule);overflow-y:auto;overscroll-behavior:contain}
+/* The menu: every page by group, with your pinned pages on top. It opens over the page, from Change or the \ key. */
+:root{--navw:280px}
+.sidenav{position:fixed;left:0;top:0;bottom:0;width:min(var(--navw),calc(100vw - 40px));z-index:50;box-shadow:var(--drawer-shadow);box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px 8px 20px;background:var(--surface);border-right:1px solid var(--rule);overflow-y:auto;overscroll-behavior:contain}
 .sidenav[hidden]{display:none}
 .snbar{display:flex;justify-content:flex-end;padding:2px 0 8px}
 .sntoggle{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:var(--rad);background:transparent;color:var(--ink-3);cursor:pointer}
@@ -1210,7 +1209,7 @@ body.hasnav{padding-left:var(--navw)}
 .snp .snc{font-weight:500;font-size:11.5px;color:var(--ink-3)}.snp .warnc{font-size:11.5px;color:var(--warn);white-space:nowrap}
 .snp .tbadge{margin-left:0}
 .snsub{padding:8px 8px 2px 36px;font-size:11.5px;font-weight:600;color:var(--ink-3)}
-.snfly,.sndot{display:none}
+.sndot{display:none}
 .snrow{position:relative;display:flex;align-items:center}.snrow>.snp,.snrow>.snk{flex:1;min-width:0}
 .snk{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:5px 30px 5px 12px;border:0;border-radius:var(--rad);background:transparent;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
 .snk:hover{background:var(--hov)}.snk .snl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snk .warnc{font-size:11.5px;font-weight:500;color:var(--warn);white-space:nowrap}
@@ -1233,18 +1232,7 @@ body.hasnav{padding-left:var(--navw)}
 @media (prefers-reduced-motion:no-preference){.sngroup.open>.snpages{animation:sn-in 140ms var(--ease)}.snk.fresh{animation:sn-pin .6s var(--ease)}
   @keyframes sn-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   @keyframes sn-pin{0%{background:color-mix(in srgb,var(--accent) 28%,transparent);transform:translateX(-4px)}100%{transform:none}}}
-body.navrail .sidenav{align-items:center;padding:8px 0 16px;overflow:visible}
-body.navrail .snbar{justify-content:center}
-body.navrail .sngroup{position:relative}
-body.navrail .snh{width:40px;height:40px;min-height:0;justify-content:center;padding:0}
-body.navrail .snh .snl,body.navrail .snh::after{display:none}
-body.navrail .sngroup.here>.snh{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 2px 0 0 var(--accent)}
-body.navrail .sndot:not([hidden]){display:block;position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--surface)}
-body.navrail .snpages{position:absolute;left:calc(100% - 4px);top:-4px;z-index:30;min-width:230px;margin:0;padding:8px;border:1px solid var(--edge);border-radius:var(--rad);background:var(--surface);box-shadow:var(--drawer-shadow)}
-body.navrail .sngroup:hover>.snpages,body.navrail .sngroup:focus-within>.snpages,body.navrail .sngroup.fly>.snpages{display:flex}
-body.navrail .snfly{display:block;padding:2px 10px 6px;font-weight:650;font-size:13px;color:var(--ink)}
-body.navrail .snpins{display:none}body.navrail .snpinx{display:none}body.navrail .snp{padding-left:10px}body.navrail .snsub{padding-left:10px}
-@media print{.sidenav{display:none}body.hasnav{padding-left:0}}
+@media print{.sidenav,#pageTop .pgbar,#pageAsk{display:none!important}}
 /* The planning assistant panel: a connection line, the conversation, a composer, then quiet setup rows. Actions are buttons. */
 .btn.quiet{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-2)}.btn.quiet:hover:not(:disabled){background:var(--hov);color:var(--ink)}
 .chatconnection{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;margin-bottom:14px;border:1px solid var(--rule-2);border-radius:var(--rad);background:var(--paper)}
@@ -1597,6 +1585,20 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezcols li b{display:block;font-weight:700}
 .ezcols li span{color:var(--ez-muted);font-size:14px}
 .ezcols li button:hover b{text-decoration:underline;text-underline-offset:3px}
+/* the Timeline's simple view, and Settings */
+.pgbody{min-height:0!important}.pgbody[hidden]{display:none}.pgbody>.ezbody{padding-top:12px}
+.eztl.tl .ezrow{grid-template-columns:210px minmax(0,1fr)}
+.ezit:not(.full) .lb{background:var(--ez-bg)}
+.eztl.tl .nm{padding:10px 16px 6px 0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.eztl.tl .nm b{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:16px;overflow-wrap:anywhere;min-width:0}
+.eztl.tl .nm b i{width:12px;height:12px;border-radius:50%;flex:none;transform:translateY(1px);margin-left:3px;box-shadow:0 0 0 2px var(--ez-bg),0 0 0 3px var(--ez-ink)}
+.eztl.tl .nm small{font-size:14px;font-weight:500;color:var(--ez-muted)}
+.tlin{margin-top:18px}.tlin>li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:2px 16px;align-items:center;min-height:52px;padding:4px 0}
+.tlin .g{min-width:0}.tlin .g>*{display:block}.tlin .g .muted{font-size:14px}.tlin .g button,.tlin .g a{border:0;background:transparent;color:inherit;padding:0;text-align:left;font-weight:700;cursor:pointer;text-decoration:none;overflow-wrap:anywhere}.tlin .g button:hover,.tlin .g a:hover{text-decoration:underline;text-underline-offset:3px}
+.tlin .e{text-align:right}
+.ez .ezbtn.onslab{background:var(--ez-on);color:var(--ez-tool)}
+#setCols{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+@media (max-width:860px){.eztl.tl .ezrow{grid-template-columns:minmax(0,1fr)}.eztl.tl .weeks>.nm{display:none}.tlin>li{grid-template-columns:minmax(0,1fr) auto}.tlin .g{grid-column:1/-1;order:-1}}
 /* a long list: one line each, 44px */
 .ezlist.compact .ezp{padding:0;min-height:44px;gap:0 18px}
 .ezlist.compact .ezp .n{font-size:16px;display:flex;align-items:baseline;gap:10px;min-width:0}
@@ -1634,18 +1636,18 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .top .btn:disabled{opacity:.6}
 .top .chip i{background:var(--on-brand)}
 .top #linked>.btn.primary{background:var(--on-brand);color:var(--brand)}
-body.simple .top{padding:16px clamp(16px,4vw,48px) 6px;gap:6px 26px;font-size:16px}
-body.simple .top .brand{gap:12px}
-body.simple .top .brand .ezmark{width:30px;height:30px}
-body.simple .top .brand b{font-size:24px}
-body.simple .eznav{display:flex;flex-wrap:wrap;gap:0 24px}
+body.newtop .top{padding:16px clamp(16px,4vw,48px) 6px;gap:6px 26px;font-size:16px}
+body.newtop .top .brand{gap:12px}
+body.newtop .top .brand .ezmark{width:30px;height:30px}
+body.newtop .top .brand b{font-size:24px}
+body.newtop .eznav{display:flex;flex-wrap:wrap;gap:0 24px}
 .eznav button{border:0;background:transparent;color:var(--on-brand);font-size:16px;font-weight:500;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;text-decoration-thickness:3px;text-underline-offset:8px}
 .eznav button:hover,.eznav button[aria-current="page"]{text-decoration-line:underline;text-decoration-thickness:3px}
 .eznav button[aria-current="page"]{font-weight:700}
-body.simple .top .title,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .top .sep,body.simple .editstrip:not(.mine),body.simple .sidenav,body.simple #wsbar{display:none!important}
+body.newtop .top .title,body.newtop .top .sep,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .editstrip:not(.mine),body.simple #wsbar{display:none!important}
 body.simple.presenting #present{display:inline-flex!important}
-body.simple .top .status{font-size:14px;order:5}
-body.simple .top .btn,body.simple .top .chip{font-size:15px}
+body.newtop .top .status{font-size:14px;order:5}
+body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 /* The switcher: one square per tool in that tool's color, the outlined one is this tool. Hidden until a tool is linked. */
 .othertools{display:flex;gap:6px;margin-left:8px}
 .othertools[hidden],body.presenting .othertools{display:none}
@@ -1658,7 +1660,7 @@ body.simple .top .btn,body.simple .top .chip{font-size:15px}
 #dlgTools{max-width:480px}#dlgTools label{display:block;margin-top:12px;font-weight:600}#dlgTools input{display:block;width:100%;min-height:40px;margin-top:5px;padding:0 10px;border:1px solid var(--ink);border-radius:var(--rad);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}#toolsMsg{margin-top:12px}#toolsMsg:empty{display:none}
 /* The menu carries the olive across the corner; the page you're on has a solid olive edge. */
 .sidenav{padding-top:0;border-right-color:var(--rule)}
-.snbar{align-items:center;min-height:var(--toph,60px);margin:0 -8px 10px;padding:0 10px;background:var(--brand);flex:none}
+.snbar{align-items:center;justify-content:space-between;min-height:60px;margin:0 -8px 10px;padding:0 10px 0 18px;font-weight:700;font-size:16px;color:var(--on-brand);background:var(--brand);flex:none}
 .snbar .sntoggle{color:var(--on-brand)}.snbar .sntoggle:hover{background:rgba(0,0,0,.18);color:var(--on-brand)}.snbar :focus-visible{outline-color:var(--on-brand)}
 .snp[aria-current="page"],.snk[aria-current="page"]{background:var(--hov);box-shadow:inset 4px 0 0 var(--accent);font-weight:700}
 /* What needs someone is the one solid dark bar (cream in dark mode). */
@@ -1673,8 +1675,97 @@ body.simple .top .btn,body.simple .top .chip{font-size:15px}
 .banner.bad :focus-visible,.banner.warn :focus-visible{outline-color:currentColor}
 .tbadge{color:var(--on-bad)}
 .snbar{margin-right:-9px}
-body.navrail .sidenav{padding-top:0}body.navrail .snbar{align-self:stretch;margin:0 -9px 10px;padding:0;justify-content:center}
+/* Every other page: the same block of color with the answer in it, the pages you keep in a row under the stripes, then the page. */
+body.paged{display:flex;flex-direction:column;min-height:100vh}
+body.paged>*{flex:none;min-width:0}
+#pageTop,#pageAsk{min-height:0}#pageTop[hidden],#pageAsk[hidden]{display:none}#pageAsk{margin-top:auto;position:sticky;bottom:0;z-index:18}#pageAsk .ezask{position:static}
+#pageTop .ezslab h1:focus-visible{outline-offset:4px}
+#pageTop.full .ezslab{padding-top:6px}#pageTop.full .ezslab h1{font-size:30px}#pageTop.full .ezarcs{width:100px;height:50px}#pageTop.full .ezslab>div{padding-bottom:16px}
+.pgbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:16px var(--ez-gut) 6px}
+.pgtabs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;min-width:0;margin-left:-16px}
+.ez .pgtabs button:not(.ezlink){display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;min-height:44px;padding:0 16px;border-radius:var(--rad-ctl);font-weight:600;cursor:pointer;white-space:nowrap}
+.ez .pgtabs button:not(.ezlink):hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ez .pgtabs button[aria-current="page"]{background:var(--ez-soft);font-weight:800}
+:root[data-theme="dark"] .ez .pgtabs button[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--block-edge)}
+.pgtabs .n{font-size:13px;font-weight:700;line-height:20px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--ez-ink);color:var(--ez-inv);text-align:center;box-sizing:border-box}
+.pgtabs .ezlink{margin-left:12px;min-height:44px;white-space:nowrap}
+.pgside{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ez .ezbtn.sm{min-height:36px;padding:0 14px;font-size:15px}
+.ez .pick{display:inline-flex;gap:8px}.ez .pick .ezbtn[aria-pressed="false"]{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
+.ez select.ezbtn,.ez select.ezbtn.sm{padding-right:34px}
+.ez select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
+.ez select.ezbtn option{background:var(--surface);color:var(--ink)}
+body.paged #wsbar{padding:6px clamp(16px,4vw,48px)}body.paged.nobar #wsbar{display:none}
+body.paged #planTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.paged #ws-timeline>.layout[hidden]{display:none}
+@media (min-width:701px){html:has(body.paged){scroll-padding-bottom:90px}body.paged .gscroll{max-height:calc(100vh - var(--toph,60px) - var(--wsh,46px) - 98px)}}
+@media (max-width:700px){#pageAsk{position:static}.pgtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--ez-gut)) 0 -12px;max-width:100vw;scrollbar-width:none}.pgtabs>*{flex:none}#pageTop .ezarcs{width:84px;height:42px}}
 #listWs,#standupWs,#roadmapWs{margin:12px 16px}
+/* Today and Sprint in the same look: what needs someone is the one dark card, everything else is plain rows under a headline. */
+#today,#standupWs{--ez-tool:var(--brand);--ez-on:var(--on-brand);--ez-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));--ez-bg:var(--surface);--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule)}
+body.paged,body.simple{font-feature-settings:"dlig" 0,"calt" 0,"liga" 0}
+body.paged{--gut:clamp(16px,4vw,48px)}
+body.paged .banner,body.paged #listWs,body.paged #roadmapWs{margin-inline:var(--gut)}
+body.paged #ws-people,body.paged #ws-plan{padding-inline:calc(var(--gut) - 16px)}
+#wsright #layoutLbl:has(+.vsum:empty){display:inline}
+body.paged #standupWs{margin:0;padding:12px var(--gut) 32px;border:0;border-radius:0;box-shadow:none;background:transparent}
+body.paged #today{padding:12px var(--gut) 32px;gap:28px}
+body.paged #todayH,body.paged #standupWs .spwhat h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
+.thead>div,.spwhat{position:relative}
+#today .tgrid,#today .towngrid{gap:30px 48px}#today .tcol{gap:30px}
+#today .tsec,#today .ownteam{background:transparent;border:0;border-radius:0;padding:0}
+#today .tsec header{margin-bottom:10px;gap:4px 12px;align-items:center}
+#today .tsec h3,#today .tsum h3{font-family:var(--font-head);font-size:20px;font-weight:800;letter-spacing:-.01em;gap:10px}
+#today .tsec h3 .ic{display:none}#today .tsec h3 b{font-family:"Rethink Sans",sans-serif;font-size:14px;background:transparent;border:0;padding:0;color:var(--ink-3)}
+#today .tsec header .hint{font-size:14px;color:var(--ink-3)}
+#today .tsec>ul{border-top:1px solid var(--rule)}
+#today .trow{border-top:0;border-bottom:1px solid var(--rule);min-height:52px;padding-block:7px;gap:4px 16px}
+#today .trow:not(.small):not(.ownrow):not(.tnext){grid-template-columns:auto minmax(0,1fr) auto}
+#today .trow:not(.small):not(.ownrow):not(.tnext)>.tmain{grid-area:1/1/2/3}#today .trow:not(.small):not(.ownrow):not(.tnext)>.tacts{grid-area:1/3/3/4;align-self:center}
+#today .trow:not(.small):not(.ownrow):not(.tnext)>.tmeta{grid-area:2/1/3/2}#today .trow:not(.small):not(.ownrow):not(.tnext)>.twho{grid-area:2/2/3/3}
+#today .trow.tnext{grid-template-columns:128px minmax(0,1fr) auto}#today .trow.tnext .tmeta{font-size:16px;font-weight:600;color:var(--ink)}
+#today .trow.tsub{min-height:0;border-bottom:0;font-size:14px;padding-top:12px}
+#today .tname{font-size:16px;font-weight:700;color:inherit;text-decoration:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35}#today .tname:hover{text-decoration:underline;text-underline-offset:3px}
+#today .trow small,#today .tmeta,#today .treason,#today .twho,#today .twho .hint{font-size:14px;color:var(--ink-3)}#today .trow small{white-space:normal}
+#today .trow .overdue{color:var(--bad)}
+#today .tacts{gap:8px}#today .tacts .btn,#today .tbulk{min-height:36px;padding:0 14px;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ink);box-shadow:none}
+#today .tacts .btn:hover,#today .tbulk:hover{text-decoration:underline;text-underline-offset:3px}
+#today .tmore{font-size:16px;font-weight:700;min-height:36px;margin-top:6px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#today .tsec.hot{background:var(--ink);color:var(--surface);border-radius:var(--rad-card);padding:14px 20px 12px}
+#today .tsec.hot>ul{border-top-color:color-mix(in srgb,var(--surface) 35%,transparent)}#today .tsec.hot .trow{border-bottom-color:color-mix(in srgb,var(--surface) 35%,transparent)}#today .tsec.hot .trow:last-child{border-bottom:0}
+#today .tsec.hot :is(h3 b,.hint,small,.tmeta,.tmeta b,.twho,.treason,.tname,.tjira,.overdue){color:inherit}
+#today .tsec.hot .tacts .btn{border-color:currentColor;color:inherit}#today .tsec.hot .tbulk{background:var(--surface);color:var(--ink);border-color:var(--surface)}
+#today .tsec.hot :focus-visible{outline-color:var(--surface)}
+#today .tsec.hot .trow:is(:focus-visible,:has(.tname:focus-visible)){background:color-mix(in srgb,var(--surface) 16%,transparent);outline-color:var(--surface)}
+#today .tsum{border:0;padding:0;margin:0;gap:30px 48px;background:transparent;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#today .tsum h3{margin-bottom:10px}#today .tsum-list{font-size:16px;gap:0;border-top:1px solid var(--rule)}#today .tsum-list li{border-bottom:1px solid var(--rule);padding:10px 0}
+#today .tchip{font-size:15px;min-height:36px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--rad-ctl);color:var(--ink)}
+#today .ezi{width:20px;height:20px;flex:none}#today .tcol.side{padding:0;margin:0}
+#today .hint{font-size:14px}.thead p:empty{display:none}#standupWs .tbl a{color:inherit;text-underline-offset:3px}
+#today .tclear{border:0;padding:0;font-size:16px;color:var(--ink)}
+#standupWs .sprinthead{align-items:center;margin-bottom:6px}#standupWs .sustats{gap:10px 34px}
+#standupWs .sustat{flex-direction:row;align-items:center;gap:8px;min-width:0;border:0;padding:0;background:transparent;font-size:18px}#standupWs .sustat b,#standupWs .sustat span{font-size:18px;font-weight:700;color:var(--ink)}#standupWs .sustat .ezi{width:20px;height:20px;color:var(--ink)}#standupWs .sustat span{text-transform:lowercase}
+#standupWs .widgets{gap:34px 48px;margin:22px 0 26px}@media (min-width:1100px){#standupWs .widgets{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#standupWs .widget{border:0;border-radius:0;padding:0;background:transparent;gap:12px}
+#standupWs .widget>header{align-items:center}#standupWs .widget>header h3{font-family:var(--font-head);font-size:20px;font-weight:800;letter-spacing:-.01em}#standupWs .widget>header .hint,#standupWs .widget p.hint{font-size:14px}
+#standupWs .bwclist{font-size:16px;margin:0;gap:0}#standupWs .bwc{padding:11px 0;gap:2px 12px;align-items:center;min-height:48px;border-top:1px solid var(--rule)}#standupWs .bwc-ic{width:20px;height:20px}#standupWs .bwc-ic .ezi{width:20px;height:20px;display:block;color:var(--ink)}
+#standupWs .bwc .hint{font-size:14px;color:var(--ink-3)}#standupWs .bwc a{color:inherit;text-underline-offset:3px}
+#standupWs .bwcok summary{font-size:16px;font-weight:700;cursor:pointer;min-height:36px;display:list-item;line-height:36px}
+#standupWs .bwcgo input{height:44px;border:2px solid currentColor;border-radius:var(--rad-ctl);background:transparent;color:inherit;padding:0 18px;font:inherit;font-size:15px}#standupWs .bwcgo input::placeholder{color:inherit;opacity:.8}
+#standupWs .bwcgo .btn{min-height:44px;padding:0 20px;font-size:15px;font-weight:700;border-radius:var(--rad-ctl)}
+#standupWs .hot{background:var(--ink);color:var(--surface);border-radius:var(--rad-card);padding:16px 20px;--ez-ink:var(--surface);--ez-inv:var(--ink)}
+#standupWs .hot .bwc{border-top-color:color-mix(in srgb,var(--surface) 35%,transparent)}#standupWs .hot :is(.hint,.linkish,.bwc-ic .ezi,.bwc .hint){color:inherit}#standupWs .hot>header>.ezi{width:22px;height:22px}#standupWs .hot .bwc.warn .bwc-ic{display:none}
+#standupWs .hot .btn.primary{background:var(--surface);color:var(--ink);border-color:var(--surface)}#standupWs .hot :focus-visible{outline-color:var(--surface)}
+#standupWs .bfill{fill:var(--ez-soft)}#standupWs .bleft{stroke:var(--ink);stroke-width:3}#standupWs .bdot{fill:var(--ink)}#standupWs .bideal{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 5}#standupWs .btoday{stroke:var(--ink)}#standupWs .btodaylab{fill:var(--ink)}#standupWs .blab,#standupWs .btodaylab{font-size:13px}#standupWs .burn{max-height:none}
+#standupWs .blegend,#standupWs .caplegend{font-size:14px}#standupWs .k.left{border-color:var(--ink)}#standupWs .k.ideal{border-top:2px dotted var(--ink)}
+.capmeters{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.capmeters li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 104px;gap:18px;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);font-size:16px;font-weight:600}
+.capmeters .who{overflow-wrap:anywhere}.capmeters .r{text-align:right;font-weight:500;white-space:nowrap}.capmeters .mt{height:16px;border-radius:var(--rad);overflow:hidden;background:var(--rule)}.capmeters .mt i{display:block;height:100%;background:var(--ink)}
+.sumore,#prAll{font-size:15px;font-weight:700;min-height:36px;align-self:flex-start;color:inherit;text-align:left}
+#capPeople,.captable summary{font-size:16px;font-weight:700;cursor:pointer}#capPeople{align-self:flex-start;min-height:36px;color:inherit}.captable summary{line-height:36px}
+#standupWs .sprog{font-size:14px}
+.planname{max-width:560px;padding:0 0 12px}.planname input{width:100%;box-sizing:border-box}
+@media (max-width:700px){#today .trow:not(.small):not(.ownrow):not(.tnext){grid-template-columns:minmax(0,1fr)}#today .trow:not(.small):not(.ownrow):not(.tnext)>.tmain{grid-area:1/1}#today .trow:not(.small):not(.ownrow):not(.tnext)>.tmeta{grid-area:2/1}#today .trow:not(.small):not(.ownrow):not(.tnext)>.twho{grid-area:3/1}#today .trow:not(.small):not(.ownrow):not(.tnext)>.tacts{grid-area:4/1;justify-content:flex-start}#standupWs .suprs table{min-width:660px}#today .trow.tnext{grid-template-columns:minmax(0,1fr) auto}#today .trow.tnext .tmain{grid-column:1/-1;order:-1}#today .trow.tnext .tmeta{grid-column:auto;text-align:right}.capmeters li{grid-template-columns:minmax(0,1fr) 70px 92px;gap:10px}#standupWs .blab,#standupWs .btodaylab{font-size:22px}}
 body,.wsbar{background:var(--surface)}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 h1,h2{font-family:var(--font-head)}
@@ -1684,17 +1775,17 @@ body.simple:has(.editstrip.mine) #startEdit:not([hidden]){display:none!important
 body.simple .top #startEdit{background:transparent;color:var(--on-brand)}
 body.simple .editstrip{margin:0;border:0;border-radius:0;padding:8px clamp(16px,4vw,48px)}
 body.simple .editstrip.mine:not(.soon){background:var(--surface)}
-body.simple .top .chip{order:4;max-width:min(300px,40vw)}
-body.simple .top .tools{order:6;margin-left:auto}
-body.simple #status:empty{flex:0 0 0;margin-left:-26px}   /* with nothing to say it leaves its room to the buttons */
-body.simple .top .eznav{margin-right:auto}
+body.newtop .top .chip{order:4;max-width:min(300px,40vw)}
+body.newtop .top .tools{order:6;margin-left:auto}
+body.newtop #status:empty{flex:0 0 0;margin-left:-26px}   /* with nothing to say it leaves its room to the buttons */
+body.newtop .top .eznav{margin-right:auto}
 body.simple #banners{display:flow-root;padding-bottom:10px}
 body.simple #banners:empty{display:none}
-@media (max-width:900px){body.simple .top .status{display:none}}
+@media (max-width:900px){body.newtop .top .status{display:none}}
 @media (max-width:700px){
-  body.simple .top{position:static}
-  body.simple .top .brand b{display:inline;font-size:21px}
-  body.simple .eznav{order:7;flex:1 1 100%;gap:0 20px}
+  body.newtop .top{position:static}
+  body.newtop .top .brand b{display:inline;font-size:21px}
+  body.newtop .eznav{order:7;flex:1 1 100%;gap:0 20px}
   .ezrow{grid-template-columns:minmax(0,1fr)}
   .ezrow>.nm{padding:8px 0 0}
   .ezrow.weeks>.nm{display:none}
@@ -1707,14 +1798,12 @@ body.simple #banners:empty{display:none}
   .ezask{position:static}
   .ezask form{flex-wrap:nowrap;gap:10px}
   .ezask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  body.simple .top .chip{margin-left:auto}
+  body.newtop .top .chip{margin-left:auto}
   .othertools{gap:4px}
 }
 .snhome{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:0 8px 6px;min-height:36px;padding:0 10px;border:0;border-radius:var(--rad);background:var(--brand);color:var(--on-brand);font-weight:700;text-align:left;cursor:pointer}
 .snhome svg{width:18px;height:18px;flex:none}
-body.navrail .snhome{width:40px;margin:0 auto 6px;padding:0;justify-content:center}
-body.navrail .snhome span{display:none}
-@media print{body.simple .top,.ezask,.ezfoot fieldset{display:none!important}.ez,.ez *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body.newtop .top,.ezask,.ezfoot fieldset{display:none!important}.ez,.ez *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (forced-colors:active){.ezit.full,.ezit .bx,.ezmeter,.ezneed,.othertools>*{border:1px solid CanvasText}.ezit .mk{forced-color-adjust:none;background:CanvasText}.ezmeter>i{background:Highlight;forced-color-adjust:none}}
 /* The code removes #bootfail as it starts; while it's still here, the code was blocked and nothing else works */
 body:has(> #bootfail) > :not(#bootfail){display:none !important}
@@ -1801,14 +1890,13 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 </div>
 
 <nav class="sidenav" id="sidenav" aria-label="Main navigation">
-  <div class="snbar"><button type="button" class="sntoggle" id="navToggle" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button></div>
+  <div class="snbar"><span>All pages</span><button type="button" class="sntoggle" id="navToggle" aria-label="Close the menu" title="Close the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <button type="button" class="snhome" id="navHome" title="Coming up: the next few weeks at a glance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><span>Coming up</span></button>
   <div class="snpins" id="snpins" role="group" aria-label="Pinned pages" hidden></div>
   <div class="snpins snstars" id="snstars" role="group" aria-label="Starred" hidden></div>
   <div class="sngroup" data-group="work">
     <button type="button" class="snh" id="nav-work" data-group="work" aria-expanded="true" aria-controls="snp-work"><svg class="sni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11.5l2.2 2.2L15.5 9"/><rect x="4" y="4" width="16" height="16" rx="3.5"/></svg><span class="snl">Work</span><span class="sndot" hidden></span></button>
     <div class="snpages" id="snp-work" role="group" aria-labelledby="nav-work">
-      <span class="snfly" aria-hidden="true">Work</span>
       <button type="button" class="snp" id="tab-today" data-ws="today" title="Today (1 or T)"><span class="snl">Today</span><span class="tbadge" id="todayBadge" hidden></span></button>
       <button type="button" class="snp" id="tab-standup" data-ws="standup" title="Sprint: the current Jira sprint's work as cards (5)"><span class="snl">Sprint</span></button>
       <button type="button" class="snp" id="work-sort" data-section="epics"><span class="snl">Sort Jira work</span><span class="tbadge" id="jiraBadge" hidden></span></button>
@@ -1819,7 +1907,6 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
   <div class="sngroup" data-group="delivery">
     <button type="button" class="snh" id="nav-delivery" data-group="delivery" aria-expanded="true" aria-controls="snp-delivery"><svg class="sni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h9M4 12h14M4 17.5h7"/><circle cx="16.5" cy="6.5" r="1.6"/><circle cx="14.5" cy="17.5" r="1.6"/></svg><span class="snl">Delivery</span><span class="sndot" hidden></span></button>
     <div class="snpages" id="snp-delivery" role="group" aria-labelledby="nav-delivery">
-      <span class="snfly" aria-hidden="true">Delivery</span>
       <span class="snsub">Plan</span>
       <button type="button" class="snp" id="tab-timeline" data-ws="timeline" title="Timeline (2)"><span class="snl">Timeline</span></button>
       <button type="button" class="snp" id="tab-list" data-ws="list" title="List: the plan's work as rows (L)"><span class="snl">List</span></button>
@@ -1838,7 +1925,6 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
   <div class="sngroup" data-group="updates">
     <button type="button" class="snh" id="nav-updates" data-group="updates" aria-expanded="true" aria-controls="snp-updates"><svg class="sni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19V5.5c3-1.6 5.5 1.6 8.5 0s4.5-.8 5.5 0V13c-1-.8-2.5-1.6-5.5 0S8 11.4 5 13"/></svg><span class="snl">Product updates</span><span class="sndot" hidden></span></button>
     <div class="snpages" id="snp-updates" role="group" aria-labelledby="nav-updates">
-      <span class="snfly" aria-hidden="true">Product updates</span>
       <button type="button" class="snp" id="tab-roadmap" data-ws="roadmap" title="Roadmap: what we plan to ship (6)"><span class="snl">Roadmap</span><span class="tbadge" id="amBadge" hidden></span></button>
       <button type="button" class="snp" id="updates-notes" data-updates="notes"><span class="snl">Customer release notes</span></button>
     </div>
@@ -1846,7 +1932,6 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
   <div class="sngroup" data-group="settings">
     <button type="button" class="snh" id="tab-plan" data-group="settings" aria-expanded="true" aria-controls="snp-settings"><svg class="sni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></svg><span class="snl">Settings</span><span class="sndot" hidden></span></button>
     <div class="snpages" id="snp-settings" role="group" aria-labelledby="tab-plan">
-      <span class="snfly" aria-hidden="true">Settings</span>
       <span class="snsub">Plan</span>
       <button type="button" class="snp" id="set-details" data-section="details"><span class="snl">Plan details</span></button>
       <button type="button" class="snp" id="set-tags" data-section="tags"><span class="snl">Tags</span></button>
@@ -1862,7 +1947,9 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     </div>
   </div>
 </nav>
+<div class="ez" id="pageTop" hidden></div>
 <div class="wsbar" id="wsbar">
+  <button type="button" class="btn" id="tlSimpleGo" title="Your projects in a few lines each" hidden>Simple view</button>
   <span class="scopeline" id="scopeLine" aria-live="polite"></span>
   <div class="wsright" id="wsright">
     <span class="viewctl">
@@ -1911,6 +1998,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div id="ws-timeline" role="region" aria-labelledby="tab-timeline">
+<div class="ez pgbody" id="tlEasy" hidden></div>
 <div class="layout">
   <div class="panel gwrap gscroll" id="gscroll"><div class="gantt" id="gantt"></div>
     <div class="legend" id="legend" aria-label="Key">
@@ -1960,11 +2048,12 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 </section>
 </div>
 
-<div id="ws-settings" role="region" aria-label="Settings" hidden><div id="settingsWs" class="jiraws"></div></div>
+<div id="ws-settings" role="region" aria-label="Settings" hidden><div id="settingsWs" class="ez pgbody"></div></div>
 <div id="ws-plan" role="region" aria-labelledby="tab-plan" hidden>
 <h1 class="pagetitle" id="planTitle" hidden></h1>
 <div class="sections">
   <section class="panel sec wide" data-plan="details"><header><h2>Dates and scheduling</h2><button class="btn edit" id="settings">Edit plan details…</button></header>
+    <div class="field planname"><label for="planName">Plan name</label><input id="planName" maxlength="200" autocomplete="off"></div>
     <dl class="setlist" id="detailsList"></dl>
     <p class="hint" id="detailsHint">Jira connection, tags and the planning guide have their own pages in Settings.</p></section>
   <section class="panel sec wide" data-plan="team"><header><h2>People</h2><button class="btn edit" id="addPerson">+ Person</button></header>
@@ -5293,7 +5382,8 @@ function drawBanners(){
   } else host.replaceChildren(...banners.values());
   if (isEasy()){ host.replaceChildren(...[...banners.entries()].filter(([k])=>!ROUTINE_BANNERS.has(k)).map(([, v])=>v)); return; }       // Coming up says what needs a look in its own words
   host.append(...viewStrips());
-  const late = S.bars.filter(isLate), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
+  // Today and the simple Timeline say what is late in their headline. Sprint and Settings are about something else, and Today is one press away.
+  const late = ["today","standup"].includes(UI.ws) || workspaceGroup() === "settings" || tlSimple() ? [] : S.bars.filter(isLate), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
   const pick = b => h("button",{class:"linkish",onclick:()=>select(b.isBlock ? "block" : b.isTask ? "task" : "bar",b.id)}, (b.label||"Untitled").slice(0,40));
   const list = (arr) => arr.slice(0,4).flatMap((b,i)=>[i?", ":"", pick(b)]).concat(arr.length>4?["…"]:[]);
   if (late.length || dep.length || cyc.length || dead.length){
@@ -5756,7 +5846,7 @@ function offerJiraSprints(){
       const go = () => { if (file.handle !== was.hd || file.gen !== was.gen || S.meta.planId !== was.plan || JIRA !== was.J){ setStatus("The plan or its Jira files changed, so nothing was switched. Check the banner again."); sprintOfferKey = ""; render(); return; }
         if (useJiraSprints()){ clearBanner("jsprints"); render(); } };
       if (editable()) go(); else if (file.handle) startEditing(false).then(()=>{ if (editable()) go(); }); else go(); }}, direct ? "Use Jira's sprints" : "Start editing and use Jira's sprints"),
-    " ", h("button",{type:"button",class:"linkish",id:"bnSprintsSee",onclick:()=>goWs("settings")},"See the change first"),
+    " ", h("button",{type:"button",class:"linkish",id:"bnSprintsSee",onclick:()=>openJiraSetup()},"See the change first"),
     " ", h("button",{type:"button",class:"linkish",id:"bnSprintsLater",onclick:()=>{ try { const o = JSON.parse(localStorage.getItem(SPRINT_DISMISS) || "{}") || {}; o[S.meta.planId] = JIRA.snapshot || JIRA.generatedAt; localStorage.setItem(SPRINT_DISMISS, JSON.stringify(o)); } catch(e){} off(); }},"Not now")]);
 }
 // Following Jira's sprints never moves the plan's work: it keeps its dates. Some of it can land in a sprint with other
@@ -5967,18 +6057,6 @@ function renderDetails(){
   $("#detailsList").replaceChildren(h("dt",{},"Starts"), h("dd",{}, fmtDay(isoToDay(m.start))), h("dt",{},"Sprints"), h("dd",{}, `${sp.length} (${m.sprintWeeks} weeks by default)`),
     h("dt",{},"Moves linked items"), h("dd",{}, m.autoSchedule === false ? "No" : "Yes: work moves when what it waits on moves"), h("dt",{},"Jira links go to"), h("dd",{}, m.jiraBase || "Not set"));
   $("#detailsHint").textContent = editable() && !present ? "Jira connection, tags and the planning guide have their own pages in Settings." : "Choose Start editing to change these. Jira connection, tags and the planning guide have their own pages in Settings.";
-}
-function renderSettings(){
-  const host = $("#settingsWs"); if (!host) return;
-  if (!$("#dlgJira").open) $("#jiraBody").replaceChildren();          // one copy of the Jira controls on the page at a time
-  const jira = h("div",{class:"jsetuphost"}); openJiraDialog(jira);
-  const m = S.meta, sp = S.sprints || [];
-  host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Settings"), h("p",{class:"hint"}, "Set up once; rarely changed. Find milestones, gates, decisions and risks under Delivery.")),
-    h("section",{class:"egroup setsec",id:"setPlan"}, h("h3",{}, "This plan"),
-      h("dl",{class:"setlist"}, h("dt",{},"Starts"), h("dd",{}, fmtDay(isoToDay(m.start))), h("dt",{},"Sprints"), h("dd",{}, `${sp.length} (${m.sprintWeeks} weeks by default)`),
-        h("dt",{},"Schedules itself"), h("dd",{}, m.autoSchedule === false ? "No" : "Yes: work moves when what it waits on moves"), h("dt",{},"Jira links go to"), h("dd",{}, m.jiraBase || "Not set")),
-      editable() && !present ? h("button",{type:"button",class:"btn",id:"setEditPlan",onclick:()=>$("#settings").click()},"Edit…") : h("p",{class:"hint"},"Click Start editing to change these.")),
-    h("section",{class:"egroup setsec",id:"setJira"}, h("h3",{}, "Jira"), jira));
 }
 // Picking several epics, then one decision and one save for all of them (a save per click is slow on OneDrive).
 let jiraPicks = new Set(), storyPicks = new Set(), jiraQT = null;          // picked epics, and picked stories with no epic
@@ -6216,7 +6294,7 @@ function renderJiraWs0(host){
         : "Connect the jira folder next to your plan, and its epics show up here to sort.")),
       h("div",{class:"qrow"}, jiraDir ? h("button",{type:"button",class:"btn primary",id:"jiraReconnect",onclick:()=>reconnectJiraDir()}, `Reconnect ${jiraDir.name}`)
         : h("button",{type:"button",class:"btn primary",id:"jiraDirConnect2",onclick:()=>connectJiraFolder().then(()=>render())},"Connect the Jira folder…"),
-        h("button",{type:"button",class:"linkish",id:"toSettings",onclick:()=>goWs("settings")},"Jira settings"))); return; }
+        h("button",{type:"button",class:"linkish",id:"toSettings",onclick:()=>openJiraSetup()},"Jira settings"))); return; }
   const all = jiraEpicList(), q = lc(UI.jiraQ || ""), match = x => !q || lc(`${x.key} ${x.j ? x.j.summary + " " + x.j.status : ""} ${x.bar ? chartLabel(x.bar) : ""}`).includes(q);
   const by = st => all.filter(x=>x.state === st && match(x)).sort((a,b)=>a.key.localeCompare(b.key, undefined, {numeric:true}));
   const SR = sprintRows(all), SW = SR.SW, inSp = x => SW.byEpic.has(x.key);
@@ -6288,7 +6366,7 @@ function renderJiraWs0(host){
   const flt = h("input",{type:"search",id:"jiraQ",placeholder:"Filter epics by key, name, status or initiative","aria-label":"Filter epics",value:UI.jiraQ || "",
     oninput:e=>{ UI.jiraQ = e.target.value; clearTimeout(jiraQT); jiraQT = setTimeout(()=>{ renderJiraWs(); const f = $("#jiraQ"); if (f){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 180); }});
   host.replaceChildren(...nonNull(
-    h("div",{class:"jhead"}, h("h2",{}, "Jira work"), h("p",{class:"hint"}, `Sort Jira's epics and stories onto the board. Epics on the board become initiatives, and their stories follow Jira.${JIRA ? "" : " Synced " + ageOf(JIRA_ISSUES && JIRA_ISSUES.generatedAt) + "."} Jira setup is in `, h("button",{type:"button",class:"linkish",onclick:()=>goWs("settings")},"Settings"), "."), healthLine()),
+    h("div",{class:"jhead"}, h("h2",{}, "Jira work"), h("p",{class:"hint"}, `Sort Jira's epics and stories onto the board. Epics on the board become initiatives, and their stories follow Jira.${JIRA ? "" : " Synced " + ageOf(JIRA_ISSUES && JIRA_ISSUES.generatedAt) + "."} Jira setup is in `, h("button",{type:"button",class:"linkish",onclick:()=>openJiraSetup()},"Settings"), "."), healthLine()),
     firstSort, titleReview(), unresolvedNotes(), h("div",{class:"jtools"}, flt), bar, spGroup,
     group("Unsorted", uns, "nobody has decided yet", "uns", true),
     fin.length ? group("Finished in Jira", fin, "every story is done or abandoned; nothing to sort", "fin", false) : null,
@@ -6424,7 +6502,7 @@ function dataCheckedLine(id){ const D = dataCheck(); if (D.level === "none") ret
   return h("div",{class:"dcline dc-" + D.level, id:id || null, role:"status"},
     h("span",{class:"dcdot","aria-hidden":"true"}), h("span",{}, "Data checked: ", D.parts.join(" · "), D.level === "ok" ? " · complete" : ""),
     D.problems.length ? h("span",{class:"dcprob"}, " · " + D.problems.join(" · ")) : null,
-    h("button",{type:"button",class:"linkish",onclick:()=>goWs("settings")}, D.level === "ok" ? "Details" : "Check")); }
+    h("button",{type:"button",class:"linkish",onclick:()=>openJiraSetup()}, D.level === "ok" ? "Details" : "Check")); }
 function jiraAge(){ const t = JIRA && Date.parse(JIRA.generatedAt); if (!t) return ""; const m = Math.round((Date.now() - t)/60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} d ago`; }
 function jiraLine(key, obj){
   const j = jiraOf(key), who = j && personByJiraKey(j.assigneeKey), off = who && obj && !own(obj).includes(who.id);
@@ -6685,7 +6763,7 @@ document.addEventListener("keydown", e=>{
 // ================= name, keyboard shortcuts, help =================
 const APP_NAME = "Sightline", APP_TAGLINE = "Your team's work, in plain sight.";
 const SHORTCUTS = [       // [keys (each shown as a key; alternatives joined by "or"), what it does]
-  ["Get around", [[["1","2","3","4","5","6"],"Today, Timeline, People, Settings, Sprint, Roadmap", " "],[["T","L"],"Today or List"],[["Q"],"Add to your own list, on Today"],[["\\"],"Collapse or expand the menu"],[[","],"Star the selection or unstar it (/ lists your stars)"],[["Ctrl+C"],"Copy the selection for your assistant, when no text is selected"],[["/","Ctrl+K"],"Find anything, or an action by name"],[["W","D"],"Weeks or Days view"],[["R"],"Rows by workstream, person or epic"],[["Shift+W","Shift+O","Shift+E"],"Rows by workstream, by person, by epic", " / "],[["Shift+T",";"],"Open or close the time controls (Timeline)"],[["."],"Jump to today"],[["[","]"],"Earlier / later (Days view), or the previous / next sprint when one is chosen"],[["+","−"],"One sprint fewer or more on screen"],[["Shift+1","Shift+2","Shift+3"],"This sprint, this and the next, or the next three, from the sprint we're in"],[["Shift+0"],"Fit the whole plan"],[["J","K"],"Next or previous item in this view"],[["Z"],"Show only the selected initiative or person, as a chip above the chart (× takes it off)"],[["↑","↓"],"Previous / next item, while its details are open (Timeline and List)"],[["Esc"],"Close whatever is open"]]],
+  ["Get around", [[["1","2","3","4","5","6"],"Today, Timeline, People, Settings, Sprint, Roadmap", " "],[["T","L"],"Today or List"],[["Q"],"Add to your own list, on Today"],[["\\"],"Open or close the menu of every page"],[[","],"Star the selection or unstar it (/ lists your stars)"],[["Ctrl+C"],"Copy the selection for your assistant, when no text is selected"],[["/","Ctrl+K"],"Find anything, or an action by name"],[["W","D"],"Weeks or Days view"],[["R"],"Rows by workstream, person or epic"],[["Shift+W","Shift+O","Shift+E"],"Rows by workstream, by person, by epic", " / "],[["Shift+T",";"],"Open or close the time controls (Timeline)"],[["."],"Jump to today"],[["[","]"],"Earlier / later (Days view), or the previous / next sprint when one is chosen"],[["+","−"],"One sprint fewer or more on screen"],[["Shift+1","Shift+2","Shift+3"],"This sprint, this and the next, or the next three, from the sprint we're in"],[["Shift+0"],"Fit the whole plan"],[["J","K"],"Next or previous item in this view"],[["Z"],"Show only the selected initiative or person, as a chip above the chart (× takes it off)"],[["↑","↓"],"Previous / next item, while its details are open (Timeline and List)"],[["Esc"],"Close whatever is open"]]],
   ["Update the item you've selected", [[["I"],"In progress"],[["X"],"Done (again: back to in progress)"],[["B"],"Mark blocked"],[["U"],"Write an update"],[["S"],"Stick a note on it"],[["O"],"Change who owns it (while editing)"],[["Shift+N"],"Move it to the next sprint"],[["{","}"],"Move it a week earlier / later", " / "],[["Shift+J"],"Link a Jira epic (an initiative, while editing)"],[["Enter"],"Open it"]]],
   ["Plan", [[["A"],"Add something (then a letter from the menu)"],[["←","→"],"Move the selected item (with Shift: smaller steps)"],[["Alt+←","Alt+→"],"Make it shorter / longer"],[["Delete"],"Delete it"],[["Ctrl+Z","Ctrl+Y","Ctrl+Shift+Z"],"Undo / redo (either redo key)"]]],
   ["Show and share", [[["F"],"Filters"],[["V"],"Saved views"],[["H"],"Show menu: hide gates, meetings, done work and more, or pin the top rows"],[["G","M"],"Hide or show gates / meetings"],[["Shift+H"],"Show everything you hid"],[["C"],"Show only what's linked to the selection (again: show it all)"],[["Shift+C","Shift+X"],"Add the selection to linked work / take it off", " / "],[["Shift+Z"],"Linked work: highlight it, or hide the rest"],[["0"],"Show all work (clears every filter; Back puts them back)"],[["Shift+D"],"Details of what's hidden"],[["Shift+L","<"],"What leads to the selected milestone, in its card"],[[">"],"What leads to the selection, on the Timeline; with linked work showing, only what leads there, or both ways again"],[["Shift+A"],"Connect assistant or review its changes"],[["Shift+U"],"What's new"],[["N"],"Show / hide notes"],[["P"],"Present"],[["E"],"Start editing / Done editing (shared file)"],[["Ctrl+S"],"Save"],[["?"],"This help"]]],
@@ -6969,7 +7047,7 @@ function stepItem(dir){
 // (Enter does that). Timeline and List select as they go (stepItem).
 const NAV_STOPS = {today:"#today li.trow", standup:"#standupWs .sucard[data-card]", people:"#ws-people tr[data-fc], #load .lgrid > .lrow", roadmap:"#roadmapWs .dvcard[data-dv], #roadmapWs li[data-idea]"};
 // On the Plan pages: the rows of the page's table (Decisions, Risks, Milestones, Gates) and the cards on Cards.
-const navStops = () => UI.ws !== "plan" ? NAV_STOPS[UI.ws] : COLS[UI.planTab] ? `#t-${UI.planTab} tbody tr` : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
+const navStops = () => tlSimple() ? "#tlRows .ezit[data-ez]" : UI.ws !== "plan" ? NAV_STOPS[UI.ws] : COLS[UI.planTab] ? `#t-${UI.planTab} tbody tr` : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
 const planRowName = r => [...r.querySelectorAll("input,textarea,select")].map(x=>x.tagName === "SELECT" ? x.selectedOptions[0]?.textContent || "" : x.value).map(v=>String(v).trim()).filter(Boolean).slice(0, 2).join(", ") || "Empty row";
 function stepFocus(dir){
   const q = navStops(); if (!q) return false;
@@ -7030,7 +7108,7 @@ if (UI.drill){ try { const o = fromFocus(UI.drill); UI.filter = o.filter; UI.zoo
 function saveUI(){ try { localStorage.setItem("timeline-planner-ui", JSON.stringify(UI)); } catch(e){} }
 function setZoom(z, focus){
   const entering = z === "days" && (UI.zoom !== "days" || (UI.focus && !focus));
-  UI.zoom = z; UI.focus = focus || null; saveUI(); render();
+  toChart(); UI.zoom = z; UI.focus = focus || null; saveUI(); render();
   if (z === "days") dayScrollTo(focus ? cols0() : Math.max(startDay(), mondayOf(todayDay())), !entering);
 }
 function openInitiative(id){ setZoom("days", id); }
@@ -7154,7 +7232,7 @@ function scrollViewTo(day){
   sc.scrollLeft = Math.max(0, (day - startDay()) / (S.meta.weeks * 7) * tw);
 }
 // "." in either zoom: Days shows this week; Weeks shows the sprint we're in (or the next one), so its band is on screen.
-function jumpToday(){ if (UI.ws !== "timeline") setWs("timeline"); const still = sinceBack();
+function jumpToday(){ if (tlSimple()){ toChart(); render(); } if (UI.ws !== "timeline") setWs("timeline"); const still = sinceBack();
   setTimeout(()=>{ if (!still()) return; const t = todayDay();
     if (chosenSprint()){ const n = nowSprint(); if (n) return chooseSprint(n.a); }   // a sprint is chosen: the one we're in, or the next
     if (UI.zoom === "days") return dayScrollTo(Math.max(startDay(), mondayOf(t)));
@@ -7254,6 +7332,8 @@ function reselect(){
   new Set([...was, ...now].map(el=>el.closest(".shelf")).filter(Boolean)).forEach(g=>{      // a shelf's one tab stop, as shelfGroup sets it
     const tl = g.querySelectorAll(".shtile"); tl.forEach(t=>t.setAttribute("tabindex", "-1")); (g.querySelector(".shtile.selected") || tl[0])?.setAttribute("tabindex", "0"); });
 }
+// A selected item opens on the full chart, so the simple view never hides what a link, Find or a key just opened.
+const chartShown = () => { if (UI.ws === "timeline" && UI.tl === "projects" && sel && NAV_SEL.includes(sel.type)) UI.tl = "chart"; return UI.ws === "timeline" && !tlSimple(); };
 function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = false;
   const kept = keepChart === true && chartKeeps();
   cancelDerived();
@@ -7261,21 +7341,21 @@ function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = 
   markVisit(); recordJiraSeen();
   applyJira(S);                      // Jira's dates and status win on every draw (after undo, a merge, or a new sync)
   loadPreset();
-  const key = remember();
+  const key = remember(), chart = chartShown();
   revealWs();                       // show the chart before measuring it when returning from another workspace
-  $("#title").value = S.meta.title;
+  $("#title").value = S.meta.title; if (document.activeElement !== $("#planName")) $("#planName").value = S.meta.title || ""; $("#planName").disabled = !editable() || present;
   document.title = S.meta.title ? `${S.meta.title} · Sightline` : "Sightline";
   $("#baseline").textContent = S.baseline ? "Clear baseline" : "Set baseline";
   if (UI.focus && !barById(UI.focus)) UI.focus = null;
   $("#zWeeks").setAttribute("aria-pressed", UI.zoom !== "days"); $("#zDays").setAttribute("aria-pressed", UI.zoom === "days");
-  if (UI.ws === "timeline"){
+  if (chart){
     // a redraw keeps where you'd scrolled to: the chart empties while it's drawn, and the browser moves a short page to the top
     if (kept) reselect(); else {
       const gsc = $("#gscroll"), keep = gsc ? {x:gsc.scrollLeft, y:gsc.scrollTop, z:UI.zoom, n:zoomN()} : null, pageY = window.scrollY;
       UI.zoom === "days" ? (renderDays(), fadeDayLanes()) : renderGantt();
       if (keep && keep.z === UI.zoom && keep.n === zoomN()){ if (keep.x) gsc.scrollLeft = keep.x; if (gsc.scrollTop !== keep.y) gsc.scrollTop = keep.y; }
       if (window.scrollY !== pageY) window.scrollTo(window.scrollX, pageY); }
-    snapFit(); snapSprint(); watchPager(); applyLaneScreen(); setTimeout(()=>{ if (UI.ws === "timeline") updatePager(); }, 0);
+    snapFit(); snapSprint(); watchPager(); applyLaneScreen(); setTimeout(()=>{ if (chartShown()) updatePager(); }, 0);
   }
   setTimeout(fitSide, 0);
   renderSide();
@@ -7285,10 +7365,10 @@ function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = 
   document.documentElement.style.setProperty("--toph", $(".top").offsetHeight + "px");
   $("#legend").classList.toggle("days", UI.zoom === "days"); $("#legend").classList.toggle("shelves", shelvesOn());
   $("#help").setAttribute("aria-pressed", String(!!sel && sel.type === "help")); renderTables(); renderDerived();
-  applyReadonly(); if (UI.ws === "timeline") decorateLinks(); dimUnlinked(); restore(key);
+  applyReadonly(); if (chart) decorateLinks(); dimUnlinked(); restore(key);
   syncNav();
   assistantScheduleExport();
-  chartAt = UI.ws === "timeline" ? chartState() : null; chartSel = sel && {type:sel.type, id:sel.id};
+  chartAt = chart ? chartState() : null; chartSel = sel && {type:sel.type, id:sel.id};
 }
 // The parked note can be turned off per plan, until the number parked changes (so a newly parked one is still said).
 const PARKED_NOTE = "sightline-parked-note";
@@ -7305,7 +7385,7 @@ setTimeout(()=>{ navPending = null; }, 8000);      // if its plan never opens, s
 const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
 const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "upcoming";
 function applyStartWith(){ const k = startChoice(); if (!k || !START_WITH.some(x=>x[0] === k)) return;
-  UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team";
+  UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team"; if (k === "timeline") UI.tl = UI.tlPick === "chart" ? "chart" : "projects";
   if (k === "capacity") setTimeout(()=>{ const el = document.querySelector("#suCap"); if (el) el.scrollIntoView({block:"start"}); }, 700); }
 if (!navPending) applyStartWith();
 function openStartWith(){
@@ -7346,7 +7426,8 @@ function navState(){
   const st = {ws: UI.ws, plan: S.meta.planId};
   if (UI.ws === "plan") st.pt = UI.planTab || "epics";
   if (sel && NAV_SEL.includes(sel.type)) st.sel = sel.type + ":" + sel.id;
-  if (UI.ws === "timeline" || UI.ws === "standup"){ st.z = UI.zoom === "days" ? "days" : "weeks"; st.n = String(zoomN()); if (chosenSprint()) st.sp = UI.zoomSp; }
+  if (tlSimple()) st.v = "projects";
+  else if (UI.ws === "timeline" || UI.ws === "standup"){ st.z = UI.zoom === "days" ? "days" : "weeks"; st.n = String(zoomN()); if (chosenSprint()) st.sp = UI.zoomSp; }
   if (UI.ws === "list") st.ll = listLayout();
   const f = UI.filter, def = normFilter({}), diff = {}; Object.keys(f).forEach(k=>{ if (JSON.stringify(f[k]) !== JSON.stringify(def[k])) diff[k] = f[k]; });
   if (Object.keys(diff).length) st.f = JSON.stringify(diff);
@@ -7488,7 +7569,7 @@ function applyNav(st){
   if (st.plan && st.plan !== S.meta.planId){ setStatus("That link is for another plan, so nothing was selected here. Open that plan to follow it."); return; }   // another plan's place: nothing here changes
   navApplying = true;
   try {
-    if (WS_LIST.includes(st.ws)) UI.ws = st.ws;
+    if (WS_LIST.includes(st.ws)) UI.ws = st.ws; if (st.ws === "timeline") UI.tl = st.v === "projects" ? "projects" : "chart";
     if (st.pt && PLAN_TABS.some(x=>x[0] === st.pt)) UI.planTab = st.pt;
     if (st.ws === "list") setListLayoutQuiet(st.ll);                                   // a layout this page doesn't know falls back to the default
     if (st.z === "days" || st.z === "weeks") UI.zoom = st.z;
@@ -7519,7 +7600,7 @@ function syncNav(){
   const next = navState(), hash = "#" + encodeNav(next);
   if (next.sel && next.sel !== recentSel){ recentSel = next.sel; const i = next.sel.indexOf(":"); noteRecent(next.sel.slice(0, i), next.sel.slice(i + 1)); } else if (!next.sel) recentSel = "";
   if (hash === location.hash) return;
-  const cur = parseNav(location.hash) || {}, go = navGo || cur.ws !== next.ws || (cur.pt || "") !== (next.pt || "") || (cur.sel || "") !== (next.sel || "") || (cur.dr || "") !== (next.dr || "");
+  const cur = parseNav(location.hash) || {}, go = navGo || cur.ws !== next.ws || (cur.pt || "") !== (next.pt || "") || (cur.v || "") !== (next.v || "") || (cur.sel || "") !== (next.sel || "") || (cur.dr || "") !== (next.dr || "");
   navGo = false;
   try { if (go && cur.ws){ stepLeave(); pushPlace(hash); } else history.replaceState(history.state, "", hash); } catch(e){}
 }
@@ -7549,11 +7630,14 @@ function pushPlace(hash){ savePlace(); placeHold = false; placeGen++;   // a new
 function restorePlace(p, gen){
   // A page can finish drawing a little later (the details panel, the chart's fit, a long list), and much later on a busy
   // machine, so try again for up to three seconds by the clock, not by count: timers run late exactly when the page is slow.
-  const go = () => { let all = true; Object.entries(p).forEach(([id, [x, y]])=>{ const el = id === "" ? document.scrollingElement : document.getElementById(id); if (!el) return;
+  // A glide to the item you just left can still be running and land after the place is put back, so it has to stay put for
+  // three looks in a row before this lets go.
+  let held = 0; const go = () => { let all = true; Object.entries(p).forEach(([id, [x, y]])=>{ const el = id === "" ? document.scrollingElement : document.getElementById(id); if (!el) return;
+      if (Math.abs(el.scrollLeft - x) > 2 || Math.abs(el.scrollTop - y) > 2) held = 0;
       if (id === "") window.scrollTo(x, y); else { el.scrollLeft = x; el.scrollTop = y; }
       if (Math.abs(el.scrollLeft - x) > 2 || Math.abs(el.scrollTop - y) > 2) all = false; }); return all; };
   const until = Date.now() + 3000; const step = () => { if (gen !== placeGen || !placeHold) return;   // another step was opened, or you scrolled yourself
-    if (go() || Date.now() > until){ place = {...p}; places.set(placeId, place); placeHold = false; return; } setTimeout(step, 100); };
+    if (go() && ++held >= 3 || Date.now() > until){ place = {...p}; places.set(placeId, place); placeHold = false; return; } setTimeout(step, 100); };
   go(); requestAnimationFrame(step);
 }
 try { history.scrollRestoration = "manual"; placeId = history.state && history.state.pid || newPlaceId(); depths.set(placeId, history.state && history.state.d || 0); history.replaceState({...(history.state || {}), pid:placeId}, ""); } catch(e){}
@@ -8296,6 +8380,7 @@ function showToast(msg, action, fn){
 // ---------- view menu + filter popover ----------
 function placePop(el, anchor){
   el.hidden = false;
+  if (!anchor.offsetWidth) anchor = [...document.querySelectorAll(`[data-for~="${anchor.id}"]`)].find(x=>x.offsetWidth) || anchor;   // the toolbar isn't on every page
   const r = anchor.getBoundingClientRect(), w = el.offsetWidth || 300;
   el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px"; el.style.top = (r.bottom + 6) + "px";
 }
@@ -8416,7 +8501,7 @@ const COMMANDS = [
   {id:"go-team", label:"Go to People", also:"team who away capacity time off holiday vacation", run:()=>goWs("team")},
   {id:"go-more", label:"Go to More: every other page", also:"menu settings all pages", run:()=>goWs("more")},
   {id:"go-today", label:"Go to Today", keys:["T"], run:()=>goWs("today")},
-  {id:"go-timeline", label:"Go to Timeline", keys:["2"], run:()=>goWs("timeline")},
+  {id:"go-timeline", label:"Go to Timeline", keys:["2"], run:()=>openTimeline()},
   {id:"go-list", label:"Go to List", keys:["L"], run:()=>goWs("list")},
   {id:"own-add", label:"Add to my list", keys:["Q"], also:"own list my work todo to-do working on quick capture today", when:()=>!present && !tooNew(), run:()=>focusOwnAdd()},
   {id:"assistant", label:"Connect assistant or review its changes", keys:["Shift+A"], also:"assistant connect ai companion changes proposals review setup skills", when:()=>!present, run:()=>openAssistant()},
@@ -8474,7 +8559,7 @@ const COMMANDS = [
   {id:"save", label:"Save", keys:["Ctrl+S"], run:()=>{ flushEditing(); if (file.handle) save(); else $("#saveJson").click(); }},
   {id:"present", label:"Present", keys:["P"], when:()=>!present, run:()=>setPresent(true)},
   {id:"present-off", label:"Stop presenting", keys:["P"], when:()=>present, run:()=>setPresent(false)},
-  {id:"menu", label:"Collapse or expand the menu", keys:["\\"], when:()=>!present, run:()=>toggleNavRail()},
+  {id:"menu", label:"Open or close the menu of every page", keys:["\\"], when:()=>!present, run:()=>toggleNav()},
   {id:"keys", label:"Keyboard shortcuts", keys:["?"], run:()=>openHelp("keys")},
   {id:"whats-new", label:"What's new in Sightline", keys:["Shift+U"], run:()=>openReleases()},
   {id:"time-controls", label:"Open or close the time controls", keys:["Shift+T"], also:"time zoom sprint weeks days range", when:()=>UI.ws === "timeline", run:()=>timeKey()},
@@ -8927,7 +9012,7 @@ const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gate
 const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","snapshots","activity"]]];
 const DELIVERY_SECTIONS = ["milestones","gates","decisions","risks","report","snapshots","activity"], WORK_SECTIONS = ["epics","cards","proposals"];
 function workspaceGroup(ws = UI.ws, section = UI.planTab){
-  return ws === "roadmap" ? "updates" : ["today","standup"].includes(ws) || (ws === "plan" && WORK_SECTIONS.includes(section)) ? "work" : ws === "plan" && !DELIVERY_SECTIONS.includes(section) ? "settings" : "delivery";
+  return ws === "settings" ? "settings" : ws === "roadmap" ? "updates" : ["today","standup"].includes(ws) || (ws === "plan" && WORK_SECTIONS.includes(section)) ? "work" : ws === "plan" && !DELIVERY_SECTIONS.includes(section) ? "settings" : "delivery";
 }
 function goMainGroup(group){
   if (workspaceGroup() === group) return;
@@ -8943,14 +9028,17 @@ function goMainGroup(group){
     else goWs(last && ["timeline","people","list"].includes(last.ws) ? last.ws : "timeline");
   }
   else if (group === "settings"){
-    UI.planTab = last && last.ws === "plan" && PLAN_TABS.some(([section])=>section === last.section && !WORK_SECTIONS.includes(section) && !DELIVERY_SECTIONS.includes(section)) ? last.section : "jira";
-    goWs("plan");
+    if (last && last.ws === "plan" && PLAN_TABS.some(([section])=>section === last.section && !WORK_SECTIONS.includes(section) && !DELIVERY_SECTIONS.includes(section))){ UI.planTab = last.section; goWs("plan"); }
+    else goWs("settings");
   }
 }
 const MAIN_NAV = {nav:$("#sidenav"), plan:$("#ws-plan"), assistant:$("#assistantChanges"),
   groups:[...$("#sidenav").querySelectorAll(".sngroup")], pages:[...$("#sidenav").querySelectorAll(".snp")]};
-// The menu: pinned open, or a rail of group icons whose pages fly out. Below 900px wide it's always the rail.
-const navRail = () => !!UI.navRail || (typeof innerWidth === "number" && innerWidth > 0 && innerWidth < 900);
+// The menu opens over the page when you ask for it (Change, or the \ key) and closes when you pick a page.
+let navShown = false;
+function showNav(on){ if (navShown === on || (on && !isPaged())) return; navShown = on; renderMainNav(); renderPageTop();
+  if (on) (MAIN_NAV.nav.querySelector('[aria-current="page"]') || $("#navToggle")).focus(); else $("#pgMenu")?.focus({preventScroll:true}); }
+const toggleNav = () => { if (isPaged()) showNav(!navShown); else goWs("more"); };
 const pageOn = b => b.dataset.section ? UI.ws === "plan" && UI.planTab === b.dataset.section : b.dataset.ws ? UI.ws === b.dataset.ws : false;
 // Pinned pages sit above the groups, in this browser only. Never set: the four pages most people use daily. At most five.
 const PIN_DEFAULT = ["tab-today","tab-standup","tab-timeline","tab-people"], PIN_MAX = 5;
@@ -8960,18 +9048,18 @@ let freshPin = "";
 function setPin(id, on){
   const b = $("#" + id), lbl = b ? b.querySelector(".snl").textContent : "", p = navPins().filter(x=>x !== id);
   if (on && p.length >= PIN_MAX){ setStatus(`You can pin up to ${PIN_MAX} pages. Unpin one first.`); return; }
-  if (on){ p.push(id); freshPin = id; } UI.navPins = p; saveUI(); renderMainNav();
-  setStatus(on ? `Pinned ${lbl} to the top of the menu.` : `Unpinned ${lbl}. It's still in its group.`); }
+  if (on){ p.push(id); freshPin = id; } UI.navPins = p; saveUI(); renderMainNav(); renderPageTop();
+  setStatus(on ? `Pinned ${lbl}. It's in the row at the top.` : `Unpinned ${lbl}. It's still in its group.`); }
 let pinsKey = "";
 function renderPins(current){
   const box = $("#snpins"), pins = navPins(), cur = current && pins.includes(current.id) ? current.id : "";
   const shown = sel => [...sel].filter(x=>!x.hidden), hot = MAIN_NAV.groups.map(g=>shown(g.querySelectorAll(".snpages .tbadge, .snpages .warnc")).length > 0);
-  const key = JSON.stringify([navRail(), present, pins, cur, freshPin, hot, MAIN_NAV.groups.map(g=>g.classList.contains("open")),
+  const key = JSON.stringify([present, pins, cur, freshPin, hot, MAIN_NAV.groups.map(g=>g.classList.contains("open")),
     pins.map(id=>[$("#" + id).title, ...shown($("#" + id).querySelectorAll(":scope > .tbadge, :scope > .warnc")).map(x=>x.className + x.title + x.textContent)])]);
   if (cur) current.removeAttribute("aria-current");      // one current page: the pinned copy
   if (key === pinsKey) return;     // renders run often; rebuild the menu only when something in it changed
   pinsKey = key;
-  box.hidden = navRail() || present || !pins.length;
+  box.hidden = present || !pins.length;
   box.replaceChildren(...pins.map(id=>{ const b = $("#" + id), lbl = b.querySelector(".snl").textContent;
     const marks = [...b.querySelectorAll(":scope > .tbadge, :scope > .warnc")].filter(x=>!x.hidden).map(x=>{ const c = x.cloneNode(true); c.removeAttribute("id"); return c; });
     return h("div",{class:"snrow"}, h("button",{type:"button",class:"snk" + (id === freshPin ? " fresh" : ""),id:"pin-" + id,"data-pin":id,"aria-current":id === cur ? "page" : null,"aria-keyshortcuts":"P",title:(b.title ? b.title + ". " : "") + "P unpins it",onclick:()=>b.click()}, h("span",{class:"snl"}, lbl), ...marks),
@@ -8985,29 +9073,28 @@ function renderPins(current){
 }
 // Starred, under the pinned pages: the first few, and the rest in Find (/). Back to where I was while a jump can be undone.
 function renderStars(){ const box = $("#snstars"); if (!box) return; const all = starsAll(), back = !!wayBack();
-  box.hidden = navRail() || present || (!all.length && !back); if (box.hidden){ box.replaceChildren(); return; }
+  box.hidden = present || (!all.length && !back); if (box.hidden){ box.replaceChildren(); return; }
   const rows = all.slice(0, STAR_SIDE).map(x=>{ const w = starWhere(x), name = w.t ? starLabel(w.t, w.id) : x.name || x.k, here = !!w.t && sel && sel.type === w.t && sel.id === w.id;
-    return h("div",{class:"snrow"}, h("button",{type:"button",class:"snk" + (x.k === freshStar ? " fresh" : "") + (w.t ? "" : " gone"),"data-star":x.k,"aria-current":here ? "true" : null,title:w.t ? `Go to ${name}` : w.why,onclick:()=>{ starGo(x); }},
+    return h("div",{class:"snrow"}, h("button",{type:"button",class:"snk" + (x.k === freshStar ? " fresh" : "") + (w.t ? "" : " gone"),"data-star":x.k,"aria-current":here ? "true" : null,title:w.t ? `Go to ${name}` : w.why,onclick:()=>{ navShown = false; starGo(x); }},
         icon(w.t ? KIND_ICON[w.t] || "flag" : "star"), h("span",{class:"snl"}, name)),
       h("button",{type:"button",class:"snpinx on","data-unstar":x.k,"aria-pressed":"true",title:`Unstar ${name}`,"aria-label":`Unstar ${name}`,onclick:()=>{ const i = starsAll().findIndex(y=>y.k === x.k); unstar(x); const ks = [...document.querySelectorAll("#snstars .snk")]; (ks[Math.min(i, ks.length - 1)] || $("#findBtn"))?.focus({preventScroll:true}); }}, icon("star"))); });
   box.replaceChildren(...nonNull(h("span",{class:"snsub",id:"snStarH",title:"Yours alone, in this browser: stars aren't saved in the plan file"}, "Starred"), ...rows,
     all.length > STAR_SIDE ? h("button",{type:"button",class:"linkish snmore",id:"starsAll",onclick:()=>openFind()}, `Show all ${all.length} (/)`) : null,
-    back ? h("button",{type:"button",class:"linkish snmore",id:"starBack",title:"Put the page, filters, zoom and scroll back as they were before you went there",onclick:()=>backWhereIWas()}, "Back to where I was") : null)); }
+    back ? h("button",{type:"button",class:"linkish snmore",id:"starBack",title:"Put the page, filters, zoom and scroll back as they were before you went there",onclick:()=>{ navShown = false; backWhereIWas(); }}, "Back to where I was") : null)); }
 function renderMainNav(){
   const group = workspaceGroup();
   UI.groupLast = {...(UI.groupLast || {}), [group]:{ws:UI.ws, section:UI.planTab}};
-  const rail = navRail(), open = UI.navOpen || {};
-  MAIN_NAV.nav.hidden = present || isEasy(); document.body.classList.toggle("hasnav", !present && !isEasy()); document.body.classList.toggle("navrail", rail);
-  const tg = $("#navToggle"), tl = rail ? "Pin the menu open" : "Collapse the menu"; tg.setAttribute("aria-pressed", String(rail)); tg.setAttribute("aria-label", tl); tg.title = tl + " (\\)";
+  const open = UI.navOpen || {}; if (!isPaged()) navShown = false;
+  MAIN_NAV.nav.hidden = !navShown;
   const pinnedHere = curPinned();     // groups start closed; the one you're in opens unless its page is pinned
-  MAIN_NAV.groups.forEach(g=>{ const k = g.dataset.group, here = k === group, isOpen = rail ? g.classList.contains("fly") : here && !pinnedHere || (k in open ? !!open[k] : false);
+  MAIN_NAV.groups.forEach(g=>{ const k = g.dataset.group, here = k === group, isOpen = here && !pinnedHere || (k in open ? !!open[k] : false);
     g.classList.toggle("here", here); g.classList.toggle("open", isOpen); g.querySelector(".snh").setAttribute("aria-expanded", String(isOpen));
   });
   let current = null;
   MAIN_NAV.pages.forEach(b=>{ const on = pageOn(b); if (on){ b.setAttribute("aria-current", "page"); current = b; } else b.removeAttribute("aria-current"); });
   renderPins(current); renderStars();
   MAIN_NAV.plan.setAttribute("aria-labelledby", current && current.dataset.section ? current.id : "tab-plan");
-  if (current && !rail && MAIN_NAV.nav.lastCurrent !== current.id){ MAIN_NAV.nav.lastCurrent = current.id; current.scrollIntoView?.({block:"nearest"}); }
+  if (current && navShown && MAIN_NAV.nav.lastCurrent !== current.id){ MAIN_NAV.nav.lastCurrent = current.id; current.scrollIntoView?.({block:"nearest"}); }
   const a = assistantStatus(), btn = MAIN_NAV.assistant;
   const idle = !a.connected && !a.pending;            // nothing to show until it's connected: set it up from your name menu
   btn.hidden = present || idle; $("#meAssistant").hidden = present || !idle; btn.textContent = a.connected ? a.paused ? "Assistant paused" : a.error ? "Assistant needs attention" : a.pending ? `Changes (${a.pending})` : "Assistant connected" : "Connect assistant";
@@ -9024,27 +9111,32 @@ function renderMainNav(){
     mb.setAttribute("aria-label", name); mb.title = (me ? label : "Choose who you are") + ", text size, theme, what's new and help"; }
 }
 const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more"];   // the order is the number keys 1-6
-function setWs(ws){ if (ws === "settings"){ UI.planTab = "jira"; ws = "plan"; }   // Jira setup lives in Settings, then Jira connection
-  if (!WS_LIST.includes(ws)) return; UI.ws = ws; saveUI(); render(); }
+function setWs(ws){ if (!WS_LIST.includes(ws)) return; if (ws === "timeline") UI.tl = "chart"; UI.ws = ws; navShown = false; saveUI(); render(); }
+const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira setup lives in Settings, then Jira connection
+// The Timeline has two views: your projects in a few lines each, and the full chart, where things are moved. Opening the
+// page shows the one you last picked; anything that points at an item, a date or a zoom opens the chart.
+const tlSimple = () => UI.ws === "timeline" && UI.tl === "projects" && !present && ezProjects().length > 0;
+function openTimeline(pick){ if (pick) UI.tlPick = pick; if (UI.ws !== "timeline" && UI.ws !== "list" || UI.tlPick !== "chart") sel = null; UI.ws = "timeline"; UI.tl = UI.tlPick === "chart" ? "chart" : "projects"; navShown = false; ezSel = null; saveUI(); render(); }
+const toChart = () => { if (UI.tl === "projects") UI.tl = "chart"; };
 // Picking another tab yourself closes what you had open, so it doesn't cover the new page. (Jumps like "show in the Gates list" use setWs.)
 function goWs(ws){ if (ws !== UI.ws && !(["timeline","list"].includes(ws) && ["timeline","list"].includes(UI.ws))) sel = null; setWs(ws); }   // the selection carries between Timeline and List
 function setPlanTab(t){ UI.planTab = t; saveUI(); render(); }
 function revealWs(){
-  if (UI.ws === "settings"){ UI.ws = "plan"; UI.planTab = "jira"; }     // a place saved before Jira setup moved into Plan
   const ws = WS_LIST.includes(UI.ws) ? UI.ws : "timeline";
   { const side = $("#side"), home = document.querySelector("#ws-timeline .layout");      // the details panel floats over the other tabs
-    if (ws === "timeline"){ if (side.parentElement !== home) home.append(side); side.classList.remove("floating"); }
+    if (ws === "timeline" && !tlSimple()){ if (side.parentElement !== home) home.append(side); side.classList.remove("floating"); }
     else { if (side.parentElement !== document.body) document.body.append(side); side.classList.add("floating"); } }
   WS_LIST.forEach(k=>{ $("#ws-"+k).hidden = k !== ws; });
-  document.body.classList.toggle("simple", isEasy());
+  document.body.classList.toggle("simple", isEasy()); document.body.classList.toggle("paged", isPaged()); document.body.classList.toggle("newtop", isEasy() || isPaged());
+  { const easy = tlSimple(); $("#tlEasy").hidden = !easy; document.querySelector("#ws-timeline > .layout").hidden = easy; document.body.classList.toggle("nobar", easy || ["today","plan","roadmap","settings"].includes(ws)); $("#tlSimpleGo").hidden = ws !== "timeline" || easy || present || !ezProjects().length; }
   return ws;
 }
 function renderWs(){
-  const ws = revealWs();
+  const ws = revealWs(), chart = ws === "timeline" && !tlSimple();
   renderMainNav();
-  $("#timeControls").hidden = ws !== "timeline"; $("#zoomSeg").hidden = ws !== "timeline"; $("#zoomBar").hidden = ws !== "timeline"; $("#rowsSeg").hidden = ws !== "timeline";
+  ["#timeControls","#zoomSeg","#zoomBar","#rowsSeg"].forEach(q=>{ $(q).hidden = !chart; });
   { const c = todayCounts(); const b = $("#todayBadge"); b.hidden = !c; b.textContent = c ? String(c) : ""; b.title = c ? `${c} blocked, late or to escalate` : ""; }
-  if (isEasy()){ drawEzNav(); renderEasyKept(); }
+  drawEzNav(); renderEasyKept();
   if (ws === "today"){ renderToday(); setTimeout(restoreTodayFocus, 0); }
   if (ws === "standup") renderStandup();
   if (ws === "roadmap") renderRoadmap();
@@ -9052,7 +9144,6 @@ function renderWs(){
   document.body.classList.toggle("on-list", ws === "list");
   amRestore();
   { const b = $("#amBadge"), n = AM && AM.file && !AM.error ? amRows().filter(r=>r.group !== "completed").length : 0; if (b){ b.hidden = !n; b.textContent = n ? String(n) : ""; b.title = n ? `${n} amendment${n === 1 ? "" : "s"} from your assistant waiting` : ""; } }
-  if (ws === "settings") renderSettings();
   if (ws === "plan" && UI.planTab === "epics") renderJiraWs();
   if (ws === "plan" && UI.planTab === "activity") renderActivity();
   if (ws === "plan" && UI.planTab === "jira") renderJiraSetup();
@@ -9071,21 +9162,21 @@ function renderWs(){
   $("#layerSeg").hidden = (ws !== "timeline" && ws !== "standup" && ws !== "list") || (!hasJiraWork() && !(S.changes || []).length && !mineOnly());
   $("#lyAll").setAttribute("aria-pressed", String(layerOf() === "all")); $("#lyJira").setAttribute("aria-pressed", String(jiraOnly())); $("#lyMine").setAttribute("aria-pressed", String(mineOnly()));
   $("#lyHere").hidden = ws === "standup" || !hasJiraWork(); $("#lyHere").setAttribute("aria-pressed", String(hereOnly())); if (layerOf() === "here" && !hereOnly()) $("#lyAll").setAttribute("aria-pressed", "true");
-  { const hs = $("#hiddenStrip"), t = ws === "timeline" ? hiddenTally() : null, parts = [], R = (el, short, mine) => parts.push({el, short, mine});
+  { const hs = $("#hiddenStrip"), t = chart ? hiddenTally() : null, parts = [], R = (el, short, mine) => parts.push({el, short, mine});
     if (t && t.layer) R(h("span",{}, (mineOnly() ? `Showing Jira's work and what you added: ${t.layer} item${t.layer===1?"":"s"} added by others ${t.layer===1?"is":"are"} hidden` + (t.unknown ? ` (${t.unknown} with no recorded author)` : "") + ". "
       : `Showing only what comes from Jira: ${t.layer} item${t.layer===1?"":"s"} added here ${t.layer===1?"is":"are"} hidden. `), h("button",{type:"button",class:"linkish",id:"hsEveryone",onclick:()=>setLayer("all")},"Show everyone")), `${t.layer} added ${mineOnly() ? "by others" : "here"} hidden`, true);
     if (t && Object.keys(t.people).length){ const ps = Object.entries(t.people), n = ps.reduce((a, [, v])=>a + v, 0);
       R(h("span",{}, `${n} hidden from your view (${ps.map(([id, v])=>`${id === "unknown" ? "no recorded author" : personOrFormer(id)} ${v}`).join(", ")}). `, h("button",{type:"button",class:"linkish",id:"hsUnhide",onclick:()=>setHide(x=>{ x.people = []; x.unknown = false; })},"Show them")), `${n} hidden by person`, true); }
     const outL = [...lanesOut, ...lanesOffscreen.filter(l=>!lanesOut.includes(l))];
-    if (ws === "timeline" && outL.length) R(h("span",{id:"hsLanes"}, `${outL.length} workstream${outL.length===1?"":"s"} outside the dates on screen (${outL.slice(0, 3).map(l=>`${l.name} ${laneWord(l) || "outside them"}`).join(", ")}${outL.length > 3 ? "…" : ""}). `,
+    if (chart && outL.length) R(h("span",{id:"hsLanes"}, `${outL.length} workstream${outL.length===1?"":"s"} outside the dates on screen (${outL.slice(0, 3).map(l=>`${l.name} ${laneWord(l) || "outside them"}`).join(", ")}${outL.length > 3 ? "…" : ""}). `,
       h("button",{type:"button",class:"linkish",id:"hsLanesShow",onclick:()=>{ showOutLanes = true; render(); }},"Show anyway")), `${outL.length} workstream${outL.length===1?"":"s"} outside these dates`, false);
-    else if (ws === "timeline" && showOutLanes && S.lanes.some(l=>laneWin(l))) R(h("span",{}, "Showing workstreams outside these dates, faded. ", h("button",{type:"button",class:"linkish",id:"hsLanesHide",onclick:()=>{ showOutLanes = false; render(); }},"Hide them")), "workstreams outside these dates shown faded", false);
+    else if (chart && showOutLanes && S.lanes.some(l=>laneWin(l))) R(h("span",{}, "Showing workstreams outside these dates, faded. ", h("button",{type:"button",class:"linkish",id:"hsLanesHide",onclick:()=>{ showOutLanes = false; render(); }},"Hide them")), "workstreams outside these dates shown faded", false);
     if (t && t.parked && !parkedNoteOff()) R(h("span",{id:"hsParked"}, `${t.parked} initiative${t.parked===1?" is":"s are"} parked: switched off for now, so ${t.parked===1?"it's":"they're"} not on the timeline. Nothing is lost; bring any back from Work, then Sort Jira work. `,
       h("button",{type:"button",class:"linkish",id:"hsParkedGo",onclick:()=>{ UI.planTab = "epics"; UI.jiraOpen = {...(UI.jiraOpen || {}), parked:true}; saveUI(); goWs("plan"); setTimeout(()=>document.querySelector("#jiraWs .egroup.parked")?.scrollIntoView({block:"start"}), 50); }},"Review parked"), " · ",
       h("button",{type:"button",class:"linkish",id:"hsParkedOff",onclick:()=>{ try { const o = JSON.parse(localStorage.getItem(PARKED_NOTE) || "{}") || {}; o[S.meta.planId] = parkedSig(); localStorage.setItem(PARKED_NOTE, JSON.stringify(o)); } catch(e){} render(); }},"Don't show this again")), `${t.parked} initiative${t.parked===1?"":"s"} parked`, false);
     if (t && t.filter) R(h("span",{}, `${t.filter} item${t.filter===1?"":"s"} hidden by the Added by filter. `, h("button",{type:"button",class:"linkish",id:"hsAuthors",onclick:()=>{ UI.filter.authors = []; saveUI(); render(); }},"Clear it")), `${t.filter} hidden by the Added by filter`, true);
     if (t && t.notes && !t.layer) R(h("span",{}, `${t.notes} note${t.notes===1?"":"s"} hidden by the Notes setting. `, h("button",{type:"button",class:"linkish",onclick:()=>{ UI.notes = "all"; saveUI(); render(); }},"Show all notes")), `${t.notes} note${t.notes===1?"":"s"} hidden`, true);
-    { const hk = ["timeline","people","list"].includes(ws) ? hiddenKinds() : [];
+    { const hk = chart || ["people","list"].includes(ws) ? hiddenKinds() : [];
       if (hk.length) parts.unshift({mine:true, short:`${hk.length} kind${hk.length===1?"":"s"} hidden`, el:h("span",{id:"hsKinds"}, `${hk.length} hidden: ${hk.map(k=>kindName(k).toLowerCase()).join(", ")}. `, h("button",{type:"button",class:"linkish",id:"hsShowAll",onclick:showEverything},"Show everything"))}); }
     // Two or more reasons fold into one line, what you chose to hide first: that's the usual "where did it go".
     const ps = [...parts.filter(p=>p.mine), ...parts.filter(p=>!p.mine)], back = document.activeElement && document.activeElement.id === "hsMore";
@@ -9115,6 +9206,7 @@ function renderWs(){
     if ($("#layoutSum").textContent !== sum) $("#layoutSum").textContent = sum; $("#layoutLbl").textContent = sum ? "View:" : "View"; $("#layoutBtn").setAttribute("aria-label", "View" + (sum ? ": " + sum.replace(" · ", ", ") : "") + ". Rows and sources");
     $("#rowsH").hidden = $("#rowsSeg").hidden; $("#layerH").hidden = $("#layerSeg").hidden; }
   document.documentElement.style.setProperty("--wsh", $("#wsbar").offsetHeight + "px");
+  renderPageTop();
 }
 function cleanFilter(f){
   const lanes = new Set(S.lanes.map(l=>l.id)), ppl = new Set(S.people.map(p=>p.id)), al = laneAliases(S);
@@ -9132,7 +9224,7 @@ function cancelDerived(){ clearTimeout(derivedT); derivedT = null; }
 function scheduleDerived(){ cancelDerived(); derivedT = setTimeout(()=>{ derivedT = null; renderDerived(true); }, 120); }
 function renderDerived(editStateCurrent = false){ if (UI.view && !activeView()) UI.view = null; checkNewer();
   const wantLoad = UI.ws === "people";
-  relaneUI(); { const c = cleanFilter(UI.filter); if (c.lanes.join() !== UI.filter.lanes.join() || c.people.length !== UI.filter.people.length || c.bars.length !== (UI.filter.bars || []).length){ UI.filter = c; saveUI(); } } renderViewBar(); renderWs(); if (wantLoad) renderLoad(); if (UI.ws === "timeline") markJiraLocks(); drawBanners(); if (!editStateCurrent){ updateUndo(); updateFileUI(); } }
+  relaneUI(); { const c = cleanFilter(UI.filter); if (c.lanes.join() !== UI.filter.lanes.join() || c.people.length !== UI.filter.people.length || c.bars.length !== (UI.filter.bars || []).length){ UI.filter = c; saveUI(); } } renderViewBar(); renderWs(); if (wantLoad) renderLoad(); if (chartShown()) markJiraLocks(); drawBanners(); if (!editStateCurrent){ updateUndo(); updateFileUI(); } }
 function updateUndo(){
   if (quickUndoable()){ const u = quickStack(quickDone).at(-1), r = quickStack(quickUndone).at(-1);
     $("#undo").disabled = !u; $("#redo").disabled = !r; $("#undo").title = keysIn(u ? `Undo ${u.what} (Ctrl+Z)` : "Undo (Ctrl+Z)"); $("#redo").title = r ? `Redo ${r.what}` : "Redo"; return; }
@@ -11204,11 +11296,11 @@ function emptyPlan(){
     h("div",{}, h("b",{}, title, optional ? h("span",{class:"hint"}, " (optional)") : null), h("div",{class:"hint"}, done ? "Done." : why)), done ? null : act);
   return h("div",{class:"empty setup",id:"emptySetup"}, h("h3",{}, "Set up this plan"), h("p",{class:"hint"}, "A few steps, in any order. This goes away once the plan has work on it."),
     h("ol",{class:"ssteps"},
-      step("name", named, "Name the plan", "The name everyone sees at the top.", h("button",{type:"button",class:"btn",onclick:()=>{ const t = $("#title"); t.focus(); t.select(); }}, "Name it")),
+      step("name", named, "Name the plan", "The name everyone sees at the top.", h("button",{type:"button",class:"btn",onclick:()=>{ if (!$("#title").offsetParent){ UI.planTab = "details"; goWs("plan"); } const t = $("#title").offsetParent ? $("#title") : $("#planName"); t.focus(); t.select(); }}, "Name it")),
       step("lanes", lanesNamed, "Name your workstreams", "The rows the work sits in: teams, products or streams of work.", h("button",{type:"button",class:"btn",onclick:()=>{ if (lane0) select("lane", lane0.id); else $("#addLane").click(); }}, lane0 ? "Rename the first one" : "Add one")),
       step("item", false, "Add the first initiative", "A piece of work with dates. You can also double-click a workstream on the timeline.", h("button",{type:"button",class:"btn primary",id:"emptyAdd",onclick:()=>createAt("initiative", lane0 && lane0.id, todayDay())}, "+ Initiative")),
       step("jira", false, JIRA || JIRA_ISSUES ? (pile ? `Bring in your ${pile} Jira issue${pile === 1 ? "" : "s"}` : "Jira is connected") : "Bring in Jira work", JIRA || JIRA_ISSUES ? "Sort them into the workstreams in bulk: one initiative per epic." : "Connect the Jira folder the sync writes next to this plan.",
-        JIRA || JIRA_ISSUES ? (pile ? h("button",{type:"button",class:"btn",onclick:()=>{ UI.jiraSort = true; UI.planTab = "epics"; goWs("plan"); }}, "Sort them") : null) : h("button",{type:"button",class:"btn",onclick:()=>goWs("settings")}, "Jira setup"), true),
+        JIRA || JIRA_ISSUES ? (pile ? h("button",{type:"button",class:"btn",onclick:()=>{ UI.jiraSort = true; UI.planTab = "epics"; goWs("plan"); }}, "Sort them") : null) : h("button",{type:"button",class:"btn",onclick:()=>openJiraSetup()}, "Jira setup"), true),
       step("share", !!file.handle, file.handle ? `Shared as ${file.handle.name}` : "Share it with the team", file.handle ? "" : "Save it as a shared file in OneDrive; teammates open the same file.",
         !file.handle && window.showSaveFilePicker ? h("button",{type:"button",class:"btn",onclick:()=>newSharedPlan()}, "Save as a shared plan…") : null, true)));
 }
@@ -14505,6 +14597,18 @@ function burndownData(sp){
     return {left: its.filter(i=>!(i.j.resolvedAt && isoToDay(i.j.resolvedAt) <= d) && !(d === last && today <= z && !i.j.resolvedAt && done.includes(i))).reduce((x, i)=>x + pts(i.j), 0), scope: snap[k] ? snap[k].scope : total}; });
   return {sp, days, total, left, doneP: done.reduce((x, i)=>x + pts(i.j), 0), unest: its.filter(i=>typeof i.j.points !== "number").length, count: its.length, daysLeft: days.filter(d=>d > today).length, abandoned: sprintIssues(sp.id, true).length - its.length};
 }
+// How far the points left are from an even pace: day one's points burned evenly, with work added since on top.
+function burnPace(B){ const li = B.left.map((v, i)=>v ? i : -1).filter(i=>i >= 0).pop(), n = B.days.length, leftNow = li != null && li >= 0 ? B.left[li].left : B.total, scope0 = (B.left.find(Boolean) || {}).scope ?? B.total;
+  const ideal = n === 1 ? 0 : B.total - scope0 * ((li != null && li >= 0 ? li : 0) / (n - 1)); return {li, leftNow, scope0, gap:Math.round(leftNow - ideal)}; }
+// Points as a sentence: "4 points", never "4 pts", where there's room.
+const ptsLong = n => `${n} point${n === 1 ? "" : "s"}`;
+function sprintHead(){
+  const js = activeJiraSprint(), D = js ? jiraSprintDays(js) : planSprintDays(); if (!js && !D) return {title:"No sprint is running", sub:"Today isn't in one of Jira's sprints or the plan's own."};
+  const name = js ? sprintBase(js.name) || js.name : D.name || "This sprint", B = js && burndownData(js), left = D && D.left != null ? D.left ? `${ezN(D.left, "working day")} left` : "Last day" : "", all = B ? sprintIssues(js.id) : [], done = all.filter(i=>i.j.category === "done" || (jiraStateOf(i.j) || {}).state === "done").length;
+  const sub = [left, all.length ? `${done} of ${ezN(all.length, "story", "stories")} done` : ""].filter(Boolean).map(x=>x + ".").join(" ");
+  if (!B || !B.total) return {title:left && left !== "Last day" ? `${name} has ${left}` : left ? `${name} ends today` : name, sub};
+  const P = burnPace(B); if (!D.left) return {title:P.leftNow ? `${name} ends today with ${ptsLong(P.leftNow)} left` : `${name} is done`, sub};
+  return {title:P.gap > 0 ? `${name} is ${ptsLong(P.gap)} behind` : P.gap < 0 ? `${name} is ${ptsLong(-P.gap)} ahead` : `${name} is on track`, sub}; }
 function burndownPanel(){
   const sp = activeJiraSprint(); if (!sp) return null; const B = burndownData(sp); if (!B) return null;
   const W = 640, H = 200, L = 40, R = 12, T = 10, Bm = 28, n = B.days.length, top = Math.max(1, B.total, ...B.left.filter(Boolean).map(v=>Math.max(v.left, v.scope)));
@@ -14516,18 +14620,16 @@ function burndownPanel(){
   svg.append(el("line",{x1:x(0), y1:y(B.total), x2:x(n - 1), y2:y(0), class:"bideal"}));
   const pl = k => B.left.map((v, i)=>v ? `${x(i)},${y(v[k])}` : null).filter(Boolean).join(" ");
   if (B.left.some(v=>v && v.scope !== B.total)) svg.append(el("polyline",{points:pl("scope"), class:"bscope"}));
-  svg.append(el("polyline",{points:pl("left"), class:"bleft"}));
-  const ti = B.days.findIndex(d=>d >= todayDay()); if (ti >= 0) svg.append(el("line",{x1:x(ti), x2:x(ti), y1:T + 12, y2:H - Bm, class:"btoday"}), el("text",{x:x(ti), y:T + 8, class:"btodaylab", "text-anchor": ti === n - 1 ? "end" : "middle"}, "Today"));
-  const li = B.left.map((v, i)=>v ? i : -1).filter(i=>i >= 0).pop(), leftNow = li != null && li >= 0 ? B.left[li].left : B.total;
-  const scope0 = (B.left.find(Boolean) || {}).scope ?? B.total, added = Math.round(B.total - scope0);        // scope on day one, and what joined since
-  // Ideal today: day one's scope burned at an even pace, with work added since on top, so added work isn't counted as slipping.
-  const ideal = n === 1 ? 0 : B.total - scope0 * ((li != null && li >= 0 ? li : 0) / (n - 1)), gap = Math.round(leftNow - ideal);
+  { const p = B.left.map((v, i)=>v ? [x(i), y(v.left)] : null).filter(Boolean); if (p.length > 1) svg.prepend(el("path",{d:`M${p.map(q=>q.join(",")).join("L")}L${p.at(-1)[0]},${y(0)}L${p[0][0]},${y(0)}Z`, class:"bfill"}));
+    svg.append(el("polyline",{points:pl("left"), class:"bleft"})); if (p.length) svg.append(el("circle",{cx:p.at(-1)[0], cy:p.at(-1)[1], r:5, class:"bdot"})); }
+  const ti = B.days.findIndex(d=>d >= todayDay()); if (ti >= 0) svg.append(el("line",{x1:x(ti), x2:x(ti), y1:T + 12, y2:H - Bm, class:"btoday"}), el("text",{x:x(ti) + (ti > n / 2 ? -7 : 7), y:H - Bm - 8, class:"btodaylab", "text-anchor": ti > n / 2 ? "end" : "start"}, "Today"));
+  const {leftNow, scope0, gap} = burnPace(B), added = Math.round(B.total - scope0);        // scope on day one, and what joined since
   // The answer first: how far from the ideal line the sprint is today.
-  const v = !B.total ? null : gap <= 0 ? ["good", gap < 0 ? `${ptsOf(-gap)} ahead of ideal` : "On the ideal line"] : gap <= Math.max(2, B.total * 0.1) ? ["warn", `${ptsOf(gap)} behind ideal`] : ["bad", `${ptsOf(gap)} behind ideal`];
-  return h("section",{class:"widget suburn",id:"suBurn"}, h("header",{}, h("h3",{}, "Burndown"), h("span",{class:"hint"}, "points left, from Jira")),
+  const v = !B.total ? null : gap <= 0 ? ["good", gap < 0 ? `${ptsOf(-gap)} ahead of an even pace` : "On an even pace"] : gap <= Math.max(2, B.total * 0.1) ? ["warn", `${ptsOf(gap)} behind an even pace`] : ["bad", `${ptsOf(gap)} behind an even pace`];
+  return h("section",{class:"widget suburn",id:"suBurn"}, h("header",{}, h("h3",{}, "Points left"), h("span",{class:"hint"}, "burndown, from Jira")),
     h("div",{class:"bverdict"}, h("span",{class:"big"}, String(leftNow), h("small",{}, ` of ${B.total} points left`)), v ? h("span",{class:"vchip " + v[0]}, v[1]) : null),
     h("p",{class:"hint"}, `${B.doneP} done · ${B.daysLeft} working day${B.daysLeft===1?"":"s"} to go` + (added > 0 ? ` · ${added} added since the sprint started` : added < 0 ? ` · ${-added} taken out since the sprint started` : "") + (B.unest ? ` · ${B.unest} of ${B.count} stor${B.count===1?"y":"ies"} not estimated` : "") + (B.abandoned ? ` · ${B.abandoned} abandoned left out` : "")),
-    svg, h("p",{class:"blegend"}, h("span",{class:"k ideal"}), "Ideal ", h("span",{class:"k left"}), "Points left ", B.left.some(v=>v && v.scope !== B.total) ? [h("span",{class:"k scope"}), "Scope"] : null));
+    svg, h("p",{class:"blegend"}, h("span",{class:"k ideal"}), "Even pace ", h("span",{class:"k left"}), "Points left ", B.left.some(v=>v && v.scope !== B.total) ? [h("span",{class:"k scope"}), "Scope"] : null));
 }
 // Capacity, in points: each person's points per sprint (set here), scaled by the working days they have in each sprint
 // (time off, holidays, part-time), against the points Jira has assigned them in it.
@@ -14613,7 +14715,7 @@ function commitPanel(){
   const sp = commitSprint(); if (!sp) return null;
   const C = commitCheck(sp), sps = commitSprints(), can = !present && !tooNew(), rec = (S.commitments || []).find(c=>c.sprint === sp.id);
   const keyLinks = (xs, n = 5) => [...xs.slice(0, n).flatMap((x, i)=>[i ? ", " : "", jiraUrl(x.key) ? h("a",{href:jiraUrl(x.key),target:"_blank",rel:"noopener noreferrer",title:x.j.summary || x.key}, x.key) : x.key]), xs.length > n ? ` and ${xs.length - n} more` : ""];
-  const row = (id, okay, title, detail) => h("li",{class:"bwc " + (okay ? "ok" : "warn"),"data-bwc":id}, h("span",{class:"bwc-ic","aria-hidden":"true"}, okay ? "✓" : "!"), h("b",{}, title), detail ? h("span",{class:"hint"}, " ", detail) : null);
+  const row = (id, okay, title, detail) => h("li",{class:"bwc " + (okay ? "ok" : "warn"),"data-bwc":id}, h("span",{class:"bwc-ic","aria-hidden":"true"}, ezIcon(okay ? "done" : "need")), h("b",{}, title), detail ? h("span",{class:"hint"}, " ", detail) : null);
   const ratio = C.cap ? C.total / C.cap : null;
   const capLine = C.cap == null ? row("cap", false, `${ptsOf(C.total)} planned; capacity not set`, h("span",{}, "Set the team's points per person in the Capacity widget to compare."))
     : row("cap", ratio <= CAP_CLOSE, `${ptsOf(C.total)} planned against ${ptsOf(C.cap)} available (${Math.round(ratio * 100)}%)`, ratio > 1 ? "Over capacity: take something out, or say what you're assuming." : ratio > CAP_CLOSE ? "Close to capacity: little room for surprises." : "Within capacity.");
@@ -14639,10 +14741,12 @@ function commitPanel(){
   const open = lines.filter(x=>x && x.classList.contains("warn")).map(x=>x.querySelector("b").textContent);
   const record = () => { if (open.length && !note.value.trim() && !window.confirm(`Still to look at:\n• ${open.join("\n• ")}\n\nRecord the commitment anyway? You can add an assumption first.`)) { note.focus(); return; } recordCommitment(C, note.value); };
   if (!rec) body = can ? h("div",{class:"row bwcgo"}, note, h("button",{type:"button",class:"btn primary",id:"bwcRecord",onclick:record}, "Record sprint commitment")) : null;
-  return h("section",{class:"widget wide bwcw",id:"suCommit"},
-    h("header",{}, h("h3",{}, rec ? `${sprintBase(sp.name) || sp.name}: committed` : "Before we commit"), h("span",{class:"hint"}, `${sp.name} · ${fmtDay(isoToDay(sp.start))} – ${fmtDay(isoToDay(sp.end))} · ${C.iss.length} issues` + (issues ? ` · ${issues} to look at` : " · nothing to look at")),
+  const passed = lines.filter(x=>x && x.classList.contains("ok")), todo = lines.filter(x=>x && x.classList.contains("warn")), nm = sprintBase(sp.name) || sp.name;
+  return h("section",{class:"widget wide bwcw" + (issues && !rec ? " hot" : ""),id:"suCommit"},
+    h("header",{}, issues && !rec ? ezIcon("need", "var(--ink)") : null, h("h3",{}, rec ? `${nm}: committed` : issues ? `${ezN(issues, "thing")} to settle ${sp.state === "active" ? "in" : "before"} ${nm}` : `${nm} is ready to commit`), h("span",{class:"hint"}, `Before we commit · ${fmtDay(isoToDay(sp.start))} – ${fmtDay(isoToDay(sp.end))} · ${C.iss.length} issues` + (rec ? issues ? ` · ${issues} to look at` : " · nothing to look at" : "")),
       sps.length > 1 ? h("div",{class:"seg small",role:"group","aria-label":"Which sprint"}, ...sps.map(x=>h("button",{type:"button","aria-pressed":String(x.id === sp.id),"data-bwcsp":x.id,onclick:()=>{ UI.bwcSprint = x.id; saveUI(); renderStandup(); }}, sprintBase(x.name) || x.name))) : null),
-    h("ul",{class:"bwclist"}, ...lines.filter(Boolean)), body);
+    todo.length ? h("ul",{class:"bwclist"}, ...todo) : null,
+    passed.length ? h("details",{class:"bwcok",id:"bwcPassed",open:!!UI.bwcPassed,ontoggle:e=>{ UI.bwcPassed = e.currentTarget.open; }}, h("summary",{}, `${ezN(passed.length, "check")} passed`), h("ul",{class:"bwclist"}, ...passed)) : null, body);
 }
 function capacityPanel(){
   const sps = capSprints(); if (!sps.length) return null; const everyone = team().filter(p=>!p.external), rated = capRates().length > 0, ppl = everyone.filter(p=>rated || p.jira || p.capacity), rest = everyone.length - ppl.length;
@@ -14672,9 +14776,16 @@ function capacityPanel(){
   const hereN = S.bars.reduce((n, b)=>n + (b.tasks || []).filter(t=>t.status !== "done" && sideOf(t, "task") === "plan" && (x=>x.s <= hi && x.e >= lo)(taskSpan(t, hsx))).length, 0);
   const leftOut = [noEst ? `${noEst} Jira item${noEst === 1 ? "" : "s"} with no estimate` : "", hereN ? `${hereN} open task${hereN === 1 ? "" : "s"} added here (not in Jira)` : ""].filter(Boolean);
   const toPeople = () => { goWs("people"); render(); const el = $("#sec-jirapeople"); if (el) el.scrollIntoView({block:"start"}); };
+  // People first: this sprint's points against what each can take, the fullest on top. The table with every sprint is folded under it.
+  const sp0 = sps.find(x=>x.state === "active") || sps[0], full = ppl.filter(p=>p.jira && capOf(p, sp0) != null).map(p=>({p, have:load(p.jira.key, sp0), cap:capOf(p, sp0)})).filter(x=>x.have || x.cap).sort((a, b)=>(b.cap ? b.have / b.cap : b.have ? 1e9 : 0) - (a.cap ? a.have / a.cap : a.have ? 1e9 : 0) || b.have - a.have),
+    overN = full.filter(x=>x.have > x.cap).length, MOST = 8, allP = !!UI.capPeople, nm0 = sprintBase(sp0.name) || sp0.name;
+  const meters = full.length ? h("ul",{class:"capmeters",id:"capMeters"}, ...(allP ? full : full.slice(0, MOST)).map(x=>h("li",{"data-meter":x.p.id}, h("span",{class:"who"}, x.p.name), h("span",{class:"mt" + (x.have > x.cap ? " over" : ""),"aria-hidden":"true"}, h("i",{style:{width:Math.min(100, x.cap ? x.have / x.cap * 100 : x.have ? 100 : 0) + "%"}})),
+      h("span",{class:"r"}, x.have > x.cap ? `${Math.round((x.have - x.cap) * 2) / 2} over ${x.cap}` : `${x.have} of ${x.cap}`)))) : null;
   return h("section",{class:"widget sucap",id:"suCap"},
-    h("header",{}, h("h3",{}, "Capacity"), h("span",{class:"hint"}, "story points assigned in Jira, against each person's share of the team's capacity (less time off)")),
+    h("header",{}, h("h3",{}, !full.length ? "Capacity" : overN ? `${ezN(overN, "person has", "people have")} too much` : "Everyone has room"), h("span",{class:"hint"}, full.length ? `Points in ${nm0}, against what each person can take` : "story points assigned in Jira, against each person's share of the team's capacity (less time off)")),
+    meters, full.length > MOST ? h("button",{type:"button",class:"linkish",id:"capPeople","aria-expanded":String(allP),onclick:()=>{ UI.capPeople = !allP; saveUI(); renderStandup(); }}, allP ? `Show the first ${MOST}` : `Show all ${full.length} people`) : null,
     capRatesEditor(canEdit, "", true),
+    h("details",{class:"captable",id:"capTable",open:UI.capTable == null ? !full.length : !!UI.capTable,ontoggle:e=>{ if (e.currentTarget.isConnected && UI.capTable !== e.currentTarget.open && (UI.capTable != null || e.currentTarget.open !== !full.length)){ UI.capTable = e.currentTarget.open; saveUI(); } }}, h("summary",{}, `Every sprint and allocation`),
     h("div",{class:"tbl"}, h("table",{}, h("thead",{}, h("tr",{}, h("th",{}, "Person"), h("th",{title:"Share of their time on this team. Blank: from their days per week."}, "Allocation"),
         ...sps.map(sp=>h("th",{title:sp.name}, sprintLabel(sprintBase(sp.name) || sp.name), h("div",{class:"hint"}, `${fmtDay(isoToDay(sp.start))} – ${fmtDay(isoToDay(sp.end))}`), rated ? h("div",{class:"hint caprate"}, rateFor(sp) != null ? `${rateFor(sp)} per person` : "no team figure") : null)))),
       h("tbody",{}, ...shown.map(pp=>h("tr",{"data-cap":pp.id}, h("td",{}, pp.name, !rated && pp.capacity ? h("span",{class:"hint",title:"Their own points per sprint, from before team capacity"}, ` · ${pp.capacity} own`) : null),
@@ -14690,13 +14801,14 @@ function capacityPanel(){
     h("p",{class:"caplegend"}, ppl.some(hasCap) ? [h("i",{class:"h1"}), "under 70%", h("i",{class:"h2"}), "70–100%", h("i",{class:"h3"}), "over", h("i",{class:"h4"}), "30%+ over"] : null,
       ppl.some(p=>!hasCap(p)) ? [h("i",{class:"n2"}), ppl.some(hasCap) ? "no capacity set: shaded by load" : "shaded by load; set the team capacity to compare with what each person can take"] : null),
     rest ? h("p",{class:"hint"}, ["",
-      rest ? `${rest} ${rest===1?"person has":"people have"} no Jira user and no points per sprint, so ${rest===1?"isn't":"aren't"} shown.` : ""].filter(Boolean).join(" ")) : null);
+      rest ? `${rest} ${rest===1?"person has":"people have"} no Jira user and no points per sprint, so ${rest===1?"isn't":"aren't"} shown.` : ""].filter(Boolean).join(" ")) : null));
 }
 // An issue not on the plan opens in Jira; anything else opens its card here.
 function openCardItem(it){
   if (it.type !== "jira") return select(it.type, it.id);
   const u = jiraUrl(it.jkey); if (u) window.open(u, "_blank", "noopener"); else setStatus(`${it.jkey} isn't on the plan. Set the Jira link in the plan's settings to open it in Jira.`); }
 // Pull requests for the sprint's work: Active (what's left to review), Merged this sprint (what's done), and Drafts.
+const PR_FIRST = 6, PR_MOST = 9; let prAll = false; const SU_FIRST = 5, SU_MOST = 7; const suMore = new Set();      // long lists fold; opened ones stay open this visit
 function prPanel(items){
   if (!JIRA || (!JIRA.dev && !JIRA.devCover)) return null; const cov = JIRA.devCover && JIRA.devCover.of > JIRA.devCover.read ? JIRA.devCover : null;
   const js = activeJiraSprint(), from = js ? isoToDay(js.start) : todayDay() - 14, seen = new Set(), sets = {active:[], merged:[], drafts:[]};
@@ -14715,11 +14827,11 @@ function prPanel(items){
     h("header",{}, h("h3",{}, "Pull requests"), h("span",{class:"seg",role:"group","aria-label":"Which pull requests"}, seg("active","Active"), seg("merged","Merged"), n("drafts") ? seg("drafts","Drafts") : null),
       h("span",{class:"hint"}, view === "active" ? (stale ? `${stale} with no update in 3+ days · oldest first` : "oldest first") : view === "merged" ? "merged, and last updated this sprint · newest first" : "still being written · oldest first")),
     rows.length ? h("div",{class:"tbl"}, h("table",{}, h("thead",{}, h("tr",{}, h("th",{}, "Pull request"), h("th",{}, "Repository"), h("th",{}, "Issue"), h("th",{}, "Author"), h("th",{}, view === "merged" ? "Merged" : "Updated"), h("th",{}, "Reviews"))),
-      h("tbody",{}, ...rows.slice(0, 100).map(({p, it})=>h("tr",{class: view === "drafts" ? "prdraft" : view === "active" && prStale(p) ? "prstale" : ""},
+      h("tbody",{}, ...(prAll || rows.length <= PR_MOST ? rows : rows.slice(0, PR_FIRST)).map(({p, it})=>h("tr",{class: view === "drafts" ? "prdraft" : view === "active" && prStale(p) ? "prstale" : ""},
         h("td",{}, view === "drafts" ? [h("span",{class:"dvb dvb-drop"}, "Draft"), " "] : null, p.url ? h("a",{href:p.url,target:"_blank",rel:"noopener noreferrer"}, p.title) : p.title), h("td",{class:"mono prrepo"}, p.repo || "—"),
         h("td",{}, h("button",{type:"button",class:"linkish",onclick:()=>openCardItem(it)}, it.jkey)), h("td",{}, p.author || "—"),
         h("td",{}, when(p)), h("td",{}, p.reviewers ? `${p.approved}/${p.reviewers} approved` : view === "merged" ? "—" : "none yet")))))) : h("p",{class:"hint"}, view === "active" ? "No active pull requests: nothing waiting for review." : "None."),
-    rows.length > 100 ? h("p",{class:"hint"}, `Showing 100 of ${rows.length}.`) : null,
+    rows.length > PR_MOST ? h("button",{type:"button",class:"linkish",id:"prAll","aria-expanded":String(prAll),onclick:()=>{ prAll = !prAll; renderStandup(); }}, prAll ? `Show the first ${PR_FIRST}` : `Show all ${rows.length}`) : null,
     h("p",{class:"hint"}, "From Jira's development panel (Bitbucket linked to Jira), for this sprint's issues. Read-only; synced with the Jira files." +
       (cov ? ` Pull requests were read for ${cov.read} of ${cov.of} of this sprint's issues; the rest aren't shown.` : "")));
 }
@@ -17319,10 +17431,10 @@ function drawStandup(host){
   host.replaceChildren(
     h("div",{class:"jhead"},
       h("header",{class:"sprinthead"},
-        h("div",{}, h("p",{class:"eyebrow"}, js ? "Sprint · Jira's active sprint" : "Sprint · this timebox"), h("h2",{title: js ? js.name : ""}, name),
-          h("p",{class:"hint"}, `${fmtDay(R[0])} – ${fmtDay(R[1])}` + (D ? ` · ${D.left} working day${D.left===1?"":"s"} left` : "")), dataCheckedLine("dcSprint")),
-        h("div",{class:"sustats",role:"list","aria-label":"This sprint's cards"}, ...[["notstarted","To do"],["inprogress","In progress"],["done","Done"]].map(([st, t])=>h("div",{class:"sustat st-" + st,role:"listitem"}, h("b",{}, String(counts(st))), h("span",{}, t))),
-          (n => n ? h("div",{class:"sustat st-blocked",role:"listitem"}, h("b",{}, String(n)), h("span",{}, "Blocked")) : null)(items.filter(x=>x.flags.some(f=>f[1] === "blocked")).length)),
+        h("div",{class:"spwhat"}, h("h2",{title: js ? js.name : ""}, name),
+          h("p",{class:"hint"}, `${js ? "Jira's active sprint" : "The plan's own timebox"} · ${fmtDay(R[0])} – ${fmtDay(R[1])}` + (D ? ` · ${D.left} working day${D.left===1?"":"s"} left` : "")), dataCheckedLine("dcSprint")),
+        h("div",{class:"sustats",role:"list","aria-label":"This sprint's cards"}, ...[["notstarted","To do","todo"],["inprogress","In progress","working"],["done","Done","done"]].map(([st, t, ic])=>h("div",{class:"sustat st-" + st,role:"listitem"}, ezIcon(ic), h("b",{}, String(counts(st))), h("span",{}, t))),
+          (n => n ? h("div",{class:"sustat st-blocked",role:"listitem"}, ezIcon("stuck"), h("b",{}, String(n)), h("span",{}, "Blocked")) : null)(items.filter(x=>x.flags.some(f=>f[1] === "blocked")).length)),
         D && D.of ? h("div",{class:"sprog",id:"suProgress"}, h("span",{}, cap1(dayOfSprint(D.n, D.of, D.work))), h("i",{role:"progressbar","aria-label":"Sprint elapsed","aria-valuemin":"0","aria-valuemax":String(D.of),"aria-valuenow":String(D.n)}, h("b",{style:{width:`${Math.round(D.n / D.of * 100)}%`}}))) : null),
       ((w => w.some(Boolean) ? h("div",{class:"widgets"}, ...w) : h("p",{class:"hint",id:"suNoWidgets"}, "No active Jira sprint in the Jira files yet. Sync with --board (Settings, then Jira connection) to see the burndown, capacity and pull requests here."))([commitPanel(), burndownPanel(), capacityPanel(), prPanel(all)])),
       cardsBar(C, qHidden),
@@ -17337,7 +17449,8 @@ function drawStandup(host){
         return h("div",{class:"surow",role:"row","data-person":id || "none"},
           rowHead(id) || h("div",{class:"suwho",role:"rowheader"}, pp ? h("i",{class:"ini",style:{background:pp.color || "#888", color:iniFg(pp.color)}}, pp.initials || "?") : null, h("b",{}, pp ? pp.name : id ? personOrFormer(id) : "Unassigned"), pp && pp.inactive ? h("span",{class:"tag warn",title:"Inactive: reassign their open work"}, "inactive") : null,
             h("small",{}, busy ? `${its(busy)} in progress` : "nothing in progress")),
-          ...COLS.map(([st, label])=>h("div",{class:"sucol",role:"cell","data-label":label}, ...mine.filter(x=>x.state === st).map(card)))); }))
+          ...COLS.map(([st, label])=>h("div",{class:"sucol",role:"cell","data-label":label}, ...(xs => { const k = `${id || "none"}|${st}`, open = suMore.has(k), long = xs.length > SU_MOST;
+              return [...(long && !open ? xs.slice(0, SU_FIRST) : xs).map(card), long ? h("button",{type:"button",class:"linkish sumore",id:"suMore-" + hashText(k),"aria-expanded":String(open),onclick:()=>{ if (open) suMore.delete(k); else suMore.add(k); renderStandup(); }}, open ? "Show fewer" : `Show ${xs.length - SU_FIRST} more`) : null]; })(mine.filter(x=>x.state === st))))); }))
       : h("p",{class:"hint"}, hidden ? "Nothing in this sprint matches your view. The note above says what's hidden." : "Nothing is scheduled in this sprint yet."));
 }
 // "Since yesterday" on Today: the plan's own changes come from the Activity log; Jira's come from comparing this sync
@@ -17420,12 +17533,19 @@ function todayAssessment(){
   const missing = !JIRA && (hasJiraWork() || !!JIRA_ISSUES || (S.deliverables || []).some(d=>(d.jira || []).length));
   return {empty, missing, incomplete:!!JIRA && dataCheck().level !== "ok"};
 }
+// The headline: how many things need someone, then what they are.
+function todayHead(){
+  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length + now, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
+  if (A.empty) return {title:"Nothing planned yet", sub:day};
+  if (!n) return A.missing ? {title:"Connect Jira to see what needs you", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing needs you today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late or stuck${soon.length ? `. ${ezN(soon.length, "decision is", "decisions are")} due in the next week` : ", or waiting on a decision"}.`};
+  const parts = [[D.escalate.length, "to escalate"], [now, now === 1 ? "decision due" : "decisions due"], [D.blocked.length, "blocked"], [late, "late"], [D.notStarted.length, "should have started"]].filter(x=>x[0]);
+  return {title:`${ezN(n, "thing needs", "things need")} ${todayScope() === "me" ? "you" : "someone"} today`, sub:`${day} ${parts.map(([k, w])=>`${k} ${w}`).join(", ")}.`}; }
 function todaySummary(D, scope){
   const t0 = D.t0, hs = HS();
   const assessment = todayAssessment();
   const go = title => { const el = document.querySelector(`#today [data-tsec="${CSS.escape(title)}"]`); if (el){ el.scrollIntoView({block:"start"}); const b = el.querySelector("button"); if (b) b.focus({preventScroll:true}); } };
   const chip = (n, label, title, cls) => n ? h("button",{type:"button",class:"tchip " + cls,"data-tchip":title,onclick:()=>go(title)}, h("b",{}, String(n)), " " + label) : null;
-  const chips = [chip(D.escalate.length, "to escalate", "Escalate", "bad"), chip(D.blocked.length, "blocked", "Blocked", "bad"), chip(D.stale.length, "stale", "Stale", "warn"), chip(D.late.length, "late", "Late", "warn"),
+  const chips = [chip(D.escalate.length, "to escalate", "Escalate", "bad"), chip(D.blocked.length, "blocked", "Blocked", "bad"), chip(D.stale.length, "late, no update", "Stale", "warn"), chip(D.late.length, "late, updated", "Late", "warn"),
     chip(D.notStarted.length, "should have started", "Should have started", "warn"), chip(D.oldCaps.length, "waiting in triage", "Waiting in triage", "warn"), chip(D.decisions.length, "decision" + (D.decisions.length === 1 ? "" : "s") + " due", "Decisions due", "")].filter(Boolean);
   const wd = n => `${n} working day${n === 1 ? "" : "s"}`;
   const ms = S.milestones.filter(m=>m.at != null && atToDay(m.at) >= t0).sort((a, b)=>a.at - b.at)[0];
@@ -17436,13 +17556,11 @@ function todaySummary(D, scope){
     rel ? h("li",{}, `Release ${rel.name} · ${fmtDay(isoToDay(rel.date))}`, h("span",{class:"hint"}, ` (in ${wd(workBetween(t0 + 1, isoToDay(rel.date), hs))})`)) : null,
     dvs.length ? h("li",{}, h("button",{type:"button",class:"linkish",onclick:()=>goWs("roadmap")}, `${dvs.length} deliverable${dvs.length === 1 ? "" : "s"} this quarter`), dvRisk ? h("span",{class:"tsum-risk"}, ` · ${dvRisk} at risk`) : "") : null].filter(Boolean);
   return h("section",{class:"tsum",id:"todaySum","aria-label":"Summary"},
-    h("div",{class:"tsum-col"}, h("h3",{}, chips.length ? "Needs attention" : assessment.empty ? "No work to assess yet" : assessment.missing ? "Jira data needed" : assessment.incomplete ? "Check data coverage" : "Nothing needs attention right now"),
+    chips.length === 1 && !D.decisions.length && !D.oldCaps.length ? null : h("div",{class:"tsum-col"}, h("h3",{}, chips.length ? "Needs attention" : assessment.empty ? "No work to assess yet" : assessment.missing ? "Jira data needed" : assessment.incomplete ? "Check data coverage" : "Nothing needs attention right now"),
       chips.length ? h("div",{class:"tchips"}, ...chips) : h("p",{class:"hint"}, assessment.empty ? "Open your team plan or start with the outcomes you want to deliver." : assessment.missing ? "Jira-linked work cannot be fully assessed until its status data is connected." : assessment.incomplete ? "No attention flags in the available data. Check freshness and coverage before relying on this summary." : scope === "me" ? "Nothing of yours is blocked, late or waiting on a decision." : "Nothing is blocked, late or waiting on a decision."),
       assessment.empty ? h("button",{type:"button",class:"btn",id:"tStartRoadmap",onclick:()=>goWs("roadmap")},"Start with Roadmap") : null,
-      assessment.missing ? h("button",{type:"button",class:"btn",id:"tConnectJira",onclick:()=>goWs("settings")},"Connect Jira data") : null),
-    h("div",{class:"tsum-col"}, h("h3",{}, "Coming up"), coming.length ? h("ul",{class:"tsum-list"}, ...coming) : h("p",{class:"hint"}, "No milestones, releases or deliverables ahead in this plan.")),
-    h("div",{class:"tsum-col tsum-go"}, h("h3",{}, "Go to"), h("div",{class:"tsum-acts"},
-      h("button",{type:"button",class:"btn",onclick:()=>goWs("roadmap")}, "Roadmap"), h("button",{type:"button",class:"btn",onclick:()=>goWs("standup")}, "Sprint"), h("button",{type:"button",class:"btn",onclick:()=>goWs("timeline")}, "Timeline"))));
+      assessment.missing ? h("button",{type:"button",class:"btn",id:"tConnectJira",onclick:()=>openJiraSetup()},"Connect Jira data") : null),
+    h("div",{class:"tsum-col"}, h("h3",{}, "Coming up"), coming.length ? h("ul",{class:"tsum-list"}, ...coming) : h("p",{class:"hint"}, "No milestones, releases or deliverables ahead in this plan.")));
 }
 // Sightline noticed: up to three things worth a look, computed from the plan on every draw and never stored. Each says
 // what it saw in counts it can stand behind ("came up 3 times", not "3 people want it") and opens the item it's about.
@@ -17670,6 +17788,7 @@ function ownTeamLine(){ const open = (S.own || []).filter(o=>!o.closed); if (!op
 // Q, from anywhere: Today, your own scope, the add line focused.
 function focusOwnAdd(){ if (tooNew() || present){ setStatus(present ? "Presentation mode: press P to edit" : newerMsg()); return; }
   whoAmI(null, ()=>{ UI.todayScope = "me"; if (UI.ws !== "today") goWs("today"); else { saveUI(); render(); } const el = $("#ownAdd"); if (el) el.focus(); else setStatus("Your list is read-only right now."); }); }
+const TODAY_FIRST = 5, TODAY_MOST = 7, todayAll = new Set();      // this visit only
 function renderToday(){
   const host = $("#today"); if (!host) return;
   const D = todayData(), scope = todayScope(), me = meId(), t0 = D.t0, hs = HS(), assessment = todayAssessment();
@@ -17684,12 +17803,15 @@ function renderToday(){
     h("div",{class:"tmain"}, h("button",{type:"button",class:"linkish tname","data-key":"today:" + it.key,title:itemLabel(it),onclick:()=>goTo(it.type, it.id)}, itemLabel(it)), h("small",{}, where(it))),
     h("div",{class:"tmeta"}, meta), h("div",{class:"twho"}, who(it)), present ? null : (L => h("div",{class:"tacts"}, ...(L ? actions.filter(a=>a.textContent === "Unblock") : actions), L ? (u => u ? h("a",{class:"hint tjira",href:u,target:"_blank",rel:"noopener noreferrer",title:`Its dates and status come from Jira. Open ${L.key || it.obj.jira} there.`}, "Update it in Jira", h("span",{"aria-hidden":"true"}, " ↗"), h("span",{class:"vh"}, " (opens in a new tab)")) : h("span",{class:"hint",title:"Its dates and status come from Jira"}, "Update it in Jira"))(jiraUrl(L.key || it.obj.jira)) : null))(jiraLockOf(it.obj)));
   let quiet = [];
+  // A long list shows its first five; what needs someone most is the one dark card.
   const section = (ic, title, hint, list, tone, extra, quietName) => { if (!list.length && quietName){ quiet.push(quietName); return null; }
+    const all = todayAll.has(title), n = list.length, said = {Stale:"Late, with no update", Late:"Late, but updated"}[title] || title, long = n > TODAY_MOST; if (long && !all) list = list.slice(0, TODAY_FIRST);
     return h("section",{class:"tsec " + (tone||""),"data-tsec":title},
-      h("header",{}, h("h3",{}, icon(ic), title, h("b",{}, String(list.length))), hint ? h("span",{class:"hint"}, hint) : null, extra || null),
-      list.length ? h("ul",{}, ...list) : h("p",{class:"hint tnone"}, "Nothing here.")); };
+      h("header",{}, h("h3",{}, icon(ic), said, h("b",{}, String(n))), hint ? h("span",{class:"hint"}, hint) : null, extra || null),
+      list.length ? h("ul",{}, ...list) : h("p",{class:"hint tnone"}, "Nothing here."),
+      long ? h("button",{type:"button",class:"linkish tmore","data-key":"today:more:" + title,"aria-expanded":String(all),onclick:()=>{ if (all) todayAll.delete(title); else todayAll.add(title); renderToday(); document.querySelector(`#today [data-key="${CSS.escape("today:more:" + title)}"]`)?.focus({preventScroll:true}); }}, all ? `Show the first ${TODAY_FIRST}` : `Show all ${n}`) : null); };
   const orList = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + (xs.length > 2 ? "," : "") + " or " + xs[xs.length - 1];
-  const clearLine = (lead, cls) => { const q = quiet; quiet = []; if (assessment.empty) return null; if (assessment.missing || assessment.incomplete) lead = "In the available data, nothing is "; return q.length ? h("p",{class:"tclear " + (cls||"")}, icon("check"), h("span",{}, lead + orList(q) + ".")) : null; };
+  const clearLine = (lead, cls) => { const q = quiet; quiet = []; if (assessment.empty) return null; if (assessment.missing || assessment.incomplete) lead = cls === "small" ? "In the available data, this week has no " : "In the available data, nothing is "; return q.length ? h("p",{class:"tclear " + (cls||"")}, icon("check"), h("span",{}, lead + orList(q) + ".")) : null; };
   const days = n => `${n} working day${n===1?"":"s"}`;
   const lateMeta = it => `due ${fmtDay(it.sp.e)} · ${days(Math.max(1, workBetween(it.sp.e + 1, t0, hs)))} late`;
   const moveBtns = it => it.obj.status === "notstarted"
@@ -17702,21 +17824,8 @@ function renderToday(){
   const bulk = bulkBtn && jiraN ? h("span",{class:"tbulkw"}, h("span",{class:"hint",title:"Their dates come from their Jira sprints. Change those in Jira."}, `${jiraN} follow${jiraN === 1 ? "s its" : ""} Jira sprint${jiraN === 1 ? "" : "s"}`), bulkBtn) : bulkBtn;
   const typing = document.activeElement && document.activeElement.id === "ownAdd" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   if (ownUi && !(S.own || []).some(o=>o.id === ownUi.id && !o.closed)) ownUi = null;
-  fill(host,
-    h("div",{class:"thead"},
-      h("div",{}, h("h2",{tabindex:"-1",id:"todayH"}, `Today · ${fmtDay(t0)}`), (()=>{ if (present) return null; try { const Q = sinceData(["visit","yesterday","week"].includes(UI.sinceMode) ? UI.sinceMode : "visit"), J = Q.jira;
-          const n = Q.others.length + (J && !J.none ? J.done.length + J.started.length + J.moved.length + J.added.length + J.other.length + J.rel.length : 0);
-          return n ? h("p",{class:"hint",id:"tSinceSum"}, `${n} change${n === 1 ? "" : "s"} ${Q.cut.label}: ` , h("button",{type:"button",class:"linkish",onclick:()=>{ const el = $("#tSince"); if (el){ el.scrollIntoView({block:"start"}); el.querySelector("button")?.focus(); } }}, "see what changed")) : null; } catch(e){ return null; } })(), h("p",{class:"hint"}, scope === "me" ? `What needs ${personName(me)}'s attention.` : "What needs the team's attention.",
-        file.handle && !file.holdLock && !present ? " Buttons here save straight to the shared file." : ""), dataCheckedLine("dcToday")),
-      h("div",{class:"seg",role:"group","aria-label":"Whose work"},
-        h("button",{type:"button","aria-pressed":String(scope==="me"),id:"tMe",onclick:()=>{ if (!me){ whoAmI(null, ()=>{ UI.todayScope = "me"; saveUI(); render(); }); return; } UI.todayScope = "me"; saveUI(); render(); }}, me ? "Mine" : "Mine…"),
-        h("button",{type:"button","aria-pressed":String(scope==="team"),id:"tTeam",onclick:()=>{ UI.todayScope = "team"; saveUI(); render(); }},"Team"))),
-    scope === "me" ? (j => h("div",{class:"towngrid" + (j ? "" : " one"),id:"ownGrid"}, ownSection(me), j))(myJiraSection(me)) : ownTeamLine(),
-    todaySummary(D, scope),
-    mattersSection(), noticedSection(), groomSection(),
-    h("div",{class:"tgrid"},
-      h("div",{class:"tcol"},
-        ...(()=>{ const secs = [section("flag", "Escalate", "Risks and decisions past their escalate-by date, and decisions past when they were needed", D.escalate.map(e=>{ const x = e.x, over = Math.max(0, workBetween(e.by + 1, t0, hs));
+  const byDue = xs => [...xs].sort((a, b)=>a.sp.e - b.sp.e);      // the longest overdue first, since a long list shows five
+  const attention = ()=>[section("flag", "Escalate", "Risks and decisions past their escalate-by date, and decisions past when they were needed", D.escalate.map(e=>{ const x = e.x, over = Math.max(0, workBetween(e.by + 1, t0, hs));
           return h("li",{class:"trow","data-tkey":`${e.kind}:${x.id}`}, h("div",{class:"tmain"}, h("button",{type:"button",class:"linkish tname",title:x.text || null,onclick:()=>goTo(e.kind, x.id)}, x.text || "(untitled)"),
               h("small",{}, [e.kind === "risk" ? `Risk (${x.sev})` : "Decision", x.decider ? `${personName(x.decider)} decides` : "", x.next ? `next: ${x.next}` : "", x.waitingOn ? `waiting on ${x.waitingOn}` : ""].filter(Boolean).join(" · "))),
             h("div",{class:"tmeta"}, h("b",{}, e.why === "overdue" ? `needed ${fmtDay(e.by)}` : `escalate by ${fmtDay(e.by)}`), over ? ` · ${days(over)} over` : " · today"),
@@ -17724,8 +17833,8 @@ function renderToday(){
           section("blocked", "Blocked", "Oldest first", D.blocked.map(it=>{ rowKey = it.key; const since = stampDay(it.obj.blocked.since), n = Math.max(0, workBetween(since, t0, hs) - 1);
           return itemRow(it, h("span",{}, h("b",{}, n ? days(n) : "since today"), it.obj.blocked.waitingOn ? ` · waiting on ${waitName(it.obj.blocked.waitingOn)}` : "", h("div",{class:"treason"}, it.obj.blocked.reason)),
             [btn("Unblock", ()=>{ const note = window.prompt("What unblocked it? (optional)", ""); if (note === null) return; act(it.key, `${itemLabel(it)}: unblocked`, (w,s)=>{ delete w.obj.blocked; addUpdate(s, it.key, "Unblocked" + (note.trim() ? ": " + note.trim() : "")); }); })]); }), "bad", null, "blocked"),
-        section("hourglass", "Stale", "Past due with no update since. Check in, or move it.", D.stale.map(it=>(rowKey = it.key, itemRow(it, lateMeta(it), [...moveBtns(it), doneBtn(it)]))), "bad", bulk, "stale"),
-        section("clock", "Late", "Past due, but someone updated it since.", D.late.map(it=>(rowKey = it.key, itemRow(it, lateMeta(it), [...moveBtns(it), doneBtn(it)]))), "warn", null, "late"),
+        section("hourglass", "Stale", "Check in, or move it.", byDue(D.stale).map(it=>(rowKey = it.key, itemRow(it, lateMeta(it), [...moveBtns(it), doneBtn(it)]))), "bad", bulk, "stale"),
+        section("clock", "Late", "Someone wrote an update since it was due.", byDue(D.late).map(it=>(rowKey = it.key, itemRow(it, lateMeta(it), [...moveBtns(it), doneBtn(it)]))), "warn", null, "late"),
         section("play", "Should have started", "Its start date has passed and it's still Not started.", D.notStarted.map(it=>(rowKey = it.key, itemRow(it, `was to start ${fmtDay(it.sp.s)}`, [btn("Start", ()=>act(it.key, `${itemLabel(it)}: in progress`, w=>{ w.obj.status = "inprogress"; })), ...moveBtns(it)]))), "warn", null, "late to start"),
         section("meeting", "Due in the next 3 working days", "", D.dueSoon.map(it=>(rowKey = it.key, itemRow(it, it.sp.e === t0 ? h("b",{},"due today") : `due ${fmtDay(it.sp.e)}`, [doneBtn(it)]))), "", null, "due in the next 3 working days"),
         scope === "team" ? section("hourglass", "Waiting in triage", "Captured over 30 days ago, not handed off or declined yet. Oldest first.", D.oldCaps.map(d=>{ rowKey = "capture:" + d.id;
@@ -17734,7 +17843,17 @@ function renderToday(){
             h("div",{class:"tmain"}, h("button",{type:"button",class:"linkish tname","data-key":"today:capture:" + d.id,onclick:open}, d.name || "(untitled)"),
               h("small",{}, [capType(d), d.askedBy ? "asked by " + capWho(d.askedBy) : "asked by: not known", d.source || "", capAge(d).text].filter(Boolean).join(" · "))),
             present ? null : h("div",{class:"tacts"}, btn("Triage", open))); }), "warn", null, "waiting in triage for over 30 days") : null].filter(Boolean);
-          return [...secs, clearLine(secs.length ? "Nothing else is " : "All clear. Nothing is ", secs.length ? "" : "big")]; })()),
+  const head = h("div",{class:"thead"},
+      h("div",{}, h("h2",{tabindex:"-1",id:"todayH"}, `Today · ${fmtDay(t0)}`), (()=>{ if (present) return null; try { const Q = sinceData(["visit","yesterday","week"].includes(UI.sinceMode) ? UI.sinceMode : "visit"), J = Q.jira;
+          const n = Q.others.length + (J && !J.none ? J.done.length + J.started.length + J.moved.length + J.added.length + J.other.length + J.rel.length : 0);
+          return n ? h("p",{class:"hint",id:"tSinceSum"}, `${n} change${n === 1 ? "" : "s"} ${Q.cut.label}: ` , h("button",{type:"button",class:"linkish",onclick:()=>{ const el = $("#tSince"); if (el){ el.scrollIntoView({block:"start"}); el.querySelector("button")?.focus(); } }}, "see what changed")) : null; } catch(e){ return null; } })(), h("p",{class:"hint"}, !present ? null : scope === "me" ? `What needs ${personName(me)}'s attention.` : "What needs the team's attention.",
+        file.handle && !file.holdLock && !present ? "Buttons here save straight to the shared file." : ""), dataCheckedLine("dcToday")));
+  fill(host, present ? head : null,
+    ...(()=>{ const own = scope === "me" ? (j => h("div",{class:"towngrid" + (j ? "" : " one"),id:"ownGrid"}, ownSection(me), j))(myJiraSection(me)) : ownTeamLine(), secs = attention(), top = secs.find(x=>/\b(bad|warn)\b/.test(x.className)); if (top) top.classList.add("hot");
+      const rest = [...secs.filter(x=>x !== top), clearLine(secs.length ? "Nothing else is " : "All clear. Nothing is ", secs.length ? "" : "big")];
+      return [scope === "me" ? own : null, top, present ? null : head, todaySummary(D, scope), mattersSection(), noticedSection(), groomSection(), scope === "me" ? null : own,
+    h("div",{class:"tgrid"},
+      h("div",{class:"tcol"}, ...rest, D.dueSoon.length ? null : nextToFinish(scope, me)),
       h("div",{class:"tcol side"}, present ? null : sinceSection(),
         ...(JIRA && jiraDiffs().length ? [section("link", "Jira disagrees", `Synced ${jiraAge()}`, jiraDiffs().filter(({it})=>scope === "team" || itemOwners(it).includes(me)).slice(0,15).map(({it, j})=>h("li",{class:"trow small"},
           h("button",{type:"button",class:"linkish tname",onclick:()=>goTo(it.type, it.id)}, itemLabel(it)), h("span",{class:"tacts"}, h("small",{}, `Jira: ${j.status}`), present ? null : h("button",{type:"button",class:"btn",onclick:()=>useJira([it.key])},"Use Jira")))), "warn")] : []),
@@ -17751,7 +17870,7 @@ function renderToday(){
         section("timeoff", "Out", "Today and the rest of this week", D.out.map(x=>{ const now = x.off.has(t0), next = [...x.off].filter(d=>d >= t0).sort((a,b)=>a-b)[0];
           return h("li",{class:"trow small"}, h("span",{class:"tname"}, h("i",{class:"ini",style:{background:x.pp.color, color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name), h("small",{}, now ? "out today" : `out ${fmtDay(next)}`)); }), "", null, "time off"),
         section("check", "Done this week", "", D.doneWeek.map(it=>h("li",{class:"trow small"}, h("button",{type:"button",class:"linkish tname",onclick:()=>goTo(it.type, it.id)}, itemLabel(it)), h("small",{}, fmtDay(stampDay(it.obj.doneAt))))), "good", null, "finished work"),
-        clearLine("This week: no ", "small"))));
+        clearLine("This week: no ", "small")))]; })());
   if (typing){ const el = $("#ownAdd"); if (el){ el.focus({preventScroll:true}); try { el.setSelectionRange(typing[0], typing[1]); } catch(e){} } }
 }
 let revealNotes = null;          // the one card whose hidden notes were shown (until another is shown or the page reloads)
@@ -17774,6 +17893,11 @@ function stickies(key, laneHint){
     sadd), "S");
 }
 // After a Today action the row may leave its list: put focus on the same row if it's still there, else the next one.
+// The next projects to finish, so a quiet day still says what's coming.
+function nextToFinish(scope, me){
+  const t = todayDay(), list = ezProjects().filter(b=>effStatus(b) !== "done" && ezEnd(b) >= t && (scope === "team" || effOwnerIds(b).includes(me))).sort((a, b)=>ezEnd(a) - ezEnd(b)).slice(0, 3); if (!list.length) return null;
+  return h("section",{class:"tsec",id:"tNext","aria-labelledby":"tNextH"}, h("header",{}, h("h3",{id:"tNextH"}, icon("clock"), "Next to finish")), h("ul",{}, ...list.map(b=>h("li",{class:"trow tnext"}, ezStatusEl(b),
+    h("div",{class:"tmain"}, h("button",{type:"button",class:"linkish tname",onclick:()=>goTo("bar", b.id)}, chartLabel(b)), h("small",{}, ezNames(effOwnerIds(b)) || "No owner yet")), h("b",{class:"tmeta"}, ezDate(ezEnd(b))))))); }
 function restoreTodayFocus(){
   const f = UI.todayFocus; if (!f || typeof f !== "object" || UI.ws !== "today") return; UI.todayFocus = null;
   const row = f.key ? document.querySelector(`#today [data-tkey="${CSS.escape(f.key)}"]`) : null;
@@ -18421,9 +18545,10 @@ function openDialog(text, readOnly, title, hint){
 $("#paste").onclick = ()=>{ if (editable()) openDialog("", false); };
 $("#dlgCancel").onclick = ()=>dlg.close();
 $("#dlgOk").onclick = ()=>{ try { if (loadExternal($("#dlgText").value, "pasted plan")) dlg.close(); } catch(err){ $("#dlgErr").textContent = err.message; } };
-$("#title").addEventListener("focus", endCoalesce);
-$("#title").addEventListener("input", e=>commit(s=>s.meta.title=e.target.value,{quiet:true,coalesce:"title",text:true,deferDerived:true}));
-$("#title").addEventListener("change", ()=>{ endCoalesce(); document.title = S.meta.title ? `${S.meta.title} · Sightline` : "Sightline"; });
+["#title","#planName"].forEach(q=>{ const el = $(q);
+  el.addEventListener("focus", endCoalesce);
+  el.addEventListener("input", e=>commit(s=>s.meta.title=e.target.value,{quiet:true,coalesce:"title",text:true,deferDerived:true}));
+  el.addEventListener("change", ()=>{ endCoalesce(); document.title = S.meta.title ? `${S.meta.title} · Sightline` : "Sightline"; }); });
 $("#undo").onclick = undo; $("#redo").onclick = redo;
 $("#addLane").onclick = ()=>{ const id = newId("lane"); if (commit(s=>s.lanes.push({id,name:"New workstream",members:[],note:"",color:"#5c6878"}))){ select("lane",id); setTimeout(()=>$("#f-lname")?.select(),0); } };
 $("#addHoliday").onclick = ()=>{
@@ -18435,27 +18560,24 @@ $("#addHoliday").onclick = ()=>{
 };
 function goWorkspaceTab(t){
   if (t.dataset.section){ UI.planTab = t.dataset.section; sel = null; goWs("plan"); }
-  else goWs(t.dataset.ws);
+  else if (t.dataset.ws === "timeline") openTimeline(); else goWs(t.dataset.ws);
 }
-function closeNavFly(except){ MAIN_NAV.groups.forEach(g=>{ if (g !== except && g.classList.contains("fly")){ g.classList.remove("fly"); g.classList.remove("open"); g.querySelector(".snh").setAttribute("aria-expanded", "false"); } }); }
-function toggleNavRail(){ UI.navRail = !UI.navRail; closeNavFly(); saveUI(); render(); }
-MAIN_NAV.pages.forEach(b=>{ if (b.dataset.updates) return; b.addEventListener("click", ()=>{ closeNavFly(); goWorkspaceTab(b); }); });
+MAIN_NAV.pages.forEach(b=>{ if (b.dataset.updates) return; b.addEventListener("click", ()=>{ navShown = false; goWorkspaceTab(b); }); });
 MAIN_NAV.pages.forEach(b=>{ const row = h("div",{class:"snrow"}); b.replaceWith(row); row.append(b, h("button",{type:"button",class:"snpinx",tabindex:"-1",onclick:e=>{ e.stopPropagation(); setPin(b.id, !navPins().includes(b.id)); }}, icon("tack"))); });
 MAIN_NAV.groups.forEach(g=>g.querySelector(".snh").addEventListener("click", ()=>{
   const k = g.dataset.group;
-  if (navRail()){ const on = !g.classList.contains("fly"); closeNavFly(g); g.classList.toggle("fly", on); g.classList.toggle("open", on); g.querySelector(".snh").setAttribute("aria-expanded", String(on)); if (on) g.querySelector(".snp")?.focus(); return; }
   const isOpen = g.classList.contains("open"); if (k === workspaceGroup() && isOpen && !curPinned()) return;    // the group you're in stays open
   UI.navOpen = {...(UI.navOpen || {}), [k]:!isOpen}; saveUI(); renderMainNav(); }));
-$("#navToggle").addEventListener("click", toggleNavRail);
-// Up and down move through the menu; Esc closes a flyout and returns to its icon.
+$("#navToggle").addEventListener("click", ()=>showNav(false));
+// Up and down move through the menu; Esc closes it and returns to Change.
 MAIN_NAV.nav.addEventListener("keydown", e=>{
-  if (e.key === "Escape"){ const g = e.target.closest(".sngroup.fly"); if (g){ e.preventDefault(); e.stopPropagation(); closeNavFly(); g.querySelector(".snh").focus(); } return; }
+  if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); showNav(false); return; }
   if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey){ const b = e.target.closest(".snp, .snk"); if (b){ e.preventDefault(); e.stopPropagation(); const id = b.dataset.pin || b.id; setPin(id, !navPins().includes(id)); (b.isConnected ? b : $("#" + id))?.focus(); } return; }
   if (!["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
   const all = [...MAIN_NAV.nav.querySelectorAll("button:not(.snpinx)")].filter(b=>!b.closest(".snpins[hidden]")).filter(b=>b.offsetParent !== null || !b.closest(".snpages") || b.closest(".sngroup.open")), i = all.indexOf(document.activeElement); if (i < 0) return;
   e.preventDefault(); const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : Math.max(0, Math.min(all.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))); all[j].focus(); });
-document.addEventListener("click", e=>{ if (!e.target.closest("#sidenav")) closeNavFly(); });
-addEventListener("resize", (()=>{ let was = navRail(), t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (navRail() !== was){ was = navRail(); render(); } }, 150); }; })());
+document.addEventListener("click", e=>{ if (navShown && e.target.isConnected && !e.target.closest("#sidenav,#pgMenu,.toast")) showNav(false); });
+$("#tlSimpleGo").onclick = ()=>openTimeline("projects");
 const openAssistant = () => { sel = {type:"amend",id:"x"}; render(); };
 $("#assistantChanges").addEventListener("click", openAssistant);
 $("#meAssistant").addEventListener("click", openAssistant);
@@ -18528,7 +18650,7 @@ $("#addCeremony").onclick = ()=>{ const people = team().filter(pp=>!pp.external)
 $("#addPack").onclick = ()=>addScrumPack();
 $("#addMeeting").onclick = ()=>createAt("meeting", null, Math.max(startDay(), todayDay()));
 $("#addPerson").onclick = ()=>{ const id = newId("person"); if (commit(s=>s.people.push(mkPerson(id, "New person", s.people.length)))){ select("person", id); focusSoon("#f-pname"); } };
-function setRows(r){ UI.rows = ["people","epics"].includes(r) ? r : "lanes"; saveUI(); render(); }
+function setRows(r){ toChart(); UI.rows = ["people","epics"].includes(r) ? r : "lanes"; saveUI(); render(); }
 $("#rLanes").onclick = ()=>setRows("lanes"); $("#rPeople").onclick = ()=>setRows("people"); $("#rEpics").onclick = ()=>setRows("epics");
 $("#lyAll").onclick = ()=>setLayer("all"); $("#lyJira").onclick = ()=>setLayer("jira"); $("#lyHere").onclick = ()=>setLayer("here"); $("#lyMine").onclick = ()=>{ if (!meId()){ whoAmI(null, ()=>setLayer("mine")); return; } setLayer("mine"); };
 $("#zWeeks").onclick = ()=>setZoom("weeks");
@@ -18541,7 +18663,7 @@ if (typeof ResizeObserver !== "undefined"){
 }
 window.addEventListener("resize", ()=>{ syncHeaderGeometry();
   if (UI.zoom === "days"){ clearTimeout(resizeT); resizeT = setTimeout(()=>{ if (drag || tdrag) return; const a = leftDay(); render(); dayScrollTo(a); }, 150); }
-  else if (UI.ws === "timeline"){ clearTimeout(resizeT); resizeT = setTimeout(()=>{ if (drag || tdrag) return; const gw = $("#gscroll")?.clientWidth || 1100, zw = zoomWeeks(), W = S.meta.weeks, on = zw > 0 && zw < W, avail = Math.max(300, gw - UI.labelW.weeks - 2);
+  else if (chartShown()){ clearTimeout(resizeT); resizeT = setTimeout(()=>{ if (drag || tdrag) return; const gw = $("#gscroll")?.clientWidth || 1100, zw = zoomWeeks(), W = S.meta.weeks, on = zw > 0 && zw < W, avail = Math.max(300, gw - UI.labelW.weeks - 2);
     if (Math.abs((on ? avail / zw : avail / W) - WPX) > .5) render(); }, 150); } });   // flags are packed by their width in pixels
 $("#theme").onclick = ()=>{ theme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto"; try { localStorage.setItem("timeline-planner-theme", theme); } catch(e){} applyTheme(); render(); setStatus(`Theme: ${THEMES[theme][1]}`); };
 applyTheme();
@@ -18691,6 +18813,7 @@ document.addEventListener("keydown", e=>{
   if (e.key !== "Escape" && e.target && e.target.closest && e.target.closest(".menu")) return;   // keys inside menus belong to the menu
   if (!mod && !e.altKey && e.key.length === 1 && UI.charKeys === false) return;   // single-key shortcuts switched off (Keyboard shortcuts page)
   if (!mod && !e.altKey && moreKeys(e)){ e.preventDefault(); return; }
+  if (tlSimple() && !mod && !e.altKey && (/^[wdr+=_[\]-]$/i.test(e.key) || e.shiftKey && /^Digit[0-3]$/.test(e.code || ""))) toChart();      // zoom and rows are the chart's; J and K step through the projects here
   if (mod && k==="z"){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (mod && k==="y"){ e.preventDefault(); redo(); }
   else if (k==="p" && !mod && !e.altKey){ setPresent(!present); }
@@ -18698,8 +18821,8 @@ document.addEventListener("keydown", e=>{
   else if (k==="r" && !mod && !e.altKey){ setRows(UI.rows === "lanes" ? "people" : UI.rows === "people" && hasJiraTree() ? "epics" : "lanes"); }
   else if (e.key==="?" && !mod){ openHelp("keys"); }
   else if (UI.ws === "timeline" && e.shiftKey && !mod && !e.altKey && /^Digit[0-3]$/.test(e.code || "")){ e.preventDefault(); zoomPreset(+e.code.slice(5)); }
-  else if (/^[1-6]$/.test(e.key) && !mod && !e.altKey){ if (e.key === "4") goMainGroup("settings"); else goWs(WS_LIST[+e.key - 1]); }
-  else if (e.key === "\\" && !mod && !e.altKey && !present){ e.preventDefault(); toggleNavRail(); }
+  else if (/^[1-6]$/.test(e.key) && !mod && !e.altKey){ if (e.key === "4") goMainGroup("settings"); else if (e.key === "2") openTimeline(); else goWs(WS_LIST[+e.key - 1]); }
+  else if (e.key === "\\" && !mod && !e.altKey && !present){ e.preventDefault(); toggleNav(); }
   else if (k==="t" && !mod && !e.altKey){ goWs("today"); }
   else if (k==="l" && !mod && !e.altKey){ goWs("list"); }
   else if (k==="q" && !mod && !e.altKey && !e.shiftKey){ e.preventDefault(); focusOwnAdd(); }
@@ -18829,19 +18952,19 @@ function ezTell(xs, D, W, cap){
   [...xs].sort((a, b)=>rank(a) - rank(b) || a.e - b.e || a.s - b.s).some(x=>{ keep.add(x); if (ezPlace(xs.filter(y=>keep.has(y)), D, W).every(p=>p.line < cap)) return false; keep.delete(x); return true; });
   return keep; }
 const ezKey = x => x.kind + ":" + x.id + "@" + x.s;
-function ezTrack(k, label, xs, D, W){
-  const cap = ezRowOpen[k] ? Infinity : EZ_LINES[k] || 4;
-  if (k === "projects") xs = [...xs].sort((x, y)=>Math.max(x.s, D.a) - Math.max(y.s, D.a) || x.e - y.e);
+function ezTrack(k, label, xs, D, W, o = {}){      // o: how many lines, whether they are projects, and what stands in the name column
+  const most = o.lines || EZ_LINES[k] || 4, cap = ezRowOpen[k] ? Infinity : most, tell = k === "projects" || !!o.tell;
+  if (tell) xs = [...xs].sort((x, y)=>Math.max(x.s, D.a) - Math.max(y.s, D.a) || x.e - y.e);
   let all = ezPlace(xs, D, W), over = all.filter(p=>p.line >= cap);
-  if (k === "projects" && over.length){ const keep = ezTell(xs, D, W, cap); over = all.filter(p=>!keep.has(p.x)); all = ezPlace(xs.filter(x=>keep.has(x)), D, W); }
+  if (tell && over.length){ const keep = ezTell(xs, D, W, cap); over = all.filter(p=>!keep.has(p.x)); all = ezPlace(xs.filter(x=>keep.has(x)), D, W); }
   const lines = Math.min(cap, Math.max(...all.map(p=>p.line)) + 1), past = over.length && over.every(p=>p.x.kind === "bar" && p.x.e > D.z);
   // what needs a look is never folded away: say how many of the hidden ones do
-  const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= (EZ_LINES[k] || 4)), t = todayDay(), end = more ? "38px" : null;
-  return h("div",{class:"ezrow","data-row":k,role:"group","aria-label":label}, h("span",{class:"nm","aria-hidden":"true"}, label),
+  const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= most), t = todayDay(), end = more ? "38px" : null;
+  return h("div",{class:"ezrow","data-row":k,role:"group","aria-label":label}, o.name || h("span",{class:"nm","aria-hidden":"true"}, label),
     h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%", bottom:end}}) : null,
       ...all.filter(p=>p.line < cap).map(p=>{ const x = p.x, cls = x.kind === "bar" ? x.look ? "look" : "bar" : x.kind === "away" ? "off" : p.bar ? "soft" : "pt", said = `${x.kind === "away" ? x.name + " away" : x.name}, ${ezSpan(x.s, x.e)}${x.b ? ". " + ezStatus(x.b)[1] : ""}${x.look ? ". Needs a look: " + x.look.short : ""}`;
         const lb = h("span",{class:"lb"}, x.name), ic = x.look ? ezIcon("need", p.full ? "var(--ez-ink)" : "var(--ez-bg)") : x.b ? ezIcon(ezStatus(x.b)[0]) : null,
-          to = x.b && p.full && p.w >= ezLabelW(x.name) + 130 ? h("span",{class:"to"}, x.e > D.z ? `to ${fmtDay(x.e)}` : fmtDay(x.e)) : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
+          to = x.b && p.full && p.w >= ezLabelW(x.name) + 130 ? h("span",{class:"to"}, x.e > D.z ? `to ${fmtDay(x.e)}` : fmtDay(x.e)) : x.b && o.tell && x.e < D.a ? h("span",{class:"to"}, `was due ${fmtDay(x.e)}`) : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
         return h("button",{type:"button",class:`ezit ${cls}${p.full ? " full" : ""}${x.b && x.e > D.z ? " past" : ""}${p.flip ? " flip" : ""}`,"data-ez":ezKey(x),"aria-pressed":String(!!ezSel && ezSel.key === ezKey(x)),"aria-label":said,title:said,
           style:{left:p.l + "px", top:p.line * LH + 5 + "px", ...(p.full ? {width:p.w + "px"} : {maxWidth:Math.max(p.room, p.w) + "px"})},onclick:()=>ezPick(x)}, ...nonNull(...(p.full ? [ic, lb, to] : [mk, ic, lb]))); }),
       more ? h("button",{type:"button",class:"ezlink ezmore","data-more":k,"aria-expanded":String(!!ezRowOpen[k]),style:{top:lines * LH + 3 + "px"},onclick:()=>{ ezRowOpen[k] = !ezRowOpen[k]; ezRedraw(`[data-more="${k}"]`); }},
@@ -18877,7 +19000,7 @@ function ezItem(tag = "section"){
   row("Source", ezSource(x.src));
   const open = {bar:"Open full details", ms:"Open full details", gate:"Open full details", block:"Open full details", meeting:"Open full details", release:"Open full details", holiday:"Open the work calendar", sprint:"Open the sprint", away:"Open Capacity"}[x.kind];
   return h(tag,{class:"ezitem","aria-labelledby":"ezItemH"}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.kind === "away" ? `${x.name} is away` : x.name), h("button",{type:"button",class:"ezlink",id:"ezItemClose",onclick:ezClose}, "Close")),
-    h("dl",{}, ...rows), h("div",{class:"ezacts"},
+    h("dl",{}, ...rows), x.kind === "bar" && UI.ws === "timeline" ? tlInside(x.b) : null, h("div",{class:"ezacts"},
       h("button",{type:"button",class:"ezbtn",id:"ezItemOpen",onclick:()=>ezOpen(x)}, open),
       h("button",{type:"button",class:"ezbtn second",id:"ezItemAsk",onclick:()=>{ ezAsk = `About ${x.kind === "away" ? x.name + "'s time off" : `"${x.name}"`} (${ezSpan(x.s, x.e)}): `; ezAskNote = false; ezRedraw(); const i = $("#ezAskIn"); if (i){ i.focus(); i.setSelectionRange?.(i.value.length, i.value.length); } }}, "Ask for a change"))); }
 function ezOpen(x){
@@ -18975,9 +19098,9 @@ const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","ta
   "delivery-decisions":"What's decided, and what isn't","delivery-risks":"What could go wrong","delivery-snapshots":"The plan as it was","delivery-activity":"Who changed what","tab-roadmap":"What you plan to ship, by quarter","updates-notes":"What to tell customers",
   "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"How your team plans, for your assistant","set-team":"Who's on the team","set-calendar":"Holidays","set-meetings":"Meetings that repeat","set-types":"Sprints, ceremonies and other set times","set-jira":"Where Jira's work comes from"};
 function renderMore(){ const host = $("#moreWs"), act = (id, label, about, run) => h("li",{}, h("button",{type:"button",id,onclick:run}, h("b",{}, label), h("span",{}, about)));
-  host.replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, "Every page of the full planner is here. Coming up, at the top of its menu, brings you back.")), true,
+  host.replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, "Every page of the full planner, by group.")), true,
     h("div",{class:"ezcols",id:"ezMore"}, ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))),
-      h("section",{}, h("h2",{}, "Sightline"), h("ul",{}, act("ezFind", "Find", "Anything in the plan, or an action by name", ()=>openFind()), act("ezAssistant", "Your assistant", "Connect it, or review what it suggests", ()=>openAssistant()), act("ezStart", "Start Sightline with", "Pick the page it opens on", ()=>openStartWith()), act("ezTools", "Your other tools", "Link Dailies or Flightdeck to the top corner", ()=>openOtherTools()), act("ezNews", "What's new", "What changed in Sightline", ()=>$("#whatsNew").click()), act("ezHelp", "Help and shortcuts", "How it all works", ()=>openHelp()))))));  }
+      h("section",{}, h("h2",{}, "Sightline"), h("ul",{}, act("ezSettings", "Settings", "The plan, the team and this browser, at a glance", ()=>goWs("settings")), act("ezFind", "Find", "Anything in the plan, or an action by name", ()=>openFind()), act("ezAssistant", "Your assistant", "Connect it, or review what it suggests", ()=>openAssistant()), act("ezStart", "Start Sightline with", "Pick the page it opens on", ()=>openStartWith()), act("ezTools", "Your other tools", "Link Dailies or Flightdeck to the top corner", ()=>openOtherTools()), act("ezNews", "What's new", "What changed in Sightline", ()=>$("#whatsNew").click()), act("ezHelp", "Help and shortcuts", "How it all works", ()=>openHelp()))))));  }
 // Ask: your assistant answers in the private folder you connected. Not connected, the button copies the question for it.
 const ezAskCopy = () => [`Use the sightline-plan skill. ${ezAsk.trim()}`, "", askFresh(), "Propose the changes for me to review in Sightline. Don't edit the plan file directly."].join("\n");
 async function ezSend(){
@@ -18990,20 +19113,134 @@ function ezAskBar(){
   return h("section",{class:"ezask","aria-label":"Ask your assistant"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask your assistant"),
       h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, AM && AM.dir ? "Send" : "Copy")),
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
-const EZ_HOSTS = {upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs"};
+const EZ_HOSTS = {upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
 function renderEasy(){
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
-  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); }
+  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
+  else if (UI.ws === "timeline"){ if (tlSimple()) renderTlSimple(); else $("#tlEasy").replaceChildren(); }
+  drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
-function renderEasyKept(){ const a = document.activeElement, root = $("#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && a.id === "ezAskIn" ? [a.selectionStart, a.selectionEnd] : null;
-  const attr = inIt && !a.id ? ["data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && a.id === "ezAskIn" ? [a.selectionStart, a.selectionEnd] : null;
+  const attr = inIt && !a.id ? ["data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
-function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === UI.ws) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() ? "more" : UI.ws)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
 $("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
 drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KEY) drawOtherTools(); });      // linked in another tab
 $("#navHome").onclick = ()=>goWs("upcoming");
-window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming") renderEasyKept(); }, 150); }; })());
+window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming" || tlSimple()) renderEasyKept(); }, 150); }; })());
+
+// ================= every other page: its answer on top, your pages in a row, then the page =================
+// Same top as the simple pages. The row holds the pages you pinned (up to five), Settings, and the page you're on when it
+// isn't one of them; Change opens the menu of every page. Presenting shows the page alone.
+const isPaged = () => !present && !isEasy();
+{ const ask = h("div",{class:"ez",id:"pageAsk",hidden:true}); $("#ws-plan").after(ask); }
+const pageBtn = () => MAIN_NAV.pages.find(pageOn), pageLabel = () => { const b = pageBtn(); return b ? b.querySelector(".snl").textContent : UI.ws === "settings" ? "Settings" : "Timeline"; };
+// What the page says first. A page without an answer of its own says its name and what it's for.
+function pageHead(){
+  try { const x = UI.ws === "today" ? todayHead() : UI.ws === "standup" ? sprintHead() : UI.ws === "timeline" ? tlHead() : UI.ws === "settings" ? setHead() : null; if (x) return x; } catch(e){ console.error(e); }
+  const b = pageBtn(); return {title:pageLabel(), sub:b ? EZ_ABOUT[b.id] || "" : "", full:true}; }
+function pageSide(){      // what this page lets you switch, at the right of the row
+  const out = [], pick = (label, ...bs) => h("div",{class:"pick",role:"group","aria-label":label}, ...bs), one = (id, t, on, run) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(on),onclick:run}, t);
+  if (UI.ws === "today"){ const me = meId(), mine = todayScope() === "me";
+    out.push(pick("Whose work", one("tTeam", "Whole team", !mine, ()=>{ UI.todayScope = "team"; saveUI(); render(); }), one("tMe", me ? "Just mine" : "Just mine…", mine, ()=>{ if (!me){ whoAmI(null, ()=>{ UI.todayScope = "me"; saveUI(); render(); }); return; } UI.todayScope = "me"; saveUI(); render(); }))); }
+  if (document.body.classList.contains("nobar")) out.push(h("button",{type:"button",class:"ezbtn second sm",id:"pgFind","data-for":"findBtn","aria-haspopup":"dialog",title:keysIn("Find anything, or an action by name (/ or Ctrl+K)"),onclick:e=>{ e.stopPropagation(); $("#findPop").hidden ? openFind() : closeFind(); }}, "Find"));
+  return out; }
+let pageTopKey = "";
+function renderPageTop(){
+  const top = $("#pageTop"), on = isPaged(); top.hidden = $("#pageAsk").hidden = !on;
+  if (!on){ if (pageTopKey){ pageTopKey = ""; top.replaceChildren(); $("#pageAsk").replaceChildren(); } return; }
+  const H = pageHead(), cur = pageBtn(), pins = navPins(), settings = workspaceGroup() === "settings", ids = cur && !pins.includes(cur.id) && !settings ? [...pins, cur.id] : pins, back = wayBack();
+  const marks = b => [...b.querySelectorAll(":scope > .tbadge, :scope > .warnc")].filter(x=>!x.hidden).map(x=>[(x.querySelector(".vh") ? x.firstChild.textContent : x.textContent).replace("⚠ ", ""), x.title]);
+  const tabs = ids.map(id=>{ const b = $("#" + id); return [id, b.querySelector(".snl").textContent, b.title, b === cur, marks(b)]; });
+  const key = JSON.stringify([UI.ws, H.title, H.sub, H.full, H.key, tabs, settings, navShown, !!back, UI.ws === "today" && [todayScope(), meId()]]);
+  if (key !== pageTopKey){ pageTopKey = key; const a = document.activeElement, id = a && top.contains(a) ? a.id : "", at = top.querySelector(".pgtabs")?.scrollLeft || 0;
+    top.classList.toggle("full", !!H.full);
+    top.replaceChildren(ezSlab(H.title, H.sub ? h("p",{class:"sub",id:"pageSub"}, H.sub) : null, H.act || null), h("div",{class:"pgbar"},
+      h("nav",{class:"pgtabs",id:"pgTabs","aria-label":"Your pages"}, ...tabs.map(([k, label, title, here, ms])=>h("button",{type:"button",id:"pg-" + k,"aria-current":here ? "page" : null,title:title || null,onclick:()=>$("#" + k).click()}, label, ...ms.map(([t, say])=>h("span",{class:"n",title:say || null}, t)))),
+        h("button",{type:"button",id:"pg-settings","aria-current":settings && !(cur && pins.includes(cur.id)) ? "page" : null,onclick:()=>goWs("settings")}, "Settings"),
+        h("button",{type:"button",class:"ezlink",id:"pgMenu","aria-expanded":String(navShown),"aria-controls":"sidenav",title:"Every page, and the ones you keep here (\\)",onclick:()=>showNav(!navShown)}, "Change"),
+        back ? h("button",{type:"button",class:"ezlink",id:"pgBack",title:"Put the page, filters, zoom and scroll back as they were before you went there",onclick:()=>backWhereIWas()}, "Back to where I was") : null),
+      h("div",{class:"pgside"}, ...pageSide())));
+    const nav = top.querySelector(".pgtabs"); if (at) nav.scrollLeft = at; else if (nav.scrollWidth > nav.clientWidth){ const c = nav.querySelector('[aria-current="page"]'); if (c) nav.scrollLeft = Math.max(0, c.offsetLeft - 24); }
+    if (id) $("#" + CSS.escape(id))?.focus({preventScroll:true}); }
+  drawPageAsk(); }
+function drawPageAsk(force){ const box = $("#pageAsk"); if (!isPaged()) return; const key = `${ezAskNote}|${!!(AM && AM.dir)}`; if (!force && box.dataset.key === key && box.childElementCount) return;
+  const a = document.activeElement, inp = a && a.id === "ezAskIn" && box.contains(a) ? [a.selectionStart, a.selectionEnd] : null, was = a && box.contains(a) ? a.id : ""; box.dataset.key = key; box.replaceChildren(ezAskBar());
+  if (was){ const el = $("#" + was); if (el){ el.focus({preventScroll:true}); if (inp) try { el.setSelectionRange(...inp); } catch(e){} } } }
+
+// Timeline, the simple view: each workstream's (or person's) projects on three lines, what needs a look first.
+const TL_WEEKS = [[4, "4 weeks"], [12, "12 weeks"], [26, "26 weeks"]];
+const tlOpen = () => ezProjects().filter(b=>effStatus(b) !== "done"), tlLate = b => b.kind !== "waiting" && ezEnd(b) < todayDay();
+let tlLateOnly = false, tlInsideAll = "";
+function tlHead(){
+  if (!ezProjects().length) return {title:"Timeline", sub:EZ_ABOUT["tab-timeline"], full:true};
+  const all = tlOpen(), late = all.filter(tlLate).length, next = all.filter(b=>!tlLate(b)).sort((a, b)=>ezEnd(a) - ezEnd(b))[0], lanes = new Set(all.map(b=>b.lane)).size;
+  return {title:late ? `${ezN(late, "project is", "projects are")} late` : next ? `${ezCut(chartLabel(next), 60)} finishes ${ezEnd(next) === todayDay() ? "today" : "next, " + ezLong(ezEnd(next))}` : "Every project is done",
+    sub:all.length ? `${ezN(all.length, "project")} in ${ezN(lanes, "workstream")}` : "", full:!tlSimple()}; }
+const tlSpan = () => { const w = [4, 12, 26].includes(UI.tlWeeks) ? UI.tlWeeks : $("#ws-timeline").clientWidth && $("#ws-timeline").clientWidth < 861 ? 4 : 12, a = mondayOf(todayDay()) - (w > 4 ? 14 : 0); return {w, a, z:a + w * 7 - 1}; };
+function renderTlSimple(){
+  const host = $("#tlEasy"), {w, a, z} = tlSpan(), full = $("#ws-timeline").clientWidth || 1200, narrow = innerWidth <= 860, W = Math.max(200, full - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (narrow ? 0 : 210)), D = ezData(a, z), t = todayDay(), R = fRangeDays();
+  const open = tlOpen(), seen = open.filter(b=>barVisible(b, UI.filter, R)), late = seen.filter(tlLate); if (!late.length) tlLateOnly = false;
+  const work = tlLateOnly ? late : seen, by = UI.tlBy === "person" ? "person" : "lane", step = w > 12 ? 28 : w > 4 ? 14 : narrow ? 14 : 7;
+  const items = work.filter(b=>ezStart(b) <= z && (ezEnd(b) >= a || tlLate(b))).map(b=>({kind:"bar", id:b.id, name:chartLabel(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar"), b, look:ezWhy(b)[0] || null}));
+  const name = (color, label, small) => h("span",{class:"nm"}, h("b",{}, color ? h("i",{style:{background:color},"aria-hidden":"true"}) : null, h("span",{}, label)), small ? h("small",{}, small) : null);
+  const groups = by === "lane" ? S.lanes.map(l=>({k:"l-" + l.id, name:l.name || "Workstream", color:l.color, has:b=>b.lane === l.id}))
+    : [...team().map(p=>({k:"p-" + p.id, name:p.name, color:p.color, has:b=>effOwnerIds(b).includes(p.id)})), {k:"p-", name:"No owner yet", has:b=>!effOwnerIds(b).some(id=>team().some(p=>p.id === id))}];
+  const quiet = [], rows = groups.map(g=>{ const mine = work.filter(g.has), xs = items.filter(x=>g.has(x.b)), n = mine.filter(tlLate).length; if (!xs.length){ if (mine.length || by === "lane") quiet.push(g.name); return null; }
+    return ezTrack(g.k, g.name, xs, D, W, {tell:true, lines:3, name:name(g.color, g.name, ezN(mine.length, "project") + (n ? `, ${n} late` : ""))}); }).filter(Boolean);
+  const plain = (k, label) => !tlLateOnly && D.rows[k].length && ezRowOn(k) ? ezTrack(k, label, D.rows[k], D, W, {name:name("", label)}) : null;
+  const choose = (id, label, list, val, set) => h("select",{class:"ezbtn sm",id,"aria-label":label,onchange:e=>{ set(e.target.value); saveUI(); ezRedraw("#" + id); }}, ...list.map(([v, l])=>h("option",{value:v, selected:v === val}, l)));
+  const cut = open.length - seen.length, nf = fCount();
+  host.replaceChildren(h("div",{class:"ezbody"},
+    h("div",{class:"ezacts",style:{marginTop:"0"}},
+      late.length ? h("button",{type:"button",class:"ezbtn sm" + (tlLateOnly ? "" : " second"),id:"tlLate","aria-pressed":String(tlLateOnly),onclick:()=>{ tlLateOnly = !tlLateOnly; ezRedraw("#tlLate"); }}, `Late ${late.length}`) : null,
+      h("button",{type:"button",class:"ezbtn sm" + (nf ? "" : " second"),id:"tlFilter","data-for":"filterBtn viewBtn","aria-haspopup":"dialog",onclick:e=>{ e.stopPropagation(); $("#filterPop").hidden ? openFilterPop() : closeFilterPop(); }}, nf ? `Filter (${nf})` : "Filter"),
+      choose("tlBy", "Rows", [["lane", "By workstream"], ["person", "By person"]], by, v=>{ UI.tlBy = v; }), choose("tlWeeks", "Weeks on screen", TL_WEEKS, w, v=>{ UI.tlWeeks = +v; }),
+      h("button",{type:"button",class:"ezbtn second sm",id:"tlChart",title:"Every task and date, to move things around",onclick:()=>openTimeline("chart")}, "Full chart")),
+    cut ? h("p",{class:"muted",id:"tlCut"}, `Your filters or view hide ${ezN(cut, "project")}. `, h("button",{type:"button",class:"ezlink",id:"tlShowAll",onclick:()=>{ UI.filter = normFilter({}); setHide(x=>{ x.people = []; x.unknown = false; }); setLayer("all"); showEverything(); }}, "Show them")) : null,
+    h("div",{class:"eztl tl",id:"tlRows",role:"region","aria-label":`Projects over ${w} weeks`},
+      h("div",{class:"ezrow weeks","aria-hidden":"true"}, h("span",{class:"nm"}), h("div",{class:"t"}, ...Array.from({length:Math.ceil(w * 7 / step)}, (_, i)=>a + i * step).map(d=>h("span",{class:d <= t && t < d + step ? "on" : null,style:{left:(d - a) / (w * 7) * 100 + "%"}}, fmtDay(d))))),
+      plain("sprints", "Sprints"), plain("dates", "Dates"), ...rows),
+    quiet.length && !tlLateOnly ? h("p",{class:"muted",id:"tlQuiet"}, `No open projects in these weeks: ${quiet.slice(0, 8).join(", ")}${quiet.length > 8 ? ` and ${quiet.length - 8} more` : ""}.`) : null,
+    ezItem())); }
+// A project's own work: the pieces inside it, its tasks and its Jira stories, in the order they're due.
+function tlInside(b){
+  const st = k => k === "done" ? ["done", "Done"] : k === "inprogress" ? ["working", "Working"] : k === "blocked" ? ["stuck", "Stuck"] : ["todo", "Not started"], hs = HS(), out = [];
+  kidsOf(b.id).filter(x=>!x.parked).forEach(x=>out.push({at:ezEnd(x), st:ezStatus(x), name:chartLabel(x), who:ezNames(effOwnerIds(x)), when:fmtDay(ezEnd(x)), go:()=>goTo("bar", x.id)}));
+  (b.tasks || []).forEach(t=>{ const e = taskSpan(t, hs).e; out.push({at:e, st:st(isBlocked(t) ? "blocked" : t.status), name:taskTitle(t), who:ezNames(own(t)), when:fmtDay(e), go:()=>goTo("task", t.id)}); });
+  storiesOf(b).filter(x=>!x.off && !x.real && x.state !== "abandoned").forEach(x=>out.push({at:x.when ? x.when.e : 1e9, st:st(x.status), name:x.j.summary || x.key, who:x.j.assignee || "", when:x.j.sprint || "No sprint yet", go:()=>goTo("story", x.key), href:x.real || x.inPlan ? "" : jiraUrl(x.key)}));
+  if (!out.length) return null; out.sort((p, q)=>p.at - q.at); const all = tlInsideAll === b.id, MAX = 6;
+  return h("div",{id:"tlInside"}, h("ul",{class:"ezlist tlin"}, ...(all ? out : out.slice(0, MAX)).map(x=>h("li",{}, h("span",{class:"ezst"}, ezIcon(x.st[0]), x.st[1]),
+      h("div",{class:"g"}, x.href ? h("a",{href:x.href,target:"_blank",rel:"noopener noreferrer"}, x.name) : h("button",{type:"button",onclick:x.go}, x.name), h("span",{class:"muted"}, x.who || "No one yet")), h("span",{class:"e"}, x.when)))),
+    out.length > MAX ? h("button",{type:"button",class:"ezlink",id:"tlInsideAll","aria-expanded":String(all),onclick:()=>{ tlInsideAll = all ? "" : b.id; ezRedraw("#tlInsideAll"); }}, all ? "Show fewer" : `Show all ${out.length}`) : null); }
+
+// Settings at a glance: where the plan lives, Jira, and every setting with what it's set to now. Each opens its own page.
+function setHead(){
+  if (file.handle) return {title:`Your team shares ${ezCut(file.handle.name, 40)}`, sub:"Anyone who can open that file sees the same plan.", key:"file"};
+  const can = !!(FS_OK && window.showSaveFilePicker);
+  return {title:"Your plan is only in this browser", sub:can ? "Save it to a file to back it up and share it with your team." : "Download a copy to back it up. Sharing one file with your team needs Edge or Chrome.", key:"local",
+    act:h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn onslab",id:"setSave",onclick:()=>can ? newSharedPlan() : $("#saveJson").click()}, can ? "Save to a file" : "Download a copy"))}; }
+function setJiraCard(){
+  const on = !!(JIRA || JIRA_ISSUES), rows = [], row = (k, v) => { if (v) rows.push(h("dt",{}, k), h("dd",{}, v)); }, b = (id, t, run, first) => h("button",{type:"button",class:"ezbtn sm" + (first ? "" : " second"),id,onclick:run}, t);
+  if (!on) return h("section",{class:"ezitem","aria-labelledby":"setJiraH"}, h("h2",{id:"setJiraH"}, jiraDir ? "Jira needs your OK" : "Jira isn't connected"), h("p",{style:{marginTop:"8px"}}, jiraDir ? "The browser asks again before it opens the Jira folder." : "Connect it to see each project's stories, sprints and releases here. Sightline only reads Jira."),
+    h("div",{class:"ezacts"}, b("setJiraGo", jiraDir ? "Reconnect" : "Connect Jira", openJiraSetup, true)));
+  const C = dataCheck(), src = JIRA || JIRA_ISSUES, H = JIRA && jiraHealth();
+  row("Synced", ageOf(src.generatedAt) + (H && H.every ? `, then every ${H.every} minutes` : "")); row("From", [String(src.jiraBase || S.meta.jiraBase || "").replace(/^https?:\/\//, "").replace(/\/.*$/, ""), JIRA && JIRA.board && JIRA.board.name].filter(Boolean).join(", "));
+  row("Found", JIRA_ISSUES ? JIRA_ISSUES.searches.map(x=>`${x.total} in ${x.name}`).join(", ") : ezN(Object.keys(JIRA.issues).length, "issue")); row("To check", C.problems.map(cap1).join(". "));
+  return h("section",{class:"ezitem","aria-labelledby":"setJiraH"}, h("div",{class:"tophd"}, h("h2",{id:"setJiraH"}, "Jira is connected"), h("span",{class:"ezst"}, ezIcon(C.level === "ok" ? "done" : "need", C.level === "ok" ? null : "var(--ez-bg)"), C.level === "ok" ? "Up to date" : "Needs a look")),
+    h("dl",{}, ...rows), h("div",{class:"ezacts"}, jiraDir ? b("setJiraReload", "Reload", async ()=>{ try { if ((await jiraDir.queryPermission({mode:"read"})) !== "granted") await jiraDir.requestPermission({mode:"read"}); } catch(e){} await readJiraDir(jiraDir); render(); }, true) : null,
+      b("setJiraWords", "Status words", ()=>{ openJiraSetup(); setTimeout(()=>{ const el = $("#jiraMap"); if (el){ el.open = true; el.scrollIntoView({block:"start"}); } }, 50); }), b("setJiraGo", "Change or disconnect", openJiraSetup))); }
+function renderSettings(){
+  const host = $("#settingsWs"), m = S.meta, page = sec => () => { UI.planTab = sec; goWs("plan"); }, off = (S.holidays || []).length, ppl = team().length, lanes = S.lanes.map(l=>l.name).filter(Boolean), pins = navPins().map(id=>$("#" + id).querySelector(".snl").textContent), o = otherTools(), linked = [o.flightdeck && "Flightdeck", o.dailies && "Dailies"].filter(Boolean);
+  const r = (k, label, now, run) => h("li",{}, h("button",{type:"button","data-set":k,onclick:run}, h("b",{}, label), h("span",{}, now))), col = (t, ...k) => h("section",{}, h("h2",{}, t), h("ul",{}, ...k)), few = xs => xs.slice(0, 3).join(", ") + (xs.length > 3 ? ` and ${xs.length - 3} more` : "");
+  host.replaceChildren(h("div",{class:"ezbody"}, setJiraCard(), h("div",{class:"ezcols",id:"setCols"},
+    col("Plan", r("details", "Plan details", `${ezCut(m.title || "No name yet", 40)}, ${ezN(m.weeks, "week")} from ${fmtDay(startDay())}`, page("details")), r("lanes", "Workstreams", lanes.length ? `${lanes.length}: ${few(lanes)}` : "None yet", ()=>openTimeline("chart")), r("tags", "Tags", (S.tags || []).length ? ezN(S.tags.length, "tag") : "None yet", page("tags")),
+      r("cards", "Cards", "What each card shows", page("cardlayout")), r("guide", "Planning guide", EZ_ABOUT["set-guide"], page("guide"))),
+    col("Team", r("team", "Team", ppl ? `${ezN(ppl, "person", "people")} on the team` : "No one yet", page("team")), r("calendar", "Work calendar", off ? ezN(off, "holiday") : "No holidays yet", page("calendar")), r("meetings", "Meetings", S.meetings.length ? ezN(S.meetings.length, "meeting") : "None yet", page("meetings")),
+      r("types", "Timeboxes and ceremonies", `${ezN(m.sprintWeeks, "week")} a sprint`, page("types"))),
+    col("This browser", r("theme", "Light or dark", {auto:"Follows your computer", light:"Light", dark:"Dark"}[theme] || "", ()=>$("#theme").click()), r("start", "Start on", (START_WITH.find(x=>x[0] === startChoice()) || START_WITH[0])[1], ()=>openStartWith()), r("pages", "Your pages", pins.length ? pins.join(", ") : "None pinned", e=>{ e?.stopPropagation?.(); showNav(true); }),
+      r("tools", "Your other tools", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools()))))); }
 
 // ================= startup =================
 function loadLocal(){
@@ -19013,7 +19250,7 @@ function loadLocal(){
   resetHistory();
 }
 // The Timeline measures names to place its labels. If it was drawn before the font arrived, place them again.
-if (document.fonts && document.fonts.load) document.fonts.load('11px "Rethink Sans"').then(()=>{ if (UI.ws === "timeline") renderGantt(); }, ()=>{});
+if (document.fonts && document.fonts.load) document.fonts.load('11px "Rethink Sans"').then(()=>{ if (chartShown()) renderGantt(); }, ()=>{});
 (async function init(){
   S = blankPlan(); S.sprints = evenSprints(12,2,0); syncWeeks(S); locked = true; render();   // nothing editable until we know what to show
   const auto = (await kvGet("auto")) !== false; $("#auto").checked = auto;

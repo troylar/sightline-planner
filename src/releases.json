@@ -1,5 +1,66 @@
 [
 {
+  "version": "1.193.0",
+  "date": "2026-12-23",
+  "headline": "Timeline, Today, Sprint and Settings get the simple look",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "Your pages are a row at the top",
+      "before": "A menu down the left side took room from every page.",
+      "now": "The pages you keep, plus Settings, sit in a row under the headline. Change opens the menu of every page, where the pins choose what stays in the row. The \\ key opens and closes the same menu.",
+      "where": "Any page under More"
+    },
+    {
+      "kind": "new",
+      "area": "Timeline",
+      "title": "A simple view of your projects",
+      "before": "The Timeline opened on every task and story at once.",
+      "now": "The Timeline opens with each workstream's projects on up to three lines, late work first. Pick rows by workstream or person, and 4, 12 or 26 weeks. Press a project to see the work inside it: status, person and sprint. Full chart has everything the Timeline had before, and Sightline remembers which one you use.",
+      "where": "Timeline"
+    },
+    {
+      "kind": "improved",
+      "area": "Today",
+      "title": "What needs someone comes first",
+      "before": "Every list had the same weight, and a big plan made a very long page.",
+      "now": "The headline counts what needs someone. The most pressing list is the dark card under it, longest overdue first. Long lists show five, with a button for the rest.",
+      "where": "Today"
+    },
+    {
+      "kind": "improved",
+      "area": "Sprint",
+      "title": "The headline says how the sprint is going",
+      "before": "You had to read the chart and a table to work it out.",
+      "now": "You see how many points ahead or behind an even pace the sprint is, what to settle before you commit, and who has too much. Checks that passed, the full capacity table and long lists fold away.",
+      "where": "Sprint"
+    },
+    {
+      "kind": "new",
+      "area": "Settings",
+      "title": "One page for every setting",
+      "now": "Settings shows where your plan is kept, whether Jira is up to date, and each setting with what it's set to now. Press one to change it.",
+      "where": "Settings"
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "title": "Rename the plan in Plan details",
+      "now": "Plan details has a Plan name box. The name is no longer in the bar at the top.",
+      "where": "Settings, then Plan details"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Back keeps your place on the chart",
+      "before": "On a slow computer, Back could leave the chart scrolled to the item you had just left.",
+      "now": "The chart goes back to where you had it.",
+      "where": "Timeline, Full chart"
+    }
+  ]
+},
+{
   "version": "1.192.0",
   "date": "2026-12-23",
   "headline": "Late work comes first, however big the plan",

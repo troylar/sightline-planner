@@ -78,7 +78,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     X(`S.deliverables[0].handoff = {to:"initiative", id:"c2"}; render();`); await wait(5);
     ok("N5 a request handed off to work says where that work is in the order", /Its work is 3rd in the work order\./.test(J("noticed()")[0].text), J("noticed()")[0].text);
     const nsec = d.querySelector("#today [data-tsec='Sightline noticed']");
-    ok("N6 Today shows them first, at most three, each with a button to open it", !!nsec && nsec === d.querySelector("#today .tsec") && nsec.querySelectorAll("li").length === 3 && J("noticed()").length <= 3);
+    ok("N6 Today shows them right after what needs someone, at most three, each with a button to open it", !!nsec && nsec === d.querySelector("#today .tsec:not(.hot)") && nsec.querySelectorAll("li").length === 3 && J("noticed()").length <= 3);
     const kept = X("JSON.stringify(planOfRecord(S))"); J("noticed()"); X("UI.ws = 'today'; render(); UI.ws = 'timeline'; render(); UI.ws = 'today'; render();"); await wait(5);
     ok("N8 noticing changes nothing in the plan", X("JSON.stringify(planOfRecord(S))") === kept);
     d.querySelector("#today [data-tsec='Sightline noticed'] [data-notice='heard'] button").click(); await wait(10);

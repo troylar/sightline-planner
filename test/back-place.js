@@ -54,6 +54,12 @@ const near = (a, b) => Math.abs(a - b) <= 3;
     await page.goBack(); await settle(); const i2 = await until(v=>v.sel === i0.sel && near(v.gx, i0.gx) && near(v.gy, i0.gy));
     ok("B7 Back from the second item: the first is open and the chart is where it was", i2.sel === i0.sel && near(i2.gx, i0.gx) && near(i2.gy, i0.gy), JSON.stringify([i0, i1, i2]));
 
+    // The glide to the second item can land after Back has put the chart back (seen on slow machines): the place still wins
+    await page.evaluate(()=>{ const g = $("#gscroll"); g.scrollLeft = 120; g.scrollTop = 40; }); await settle(); const g0 = await at();
+    await page.evaluate(()=>{ goTo("bar", "bx28"); addEventListener("popstate", ()=>setTimeout(()=>{ $("#gscroll").scrollTop = 9999; }, 60), {once:true}); }); await settle();
+    await page.goBack(); await settle(); const g1 = await until(v=>v.sel === g0.sel && near(v.gx, g0.gx) && near(v.gy, g0.gy));
+    ok("B25 a scroll that lands just after Back doesn't move the chart off its place", g1.sel === g0.sel && near(g1.gx, g0.gx) && near(g1.gy, g0.gy), JSON.stringify([g0, g1]));
+
     // Back right after a scroll: the step you left still keeps it (Forward returns to it)
     await page.evaluate(()=>{ const g = $("#gscroll"); g.scrollLeft = 200; g.scrollTop = 60; }); await settle();
     await page.evaluate(()=>goWs("list")); await settle();
