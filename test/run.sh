@@ -279,6 +279,7 @@ main(){
     "package 30 node test_package.js"
     "pip-package 60 python3 test_python_package.py"
     "bundled-skills 60 node harness-bundled-skills.js"
+    "design 30 python3 test_design.py"
   )
   local jobs=${SIGHTLINE_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)} dir spec name i=0 k=1 n=1 mine=()
   # SIGHTLINE_SHARD=k/n runs every n-th line starting at line k, and the browser checks only in the last shard, so CI can

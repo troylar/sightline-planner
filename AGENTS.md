@@ -8,6 +8,10 @@
 - Confirm the checkout, branch, and working tree before editing. Work stays in the
   checkout the user named; another worktree's features or test results do not describe
   this one. Preserve unrelated local changes.
+- Read [DESIGN.md](DESIGN.md) before you add or change a screen or its words. It has the exact
+  colors and fonts for light and dark, what goes where, the words to use, do and don't examples,
+  and what changes with ten times more on the page. `python3 tools/design.py` fails on a color or
+  font outside it, and `./test/run.sh` runs the same check.
 - For more than a small fix, explain the intended change and how it will be checked.
   Keep unrelated refactors out of the change.
 - Treat historical roadmap status, source line counts, and example output paths as
@@ -56,6 +60,7 @@ The optional Python helper reads Jira Data Center and writes files the page read
 | `tools/sightline-jira-sync.py` | Standard-library Python Jira helper and offline amendment checker. |
 | `tools/sightline-app.py` | Standard-library helper that sends an assistant's batch through the private assistant folder and waits for outcomes. |
 | `tools/sightline-assistant.py` | Optional standard-library mailbox helper for a company AI endpoint; never changes a plan or Jira output. |
+| `tools/design.py`, `tools/design.json` | Check of colors and fonts against `DESIGN.md`, and the older ones still allowed. |
 | `tools/check-private.sh` | Private-term scan; see privacy rules below. |
 | `tools/make-demo.py` | Synthetic demo generator; `demo/` is ignored. |
 | `docs/workspaces.md` | Audience-oriented navigation and view/filter scope. |
