@@ -18,6 +18,10 @@ Timeline, Today, Sprint and Settings get the simple look.
 - **The headline says how the sprint is going** (Sprint). You see how many points ahead or behind an even pace the sprint is, what to settle before you commit, and who has too much. Checks that passed, the full capacity table and long lists fold away. *Where:* Sprint
 - **Rename the plan in Plan details** (Settings). Plan details has a Plan name box. The name is no longer in the bar at the top. *Where:* Settings, then Plan details
 
+### Fixed
+
+- **Back keeps your place on the chart** (Timeline). The chart goes back to where you had it. *Where:* Timeline, Full chart
+
 ## 1.192.0 · Dec 23, 2026
 
 Late work comes first, however big the plan.

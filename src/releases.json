@@ -49,6 +49,14 @@
       "title": "Rename the plan in Plan details",
       "now": "Plan details has a Plan name box. The name is no longer in the bar at the top.",
       "where": "Settings, then Plan details"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Back keeps your place on the chart",
+      "before": "On a slow computer, Back could leave the chart scrolled to the item you had just left.",
+      "now": "The chart goes back to where you had it.",
+      "where": "Timeline, Full chart"
     }
   ]
 },
