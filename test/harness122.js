@@ -165,7 +165,7 @@ const w = dom.window, d = w.document, ev = s=>w.eval(s), wait = ms=>new Promise(
     ok("A1 a real table: seven column headers, row headers for initiatives, named groups", d.querySelectorAll("#listTable thead th[scope=col]").length === 7 && d.querySelectorAll("#listTable tbody th[scope=row]").length > 0 && !!d.querySelector("#listTable[aria-label]"));
     ok("S1 using List never changes the plan file", ev("JSON.stringify(planOfRecord(S))") === before);
     // Profile: about 100 work items.
-    ev(`loadExternal(${JSON.stringify(sample)}, "sample")`); await wait(40); ev("listPlan(100)"); ev("goWs('list')");
+    ev(`loadExternal(${JSON.stringify(sample)}, "sample")`); await wait(40); ev("listPlan(100)"); ev("listWhole = true; goWs('list')");      // everything drawn, as for printing
     const ms = J(`(()=>{ const t0 = performance.now(); for (let i = 0; i < 5; i++) renderList(); return (performance.now() - t0) / 5; })()`), n = rows().filter(r=>!r.classList.contains("lhead")).length;
     ok("Z1 about 100 items draw in well under 200 ms", n >= 100 && ms < 200, `${n} rows, ${ms.toFixed(1)} ms`);
     ok("no runtime errors", ev("window.errs.length") === 0, ev("window.errs.join(' | ')"));

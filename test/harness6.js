@@ -106,7 +106,7 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   ok("T7: Done from Today works and the item leaves the list", ev(`barById("L2").status`)==="done" && !/Stale one/.test([...d.querySelectorAll("#today .tsec")].filter(x=>!/Done this week/.test(x.textContent)).map(x=>x.textContent).join(" ")) && /Stale one/.test(d.querySelector("#today").textContent));
   // --- decisions & risks ---
   ev(`UI.planTab = "decisions"; setWs("plan")`);
-  ok("D1: decisions have status, owner, needed-by and 'affects'", d.querySelectorAll("#t-decisions thead th").length >= 5 && /Needed by/.test(d.querySelector("#t-decisions thead").textContent) && /Affects/.test(d.querySelector("#t-decisions thead").textContent));
+  ok("D1: decisions have status, owner, needed-by and 'affects'", (ev(`showPlanRow("decisions", S.decisions[0].id)`), ["Status","Owner","Needed by","Affects"].every(t=>[...d.querySelectorAll("#t-decisions .planedit .flabel")].some(x=>x.textContent === t))));
   ev(`setWs("timeline"); setZoom("weeks"); select("bar","Z")`);
   ok("D2: a high risk tags the initiative and shows in its panel", /⚠ risk/.test(d.querySelector('#gantt [data-key="bar:Z"]').textContent) && /Risks and decisions/.test(d.querySelector("#side").textContent));
   ev(`del("bar","Z")`); ok("D3: deleting the initiative unlinks its risks and decisions", ev(`S.risks[0].item`)==="" && ev(`S.decisions[0].item`)===""); ev("undo()");

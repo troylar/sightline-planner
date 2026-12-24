@@ -245,7 +245,7 @@ print(json.dumps({"fields": m.CARD_LAYOUT_FIELDS, "density": m.CARD_DENSITY, "ma
     ok("Y2 …and checks cards.set and jira.hide the same way", /nope isn't a card field/.test(P.bad) && P.good === "" && /up to 200 characters/.test(P.long) && P.hide === "", JSON.stringify(P));
     // 2,000 cards
     ev(`(()=>{ const kids = []; for (let i = 0; i < 2000; i++){ const k = 'ABC-' + (1000 + i); kids.push(k); JIRA.issues[k] = {summary:'Load story ' + i, status:['To Do','In Progress','Done'][i % 3], category:['todo','inprogress','done'][i % 3], type:'Story', points:i % 8, sprint:'Sprint 1', sprintId:11, sprintStart:'2026-10-05', sprintEnd:'2026-10-16', sprintState:'active'}; } JIRA.rollups['ABC-100'].children.push(...kids); dropJiraMemos(); })()`);
-    const t0 = Date.now(); ev("renderCardsWs()"); const ms = Date.now() - t0;
+    const t0 = Date.now(); ev("S.lanes.forEach(l=>{ cvRowOpen['lane:' + l.id] = cvRowAll['lane:' + l.id] = true; }); renderCardsWs()"); const ms = Date.now() - t0;
     ok("Z1 2,000 more cards draw in under 3 seconds here", d.querySelectorAll("#cardsWs .cvcard").length >= 2000 && ms < 3000, `${ms} ms, ${d.querySelectorAll("#cardsWs .cvcard").length} cards`);
     ok("Z2 no errors on the way", !J("errs").length, J("errs").join(" | "));
   } catch(e){ ok("no crash", false, e.stack); }

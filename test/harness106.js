@@ -44,7 +44,7 @@ async function page(){
     reset(); ev("goWs('people')");
     ok('People draws time off and Jira users only', w.calls.renderOffTracker===1 && w.calls.renderJiraPeople===1 && setupNames.filter(name=>!['renderOffTracker','renderJiraPeople'].includes(name)).every(name=>!w.calls[name]));
     ev("UI.planTab='decisions';goWs('plan');");
-    ok('visible decision table remains populated', d.querySelectorAll('#t-decisions tbody tr').length===ev('S.decisions.length'));
+    ok('visible decision rows remain populated', d.querySelectorAll('#t-decisions [data-row]').length===ev("S.decisions.filter(x=>x.state !== 'decided').length"));
     await wait(30); ok('workspace drawing raises no page errors', !w.errors.length, w.errors.join(' | ')); dom.window.close();
   });
   await section(async()=>{

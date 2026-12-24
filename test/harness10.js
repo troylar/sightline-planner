@@ -108,7 +108,7 @@ const emoji = /\p{Extended_Pictographic}/u;
   // ---- U9: risks show how serious they are, and their whole text ----
   await sec(async ()=>{ const {d, w, ev} = await page();
     ev(`UI.planTab = "risks"; setWs("plan")`);
-    const rows = [...d.querySelectorAll("#t-risks tbody tr")], sev = rows.map(r=>r.querySelector("select"));
+    const rows = ev("S.risks.map(x=>x.id).join()").split(",").map(id=>{ ev(`showPlanRow("risks", "${id}")`); return d.querySelector(`#t-risks [data-row="${id}"]`); }), sev = rows.map(r=>r.querySelector("select"));
     ok("U9a: severity is colored by level", sev.length && sev.every((s,i)=>s.classList.contains("sev-" + ev(`S.risks[${i}].sev`))) && cssHas(d, "select.sev-high", "--bad"));
     const ta = rows[0].querySelector("textarea.celltext");
     ok("U9b: the risk wraps instead of scrolling in a one-line box", !!ta && ta.value === ev("S.risks[0].text") && cssHas(d, "textarea.celltext", "field-sizing: content"));

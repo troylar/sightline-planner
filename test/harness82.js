@@ -40,10 +40,10 @@ async function page(fileText){
         s.risks = [{id:"r1", sev:"med", text:"Vendor sandbox may slip", owners:[me], item:"", next:"Ask for a date", escalateBy:ago(0)},
                    {id:"r2", sev:"high", text:"Closed one", owners:[me], item:"", state:"closed", escalateBy:ago(5)}]; });
       UI.ws = "plan"; UI.planTab = "decisions"; render();`); await wait(20);
-    const heads = [...d.querySelectorAll("#t-decisions th")].map(x=>x.textContent);
+    ev(`showPlanRow("decisions", "d1")`); const heads = [...d.querySelectorAll("#t-decisions .planedit .flabel")].map(x=>x.textContent);
     ok("E1 decisions have Who decides, Next action, Waiting on, Escalate by", ["Who decides","Next action","Waiting on","Escalate by"].every(t=>heads.includes(t)), heads.join("|"));
-    ev("setPlanTab('risks')");
-    ok("E1b risks have Status, Next action, Waiting on, Escalate by", ["Status","Next action","Waiting on","Escalate by"].every(t=>[...d.querySelectorAll("#t-risks th")].map(x=>x.textContent).includes(t)));
+    ev("setPlanTab('risks')"); ev(`showPlanRow("risks", "r1")`);
+    ok("E1b risks have Status, Next action, Waiting on, Escalate by", ["Status","Next action","Waiting on","Escalate by"].every(t=>[...d.querySelectorAll("#t-risks .planedit .flabel")].map(x=>x.textContent).includes(t)));
     await ev("save()"); await wait(40);
     const f = F(), d1 = f.decisions.find(x=>x.id === "d1");
     ok("E2 the new fields save", d1.decider && d1.next === "Get the security review back" && d1.waitingOn === "Security team" && d1.escalateBy && (f.meta.features || []).includes("followUps") && f.risks.find(x=>x.id === "r2").state === "closed");

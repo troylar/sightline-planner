@@ -379,7 +379,7 @@ open **Work → Today**. It never moves anything.
   wording, the reason, the end or the review date; a new meaning, scope or start is a new entry. `guidance.del` is for
   mistakes.
 - A decision cites what it relied on with `decision.set` {id, field: guidance, value: [ids]}, or a `guidance` list on
-  `decision.add`. People choose it in the **Relied on** column of **Delivery → Decisions**, and **Record this as a
+  `decision.add`. People choose it under **Relied on** when they open a decision in **Delivery → Decisions**, and **Record this as a
   decision**, under the work order or under an outcome's **Priority**, records the order or the priority as a
   decision (since 1.184.0).
 - Every one of these always waits for a person, and any reorder it suggests is its own `initiative.order` change.

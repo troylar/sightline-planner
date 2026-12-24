@@ -70,7 +70,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
 
     // ---- the Affects picker and the tables ----
     X(`UI.planTab = "risks"; goWs("plan"); render();`); await wait(20);
-    const pick = id => { const key = J("UI.planTab"), tr = d.querySelectorAll(`#t-${key} tbody tr`)[J(`S.${key}.findIndex(x=>x.id === "${id}")`)];
+    const pick = id => { const key = J("UI.planTab"), tr = (X(`showPlanRow("${key}", "${id}")`), d.querySelector(`#t-${key} [data-row="${id}"]`));
       return tr ? tr.querySelector('select[aria-label="Affects"]') : null; };
     const sr = pick("risk-o1"), groups = sr ? [...sr.querySelectorAll("optgroup")].map(g=>g.label) : [], opts = sr ? [...sr.querySelectorAll('optgroup[label="Outcomes and requests"] option')].map(o=>o.value + ":" + o.textContent) : [];
     const laneGroups = J(`S.lanes.filter(l=>S.bars.some(b=>b.lane === l.id)).map(l=>l.name)`), barLane = J(`S.lanes.find(l=>l.id === S.bars.find(b=>b.id === "${bar}").lane).name`);
@@ -123,7 +123,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
       && /Risk \(low\) on "Export to CSV": CSV size limits/.test(peek) && /Waiting on, for "Export to CSV": Which columns to export/.test(peek), JSON.stringify(handed) + " / " + peek.slice(0, 200));
     ok("H2 …computed, not copied: the risk and decision are still about the request", J(`[S.risks.find(x=>x.id === "risk-c1").item, S.decisions.find(x=>x.id === "dec-c1").item]`).join() === "dv-c1,dv-c1");
     fresh(); X(`S.deliverables.push({id:"dv-gone", name:"Old idea", stage:"dropped"}, {id:"dv-shipped", name:"Shipped thing", stage:"done"}, {id:"dv-whole", name:"Whole thing", stage:"split"}); S.risks.find(x=>x.id === "risk-c1").item = "dv-shipped"; UI.planTab = "risks"; goWs("plan"); render();`); await wait(20);
-    const pv = (id => { const tr = d.querySelectorAll("#t-risks tbody tr")[J(`S.risks.findIndex(x=>x.id === "${id}")`)]; return tr ? [...tr.querySelectorAll('select[aria-label="Affects"] optgroup[label="Outcomes and requests"] option')].map(o=>o.value) : []; });
+    const pv = (id => { X(`showPlanRow("risks", "${id}")`); const tr = d.querySelector(`#t-risks [data-row="${id}"]`); return tr ? [...tr.querySelectorAll('select[aria-label="Affects"] optgroup[label="Outcomes and requests"] option')].map(o=>o.value) : []; });
     ok("P3 the picker leaves out split, dropped and done outcomes and requests, unless it's the current value", JSON.stringify(pv("risk-o1")) === JSON.stringify(["dv-o1", "dv-c1"]) && JSON.stringify(pv("risk-c1")) === JSON.stringify(["dv-o1", "dv-c1", "dv-shipped"]), JSON.stringify([pv("risk-o1"), pv("risk-c1")]));
     fresh();
 

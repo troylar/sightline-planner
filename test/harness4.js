@@ -578,7 +578,7 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   ok("L2b: migration is idempotent", (()=>{ const a = ev(`JSON.stringify(normalize(normalize({lanes:[{id:"a",who:"Alice · Bob reviews"}],people:[{id:"p1",name:"Alice"},{id:"p2",name:"Bob"}],gates:[{id:"g",owner:"AppSec (x)"}]},false),false).lanes)`); const b = ev(`JSON.stringify(normalize({lanes:[{id:"a",who:"Alice · Bob reviews"}],people:[{id:"p1",name:"Alice"},{id:"p2",name:"Bob"}],gates:[{id:"g",owner:"AppSec (x)"}]},false).lanes)`); return a===b; })());
   ev(`select("ms", S.milestones[0].id)`);
   ev("UI.planTab='milestones';setWs('plan')");
-  ok("L8: stretch label is editable", !!d.querySelector("#f-mstl") && [...d.querySelectorAll("#t-milestones thead th")].some(x=>x.textContent==="Stretch label"));
+  ok("L8: stretch label is editable", !!d.querySelector("#f-mstl") && (ev("showPlanRow('milestones', S.milestones[0].id)"), [...d.querySelectorAll("#t-milestones .planedit .flabel")].some(x=>x.textContent==="Stretch date in words")));
   ev("sel=null;setWs('timeline')");
   ok("L9: initials pick a readable text color", ev(`iniFg("#f0e68c")`)!=="#ffffff" && ev(`iniFg("#1f3f6b")`)==="#ffffff");
   ev("UI.ws='people'; render()"); ok("L10: scope line on People doesn't repeat the page name", !/Load by person/.test(d.querySelector("#scopeLine").textContent)); ev("UI.ws='timeline'; render()");
