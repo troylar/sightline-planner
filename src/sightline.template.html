@@ -8662,12 +8662,6 @@ const COMMANDS = [
   {id:"assistant", label:"Connect assistant or review its changes", keys:["Shift+A"], also:"assistant connect ai companion changes proposals review setup skills", when:()=>!present, run:()=>openAssistant()},
   {id:"go-capacity", label:"Go to People: load by week", also:"capacity time off workload", keys:["3"], run:()=>goCap("load")},
   {id:"go-forecast", label:"Go to People: the forecast", also:"capacity work order what if critical chain", run:()=>goCap("forecast")},
-  ...[["set-team","People: edit the team","settings team groups skills"],["work-cards","Sprint: all work as cards","cards board"],["work-sort","Jira inbox","sort jira work epics stories"],["work-proposals","Jira inbox: changes to copy back","jira change proposals"],
-    ["delivery-milestones","Dates","milestones"],["delivery-gates","Dates: what must be true first","gates"],["delivery-decisions","Decisions and risks","decisions"],["delivery-risks","Decisions and risks: the risks","risks"],
-    ["set-calendar","Holidays and meetings","work calendar days off closed settings"],["set-meetings","Holidays and meetings: meetings","settings meetings"],["set-types","Holidays and meetings: every sprint","timeboxes and ceremonies scrum process blocks settings"],
-    ["delivery-status","Status update","report"],["updates-notes","Roadmap: notes for customers","customer release notes"],["delivery-activity","History","activity who changed"],["delivery-snapshots","History: saved copies","snapshots baseline compare"],
-    ["set-details","Settings: plan details","name start date"],["set-tags","Settings: tags","labels"],["set-cards","Settings: card layout","cards fields"],["set-guide","Settings: planning guide","assistant rules"],["set-jira","Settings: Jira connection","sync connect"]]
-    .map(([id, label, also])=>({id:"go-" + id, label:"Go to " + label, also, run:()=>goPart(id)})),
   {id:"go-sprint", label:"Go to Sprint", keys:["5"], run:()=>goWs("standup")},
   {id:"go-roadmap", label:"Go to Roadmap", keys:["6"], run:()=>goWs("roadmap")},
   {id:"go-settings", label:"Go to Settings", keys:["4"], run:()=>goMainGroup("settings")},
@@ -8727,6 +8721,13 @@ const COMMANDS = [
   {id:"time-controls", label:"Open or close the time controls", keys:["Shift+T"], also:"time zoom sprint weeks days range", when:()=>UI.ws === "timeline", run:()=>timeKey()},
   {id:"hidden-details", label:"Details of what's hidden", keys:["Shift+D"], also:"hidden parked filtered why missing", when:()=>!!$("#hsMore") && !$("#hiddenStrip").hidden, run:()=>hiddenDetailsKey()},
   {id:"milestone-runway", label:"What leads to the selected milestone", keys:["Shift+L"], also:"runway leads here waits path milestone", when:()=>sel?.type === "ms", run:()=>showRunway()},
+  // Pages inside another page, by their old names too. Last, so an action by the same word (Show notes, Hide gates) comes first.
+  ...[["set-team","People: edit the team","settings team groups skills"],["work-cards","Sprint: all work as cards","cards board"],["work-sort","Jira inbox","sort jira work epics stories"],["work-proposals","Jira inbox: changes to copy back","jira change proposals"],
+    ["delivery-milestones","Dates","milestones"],["delivery-gates","Dates: what must be true first","gates"],["delivery-decisions","Decisions and risks","decisions"],["delivery-risks","Decisions and risks: the risks","risks"],
+    ["set-calendar","Holidays and meetings","work calendar days off closed settings"],["set-meetings","Holidays and meetings: meetings","settings meetings"],["set-types","Holidays and meetings: every sprint","timeboxes and ceremonies scrum process blocks settings"],
+    ["delivery-status","Status update","report"],["updates-notes","Roadmap: notes for customers","customer release notes"],["delivery-activity","History","activity who changed"],["delivery-snapshots","History: saved copies","snapshots baseline compare"],
+    ["set-details","Settings: plan details","name start date"],["set-tags","Settings: tags","labels"],["set-cards","Settings: card layout","cards fields"],["set-guide","Settings: planning guide","assistant rules"],["set-jira","Settings: Jira connection","sync connect"]]
+    .map(([id, label, also])=>({id:"go-" + id, label:"Go to " + label, also, run:()=>goPart(id)}))
 ];
 const cmdOn = c => { try { return !c.when || !!c.when(); } catch(e){ return false; } };
 function runCmd(id){ const c = COMMANDS.find(x=>x.id === id); if (!c || !cmdOn(c)){ setStatus("That doesn't apply here right now."); return false; } c.run(); return true; }
