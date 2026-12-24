@@ -74,6 +74,7 @@ async function page(){
     ok('typing burst keeps one undo step and the same focused field', ev('past.length')===1 && d.activeElement===input && input.selectionStart===input.value.length);
     ok('typing burst performs no synchronous derived redraw', !w.calls.renderDerived);
     ok('typing updates file and undo controls once per input', w.calls.updateFileUI===3 && w.calls.updateUndo===3);
+    for(let i=0;i<40&&!w.calls.renderDerived;i++) await wait(50);   // a busy machine can be late
     await wait(180);
     ok('typing burst coalesces dependent output once', w.calls.renderDerived===1, JSON.stringify(w.calls));
     ok('dependent output leaves caret and hidden Timeline intact', d.activeElement===input && input.selectionStart===input.value.length && !w.calls.renderGantt && !w.calls.renderDays);

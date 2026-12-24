@@ -62,7 +62,8 @@ async function open({ui, hash, plan, jira} = {}){
     ok("O1 pins from before land on the pages that hold them, once each", p.$$("#snpins .snk").map(x=>x.id).join() === "pin-delivery-milestones,pin-delivery-decisions,pin-tab-today", p.$$("#snpins .snk").map(x=>x.id).join());
     p.ev("S.risks = [{id:'r1', what:'Vendor slips', sev:'high'}]; goWs('today'); render()"); ok("O2 a high risk still shows in the menu, on Decisions and risks", /1 high/.test(p.text("#delivery-decisions")), p.text("#delivery-decisions"));
     const names = JSON.parse(p.ev("JSON.stringify(COMMANDS.map(c=>c.label + ' ' + (c.also || '')))")).join("|").toLowerCase(), gone = ["gates","risks","snapshots","activity","work calendar","meetings","capacity","jira change proposals","tags","planning guide","customer release notes"].filter(x=>!names.includes(x));
-    ok("O3 Find knows every old name", !gone.length, gone.join()); ok("O4 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+    ok("O3 Find knows every old name", !gone.length, gone.join()); p.ev("goWs('timeline'); openFind(); renderFind('notes')"); ok("O5 …but an action by the same word still comes first", /^(Show|Hide) notes/.test(p.text("#findList .fcmd .ft")), p.text("#findList .fcmd .ft"));
+    ok("O4 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   // Dates, and Decisions and risks, as one page each (1.197.0)
   await sec("D", async()=>{
