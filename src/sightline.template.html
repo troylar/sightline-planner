@@ -402,7 +402,7 @@ button.flag{border:0;background:transparent;font-family:inherit;cursor:pointer;c
 @media print{.gantt.days>.lane{content-visibility:visible}}
 .lane.gaterow{background:color-mix(in srgb,var(--warn) 5%,transparent)}
 .lane.markrow .track{min-height:30px}
-#t-gates tr.flash td,#t-holidays tr.flash td{background:var(--warn-bg);transition:background .3s}
+#t-holidays tr.flash td{background:var(--warn-bg);transition:background .3s}
 .listbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}.listcopy textarea{width:100%;font-family:var(--font-code);font-size:12px}
 .md{font-size:13px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;max-width:72ch}.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
 .md h3,.md h4,.md h5{margin:12px 0 4px;line-height:1.3;color:var(--ink)}.md h3{font-size:15px}.md h4{font-size:14px}.md h5{font-size:13px;text-transform:none;letter-spacing:0}
@@ -430,6 +430,7 @@ button.flag{border:0;background:transparent;font-family:inherit;cursor:pointer;c
 .listcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;align-items:center;margin:0 0 10px;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--rad)}.listcols .lcrow{display:flex;gap:8px;align-items:baseline}.listcols .lcname{font-weight:600;min-width:72px}.listcols .btn{justify-self:start}.listcols p{grid-column:1/-1;margin:2px 0 0}
 @media (prefers-reduced-motion:reduce){.lrz::after{transition:none}}.ltable tr.lrow{cursor:pointer}.ltable tr.lrow:hover td,.ltable tr.lrow:hover th{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .ltable tr.lrow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ltable tr.lsel td,.ltable tr.lsel th{background:color-mix(in srgb,var(--accent) 12%,transparent)}.ltable tr.lhead .lt{font-weight:600}.ltable tr.lgroup th{text-align:left;padding:10px 8px 4px;font-size:13px;border-bottom:1px solid var(--rule);text-transform:none;letter-spacing:normal;color:var(--ink);font-weight:600;white-space:normal}
+.lgopen{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:700}.lgopen i{font-style:normal}.lgopen .lsw{margin:0!important}.lgopen:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--rad)}.lmore .ezlink{min-height:44px}
 .ltable .lsw{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 1px var(--ink-3);margin-right:7px;vertical-align:.05em}
 .ltable th.lname{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);font-family:inherit;white-space:normal}.ltable .lname,.ltable td.lw{overflow-wrap:anywhere}
 .ltable .lkey{margin-left:6px;font-size:11px;color:var(--ink-3)}.ltable .lin,.ltable .lwhy{display:block}.ltable .lshared{margin-left:6px;font-size:11px;padding:0 5px;border-radius:var(--rad);border:1px solid var(--rule);color:var(--ink-2)}.lwaits{margin:0;padding:0;list-style:none}.lwaits li{margin:0 0 2px}.ltable tr.loff td{color:var(--ink-3)}
@@ -708,7 +709,7 @@ textarea.celltext{field-sizing:content;min-height:0;width:100%;resize:none;font:
 .tacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .tacts .btn{font-size:11.5px;padding:3px 7px}
 /* J / K land on a row: the whole row shows where you are, like the List */
-.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.tbl tbody tr:focus-visible,.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
+.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.planrows li:has(>.ezp:focus-visible),.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
 .trow:has(.tname:focus-visible) .tname:focus-visible,.rmideas li:has(.dvidea:focus-visible) .dvidea:focus-visible{outline:none}
 .trow:focus-visible,.trow:has(.tname:focus-visible){padding-inline:6px;margin-inline:-6px}.rmideas li:has(.dvidea:focus-visible){padding:4px 8px;margin:-4px -8px}.trow .tname{display:block;max-width:100%}
 @media (max-width:700px){.trow{grid-template-columns:1fr auto}.tmeta{grid-column:1/-1}.tacts{grid-column:1/-1;justify-content:flex-start}}
@@ -1004,6 +1005,9 @@ body:not(.hasSel) #side.floating{display:none}
 .cvgl{padding:2px 12px;font-size:12px;font-weight:600;color:var(--ink-2)}.cvgl .hint{font-weight:400}
 .cvgc{display:grid;grid-template-columns:repeat(var(--cols),minmax(180px,1fr))}
 .cvcell{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:4px 8px 8px;min-height:30px;border-right:1px dashed var(--rule-2);border-radius:var(--rad)}.cvcell:last-child{border-right:0}
+.cvrow.shut .cvgrp{display:none}.dragging .cvrow.shut .cvgrp,.kbmove .cvrow.shut .cvgrp{display:block}.cvrow.shut{contain-intrinsic-size:auto 44px}
+.cvrowh{justify-content:flex-start!important}.cvrowh .ini{flex:none;min-width:0}.cvrowh .cvrt{margin-left:auto}
+.cvrowb{all:unset;cursor:pointer;font-size:16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}.cvrowb i{font-style:normal}.cvrowb:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--rad)}.cvall{margin:4px 12px 14px;min-height:44px}
 .cvgrp.empty{display:none}.dragging .cvgrp.empty,.kbmove .cvgrp.empty{display:block}.dragging .cvgrp.empty .cvcell{min-height:26px}
 .cvcell.over,.cvcell.kbtarget{outline:2px dashed var(--accent);outline-offset:-3px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .cvcard{flex:1 1 100%;min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:6px 8px 6px 10px;border:1px solid var(--rule);border-left:4px solid var(--lc);border-radius:var(--rad);background:var(--surface);font-size:12.5px;position:relative;cursor:grab}
@@ -1113,7 +1117,20 @@ fieldset.recur > select{align-self:flex-start}
 .rmcol.now{background:var(--nowband);box-shadow:inset 0 3px 0 var(--accent)}
 
 .sections{padding:0 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
-.sections .wide{grid-column:1/-1}
+.sections .wide{grid-column:1/-1;min-width:0}
+/* Team on a phone: a block for each person, their name on its own line and the details under it, two to a line */
+@media (max-width:700px){
+  #t-team{overflow:visible}.teamtbl,.teamtbl tbody{display:block}.teamtbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .teamtbl tr{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .teamtbl td{display:block;width:auto!important;min-width:0;padding:0;border:0;font-size:16px;overflow-wrap:anywhere}
+  .teamtbl td::before{content:attr(data-label);display:block;font-family:var(--font-ui);font-size:14px;color:var(--ink-3)}
+  .teamtbl td:is(.tcol,.tnm)::before{content:none}
+  .teamtbl .tcol input{width:44px;height:44px;min-width:0;padding:4px}.teamtbl .tnm{grid-column:2/-1;align-self:center}.teamtbl .tname{align-items:center;font-weight:700}.teamtbl .tname :is(input,.linkish){font-size:18px;font-weight:700}.teamtbl .tname input{flex:1 1 auto}.teamtbl .tname .tcard{font-size:16px}
+  .teamtbl.many td:is([data-label=Initials],[data-label="Days a week"],[data-label=Allocation],[data-label="Jira user"],[data-label=Owns],.edit){display:none}.teamtbl.many tr{padding:8px 0}   /* a big team: the rest is on each person's card */
+  .listbar .seg{flex-wrap:wrap}
+  .teamtbl td[data-label]:nth-child(odd){grid-column:1/3}.teamtbl.many td[data-label=Role]{grid-column:1/3}.teamtbl td.edit{grid-column:1/-1}
+  .teamtbl td:not(.tcol) :is(input,select){font-size:16px;min-height:44px;border-color:var(--rule)}.teamtbl .linkish,.teamtbl .x{min-height:44px}
+}
 @media (max-width:560px){.sections{grid-template-columns:1fr}}
 .sec{padding:14px;display:flex;flex-direction:column;gap:10px}
 .sec header{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1479,8 +1496,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ez h3{font-family:inherit;font-stretch:normal}
 .ez :focus-visible{outline:3px solid var(--ez-ink);outline-offset:2px}
 .ez .ezslab :focus-visible,.ez .ezask :focus-visible{outline-color:var(--ez-on)}
-.ez button{font:inherit}
-.ez svg.ezi{flex:none;width:20px;height:20px}
+.ez button:not(.ezlink){font:inherit}
+.ezst svg.ezi,.ez svg.ezi{flex:none;width:20px;height:20px}
 .ezslab{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;background:var(--ez-tool);color:var(--ez-on);padding:14px var(--ez-gut) 20px}
 .ezslab::after{content:"";position:absolute;inset:auto 0 0;height:20px;background:var(--stripes)}
 .ezslab>div{min-width:0;padding:6px 0 26px}
@@ -1500,7 +1517,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ez .muted{color:var(--ez-muted)}
 .ez .ezbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
 .ez .ezbtn.second{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
-.ez .ezlink{border:0;background:transparent;padding:4px 0;min-height:32px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
+.ezlink{font:inherit;border:0;background:transparent;padding:4px 0;min-height:32px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
 .ez .ezacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 /* six weeks at a glance */
 .eztl{margin-top:-6px}
@@ -1564,7 +1581,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 /* lists */
 .ezlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ez-line)}
 .ezlist>li{border-bottom:1px solid var(--ez-line)}
-.ez .ezp{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:13px 0;display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,200px) 104px;gap:4px 18px;align-items:center}
+.ezp{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:13px 0;display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,200px) 104px;gap:4px 18px;align-items:center}
 .ezp .n{font-weight:700;font-size:18px;overflow-wrap:anywhere}
 .ezp .w{display:block;font-weight:500;font-size:14px;color:var(--ez-muted)}
 .ezp .o{color:var(--ez-muted);overflow-wrap:anywhere}
@@ -1572,6 +1589,15 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezp:hover .n>b{text-decoration:underline;text-underline-offset:3px}
 .ezp .n>b{font-weight:700}
 .ezlist li>.ezitem{margin:4px 0 18px}
+/* Milestones, Gates, Decisions and Risks: the same lines as Projects; the open one shows its fields under it */
+.planrows{--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);font-size:16px;line-height:1.4;overflow:visible}
+.planrows .ezp{font:inherit}.planrows .ezlist>li{margin:0 -8px;padding:0 8px}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
+.planrows>.hint{font-size:14px;margin:0 0 10px}.planrows .ezlink{margin:14px 0}
+.planedit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;padding:4px 0 22px}
+.planedit .full{grid-column:1/-1}.planedit .field{min-width:0;gap:5px}.planedit .flabel{font-size:14px}
+.planedit :is(input,select,textarea){font:inherit;font-size:16px;min-height:44px;box-sizing:border-box}.planedit textarea.celltext{padding:10px 8px}
+.planedit .mis{display:flex;align-items:center;gap:6px}.planacts{display:flex;gap:10px;flex-wrap:wrap}
+.planread{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:6px 18px;margin:0;padding:2px 0 20px}.planread dt{color:var(--ink-3);font-size:14px}.planread dd{margin:0;overflow-wrap:anywhere}
 .ezwho{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) minmax(0,1.2fr);gap:6px 26px;padding:16px 0;align-items:start}
 .ezwho h3{font-size:19px;font-weight:800;margin:0;overflow-wrap:anywhere}
 .ezmeter{height:16px;border-radius:var(--rad);overflow:hidden;background:var(--ez-line);margin:4px 0 6px;position:relative}
@@ -1808,10 +1834,10 @@ body.simple #banners:empty{display:none}
   .ezrow>.nm{padding:8px 0 0}
   .ezrow.weeks>.nm{display:none}
   .ezslab{gap:12px}.ez .ezarcs{width:100px;height:50px;margin-right:0}.ezslab>div{padding-bottom:20px}
-  .ez .ezp{grid-template-columns:minmax(0,1fr) auto}
+  .ezp{grid-template-columns:minmax(0,1fr) auto}
   .ez.full .ezarcs{display:none}.ezlist.compact .ezp{padding:7px 0}
   .ezp .n{grid-column:1/-1;order:-1}
-  .ezp .o{display:none}
+  .ezp .o{display:none}.planrows .ezp .o{display:block;grid-column:1/-1;order:1}
   .ezwho{grid-template-columns:minmax(0,1fr)}
   .ezask{position:static}
   .ezask form{flex-wrap:nowrap;gap:10px}
@@ -2110,11 +2136,11 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     <p class="hint">Holidays are working days nobody has. Anything that spans one (tasks and initiatives) ends a day later, and sprints show how many working days they really have. Waiting blocks don't change.</p>
     <div class="tbl" id="t-holidays"></div></section>
   <section class="panel sec wide" id="sec-milestones" data-plan="milestones"><header><h2>Milestones</h2><div class="edit" style="display:flex;gap:6px"><button class="btn" id="placeMs" title="Put each milestone on the chart at the date its label says">Place from labels</button><button class="btn" data-add="milestones">+ Add</button></div></header>
-    <p class="hint edit">Pick a workstream and a date to put a milestone on the chart. A stretch date draws a dashed marker. You can also hover the chart and click +.</p>
-    <div class="tbl" id="t-milestones"></div></section>
-  <section class="panel sec" id="sec-gates" data-plan="gates"><header><h2>Gates</h2><button class="btn edit" data-add="gates">+ Add</button></header><div class="tbl" id="t-gates"></div></section>
-  <section class="panel sec" id="sec-decisions" data-plan="decisions"><header><h2>Decisions pending</h2><button class="btn edit" data-add="decisions">+ Add</button></header><div class="tbl" id="t-decisions"></div></section>
-  <section class="panel sec" id="sec-risks" data-plan="risks"><header><h2>Risks</h2><button class="btn edit" data-add="risks">+ Add</button></header><div class="tbl" id="t-risks"></div></section>
+    <p class="hint edit">Pick a workstream and a date to put a milestone on the chart. A stretch date is one you hope for; it draws a dashed marker. You can also hover the chart and click +.</p>
+    <div class="planrows" id="t-milestones"></div></section>
+  <section class="panel sec wide" id="sec-gates" data-plan="gates"><header><h2>Gates</h2><button class="btn edit" data-add="gates">+ Add</button></header><div class="planrows" id="t-gates"></div></section>
+  <section class="panel sec wide" id="sec-decisions" data-plan="decisions"><header><h2>Decisions</h2><button class="btn edit" data-add="decisions">+ Add</button></header><div class="planrows" id="t-decisions"></div></section>
+  <section class="panel sec wide" id="sec-risks" data-plan="risks"><header><h2>Risks</h2><button class="btn edit" data-add="risks">+ Add</button></header><div class="planrows" id="t-risks"></div></section>
 </div>
 </div>
 
@@ -3757,11 +3783,7 @@ function relabel(m, stretch, oldAt){
 // Gates sit on the chart at their "Needed by" date (when it reads as a date).
 function gateItems(){ return S.gates.map((x,i)=>({i, x, id:x.id, day: validIso(x.date) ? isoToDay(x.date) : null})); }
 const gateById = id => S.gates.find(g=>g.id===id);
-function focusGate(i){
-  const row = document.querySelectorAll("#t-gates tbody tr")[i]; if (!row) return;
-  row.scrollIntoView?.({block:"center"}); row.classList.add("flash"); setTimeout(()=>row.classList.remove("flash"), 1600);
-  const inp = row.querySelector("input"); if (inp && !inp.disabled) inp.focus({preventScroll:true});
-}
+function focusGate(i){ const g = S.gates[i]; if (g) showPlanRow("gates", g.id, true); }
 function gateTitle(g){ return [`Gate: ${g.x.gate || "Untitled gate"}`, `Needed by ${g.day != null ? fmtDay(g.day) : g.x.neededBy || "no date"}`, own(g.x).length ? "Owner: " + ownerNames(g.x).join(", ") : "", g.x.blocks ? `Blocks: ${g.x.blocks}` : "", ""].filter(Boolean).join("\n"); }
 // Gates needed on the same day share one chip ("Mar 5 Security review +1"), so they stop stacking into a tall row.
 // Gates on the same day share a flag; with near > 0, so do gates within that many days of the first in a run (markers a few pixels apart).
@@ -5401,12 +5423,12 @@ function drawBanners(){
   if (isEasy()){ host.replaceChildren(...[...banners.entries()].filter(([k])=>!ROUTINE_BANNERS.has(k)).map(([, v])=>v)); return; }       // Coming up says what needs a look in its own words
   host.append(...viewStrips());
   // Today and the simple Timeline say what is late in their headline. Sprint and Settings are about something else, and Today is one press away.
-  const late = ["today","standup"].includes(UI.ws) || workspaceGroup() === "settings" || tlSimple() ? [] : S.bars.filter(isLate), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
+  const late = ["today","standup"].includes(UI.ws) || workspaceGroup() === "settings" || tlSimple() ? [] : S.bars.filter(isLate).sort((a, b)=>(!b.parent && lateProject(b)) - (!a.parent && lateProject(a))), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
   const pick = b => h("button",{class:"linkish",onclick:()=>select(b.isBlock ? "block" : b.isTask ? "task" : "bar",b.id)}, (b.label||"Untitled").slice(0,40));
   const list = (arr) => arr.slice(0,4).flatMap((b,i)=>[i?", ":"", pick(b)]).concat(arr.length>4?["…"]:[]);
   if (late.length || dep.length || cyc.length || dead.length){
     host.append(h("div",{class:"banner warn",role:"status"},
-      late.length ? h("span",{}, h("b",{}, `${late.length} late${partialView() ? " in the whole plan" : ""}: `), ...list(late)) : null,
+      late.length ? h("span",{}, h("b",{}, `${lateWords(lateCounts())}${partialView() ? " in the whole plan" : ""}: `), ...list(late)) : null,
       dep.length ? h("span",{}, h("b",{}, dep.length === 1 ? "1 starts before what it waits for finishes: " : `${dep.length} start before what they wait for finishes: `), ...list(dep), " ",
         editable() ? h("button",{type:"button",class:"btn",id:"fixDeps",title:"See what would move, and to when, before anything does",onclick:()=>openMoveReview()}, dep.length === 1 ? "Review it" : `Review ${dep.length}`)
           : file.handle && !present ? h("span",{class:"hint"},"(Start editing to fix)") : null) : null,
@@ -7093,18 +7115,17 @@ function stepItem(dir){
 // (Enter does that). Timeline and List select as they go (stepItem).
 const NAV_STOPS = {today:"#today li.trow", standup:"#standupWs .sucard[data-card]", people:"#ws-people tr[data-fc], #load .lgrid > .lrow", roadmap:"#roadmapWs .dvcard[data-dv], #roadmapWs li[data-idea]"};
 // On the Plan pages: the rows of the page's table (Decisions, Risks, Milestones, Gates) and the cards on Cards.
-const navStops = () => tlSimple() ? "#tlRows .ezit[data-ez]" : UI.ws !== "plan" ? NAV_STOPS[UI.ws] : COLS[UI.planTab] ? `#t-${UI.planTab} tbody tr` : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
-const planRowName = r => [...r.querySelectorAll("input,textarea,select")].map(x=>x.tagName === "SELECT" ? x.selectedOptions[0]?.textContent || "" : x.value).map(v=>String(v).trim()).filter(Boolean).slice(0, 2).join(", ") || "Empty row";
+const navStops = () => tlSimple() ? "#tlRows .ezit[data-ez]" : UI.ws !== "plan" ? NAV_STOPS[UI.ws] : COLS[UI.planTab] ? `#t-${UI.planTab} button.ezp` : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
 function stepFocus(dir){
   const q = navStops(); if (!q) return false;
-  const stops = [...document.querySelectorAll(q)].filter(el=>!el.closest("[hidden]")).map(row=>({row, el:row.matches("button,a") ? row : row.matches(".tbl tr") ? row : row.querySelector("button.cvt") || row.querySelector("button.tname, a.tname, .tname button, button.dvidea, td button, a") || row}));
+  const stops = [...document.querySelectorAll(q)].filter(el=>!el.closest("[hidden]")).map(row=>({row, el:row.matches("button,a") ? row : row.querySelector("button.cvt") || row.querySelector("button.tname, a.tname, .tname button, button.dvidea, td button, a") || row}));
   if (!stops.length) return true;
   const a = document.activeElement; let i = a ? stops.findIndex(x=>x.row === a || x.row.contains(a)) : -1;
   const n = i < 0 ? (dir > 0 ? 0 : stops.length - 1) : Math.min(stops.length - 1, Math.max(0, i + dir));
   if (n === i){ navSay(dir > 0 ? "Last item" : "First item"); return true; }
   const el = stops[n].el; if (!el.matches("button,a,[tabindex]")) el.tabIndex = -1;
   el.focus({preventScroll:true}); stops[n].row.scrollIntoView({block:"nearest", inline:"nearest"});   // the whole row or card in view, not just its title
-  const name = el.matches(".tbl tr") ? planRowName(el) : el.getAttribute("aria-label") || (el.title && !el.matches("button,a") ? el.title : (el.innerText || [...el.childNodes].map(x=>x.textContent).join("\n")).trim().split(/\s*\n+\s*/).join(", "));
+  const name = el.getAttribute("aria-label") || (el.title && !el.matches("button,a") ? el.title : (el.innerText || [...el.childNodes].map(x=>x.textContent).join("\n")).trim().split(/\s*\n+\s*/).join(", "));
   navSay(`${n + 1} of ${stops.length}: ${name.slice(0, 120)}`);
   return true;
 }
@@ -8854,7 +8875,7 @@ function reveal(kind, id){
   if (kind === "type"){ UI.planTab = "types"; UI.ws = "plan"; select("type", id); return; }
   if (kind === "person" || kind === "lane"){ select(kind, id); return; }
   if (kind === "release"){ UI.ws = "timeline"; select("release", id); scrollTo(`#gantt [data-rel="${id}"]`); return; }
-  if (kind === "decision" || kind === "risk"){ UI.planTab = kind + "s"; setWs("plan"); setTimeout(()=>{ if (!still()) return; const i = S[kind+"s"].findIndex(x=>x.id===id); const row = $("#t-"+kind+"s")?.querySelectorAll("tbody tr")[i]; if (row){ row.scrollIntoView({block:"center"}); row.classList.add("flash"); } }, 60); }
+  if (kind === "decision" || kind === "risk"){ UI.planTab = kind + "s"; setWs("plan"); setTimeout(()=>{ if (!still()) return; showPlanRow(kind + "s", id); }, 60); }
 }
 $("#findBtn").onclick = e=>{ e.stopPropagation(); $("#findPop").hidden ? openFind() : closeFind(); };
 $("#findIn").addEventListener("input", e=>renderFind(e.target.value));
@@ -8913,7 +8934,7 @@ function renderFilterPop(){
     group("Status", [...STATUSES, ["blocked","Blocked"]].map(([v,t])=>chip("status", v, t))),
     h("div",{class:"fgroup",id:"fKinds"}, h("div",{class:"fh"}, "Kinds", h("span",{class:"hint"}, " · click: show only, again: hide, again: off. Hide wins")),
       h("div",{class:"fchips"}, ...HIDE_KINDS.map(([v, t])=>kindChip(v, t)))),
-    group("Milestone status", MSTATUS.map(v=>chip("mstatus", v, v[0].toUpperCase() + v.slice(1)))),
+    group("Milestone status", MSTATUS.map(v=>chip("mstatus", v, optWord(v)))),
     group("Dates", [...RANGES.map(([v,t])=>h("button",{type:"button",class:"fchip","data-fkey":"range:" + v,"aria-pressed":String(f.range.type === v),onclick:()=>setFilter(x=>{ x.range = v === "custom" ? {type:v, from:x.range.from||"", to:x.range.to||""} : {type:v}; })}, t)),
       f.range.type === "custom" ? h("span",{class:"frange"},
         h("input",{type:"date","aria-label":"From","data-fkey":"range:from",value:f.range.from||"",onchange:e=>setFilter(x=>{ x.range.from = e.target.value; })}), "–",
@@ -11794,7 +11815,7 @@ function peekContent(type, id){
     title = m.what || "Milestone"; sub = S.lanes.find(l=>l.id===m.lane)?.name || ""; story = storyPeek(m);
     row("Date", [m.date, m.at != null ? `on the chart ${fmtDay(nearWeekday(atToDay(m.at)))}` : ""].filter(Boolean).join(" · "));
     row("Stretch", [m.stretch, m.stretchAt != null ? `on the chart ${fmtDay(nearWeekday(atToDay(m.stretchAt)))}` : ""].filter(Boolean).join(" · "));
-    row("Status", m.status[0].toUpperCase() + m.status.slice(1));
+    row("Status", optWord(m.status));
     row("Owners", own(m).length ? initialsRow(own(m)) : "");
     row("Done when", (m.after||[]).map(barById).filter(Boolean).map(chartLabel).join(", "));
     row("Depends on", m.dep);
@@ -12653,9 +12674,10 @@ function createAt0(type, laneId, day){
   } else if (type === "lane"){ $("#addLane").click(); return true; }
   else if (type === "decision" || type === "risk"){
     const key = type === "decision" ? "decisions" : "risks";
-    if (commit(s=>s[key].push(type === "risk" ? {id:newId("risk"), sev:"med",text:""} : {id:newId("dec"), text:""}))){
+    const id = newId(type === "risk" ? "risk" : "dec");
+    if (commit(s=>s[key].push(type === "risk" ? {id, sev:"med",text:""} : {id, text:""}))){
       UI.planTab = key; setWs("plan");
-      setTimeout(()=>{ const rows = $("#t-"+key).querySelectorAll("tbody tr"); const inp = rows[rows.length-1]?.querySelector('textarea.celltext, input:not([type=date])'); inp?.focus(); inp?.closest("tr")?.classList.add("flash"); }, 0);
+      setTimeout(()=>showPlanRow(key, id, true), 0);
       return true;
     }
   }
@@ -14109,12 +14131,12 @@ function sideBody(put){
       field("f-mwhat","Milestone", textIn("f-mwhat", ()=>m.what, v=>m.what=v, {live:true})),
       h("div",{class:"row2"},
         field("f-mdate","Label (optional)", textIn("f-mdate", ()=>m.date, v=>m.date=v, {attrs:{placeholder: m.at != null ? `${fmtDay(nearWeekday(atToDay(m.at)))} (shown when empty)` : "e.g. ~Oct 16"}})),
-        field("f-mstatus","Status", h("select",{id:"f-mstatus",onchange:e=>commit(()=>m.status=e.target.value)}, MSTATUS.map(v=>h("option",{value:v,selected:m.status===v},v))))),
+        field("f-mstatus","Status", h("select",{id:"f-mstatus",onchange:e=>commit(()=>m.status=e.target.value)}, MSTATUS.map(v=>h("option",{value:v,selected:m.status===v},optWord(v)))))),
       field("f-mlane","Workstream", h("select",{id:"f-mlane",onchange:e=>commit(()=>{ m.lane=e.target.value; if (m.lane && m.at==null) m.at=0; })}, laneOpts(m.lane,true))),
       h("div",{class:"row2"},
         field("f-mat", (m.after||[]).length ? "Date (follows its initiatives)" : "Date", (()=>{ const inp = msDate("f-mat", m, false); if ((m.after||[]).length) inp.disabled = true; return inp; })()),
         field("f-mst","Stretch date", msDate("f-mst", m, true))),
-      field("f-mstl","Stretch label (optional)", textIn("f-mstl", ()=>m.stretch, v=>m.stretch=v, {attrs:{placeholder: m.stretchAt != null ? `${fmtDay(nearWeekday(atToDay(m.stretchAt)))} (shown when empty)` : "e.g. Nov 2–13"}})),
+      field("f-mstl","Stretch date in words (optional)", textIn("f-mstl", ()=>m.stretch, v=>m.stretch=v, {attrs:{placeholder: m.stretchAt != null ? `${fmtDay(nearWeekday(atToDay(m.stretchAt)))} (shown when empty)` : "e.g. Nov 2–13"}})),
       labelMismatch(m,false) ? h("div",{class:"msg warn"}, labelMismatch(m,false) + ".") : null,
       labelMismatch(m,true) ? h("div",{class:"msg warn"}, "Stretch: " + labelMismatch(m,true).replace(/^Label/,"label") + ".") : null,
       h("p",{class:"hint"}, "The date is what the chart uses. Add a label only to say something extra, like ~Oct 16 for an estimate. Clear the date to take the milestone off the chart."),
@@ -14181,9 +14203,11 @@ function laneIdField(l){
 function fitAfter(s, end){ while (end > s.meta.weeks + 1e-6){ const last = s.sprints[s.sprints.length-1]; const mm = last && /^(.*?)(\d+)$/.exec(last.name); s.sprints.push({id:newId("sprint"),name:mm?mm[1]+(Number(mm[2])+1):"S"+s.sprints.length,weeks:s.meta.sprintWeeks,goal:""}); syncWeeks(s); } }
 
 // ================= tables =================
+// The words people read for a choice the plan saves in short.
+const optWord = v => ({commit:"Committed", gated:"Depends on a gate", unconfirmed:"Not confirmed yet", high:"High", med:"Medium", low:"Low", open:"Open", decided:"Decided", closed:"Closed"})[v] || String(v);
 const COLS = {
-  milestones:[["what","Milestone"],["at","Date","msdate"],["date","Label"],["stretchAt","Stretch date","msdate"],["stretch","Stretch label"],["status","Status",MSTATUS],["lane","Workstream","lanes"],["dep","Depends on"]],
-  gates:[["gate","Gate"],["date","Needed by","gdate"],["neededBy","Label"],["blocks","Blocks"],["owners","Owner","people"]],
+  milestones:[["what","Milestone"],["at","Date","msdate"],["date","Date in words"],["stretchAt","Stretch date","msdate"],["stretch","Stretch date in words"],["status","Status",MSTATUS],["owners","Owner","people"],["lane","Workstream","lanes"],["dep","Depends on"]],
+  gates:[["gate","Gate"],["date","Needed by","gdate"],["neededBy","Date in words"],["blocks","Blocks"],["owners","Owner","people"]],
   decisions:[["text","Decision"],["state","Status",["open","decided"]],["decider","Who decides","person"],["owners","Owner","people"],["due","Needed by","isodate"],["next","Next action"],["waitingOn","Waiting on"],["escalateBy","Escalate by","isodate"],["item","Affects","item"],["guidance","Relied on","guidance"]],
   risks:[["sev","Severity",["high","med","low"]],["text","Risk"],["state","Status",["open","closed"]],["owners","Owner","people"],["next","Next action"],["waitingOn","Waiting on"],["escalateBy","Escalate by","isodate"],["item","Affects","item"]]
 };
@@ -14207,7 +14231,7 @@ function cell(row,f,label,opts,key,i){
     return h("span",{class:"mis"}, inp, h("span",{class:"misflag",title:labelMismatch(row, f === "stretch"),"aria-label":labelMismatch(row, f === "stretch")},"⚠"));
   }
   if (opts === "num") return h("input",{class:"num","aria-label":label,type:"number",step:"0.1",min:"0",max:String(W),value:row[f]??"",onchange:e=>apply(numOrNull(e.target.value))});
-  if (Array.isArray(opts)) return h("select",{"aria-label":label,class:f === "sev" ? "sev sev-" + row[f] : null,onchange:e=>apply(e.target.value)}, opts.map(o=>h("option",{value:o,selected:row[f]===o},o)));
+  if (Array.isArray(opts)) return h("select",{"aria-label":label,class:f === "sev" ? "sev sev-" + row[f] : null,onchange:e=>apply(e.target.value)}, opts.map(o=>h("option",{value:o,selected:row[f]===o},optWord(o))));
   const ck = `${key}:${i}:${f}`;
   if ((f === "text" || f === "next" || f === "waitingOn") && (key === "risks" || key === "decisions"))       // long sentences wrap and grow instead of scrolling inside a one-line box
     return h("textarea",{class:"celltext",rows:"1","aria-label":label,value:row[f]??"",onfocus:endCoalesce,oninput:e=>commit(()=>{ const v = e.target.value.replace(/\n/g," "); if (v || f === "text") row[f] = v; else delete row[f]; },{quiet:true,coalesce:ck}),onchange:()=>endCoalesce(),
@@ -14448,7 +14472,7 @@ function offDaysCount(pp){ const hs = HS(); return (pp.off||[]).reduce((n,o)=>n 
 function renderTeam(){
   const host = $("#t-team"); host.replaceChildren();
   if (!S.people.length){ host.append(h("p",{class:"hint"},"No one yet. Add people here, or type a new name in any Owner field.")); return; }
-  const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},""), h("th",{},"Name"), h("th",{},"Initials"), h("th",{},"Role"), h("th",{},"Days / week"), h("th",{},"Time off"), h("th",{title:"Share of their time on this team, for capacity"},"Allocation"), jiraUsers().length ? h("th",{},"Jira user") : null,  h("th",{},"Owns"), h("th",{class:"edit"}))));
+  const tbl = h("table",{class:"teamtbl" + (S.people.length > EZ_FULL ? " many" : "")}, h("thead",{}, h("tr",{}, h("th",{},""), h("th",{},"Name"), h("th",{},"Initials"), h("th",{},"Role"), h("th",{},"Days / week"), h("th",{},"Time off"), h("th",{title:"Share of their time on this team, for capacity"},"Allocation"), jiraUsers().length ? h("th",{},"Jira user") : null,  h("th",{},"Owns"), h("th",{class:"edit"}))));
   const tb = h("tbody"), users = jiraUsers(), gone = S.people.filter(p=>p.inactive), dupes = present ? [] : dupePeople();
   const linked = new Set(S.people.filter(p=>p.jira).map(p=>p.jira.key)), freeUsers = users.filter(u=>!linked.has(u.key));      // once per draw, not per row
   if (dupes.length) host.append(h("div",{class:"msg warn dupes",id:"teamDupes"},
@@ -14458,17 +14482,17 @@ function renderTeam(){
     dupes.length > 1 ? h("button",{type:"button",class:"btn",id:"mergeAll",onclick:()=>mergePeople(dupes)}, `Merge all ${dupes.length}`) : null));
   S.people.filter(p=>!p.inactive && !p.external).forEach((pp,i)=>{
     tb.append(h("tr",{},
-      h("td",{style:{width:"44px"}}, h("input",{type:"color","aria-label":`${pp.name} color`,value:pp.color,onchange:e=>commit(()=>pp.color=e.target.value)})),
-      h("td",{}, h("div",{class:"tname"}, editable() && !present ? h("input",{"aria-label":"Name",value:pp.name,onfocus:endCoalesce,oninput:e=>commit(()=>{ pp.name = e.target.value.slice(0,60); },{quiet:true,coalesce:"pn:"+pp.id}),onchange:()=>{ endCoalesce(); render(); }})
+      h("td",{class:"tcol",style:{width:"44px"}}, h("input",{type:"color","aria-label":`${pp.name} color`,value:pp.color,onchange:e=>commit(()=>pp.color=e.target.value)})),
+      h("td",{class:"tnm"}, h("div",{class:"tname"}, editable() && !present ? h("input",{"aria-label":"Name",value:pp.name,onfocus:endCoalesce,oninput:e=>commit(()=>{ pp.name = e.target.value.slice(0,60); },{quiet:true,coalesce:"pn:"+pp.id}),onchange:()=>{ endCoalesce(); render(); }})
           : h("button",{type:"button",class:"linkish","data-open":pp.id,title:"Open their card: Jira user, merge, deactivate",onclick:()=>select("person", pp.id)}, pp.name),
         editable() && !present ? h("button",{type:"button",class:"linkish tcard","data-open":pp.id,title:"Open their card: Jira user, merge, deactivate",onclick:()=>select("person", pp.id)},"Open") : null)),
-      h("td",{style:{width:"80px"}}, h("input",{"aria-label":"Initials",value:pp.initials,maxlength:"3",onchange:e=>commit(()=>{ pp.initials = e.target.value.toUpperCase().slice(0,3) || autoInitials(pp.name); })})),
-      h("td",{}, h("input",{"aria-label":"Role",value:pp.role,placeholder:"e.g. Backend",onfocus:endCoalesce,oninput:e=>commit(()=>{ pp.role = e.target.value.slice(0,60); },{quiet:true,coalesce:"pr:"+pp.id}),onchange:endCoalesce})),
-      h("td",{style:{width:"100px"}}, h("input",{type:"number",class:"num","aria-label":"Working days per week",min:"1",max:"5",value:pp.days,onchange:e=>commit(()=>{ pp.days = clampInt(e.target.value,1,5,5); })})),
-      h("td",{}, h("button",{class:"linkish",type:"button",onclick:()=>select("person", pp.id)}, pp.off.length ? `${offDaysCount(pp)} day${offDaysCount(pp)===1?"":"s"} · edit` : "Add…")),
-      h("td",{style:{width:"90px"}}, !present && !tooNew() ? allocIn(pp, "talloc-" + pp.id) : `${Math.round(allocOf(pp) * 100)}%`),
-      users.length ? h("td",{class:"tjira"}, teamJiraCell(pp, users, freeUsers)) : null,
-      h("td",{class:"mono",style:{width:"70px"}}, String(assignedCount(pp.id))),
+      h("td",{"data-label":"Initials",style:{width:"80px"}}, h("input",{"aria-label":"Initials",value:pp.initials,maxlength:"3",onchange:e=>commit(()=>{ pp.initials = e.target.value.toUpperCase().slice(0,3) || autoInitials(pp.name); })})),
+      h("td",{"data-label":"Role"}, h("input",{"aria-label":"Role",value:pp.role,placeholder:"e.g. Backend",onfocus:endCoalesce,oninput:e=>commit(()=>{ pp.role = e.target.value.slice(0,60); },{quiet:true,coalesce:"pr:"+pp.id}),onchange:endCoalesce})),
+      h("td",{"data-label":"Days a week",style:{width:"100px"}}, h("input",{type:"number",class:"num","aria-label":"Working days per week",min:"1",max:"5",value:pp.days,onchange:e=>commit(()=>{ pp.days = clampInt(e.target.value,1,5,5); })})),
+      h("td",{"data-label":"Time off"}, h("button",{class:"linkish",type:"button",onclick:()=>select("person", pp.id)}, pp.off.length ? `${offDaysCount(pp)} day${offDaysCount(pp)===1?"":"s"} · edit` : "Add…")),
+      h("td",{"data-label":"Allocation",style:{width:"90px"}}, !present && !tooNew() ? allocIn(pp, "talloc-" + pp.id) : `${Math.round(allocOf(pp) * 100)}%`),
+      users.length ? h("td",{class:"tjira","data-label":"Jira user"}, teamJiraCell(pp, users, freeUsers)) : null,
+      h("td",{class:"mono","data-label":"Owns",style:{width:"70px"}}, String(assignedCount(pp.id))),
       h("td",{class:"edit",style:{whiteSpace:"nowrap"}}, h("button",{class:"linkish","data-deact":pp.id,title:"Left the team or away for a long time: keeps their history",onclick:()=>setInactive(pp.id, true)},"Deactivate"), " ",
         h("button",{class:"x","aria-label":`Remove ${pp.name}`,title:"Remove",onclick:()=>removePerson(pp.id)},"×"))));
   });
@@ -14655,9 +14679,10 @@ function lastTouch(it){      // latest day someone updated it or changed its sta
   const days = updatesFor(it.key).map(u=>stampDay(u.at)); [it.obj.startedAt, it.obj.doneAt, it.obj.blocked && it.obj.blocked.since].forEach(x=>{ if (x) days.push(stampDay(x)); });
   return days.filter(x=>x != null).reduce((m,x)=>Math.max(m,x), -Infinity);
 }
+const itemIsFor = (it, me) => itemOwners(it).includes(me) || (!!me && personForIssue(jiraOf(it.obj.jira))?.id === me);
 function todayData(scope = todayScope()){
   const t0 = todayDay(), hs = HS(), me = meId(), soon = addWork(nextWork(t0, hs), 3, hs);
-  const mine = it => scope === "team" || itemOwners(it).includes(me) || (!!me && personForIssue(jiraOf(it.obj.jira))?.id === me);
+  const mine = it => scope === "team" || itemIsFor(it, me);
   const items = workItems().filter(it=>it.obj.status !== "done" && mine(it)).map(it=>({...it, sp:itemSpan(it)}));
   const blocked = items.filter(it=>isBlocked(it.obj)).sort((a,b)=>a.obj.blocked.since < b.obj.blocked.since ? -1 : 1);
   const lateAll = items.filter(it=>!isBlocked(it.obj) && it.sp.e < t0);
@@ -15199,6 +15224,7 @@ function renderCardsWs(){
   if (keep){ const el = (keep.id && document.getElementById(keep.id)) || (keep.card && host.querySelector(`.cvcard[data-card="${CSS.escape(keep.card)}"] .cvt`)); if (el){ el.focus(); if (keep.pos != null && el.setSelectionRange) try { el.setSelectionRange(keep.pos, keep.pos); } catch(e){} } }
   cardGlide(host);
 }
+let cvRowOpen = {}, cvRowAll = {};      // rows opened or closed by hand, and rows showing every card, for this visit
 function drawCards(host){
   if (!JIRA && !JIRA_ISSUES){ host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Cards"), h("p",{class:"hint"}, "Cards shows the plan's Jira work. Connect Jira first, in Settings, then Jira connection."))); return; }
   const C = cvUI(), L = cardLayout(), {cards: all, hidden} = cardItems(), cols = cardCols(C, all), colKeys = new Set(cols.map(x=>x.k)), me = meId();
@@ -15214,11 +15240,16 @@ function drawCards(host){
       mine.forEach(c=>{ const g = c.grp || ""; by.set(g, [...(by.get(g) || []), c]); });
       groups = [...bars.filter(b=>by.has(b.id) || jiraTakes(b, S)).map(b=>({id:b.id, b, cards:by.get(b.id) || []})), {id:"", cards:by.get("") || []}]; }
     return {id, cards:mine, groups, hid, filt: base.length - mine.length}; });
-  const T = cardTargets(C, rows);
+  // A lot of cards: rows are closed, except the first with work (yours, by person), and an open row draws its first 50,
+  // unfinished ones first. The row of a picked-up, targeted or selected card is always open and whole.
+  const T = cardTargets(C, rows), many = shown.length > EZ_PAGE, rk = id => C.rows + ":" + id, first = !many ? null : (C.rows === "person" && rows.find(r=>r.id === me && r.cards.length)) || rows.find(r=>r.cards.length);
   const pickAt = cvPick && T[cvPick.ti] ? {...T[cvPick.ti], col: cols[cvPick.ci] ? cols[cvPick.ci].k : ""} : null;
   const rowName = id => C.rows === "lane" ? (lanes.get(id) || {}).name || id : C.rows === "epic" ? (id ? `${id} ${(issueOf(id) || {}).summary || ""}`.trim() : "No epic")
     : id === "" ? "Unassigned" : id.startsWith("~") ? id.slice(1) : (personById(id) || {}).name || id;
   const sel0 = sel && ["story","task","bar"].includes(sel.type) ? sel.type + ":" + sel.id : "";
+  rows.forEach(r=>{ const has = dk => !!dk && r.cards.some(c=>c.dk === dk), must = has(sel0) || !!(cvPick && has(cvPick.dk));
+    r.open = !many || must || !!(pickAt && pickAt.row === r.id) || (cvRowOpen[rk(r.id)] ?? r === first);
+    r.cut = many && !cvRowAll[rk(r.id)] && r.cards.length > EZ_PAGE ? new Set(r.cards.slice().sort((x, y)=>["done","abandoned"].includes(x.state) - ["done","abandoned"].includes(y.state)).filter((c, i)=>i < EZ_PAGE || c.dk === sel0 || (cvPick && c.dk === cvPick.dk))) : null; });
   const field = (k, c) => { const j = c.j;
     if (k === "status") return h("span",{class:"cvst st-" + c.state}, h("i",{"aria-hidden":"true"}, (CV_STATES.find(x=>x[0] === c.state) || [])[2] || "○"), " ", c.label || j.status || "");
     if (k === "assignee") return h("span",{class:"cvwho ownav"}, ownerAv(c.who ? {id:c.who} : c.whoName ? {name:c.whoName} : null, true), c.who ? (personById(c.who) || {}).name : c.whoName || "Unassigned");
@@ -15250,7 +15281,7 @@ function drawCards(host){
         h("button",{type:"button",class:"btn",id:"cvHideGo",onclick:()=>{ const why = $("#cvHideWhy").value; cvHideAsk = ""; hideKeys([c.key], why).then(()=>renderCardsWs()); }}, "Hide"),
         h("button",{type:"button",class:"linkish",onclick:()=>{ cvHideAsk = ""; renderCardsWs(); }}, "Cancel"))
       : present ? null : h("button",{type:"button",class:"cvhide","aria-label":`Hide ${c.key} from the plan's views`,title:"Hide from the plan's views",onclick:()=>{ const why = hideWhy(S, c.key); if (why) return setStatus(why); cvHideAsk = c.dk; renderCardsWs(); setTimeout(()=>$("#cvHideWhy")?.focus(), 0); }}, "Hide")); };
-  const cell = (r, g, col) => { const cs = g.cards.filter(c=>cardCol(C, c) === col.k), on = pickAt && pickAt.row === r.id && (C.rows !== "lane" || pickAt.bar === (g.id || "")) && pickAt.col === col.k;
+  const cell = (r, g, col) => { const cs = g.cards.filter(c=>r.open && (!r.cut || r.cut.has(c)) && cardCol(C, c) === col.k), on = pickAt && pickAt.row === r.id && (C.rows !== "lane" || pickAt.bar === (g.id || "")) && pickAt.col === col.k;
     return h("div",{class:"cvcell" + (on ? " kbtarget" : ""),"data-col":col.k,"data-label":col.t}, ...cs.map(card)); };
   const grpEl = (r, g) => h("div",{class:"cvgrp" + (g.id && !g.cards.length ? " empty" : ""),"data-bar":g.id == null ? null : g.id},
     C.rows === "lane" ? h("div",{class:"cvgl"}, g.id ? chartLabel(g.b) : "Not on an initiative", g.cards.length ? h("span",{class:"hint"}, " " + cardsWord(g.cards.length)) : null) : null,
@@ -15296,9 +15327,10 @@ function drawCards(host){
         H.length > 500 ? h("p",{class:"hint"}, `Showing 500 of ${H.length}.`) : null) : null),
     h("div",{class:"cvboard" + (cvPick ? " kbmove" : ""),role:"region","aria-label":`Cards by ${C.rows === "lane" ? "workstream" : C.rows}, in columns by ${C.cols === "state" ? "status" : "sprint"}`,style:{"--cols":String(cols.length)}},
       h("div",{class:"cvcolh",role:"presentation"}, ...cols.map(col=>h("div",{class:"cvch" + (col.now ? " now" : ""),title:col.full || ""}, col.g ? h("i",{"aria-hidden":"true"}, col.g + " ") : null, col.t, h("span",{class:"cnt"}, String(colCount(col.k)))))),
-      ...rows.map(r=>h("section",{class:"cvrow","data-row":r.id,"aria-label":rowName(r.id)},
-        h("header",{class:"cvrowh"}, C.rows === "lane" && lanes.get(r.id) ? h("i",{class:"ini",style:{background:lanes.get(r.id).color}}, "") : null, h("b",{}, rowName(r.id)), h("span",{class:"hint cvrt"}, cardTotal(r.cards, r.hid, r.filt))),
-        ...r.groups.map(g=>grpEl(r, g))))));
+      ...rows.map(r=>h("section",{class:"cvrow" + (r.open ? "" : " shut"),"data-row":r.id,"aria-label":rowName(r.id)},
+        h("header",{class:"cvrowh"}, C.rows === "lane" && lanes.get(r.id) ? h("i",{class:"ini",style:{background:lanes.get(r.id).color}}, "") : null, many && r.cards.length ? h("button",{type:"button",class:"cvrowb",id:"cvrow-" + rk(r.id),"aria-expanded":String(r.open),onclick:()=>{ cvRowOpen[rk(r.id)] = !r.open; if (r.open && sel0 && r.cards.some(c=>c.dk === sel0)){ sel = null; render(); } else renderCardsWs(); }}, h("i",{"aria-hidden":"true"}, r.open ? "\u25be" : "\u25b8"), " ", rowName(r.id)) : h("b",{}, rowName(r.id)), h("span",{class:"hint cvrt"}, cardTotal(r.cards, r.hid, r.filt))),
+        ...r.groups.map(g=>grpEl(r, g)),
+        r.open && many && r.cards.length > EZ_PAGE ? h("button",{type:"button",class:"ezlink cvall",id:"cvall-" + rk(r.id),"aria-expanded":String(!r.cut),onclick:()=>{ cvRowAll[rk(r.id)] = !!r.cut; renderCardsWs(); }}, r.cut ? `Show all ${r.cards.length}` : `Show the first ${EZ_PAGE}`) : null))));
   wireCardDrops(host);
 }
 function wireCardDrops(host){
@@ -17686,11 +17718,11 @@ function todayAssessment(){
 }
 // The headline: how many things need someone, then what they are.
 function todayHead(){
-  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length + now, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
+  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, stuckLate = D.blocked.filter(it=>it.sp.e < D.t0).length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length + now, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
   if (A.empty) return {title:"Nothing planned yet", sub:day};
   if (!n) return A.missing ? {title:"Connect Jira to see what needs you", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing needs you today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late or stuck${soon.length ? `. ${ezN(soon.length, "decision is", "decisions are")} due in the next week` : ", or waiting on a decision"}.`};
-  const parts = [[D.escalate.length, "to escalate"], [now, now === 1 ? "decision due" : "decisions due"], [D.blocked.length, "blocked"], [late, "late"], [D.notStarted.length, "should have started"]].filter(x=>x[0]);
-  return {title:`${ezN(n, "thing needs", "things need")} ${todayScope() === "me" ? "you" : "someone"} today`, sub:`${day} ${parts.map(([k, w])=>`${k} ${w}`).join(", ")}.`}; }
+  const parts = [[D.escalate.length, "to escalate"], [now, now === 1 ? "decision due" : "decisions due"], [D.blocked.length, "blocked" + (stuckLate ? ` (${stuckLate} late too)` : "")]].filter(x=>x[0]).map(x=>x.join(" ")), lateSaid = lateWords(lateCounts(todayScope() === "me" ? meId() : "")), after = D.notStarted.length ? [`${D.notStarted.length} should have started`] : [];
+  return {title:`${ezN(n, "thing needs", "things need")} ${todayScope() === "me" ? "you" : "someone"} today`, sub:`${day} ${[...parts, ...(lateSaid ? [lateSaid] : []), ...after].join(", ")}.`}; }
 function todaySummary(D, scope){
   const t0 = D.t0, hs = HS();
   const assessment = todayAssessment();
@@ -18564,6 +18596,9 @@ function listColsPanel(c){
       setStatus("The List's columns fit their text again, and only the dates stay on one line."); }}, "Reset columns"),
     h("p",{class:"hint"}, "Drag the edge of a column's heading to resize it, or focus the edge and use the arrow keys (Shift for bigger steps). Double-click an edge for its default width. These settings are yours, in this browser."));
 }
+let listOpen = {}, listMore = {}, listDoneOn = false, listWhole = false;      // groups opened by hand, groups drawn whole, what's done shown, everything drawn (to print)
+window.addEventListener("beforeprint", ()=>{ if (UI.ws === "list" && !listWhole){ listWhole = true; renderList(); } });
+window.addEventListener("afterprint", ()=>{ if (listWhole){ listWhole = false; if (UI.ws === "list") renderList(); } });
 function renderList(){
   const host = $("#listWs"); if (!host) return;
   const layout = listLayout(), m = listModel(), groups = listGroups(m, layout), keyOf = r => `list:${r.type}:${r.id}`;
@@ -18572,6 +18607,14 @@ function renderList(){
   const items = shown.size, sum = [`${items} item${items === 1 ? "" : "s"}`];
   if (m.hidden.work) sum.push(`${m.hidden.work} hidden by filters` + (m.hidden.headers ? ` (and ${m.hidden.headers} initiative${m.hidden.headers === 1 ? "" : "s"} with nothing shown)` : ""));
   if (m.off.length) sum.push(`${m.off.length} not on the timeline (parked, switched off or undated), listed at the end`);
+  // A lot of work: what's done waits behind a button, groups are closed except the first, and an open group draws 50 rows
+  // until you ask for the rest. The selected item's group is always open to it. Printing draws everything.
+  const big = items > EZ_PAGE && !listWhole, doneOf = r => r.type === "bar" ? effStatus(r.x) === "done" : r.x.status === "done", isCur = r => !!cur && cur.type === r.type && cur.id === r.id;
+  const hideDone = big && !listDoneOn && !(UI.filter.status || []).includes("done"), doneN = new Set(m.rows.filter(r=>!r.header && doneOf(r)).map(r=>r.type + ":" + r.id)).size, gk = g => layout + ":" + (g.lane ?? g.person ?? g.step ?? g.label ?? "");
+  const lead = groups.find(g=>g.rows.some(r=>!r.header && !doneOf(r))) || groups[0];
+  const view = groups.map(g=>{ const rows = hideDone ? g.rows.filter(r=>!doneOf(r) || isCur(r)) : g.rows, at = rows.findIndex(isCur), k = gk(g); if (big && at >= 0) listOpen[k] = true; if (big && at >= EZ_PAGE) listMore[k] = true;
+    const done = g.rows.filter(r=>!r.header && doneOf(r)).length;
+    return {g, k, rows, done, left:g.rows.filter(r=>!r.header).length - done, open:!big || !g.label || (listOpen[k] ?? g === lead), whole:!big || !!listMore[k]}; });
   const lc = listCols(), cc = (k, cls) => ({"data-col":k, class:(cls ? cls + " " : "") + (lc.nw.includes(k) ? "nw" : "")});
   const row = (r, g) => { const o = listOwners(r.type, r.x), s = listStatus(r.type, r.x), w = listRowWaits(r, layout), on = cur && cur.type === r.type && cur.id === r.id;
     const name = h(r.header ? "th" : "td",{...cc("item", "lname"), ...(r.header ? {scope:"row"} : {}), style:listTree(layout) ? {paddingLeft:(8 + r.depth * 18) + "px"} : null},
@@ -18590,8 +18633,13 @@ function renderList(){
     h("span",{class:"lrz",role:"separator",tabindex:"0","data-col":k,"aria-orientation":"vertical","aria-label":`Resize the ${t} column`,"aria-valuemin":String(LCOL_MIN),"aria-valuemax":String(LCOL_MAX),
       title:"Drag to resize. Double-click for the default width.",onpointerdown:e=>listResizeDrag(e, k),onkeydown:e=>listResizeKey(e, k),ondblclick:e=>listResizeReset(e, k),onclick:e=>e.stopPropagation()})))));
   const cols = h("colgroup",{}, ...listColsShown(layout).map(([k])=>h("col",{"data-col":k})));
-  const bodies = groups.map(g=>h("tbody",{...(g.label ? {"aria-label":`${g.label}, ${g.count ?? g.rows.length} item${(g.count ?? g.rows.length) === 1 ? "" : "s"}`} : {})},
-    g.label ? h("tr",{class:"lgroup"}, h("th",{scope:"colgroup",colspan:String(listColsShown(layout).length)}, g.lane ? listLaneChip(g.lane) : null, g.label, h("span",{class:"hint"}, ` · ${g.count ?? g.rows.length} item${(g.count ?? g.rows.length) === 1 ? "" : "s"}`))) : null, ...g.rows.map(r=>row(r, g))));
+  const wide = String(listColsShown(layout).length), redo = q => { renderList(); const el = $("#listWs").querySelector(q); if (el) el.focus(); };
+  const bodies = view.map(({g, k, rows, done, left, open, whole}, gi)=>{ const n = g.count ?? g.rows.length, cnt = big ? `${left} open${done ? `, ${done} done` : ""}` : `${n} item${n === 1 ? "" : "s"}`;
+    return h("tbody",{...(g.label ? {"aria-label":`${g.label}, ${cnt}`} : {})},
+      g.label ? h("tr",{class:"lgroup"}, h("th",{scope:"colgroup",colspan:wide}, big ? h("button",{type:"button",class:"lgopen","data-lg":String(gi),"aria-expanded":String(open),onclick:()=>{ listOpen[k] = !open; if (open && rows.some(isCur)){ sel = null; render(); } redo(`[data-lg="${gi}"]`); }}, h("i",{"aria-hidden":"true"}, open ? "\u25be" : "\u25b8"), g.lane ? listLaneChip(g.lane) : null, g.label) : [g.lane ? listLaneChip(g.lane) : null, g.label], h("span",{class:"hint"}, ` · ${cnt}`))) : null,
+      ...(open ? (whole ? rows : rows.slice(0, EZ_PAGE)).map(r=>row(r, g)) : []),
+      open && big && rows.length > EZ_PAGE ? h("tr",{class:"lmore"}, h("td",{colspan:wide}, h("button",{type:"button",class:"ezlink","data-lmore":String(gi),"aria-expanded":String(whole),onclick:()=>{ listMore[k] = !whole; if (whole && rows.slice(EZ_PAGE).some(isCur)){ sel = null; render(); } redo(`[data-lmore="${gi}"]`); }}, whole ? `Show the first ${EZ_PAGE}` : `Show all ${rows.length}`))) : null,
+      open && !rows.length && done ? h("tr",{class:"lmore"}, h("td",{colspan:wide,class:"hint"}, "Everything here is done.")) : null); });
   const offBody = m.off.length ? [h("tbody",{class:"loffg"}, h("tr",{class:"lgroup"}, h("th",{scope:"colgroup",colspan:String(listColsShown(layout).length)},
     h("button",{type:"button",class:"linkish",id:"listOffToggle","aria-expanded":String(!!UI.listOff),onclick:()=>{ UI.listOff = !UI.listOff; saveUI(); renderList(); }}, `${UI.listOff ? "▾" : "▸"} Not on the timeline (${m.off.length})`))),
     ...(UI.listOff ? m.off.map(r=>row(r, null)) : []))] : [];
@@ -18600,6 +18648,8 @@ function renderList(){
     h("div",{class:"listbar"},
       h("div",{class:"seg",role:"group","aria-label":"List layout"}, ...LIST_LAYOUTS.map(([k, label, tip])=>h("button",{type:"button",title:tip || null,class:"btn" + (k === layout ? " on" : ""),"aria-pressed":String(k === layout),"data-layout":k,onclick:()=>setListLayout(k)}, label))),
       h("span",{class:"hint",id:"listSummary"}, sum.join(". ") + "."),
+      big && doneN ? h("button",{type:"button",class:"btn",id:"listDone","aria-pressed":String(!hideDone),onclick:()=>{ listDoneOn = hideDone; redo("#listDone"); }}, hideDone ? `Show ${doneN} done` : "Hide what's done") : null,
+      big && view.length > 1 ? h("button",{type:"button",class:"btn",id:"listOpenAll",onclick:()=>{ const all = view.every(v=>v.open); view.forEach(v=>{ listOpen[v.k] = !all; }); redo("#listOpenAll"); }}, view.every(v=>v.open) ? "Close all groups" : "Open all groups") : null,
       h("button",{type:"button",class:"btn" + (listColsOpen ? " on" : ""),id:"listColsToggle","aria-expanded":String(listColsOpen),"aria-controls":"listColsBox",onclick:()=>{ listColsOpen = !listColsOpen; renderList(); const f = $("#listColsToggle"); if (f) f.focus(); }}, "Columns"),
       h("button",{type:"button",class:"btn",id:"listCopy",onclick:()=>listCopy(md())}, "Copy as table"),
       h("button",{type:"button",class:"btn",id:"listPrint",onclick:()=>window.print()}, "Print")),
@@ -18632,19 +18682,57 @@ function renderTables(){
   if (section === "meetings") renderMeetings();
   if (section === "types"){ renderSprints(); renderTypes(); renderCeremonies(); }
   $("#placeMs").hidden = !S.milestones.some(m=>labelMismatch(m,false) || labelMismatch(m,true));
-  for (const [key, cols] of Object.entries(COLS)){
-    if (section !== key) continue;
-    const host = $("#t-"+key); host.replaceChildren();
-    const tbl = h("table",{}, h("thead",{}, h("tr",{}, cols.map(c=>h("th",{},c[1])), h("th",{class:"edit"}))));
-    const tb = h("tbody");
-    S[key].forEach((row,i)=>{
-      const s = key==="milestones" ? slipMs(row) : null;
-      tb.append(h("tr",{}, cols.map(([f,label,opts])=>h("td",{}, cell(row,f,label,opts,key,i), f==="at" && s ? h("div",{class:"hint",style:{color:"var(--bad)"}}, fmtW(s)) : null)),
-        h("td",{class:"edit"}, h("button",{class:"x","aria-label":"Remove row",title:"Remove",onclick:()=>commit(st=>st[key].splice(i,1))},"×"))));
-    });
-    tbl.append(tb); host.append(tbl);
-  }
+  if (COLS[section]) renderPlanRows(section);
 }
+// Milestones, Gates, Decisions and Risks: a line each, with its status, name, owner and date. What's still open comes
+// first, soonest first; what's settled or past is folded away. Pressing a line opens its fields under it, one at a time.
+const planOpen = {}, planPast = {};
+const ROW_ONE = {milestones:"milestone", gates:"gate", decisions:"decision", risks:"risk"}, ROW_PAST = {milestones:"earlier", gates:"earlier", decisions:"decided", risks:"closed"};
+function planLine(key, x){
+  const t = todayDay(), iso = v => validIso(v) ? isoToDay(v) : null, names = ownerNames(x).join(", "), ask = iso(x.escalateBy);
+  const follow = [x.next ? `Next: ${x.next}` : "", x.waitingOn ? `Waiting on ${x.waitingOn}` : ""].filter(Boolean).join(". ");
+  if (key === "decisions"){ const day = iso(x.due), done = x.state === "decided", over = !done && ((day != null && day < t) || (ask != null && ask <= t));
+    return {name:x.text, done, icon:done ? "done" : over ? "need" : "todo", say:done ? "Decided" : over ? day != null && day < t ? "Overdue" : "Escalate" : "Open", over, who:x.decider ? personName(x.decider) : names, day, note:done ? "" : follow, rank:0}; }
+  if (key === "risks"){ const done = x.state === "closed", over = !done && ask != null && ask <= t;
+    return {name:x.text, done, icon:done ? "done" : over ? "need" : "todo", say:done ? "Closed" : optWord(x.sev), over, who:names, day:ask, note:done ? "" : [over ? "Time to escalate" : "", follow].filter(Boolean).join(". "), rank:["high","med","low"].indexOf(x.sev)}; }
+  if (key === "gates"){ const day = iso(x.date), done = day != null && day < t;
+    return {name:x.gate, done, icon:done ? "done" : "todo", say:done ? "Past" : "Ahead", who:names, day, when:day == null ? x.neededBy : "", note:x.blocks ? `Blocks ${x.blocks}` : "", rank:0}; }
+  const day = x.at == null ? null : nearWeekday(atToDay(x.at)), done = day != null && day < t, slip = slipMs(x), lane = S.lanes.find(l=>l.id === x.lane), off = labelMismatch(x, false) || labelMismatch(x, true);
+  return {name:x.what, done, icon:done ? "done" : x.status === "commit" ? "todo" : "need", say:done ? "Past" : x.status === "commit" ? "Committed" : x.status === "gated" ? "On a gate" : "Unconfirmed", who:names, day, when:day == null ? msDateText(x, false) : "", off,
+    note:[lane ? lane.name : "", slip ? fmtW(slip) : "", x.dep ? `Depends on ${x.dep}` : ""].filter(Boolean).join(". "), rank:0};
+}
+function planRowsOf(key){ const xs = S[key].map((x, i)=>({x, i, L:planLine(key, x)})), by = (a, b) => a.L.rank - b.L.rank || (a.L.day ?? 1e9) - (b.L.day ?? 1e9) || a.i - b.i;
+  return {open:xs.filter(r=>!r.L.done).sort(by), past:xs.filter(r=>r.L.done).sort((a, b)=>(b.L.day ?? -1e9) - (a.L.day ?? -1e9) || a.i - b.i)}; }
+function planFieldText(row, f, opts){ const v = row[f];
+  if (opts === "people") return ownerNames(row).join(", "); if (opts === "person") return v ? personName(v) : ""; if (opts === "lanes") return (S.lanes.find(l=>l.id === v) || {}).name || "";
+  if (opts === "msdate") return v == null ? "" : fmtDay(nearWeekday(atToDay(v))); if (opts === "isodate" || opts === "gdate") return validIso(v) ? fmtDay(isoToDay(v)) : "";
+  if (opts === "item") return v ? (n => n ? n : "")(barById(v) ? chartLabel(barById(v)) : (dvById(v) || {}).name) : ""; if (Array.isArray(opts)) return v ? optWord(v) : ""; return String(v ?? ""); }
+function renderPlanRows(key){
+  const host = $("#t-" + key), one = ROW_ONE[key], can = editable() && !present, a = document.activeElement, was = a && host.contains(a) ? {id:a.closest("[data-row]")?.dataset.row, f:a.closest("[data-f]")?.dataset.f, all:a.dataset.all, past:a.matches(".planpast")} : null;
+  const {open, past} = planRowsOf(key), over = open.filter(r=>r.L.over).length, openId = planOpen[key];
+  const fill = (btn, L) => btn.replaceChildren(h("span",{class:"ezst"}, ezIcon(L.icon, "var(--ez-inv)"), L.say), h("span",{class:"n",title:L.name || null}, h("b",{}, L.name || `Untitled ${one}`, L.off ? h("span",{class:"misflag",title:L.off,"aria-label":L.off}, " \u26a0") : null), L.note ? h("span",{class:"w"}, L.note) : null), h("span",{class:"o"}, L.who || "No owner yet"), h("span",{class:"e"}, L.day != null ? fmtDay(L.day) : L.when || "No date"));
+  const draw = ({x, i, L}) => { const on = openId === x.id, btn = h("button",{type:"button",class:"ezp","aria-expanded":String(on),"aria-label":[L.name || `Untitled ${one}`, L.say, L.who || "No owner yet", L.day != null ? fmtDay(L.day) : L.when || "No date"].join(", "),
+      onclick:e=>{ planOpen[key] = on ? "" : x.id; renderPlanRows(key); const li = planRowEl(key, x.id); if (!li) return; (!on && can && e.detail === 0 && li.querySelector(".planedit :is(textarea,input,select)") || li.querySelector("button.ezp")).focus(); }});      // opened from the keyboard: into its first field
+    fill(btn, L);
+    return h("li",{"data-row":x.id}, btn, !on ? null : can ? h("div",{class:"planedit",oninput:()=>fill(btn, planLine(key, x))}, ...COLS[key].map(([f, label, opts])=>h("div",{class:"field" + (["text","what","gate"].includes(f) ? " full" : ""),"data-f":f}, h("span",{class:"flabel","aria-hidden":"true"}, label), cell(x, f, label, opts, key, i))),
+        h("div",{class:"full planacts"}, h("button",{type:"button",class:"sdbtn","data-done":x.id,onclick:()=>{ planOpen[key] = ""; renderPlanRows(key); planRowEl(key, x.id)?.querySelector("button.ezp").focus(); }}, "Done"),
+          h("button",{type:"button",class:"sdbtn second","aria-label":`Remove this ${one}`,onclick:()=>{ planOpen[key] = ""; if (commit(st=>{ const at = st[key].findIndex(y=>y.id === x.id); if (at < 0) return NOCHANGE; st[key].splice(at, 1); })) setStatus(`Removed the ${one}. Undo puts it back.`); }}, "Remove")))
+      : h("dl",{class:"planread"}, ...COLS[key].filter(([, , opts])=>opts !== "guidance").map(([f, label, opts])=>[label, planFieldText(x, f, opts)]).filter(([, v])=>v).flatMap(([k, v])=>[h("dt",{}, k), h("dd",{}, v)]))); };
+  const far = (list, id) => { if (openId && list.slice(EZ_PAGE).some(r=>r.x.id === openId)) ezListAll[id] = true; return planRowList(key, id, list, draw); };
+  if (openId && past.some(r=>r.x.id === openId)) planPast[key] = true;
+  host.replaceChildren(...nonNull(
+    S[key].length ? h("p",{class:"hint"}, [key === "milestones" || key === "gates" ? `${open.length} ahead` : `${open.length} open`, over ? `${over} overdue or to escalate` : ""].filter(Boolean).join(", ")) : h("p",{class:"hint"}, `No ${one}s yet.` + (can ? " Use + Add to write the first one." : "")),
+    ...(open.length ? far(open, "plan-" + key) : []),
+    past.length ? h("button",{type:"button",class:"ezlink planpast","aria-expanded":String(!!planPast[key]),onclick:()=>{ planPast[key] = !planPast[key]; if (!planPast[key] && past.some(r=>r.x.id === openId)) planOpen[key] = ""; renderPlanRows(key); host.querySelector(".planpast").focus(); }}, planPast[key] ? `Hide the ${past.length} ${ROW_PAST[key]}` : `Show ${past.length} ${ROW_PAST[key]}`) : null,
+    ...(past.length && planPast[key] ? far(past, "planpast-" + key) : [])));
+  if (was && !host.contains(document.activeElement)){ const li = was.id && planRowEl(key, was.id), el = was.all ? host.querySelector(`[data-all="${was.all}"]`) : was.past ? host.querySelector(".planpast") : li && ((was.f && li.querySelector(`[data-f="${was.f}"] :is(textarea,input,select,button)`)) || li.querySelector("button.ezp")); if (el) el.focus({preventScroll:true}); }
+}
+const planRowEl = (key, id) => $("#t-" + key).querySelector(`[data-row="${CSS.escape(id)}"]`);
+function planRowList(key, id, list, draw){ const all = !!ezListAll[id];
+  return [h("ul",{class:"ezlist" + (list.length > EZ_FULL ? " compact" : "")}, ...(all ? list : list.slice(0, EZ_PAGE)).map(draw)), list.length > EZ_PAGE ? h("button",{type:"button",class:"ezlink","data-all":id,"aria-expanded":String(all),onclick:()=>{ ezListAll[id] = !all; if (all) planOpen[key] = ""; renderPlanRows(key); }}, all ? `Show the first ${EZ_PAGE}` : `Show all ${list.length}`) : null].filter(Boolean); }
+// Open one row and bring it into view: from a search, a marker on the chart, or just added (then ready to type).
+function showPlanRow(key, id, type){ planOpen[key] = id; renderPlanRows(key); const li = planRowEl(key, id); if (!li) return; li.scrollIntoView?.({block:"center"}); li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"), 1600);
+  if (type) li.querySelector(".planedit :is(textarea,input):not([type=date])")?.focus({preventScroll:true}); }
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{
   const key = b.dataset.add, blank = {};
   COLS[key].filter(([f])=>!FOLLOW_FIELDS.includes(f) && f !== "guidance").forEach(([f,,opts])=>blank[f] = opts==="num" || opts==="msdate" ? null : opts==="people" ? [] : opts==="lanes" || opts==="isodate" || opts==="item" ? "" : Array.isArray(opts) ? opts[0] : "");
@@ -18652,7 +18740,7 @@ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()
   if (key==="gates"){ blank.id = newId("gate"); blank.owners = []; }
   if (key==="decisions") blank.id = newId("dec");
   if (key==="risks") blank.id = newId("risk");
-  commit(s=>s[key].push(blank));
+  if (commit(s=>s[key].push(blank))) showPlanRow(key, blank.id, true);
 }));
 
 // ================= toolbar wiring =================
@@ -18838,7 +18926,7 @@ async function setPresent(on){
 let revIdx = {};
 function reviewSets(){
   return [
-    ["late", "late", "bad", S.bars.filter(isLate)],
+    ["late", "late, or late inside", "bad", S.bars.filter(isLate)],
     ["atrisk", "at risk", "warn", S.bars.filter(b=>effStatus(b)==="atrisk" && !isLate(b))],
     ["dep", "starts too early", "warn", depClashes()]];
 }
@@ -18973,7 +19061,6 @@ document.addEventListener("keydown", e=>{
   else if (k==="l" && !mod && !e.altKey){ goWs("list"); }
   else if (k==="q" && !mod && !e.altKey && !e.shiftKey){ e.preventDefault(); focusOwnAdd(); }
   else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !mod && !e.altKey && !e.shiftKey && navStops() && document.activeElement?.closest?.(navStops())){ e.preventDefault(); stepFocus(e.key === "ArrowDown" ? 1 : -1); }
-  else if (e.key === "Enter" && !mod && UI.ws === "plan" && document.activeElement?.matches?.(".tbl tbody tr")){ e.preventDefault(); document.activeElement.querySelector("input,textarea,select")?.focus(); }   // into the row's first field
   else if ((k==="j" || k==="k") && !mod && !e.altKey && !e.shiftKey && (["timeline","list"].includes(UI.ws) || navStops())){ e.preventDefault(); const d = k === "j" ? 1 : -1; if (!stepFocus(d)) stepItem(d); }
   else if (["i","x","b","u","s"].includes(k) && !mod && !e.altKey && !present && quickKey(k)){ e.preventDefault(); }
   else if (k==="o" && !mod && !e.altKey && !e.shiftKey && !present && openOwners()){ e.preventDefault(); }
@@ -19037,6 +19124,13 @@ function ezAway(pp, from = -Infinity, to = Infinity){ const hs = HS(), days = [.
 const ezSprintsUsed = () => (S.sprints || []).some(x=>x.jira || (x.goal || "").trim() || !/^S\d+$/.test(x.name || "")) || (S.types || []).some(t=>t.rule) || (S.meetings || []).some(m=>m.recur && m.recur.freq === "sprint");
 const ezProjects = () => S.bars.filter(b=>!b.parent && !b.parked);
 const ezEnd = b => barEndDay(b), ezStart = b => wkDay(b.start);
+// What's late, counted one way on every page: projects past their end date, and the tasks inside projects past theirs.
+// A project with no tasks counts once, as a project; stuck work that is past its date is late too. mine: one person's.
+const lateProject = b => b.kind !== "waiting" && effStatus(b) !== "done" && ezEnd(b) < todayDay();
+function lateCounts(mine = ""){ const t = todayDay();
+  return {projects:ezProjects().filter(b=>lateProject(b) && (!mine || effOwnerIds(b).includes(mine))).length,
+    tasks:workItems().filter(it=>it.obj.status !== "done" && (it.type === "task" || it.b.parent) && (!mine || itemIsFor(it, mine)) && itemSpan(it).e < t).length}; }
+const lateWords = c => [c.projects ? `${ezN(c.projects, "project")} late` : "", c.tasks ? `${ezN(c.tasks, "task")} late` : ""].filter(Boolean).join(", ");
 // Why a project needs a person, most pressing first; the first is what the page says about it.
 function ezWhy(b){ const t = todayDay(), out = [], name = chartLabel(b); if (effStatus(b) === "done") return out;
   const end = ezEnd(b), hs = HS();
@@ -19050,8 +19144,8 @@ function ezWhy(b){ const t = todayDay(), out = [], name = chartLabel(b); if (eff
   if (effStatus(b) === "atrisk") out.push({rank:5, short:"At risk", text:`${name} is at risk`});
   if (depProblems(b).length) out.push({rank:6, short:"Starts too early", text:`${name} starts before what it waits for finishes`});
   return out.sort((a, b)=>a.rank - b.rank); }
-function ezNeeds(D){
-  const out = ezProjects().filter(b=>ezStart(b) <= D.z).map(b=>({b, w:ezWhy(b)[0]})).filter(x=>x.w).map(x=>({rank:x.w.rank, end:ezEnd(x.b), text:x.w.text, kind:"bar", id:x.b.id}));
+function ezNeeds(){          // every open project with a reason, as Projects counts them, and what's overdue to settle
+  const out = ezProjects().map(b=>({b, w:ezWhy(b)[0]})).filter(x=>x.w).map(x=>({rank:x.w.rank, end:ezEnd(x.b), text:x.w.text, kind:"bar", id:x.b.id}));
   todayData("team").escalate.forEach(x=>out.push({rank:3.5, end:x.by, text:`${x.kind === "decision" ? "Decision" : "Risk"} to settle since ${fmtDay(x.by)}: ${ezCut(x.x.text, 110)}`, kind:x.kind, id:x.x.id}));
   return out.sort((a, b)=>a.rank - b.rank || a.end - b.end); }
 const ezRelName = r => /release/i.test(r.name) ? r.name : `Release ${r.name}`;
@@ -19140,7 +19234,7 @@ function ezItem(tag = "section"){
   if (x.kind === "bar"){ row("Status", ezStatusEl(x.b)); row("Owner", ezNames(effOwnerIds(x.b))); row("Progress", ezProgress(x.b)); ezWhy(x.b).forEach((w, i)=>row(i ? "" : "Needs a look", w.text));
     const u = updatesFor("bar:" + x.b.id)[0]; if (u) row("Last update", ezCut(u.text || "", 240)); }
   if (x.kind === "sprint") row("Goal", x.goal);
-  if (x.kind === "ms"){ row("Waiting on", x.m.dep); row("Status", x.m.status === "commit" ? "" : x.m.status === "gated" ? "Depends on a gate" : "Not confirmed yet"); }
+  if (x.kind === "ms"){ row("Waiting on", x.m.dep); row("Status", x.m.status === "commit" ? "" : optWord(x.m.status)); }
   if (x.kind === "gate"){ row("Holds up", x.g.blocks); row("Owner", ezNames(own(x.g))); }
   if (x.kind === "release") row("Status", x.out ? h("span",{class:"ezst"}, ezIcon("done"), "Out") : "Not out yet");
   row("Source", ezSource(x.src));
@@ -19156,11 +19250,11 @@ function ezOpen(x){
   if (x.kind === "away") return goWs("people");
   UI.planTab = x.kind === "risk" ? "risks" : "decisions"; goWs("plan"); }
 const EZ_NEED = 3;      // how many show before you ask for the rest
-function ezNeedBar(D){
-  const list = ezNeeds(D), many = list.length > 1, shown = ezNeedOpen ? list : list.slice(0, EZ_NEED), n = assistantStatus().pending, sugg = n && !present ? h("button",{type:"button",class:"ezbtn",id:"ezChanges",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null;
+function ezNeedBar(){
+  const list = ezNeeds(), many = list.length > 1, proj = list.filter(x=>x.kind === "bar").length, settle = list.length - proj, said = [proj ? `${ezN(proj, "project needs", "projects need")} a look` : "", settle ? `${ezN(settle, "decision or risk", "decisions and risks")} to settle` : ""].filter(Boolean).join(", "), shown = ezNeedOpen ? list : list.slice(0, EZ_NEED), n = assistantStatus().pending, sugg = n && !present ? h("button",{type:"button",class:"ezbtn",id:"ezChanges",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null;
   if (!list.length && !sugg) return null; const go = x => x.kind === "bar" ? ezPickBar(x.id) : ezOpen(x), item = (x, i)=>h("button",{type:"button","data-need":String(i),onclick:()=>go(x)}, x.text);
   return h("section",{class:"ezneed",id:"ezNeed","aria-label":"Needs a look"}, h("div",{class:"hd"}, ezIcon("need", "var(--ez-ink)"),
-      many ? h("h2",{class:"tx"}, `${list.length} need a look`) : h("span",{class:"tx"}, list.length ? item(list[0], 0) : `Your assistant suggests ${ezN(n, "change")}`),
+      many ? h("h2",{class:"tx"}, said) : h("span",{class:"tx"}, list.length ? item(list[0], 0) : `Your assistant suggests ${ezN(n, "change")}`),
       list.length > EZ_NEED ? h("button",{type:"button",class:"ezlink",id:"ezNeedMore","aria-expanded":String(ezNeedOpen),onclick:()=>{ ezNeedOpen = !ezNeedOpen; ezRedraw("#ezNeedMore"); }}, ezNeedOpen ? "Show fewer" : `Show all ${list.length}`) : null, sugg),
     many ? h("ul",{}, ...shown.map((x, i)=>h("li",{}, item(x, i)))) : null); }
 // The next things with a day on them. A repeated meeting is listed once; a project counts on the day it finishes.
@@ -19192,7 +19286,7 @@ function ezEmpty(){
     h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezSetup",onclick:()=>openSetup()}, "Set up this plan")))]; }
 function renderUpcoming(){
   const host = $("#upcomingWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
-  const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n], t = todayDay(), late = ezProjects().filter(b=>effStatus(b) !== "done" && b.kind !== "waiting" && ezEnd(b) < t).length;
+  const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n], t = todayDay(), late = lateWords(lateCounts());
   const has = EZ_ROWS.filter(([k])=>D.rows[k].length), W = Math.max(200, ($("#ws-upcoming").clientWidth || 1200) - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (innerWidth <= 700 ? 0 : 92));
   const rows = has.filter(([k])=>ezRowOn(k)).map(([k, l])=>ezTrack(k, l, D.rows[k], D, W));
   const tl = h("div",{class:"eztl",id:"ezTl",role:"region","aria-label":`The next ${words} weeks`},
@@ -19200,7 +19294,7 @@ function renderUpcoming(){
     ...rows, h("div",{class:"ezfoot"}, D.daily.length ? h("span",{id:"ezDaily"}, `Not drawn, because ${D.daily.length === 1 ? "it happens" : "they happen"} so often: ${D.daily.map(m=>m.title || "Meeting").join(", ")}`) : null,
       has.length > 1 && !present ? h("button",{type:"button",class:"ezlink",id:"ezRowsBtn","aria-expanded":String(ezRowsOpen),"aria-controls":"ezRows",onclick:()=>{ ezRowsOpen = !ezRowsOpen; ezRedraw("#ezRowsBtn"); }}, ezRowsOpen ? "Done choosing rows" : "Choose rows") : null,
       has.length > 1 && !present && ezRowsOpen ? h("fieldset",{id:"ezRows","aria-label":"Rows to show"}, ...has.map(([k, l])=>h("label",{}, h("input",{type:"checkbox","data-rowon":k,checked:ezRowOn(k),onchange:e=>{ UI.upRows = {...(UI.upRows || {}), [k]:e.target.checked}; saveUI(); ezRedraw(`[data-rowon="${k}"]`); }}), l))) : null));
-  host.replaceChildren(ezPage(ezSlab(ezHeadline(D6), late ? h("p",{class:"sub"}, `${ezN(late, "project is", "projects are")} late`) : null), true, ezNeedBar(D6), has.length ? tl : null, ezItem(), ezNextList(D6))); }
+  host.replaceChildren(ezPage(ezSlab(ezHeadline(D6), late ? h("p",{class:"sub"}, late) : null), true, ezNeedBar(), has.length ? tl : null, ezItem(), ezNextList(D6))); }
 function ezProjectRow(b){ const key = ezKey({kind:"bar", id:b.id, s:ezStart(b)}), on = !!ezSel && ezSel.x.kind === "bar" && ezSel.x.id === b.id, why = ezWhy(b)[0];
   return h("li",{}, h("button",{type:"button",class:"ezp","data-ez":key,"data-project":b.id,"aria-expanded":String(on),onclick:()=>on ? ezClose() : ezPickBar(b.id)}, ezStatusEl(b),
       h("span",{class:"n",title:chartLabel(b)}, h("b",{}, chartLabel(b)), why ? h("span",{class:"w"}, `Needs a look: ${why.short}`) : null), h("span",{class:"o"}, ezNames(effOwnerIds(b)) || "No owner yet"), h("span",{class:"e"}, fmtDay(ezEnd(b)))),
@@ -19211,10 +19305,10 @@ function ezRowList(id, items, draw){ const far = !!ezSel && ezSel.x.kind === "ba
 function renderProjects(){
   const t = todayDay(), all = ezProjects().sort((a, b)=>ezEnd(a) - ezEnd(b) || ezStart(a) - ezStart(b)), open = all.filter(b=>effStatus(b) !== "done"), done = all.filter(b=>effStatus(b) === "done").reverse();
   const now = open.filter(b=>ezStart(b) <= t || effStatus(b) !== "notstarted"), next = open.filter(b=>!now.includes(b)), used = new Set(S.bars.flatMap(b=>b.delivers || []));
-  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length, going = now.filter(b=>effStatus(b) !== "notstarted").length, wait = now.filter(b=>effStatus(b) === "notstarted" && ezStart(b) < t).length;      // one that starts today isn't late
+  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), late = lateWords(lateCounts()), need = open.filter(b=>ezWhy(b).length).length, going = now.filter(b=>effStatus(b) !== "notstarted").length, wait = now.filter(b=>effStatus(b) === "notstarted" && ezStart(b) < t).length;      // one that starts today isn't late
   const sec = (id, title, list) => list.length ? h("section",{"aria-labelledby":id}, h("h2",{id}, title), ...ezRowList(id, list, ezProjectRow)) : null, host = $("#projectsWs");
   const title = !open.length ? done.length ? "Every project is done" : "No projects yet" : `${going ? ezN(going, "project") : "No projects"} in progress`;
-  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${wait ? `. ${wait} past ${wait === 1 ? "its" : "their"} start date and not started` : ""}${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or use + Add.")), true,
+  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${late ? ". " + late : ""}${wait ? `. ${wait} past ${wait === 1 ? "its" : "their"} start date and not started` : ""}${need ? `. ${ezN(need, "project needs", "projects need")} a look` : ""}` : "Ask your assistant to add one, or use + Add.")), true,
     all.length > EZ_FULL && !present ? h("div",{}, h("button",{type:"button",class:"ezbtn second",id:"ezFindProject",onclick:()=>openFind()}, "Find a project")) : null,
     sec("ezNowH", "Now", now), sec("ezLaterH", "Starting later", next),
     later.length ? h("section",{"aria-labelledby":"ezIdeaH"}, h("h2",{id:"ezIdeaH"}, "On the roadmap, not started"), h("ul",{class:"ezlist"}, ...later.slice(0, 8).map(d=>h("li",{}, h("button",{type:"button",class:"ezp","data-outcome":d.id,onclick:()=>goTo("deliverable", d.id)},
@@ -19317,13 +19411,13 @@ function drawPageAsk(force){ const box = $("#pageAsk"); if (!isPaged()) return; 
 
 // Timeline, the simple view: each workstream's (or person's) projects on three lines, what needs a look first.
 const TL_WEEKS = [[4, "4 weeks"], [12, "12 weeks"], [26, "26 weeks"]];
-const tlOpen = () => ezProjects().filter(b=>effStatus(b) !== "done"), tlLate = b => b.kind !== "waiting" && ezEnd(b) < todayDay();
+const tlOpen = () => ezProjects().filter(b=>effStatus(b) !== "done"), tlLate = lateProject;
 let tlLateOnly = false, tlInsideAll = "";
 function tlHead(){
   if (!ezProjects().length) return {title:"Timeline", sub:EZ_ABOUT["tab-timeline"], full:true};
   const all = tlOpen(), late = all.filter(tlLate).length, next = all.filter(b=>!tlLate(b)).sort((a, b)=>ezEnd(a) - ezEnd(b))[0], lanes = new Set(all.map(b=>b.lane)).size;
   return {title:late ? `${ezN(late, "project is", "projects are")} late` : next ? `${ezCut(chartLabel(next), 60)} finishes ${ezEnd(next) === todayDay() ? "today" : "next, " + ezLong(ezEnd(next))}` : "Every project is done",
-    sub:all.length ? `${ezN(all.length, "project")} in ${ezN(lanes, "workstream")}` : "", full:!tlSimple()}; }
+    sub:all.length ? `${ezN(all.length, "project")} in ${ezN(lanes, "workstream")}` + (n => n ? `. ${late ? lateWords({tasks:n}) + " too" : lateWords({tasks:n})}` : "")(lateCounts().tasks) : "", full:!tlSimple()}; }
 const tlSpan = () => { const w = [4, 12, 26].includes(UI.tlWeeks) ? UI.tlWeeks : $("#ws-timeline").clientWidth && $("#ws-timeline").clientWidth < 861 ? 4 : 12, a = mondayOf(todayDay()) - (w > 4 ? 14 : 0); return {w, a, z:a + w * 7 - 1}; };
 function renderTlSimple(){
   const host = $("#tlEasy"), {w, a, z} = tlSpan(), full = $("#ws-timeline").clientWidth || 1200, narrow = innerWidth <= 860, W = Math.max(200, full - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (narrow ? 0 : 210)), D = ezData(a, z), t = todayDay(), R = fRangeDays();

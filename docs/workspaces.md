@@ -66,6 +66,12 @@ To see what a milestone is waiting on, select it: **What leads here** on its car
 
 Any linked work can be shown one way. While linked work is showing, open **Linked work** beside the chips and choose **Leads here only** (or press **>**) to keep what the picks wait for, all the way back, and hide what waits on them; with several picks, it's what leads to any of them. **Both ways** switches back, and Back undoes either. Taking the last chip off ends it. The status line counts the linked items that are on screen; when your other filters (a person, a workstream, hidden done work, a tag) hide some of them, it says how many, and in the List it says how many linked milestones and gates are on the Timeline. To see sideways too, choose **Work that waits for the same things** in the same menu: it adds the work that waits for something the picks wait for (directly, not further back), and what's in it, and the status line counts those items on their own. It shows linked work both ways, so choosing it from Leads here only switches back to both ways; choose it again to take those items off. It's yours alone: a saved view never keeps linked work, so a view always opens with nothing picked.
 
+## Decisions, risks, milestones and gates
+
+Each is a line with its status, name, owner and date. What's still open comes first, soonest first; what's decided, closed or past is folded away. While you're editing, press a line to open its fields under it, and **Done** to close them. Someone only reading sees the same details as words.
+
+**What "late" counts.** Every page counts late work the same way: "7 projects late, 42 tasks late". A project is late when its own end date has passed and it isn't done. A task is late the same way, whether or not its project is. Stuck work that is past its date is late too. On Today, **Mine** counts only yours.
+
 ## Cards
 
 **Work > Cards** shows every Jira story, Jira task and one-issue initiative on the plan as a card. Rows are workstreams in
@@ -85,6 +91,8 @@ on its own.
   own ways: a story is switched off in its initiative, an epic is parked, and an issue the plan doesn't show is marked not
   ours. **Hidden** lists each one, how it's hidden and why, with **Bring back**. Work that's on the plan as its own task or
   initiative can't be hidden; take it off the plan instead.
+
+With more than 50 cards, rows open and close with a press. The first row with work starts open (yours, by person), and an open row draws 50 cards, unfinished ones first, until you choose **Show all**. You can still drop a card on a closed row.
 
 **Settings > Cards** sets what a card shows: the fields and their order, the density (compact, normal or detailed) and
 whether cards get wider for more points. The plan holds the team's layout (change it while editing). **Mine** is your own
@@ -117,6 +125,8 @@ an older copy of Sightline.
 - Hover or focus a row for its card; click it or press Enter for its details. Escape closes them and returns you to the row; Up and Down move between rows. A selection carries between Timeline and List, and the page, layout and selection are in the link.
 - **Columns:** drag the edge of a column's heading to make it wider or narrower, or focus the edge (Tab) and use Left and Right (Shift for bigger steps). Double-click an edge for that column's default width. The first resize sets every column to the width it shows, so nothing else moves, and a wide table scrolls sideways. **Columns** in the toolbar sets each column to wrap or keep one line; a one-line column is cut short with the full text on hover. Out of the box only the dates keep one line. **Reset columns** goes back to that. These settings are yours, kept in this browser for every plan; they aren't in the plan or a saved view, and printing always shows every column in full.
 - **Copy as table** copies the rows as shown as a markdown table. If the browser doesn't allow copying, the table appears selected so you can copy it yourself. **Print** prints every row, with the header repeated on each page.
+
+**A lot of work.** With more than 50 items, what's done waits behind **Show … done**, each group opens and closes with a press (the first starts open), and an open group draws 50 rows until you choose **Show all**. **Open all groups** opens the rest. The item you select is always on the list, and Copy as table and Print take everything.
 
 Edits stay in the details panel; List has no editable cells.
 

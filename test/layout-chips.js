@@ -191,7 +191,7 @@ function contrast(sel){
       await page.goto("file://" + HTML + "#ws=timeline"); await page.evaluate(t=>{ localStorage.clear(); localStorage.setItem("timeline-planner-theme", t); }, theme); await page.reload(); await page.waitForTimeout(300);
       await page.evaluate(FIX=>{ askWhoOnStart = ()=>{}; whoAmI = (x, cb)=>cb && cb(); stopAuto(); loadExternal(FIX, "sample"); }, FIX); await page.waitForTimeout(200); await page.keyboard.press("Escape"); await page.waitForTimeout(100);
       await page.evaluate(()=>{ setHiddenKinds(["gate"]); S.bars.find(x=>x.id === "c6").parked = true; S.milestones[0].added = {by:S.people[0].id, at:"2026-10-01T00:00:00Z"}; UI.filter.authors = ["unknown"]; render(); }); await page.waitForTimeout(200);
-      const strip = () => page.evaluate(()=>{ const s = document.querySelector("#hiddenStrip"), g = document.querySelector("#gscroll"), late = [...document.querySelectorAll("#banners *")].find(e=>/\d+ late/.test(e.textContent));
+      const strip = () => page.evaluate(()=>{ const s = document.querySelector("#hiddenStrip"), g = document.querySelector("#gscroll"), late = [...document.querySelectorAll("#banners *")].find(e=>/\d+ (projects? |tasks? )?late/.test(e.textContent));
         return {h:Math.round(s.getBoundingClientRect().height), chart:Math.round(g.getBoundingClientRect().top), over:document.scrollingElement.scrollWidth - innerWidth, late:!!late && late.getClientRects().length > 0}; });
       const shot = n => page.screenshot({path:path.join(process.env.SHOTS || require("os").tmpdir(), `hidden-${w}-${theme}-${n}.png`)});
       const shut = await strip(); await page.evaluate(()=>document.activeElement && document.activeElement.blur()); await shot("closed");

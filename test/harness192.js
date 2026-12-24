@@ -89,7 +89,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     const ov = d.querySelector('#gdList [data-gd="gd-a"] .gdoverlap');
     ok("G2 the panel says so and leaves the judgment to the team", !!ov && /same time and place/.test(ov.textContent) && /team's call/.test(ov.textContent), ov ? ov.textContent : "");
     ok("G3 the export lists each entry's overlaps", JSON.stringify(J(`assistantView().planning.guidance.find(g=>g.id === "gd-a").overlaps`)) === JSON.stringify(["gd-b", "gd-e"]));
-    X(`UI.planTab = "decisions"; goWs("plan"); render();`); await wait(10);
+    X(`UI.planTab = "decisions"; goWs("plan"); render(); showPlanRow("decisions", "dec-1");`); await wait(10);
     const cell = d.querySelector('[data-gdcitecell="dec-1"]'), boxes = cell ? [...cell.querySelectorAll("input")] : [];
     ok("G4 the decisions table offers guidance to cite, leaving out entries that ended", !!cell && boxes.map(b=>b.value).join(",") === "gd-a,gd-b,gd-d,gd-e", boxes.map(b=>b.value).join(","));
     if (boxes[0]){ boxes[0].checked = true; boxes[0].dispatchEvent(new w.Event("change")); } await wait(10);

@@ -27,7 +27,7 @@ async function open(prep){
     ok("T3 every control is still there, inside it", ["#zWeeks", "#zDays", "#pgPrev", "#pgNext", "#zoomIn", "#zoomOut"].every(q=>body().querySelector(q)));
     const keep = ["#editstrip", "#status", "#banners", "#hiddenStrip", "#showStrip"].filter(q=>d.querySelector(q));
     ok("T4 nothing that warns about the plan is inside it: edit and save state, status, banners, the hidden-work strip", keep.length >= 4 && keep.every(q=>!d.querySelector("#timeControls").contains(d.querySelector(q))), keep.join(" "));
-    ok("T5 the late count stays outside it", (()=>{ const late = [...d.querySelectorAll("#banners *")].find(e=>/\d+ late/.test(e.textContent)); return !!late && !d.querySelector("#timeControls").contains(late); })());
+    ok("T5 the late count stays outside it", (()=>{ const late = [...d.querySelectorAll("#banners *")].find(e=>/\d+ (projects? |tasks? )?late/.test(e.textContent)); return !!late && !d.querySelector("#timeControls").contains(late); })());
 
     d.dispatchEvent(new w.KeyboardEvent("keydown", {key:"d", bubbles:true})); await wait(30);
     ok("T6 a shortcut works while it's folded, and the button follows (D: Days)", X("UI.zoom") === "days" && /^Time: Days · /.test(say()) && body().hidden, say());

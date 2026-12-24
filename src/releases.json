@@ -1,5 +1,52 @@
 [
 {
+  "version": "1.195.0",
+  "date": "2026-12-24",
+  "headline": "One count of late work, and lists you can read",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Every page",
+      "title": "Late means the same thing everywhere",
+      "before": "The same plan could say 7, 16 or 49 late, depending on the page.",
+      "now": "Every page counts the same way and says what it counts, such as \"7 projects late, 42 tasks late\". Coming up and Projects also agree on how many projects need a look.",
+      "where": "Coming up, Projects, Today, Timeline and the bar at the top of the other pages"
+    },
+    {
+      "kind": "improved",
+      "area": "Decisions, Risks, Milestones",
+      "title": "Read them as a list",
+      "before": "They were wide forms. Long words were cut off, and on a phone they ran off the side.",
+      "now": "Each one is a line with its status, name, owner and date. What's open comes first, and what's settled is folded away. Press a line to change it.",
+      "where": "More > Decisions, Risks, Milestones or Gates"
+    },
+    {
+      "kind": "fixed",
+      "area": "Team",
+      "title": "Names show on a phone",
+      "before": "The name box was too narrow to read.",
+      "now": "Each person's name comes first, with their details under it. With more than 20 people, the rest is on each person's card.",
+      "where": "Settings > Team, on a phone"
+    },
+    {
+      "kind": "improved",
+      "area": "List",
+      "title": "A long list opens on open work",
+      "before": "It drew every row, starting with work that was finished.",
+      "now": "With more than 50 items, what's done waits behind a button, groups open and close, and each one draws 50 rows until you ask for all. Copy as table and Print still take everything.",
+      "where": "More > List"
+    },
+    {
+      "kind": "improved",
+      "area": "Cards",
+      "title": "A full Cards page is short again",
+      "before": "It drew every card at once.",
+      "now": "With more than 50 cards, rows open and close, and an open row shows 50 cards, unfinished ones first, until you ask for all.",
+      "where": "More > Cards"
+    }
+  ]
+},
+{
   "version": "1.194.0",
   "date": "2026-12-24",
   "headline": "Adding your first project is easier, and fewer surprises",

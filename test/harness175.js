@@ -44,7 +44,7 @@ const two = `setHiddenKinds(["gate"]); S.bars.find(b=>b.id === "c6").parked = tr
     det().querySelector("#hsShowAll").click(); await wait(10);
     ok("F12 a button inside Details still works, and one reason left unfolds", X("hiddenKinds().length") === 0 && !more() && !!d.querySelector("#hiddenStrip > #hsParked"), hs().textContent.slice(0, 60));
     X(two); await wait(10);
-    const late = [...d.querySelectorAll("#banners *")].find(e=>/\d+ late/.test(e.textContent));
+    const late = [...d.querySelectorAll("#banners *")].find(e=>/\d+ (projects? |tasks? )?late/.test(e.textContent));
     ok("F13 the late count and every warning stay outside the strip", !!late && !hs().contains(late) && !hs().querySelector(".banner"));
     X(`showLinked("bar", "c3")`); await wait(10);
     ok("F14 under Show linked work, closed: the same folded line, Showing still says what's linked", !!more() && det().hidden && sum() === "1 kind hidden · 1 initiative parked" && !!d.querySelector("#showStrip .linkchip"), sum());
