@@ -83,7 +83,7 @@ async function page(fileText){
       commit(s=>{ s.snapshots = [mk(n)]; }); return {one, n, now:__vc(portablePlan(planOfRecord(S)))}; })()`);
     await ev("save()"); await wait(50); const w0 = handle.writes;
     const r = await ev(`saveSnapshot("One more")`); await wait(30); const st = d.querySelector("#status")?.textContent || "";
-    ok("C4: a snapshot that would put the plan over the limit isn't taken", r === false && ev("S.snapshots.length") === 1 && /^No snapshot saved: with it, the plan would hold more than 60,000 entries/.test(st) && /try again\.$/.test(st), JSON.stringify(fill) + " " + st.slice(0, 160));
+    ok("C4: a snapshot that would put the plan over the limit isn't taken", r === false && ev("S.snapshots.length") === 1 && /^No copy saved: with it, the plan would hold more than 60,000 entries/.test(st) && /try again\.$/.test(st), JSON.stringify(fill) + " " + st.slice(0, 160));
     const unwritten = handle.writes === w0; ev(`commit(s=>{ s.bars[0].label = "Saved after"; })`); await ev("save()"); await wait(40);
     ok("C4: and the plan still saves", unwritten && handle.writes === w0 + 1 && ev(`(()=>{ try { return parseText(file.handle._text).bars[0].label; } catch(e){ return e.message; } })()`) === "Saved after"); });
 
@@ -105,7 +105,7 @@ async function page(fileText){
     const fill = ev(`(()=>{ const one = __vc(snapOf("probe")), base = __vc(portablePlan(planOfRecord(S))), mk = ${snapsOf()}, empty = __vc(mk(0));
       const n = Math.floor((MAX_NODES - 64 - base - empty - one - Math.floor(one / 2)) / 7); commit(s=>{ s.snapshots = [mk(n)]; }); return {one, now:__vc(portablePlan(planOfRecord(S)))}; })()`);
     const r = await ev(`saveSnapshot("Edge")`); await wait(30); const st = d.querySelector("#status")?.textContent || "";
-    ok("C7: a snapshot is refused when its Activity record would put the save over", r === false && ev("S.snapshots.length") === 1 && /^No snapshot saved/.test(st), JSON.stringify(fill) + " " + st.slice(0, 120)); });
+    ok("C7: a snapshot is refused when its Activity record would put the save over", r === false && ev("S.snapshots.length") === 1 && /^No copy saved/.test(st), JSON.stringify(fill) + " " + st.slice(0, 120)); });
 
   // A file already over the limit (saved before 1.175.5) can be brought back down: deleting snapshots saves while it shrinks.
   await sec(async ()=>{ const probe = await page();

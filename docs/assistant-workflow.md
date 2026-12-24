@@ -571,7 +571,7 @@ The assistant can make the first pass at **More → Jira inbox**: it reads the i
 
 The context file lists the work under `jiraSort`:
 
-- `issues` is exactly what Jira inbox counts, with each issue's summary, type, status, assignee, labels, sprint, where it came from (a sprint or one of your searches), its epic and whether that epic's stories are all known, and the bulk sort's own suggestion (the workstream where the assignee's other work is). `coverage.jiraSort` gives the total, how many were exported and how many were left out to stay under the size limit.
+- `issues` is exactly what the bulk sort in Jira inbox lists (stories one by one; the page itself counts an epic and its stories as one), with each issue's summary, type, status, assignee, labels, sprint, where it came from (a sprint or one of your searches), its epic and whether that epic's stories are all known, and the bulk sort's own suggestion (the workstream where the assignee's other work is). `coverage.jiraSort` gives the total, how many were exported and how many were left out to stay under the size limit.
 - `epics` lists the epics and whether each is on the plan, parked, or not sorted yet.
 - `targets` lists where work can go: the workstreams, and the initiatives that take Jira work.
 - `placed` says where issues in a sprint or a search that are already on the plan sit, so `sightline-app.py check` treats a placement that's already there as done and one somewhere else as a conflict, as the page does.

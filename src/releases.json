@@ -1,5 +1,57 @@
 [
 {
+  "version": "1.198.0",
+  "date": "2026-12-24",
+  "headline": "Jira inbox and History, each on one page",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Jira inbox",
+      "title": "What to add, beside what to copy back",
+      "before": "The page opened with every group of epics, and changes to make in Jira were somewhere else.",
+      "now": "The page says how many things in Jira aren't in the plan. Each has Add and Not now, and the changes waiting to be copied into Jira are next to them. To add still has the full list, with groups, picking several and the bulk sort.",
+      "where": "More, then Jira inbox"
+    },
+    {
+      "kind": "new",
+      "area": "Jira inbox",
+      "title": "Copy a change, then mark it done",
+      "now": "Copy puts one change on your clipboard, ready for Jira. Done takes it off your list in this browser. If the next sync finds Jira still doesn't have it, it comes back.",
+      "where": "More, then Jira inbox"
+    },
+    {
+      "kind": "improved",
+      "area": "Jira inbox",
+      "title": "One count, in the menu and on the page",
+      "before": "The number in the menu counted different things on different days.",
+      "now": "It's the number of things to add, the same as the headline. Something you set aside that Jira later puts in a sprint is mentioned beside what you set aside.",
+      "where": "More, then Jira inbox"
+    },
+    {
+      "kind": "improved",
+      "area": "History",
+      "title": "Who changed what, beside the saved copies",
+      "before": "Activity and Snapshots were two lists.",
+      "now": "The page says how many changes there were in the last three days and who made the latest. Each saved copy says how many projects have moved since, with Compare next to it.",
+      "where": "More, then History"
+    },
+    {
+      "kind": "improved",
+      "area": "History",
+      "title": "Snapshots are called saved copies",
+      "now": "Save a copy now keeps the plan as it is today. The ones you already have are all there.",
+      "where": "More, then History"
+    },
+    {
+      "kind": "fixed",
+      "area": "Jira inbox",
+      "title": "Keys no longer cover the change beside them",
+      "now": "In the full list of changes to copy into Jira, the key and the change each have their own space.",
+      "where": "More, then Jira inbox, then To copy back"
+    }
+  ]
+},
+{
   "version": "1.197.0",
   "date": "2026-12-24",
   "headline": "Dates, and decisions and risks, on one page each",

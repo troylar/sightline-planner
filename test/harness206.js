@@ -33,9 +33,9 @@ async function open({ui, hash, plan, jira} = {}){
 }
 (async()=>{
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
-  const old = {"tab-today":"tab-today","tab-standup":"tab-standup","work-cards":"tab-standup","work-sort":"work-sort","work-proposals":"work-sort","tab-timeline":"tab-timeline","delivery-milestones":"delivery-milestones",
+  const old = {"tab-today":"tab-today","tab-standup":"tab-standup","work-cards":"tab-standup","work-sort":"work-sort","work-add":"work-sort","work-proposals":"work-sort","tab-timeline":"tab-timeline","delivery-milestones":"delivery-milestones",
     "delivery-gates":"delivery-milestones","delivery-decisions":"delivery-decisions","delivery-risks":"delivery-decisions","delivery-only-decisions":"delivery-decisions","set-calendar":"set-calendar","set-meetings":"set-calendar","set-types":"set-calendar",
-    "delivery-status":"delivery-status","tab-roadmap":"tab-roadmap","delivery-activity":"delivery-activity","delivery-snapshots":"delivery-activity","set-details":"set-home","set-tags":"set-home","set-cards":"set-home","set-guide":"set-home","set-jira":"set-home"};
+    "delivery-status":"delivery-status","tab-roadmap":"tab-roadmap","delivery-activity":"delivery-activity","delivery-changes":"delivery-activity","delivery-snapshots":"delivery-activity","set-details":"set-home","set-tags":"set-home","set-cards":"set-home","set-guide":"set-home","set-jira":"set-home"};
   await sec("M", async()=>{
     const p = await open({plan:PLAN()}); p.go("more");
     ok("M1 the menu has eleven pages, and four more are at the top", p.$$("#sidenav .sngroup .snp").length === 11 && p.$$("#ezNav [data-easy]").length === 4, p.$$("#sidenav .sngroup .snp").map(x=>x.id).join());
@@ -88,6 +88,40 @@ async function open({ui, hash, plan, jira} = {}){
     p.$("#pt-delivery-only-decisions").click(); const one = shown(); p.$("#pt-delivery-risks").click(); ok("R6 the buttons show one list", one === "sec-decisions" && shown() === "sec-risks" && p.text("#pageTop h1") === "1 risk to watch, 1 high", one + shown());
     p.ev("present = true; goPart('delivery-decisions'); render()"); ok("R7 someone only reading has no Decided button", !p.$("[data-decided]"));
     ok("R8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
+  // Jira inbox, and History, as one page each (1.198.0)
+  await sec("J", async()=>{
+    const iss = (k, summary, o = {}) => [k, {summary, status:"To Do", category:"new", type:"Story", ...o}], sp = {sprint:"Sprint 42", sprintId:7, sprintState:"active", sprintStart:day(0), sprintEnd:day(13)};
+    const jira = {...JIRA, generatedAt:new Date(Date.now() - 36e5).toISOString(), jiraBase:"https://jira.example.com", issues:Object.fromEntries([...Array.from({length:9}, (_, i)=>iss("ABC-" + (i + 1), "Epic " + (i + 1), {type:"Epic", isEpic:true})), iss("ABC-50", "Fix flaky test", sp), iss("ABC-51", "Covered by its epic", {...sp, epic:"ABC-2"})]), rollups:{"ABC-2":{total:1, todo:1, children:["ABC-51"]}}};
+    const prop = (id, key, field, value, seen) => ({id, server:"https://jira.example.com", key, field, value, seen:{value:seen, at:""}, why:"", review:{state:"proposed", by:"", at:""}, added:{by:"pb", at:new Date(Date.now() - 2 * DAY).toISOString()}});
+    const plan = PLAN({lanes:[{id:"l1", name:"Search"}, {id:"l2", name:"Billing"}], proposals:[prop("p1", "ABC-50", "sprint", {id:8, name:"Sprint 43"}, {id:7, name:"Sprint 42"}), prop("p2", "ABC-51", "labels+", "launch", "")]});
+    const p = await open({plan, jira}), shown = () => p.$$("#ws-plan [data-plan]").filter(x=>!x.hidden).map(x=>x.id).join(), badge = () => p.$("#jiraBadge").firstChild?.textContent || "", keys = () => p.$$("#inList [data-in]").map(x=>x.dataset.in);
+    p.ev("localStorage.setItem('timeline-planner-me-person', JSON.stringify({[S.meta.planId]:'pa'})); goPart('work-sort')");
+    ok("J1 the headline, the menu and the list agree, and a story its epic covers isn't counted twice", p.text("#pageTop h1") === "10 things in Jira aren't in the plan" && badge() === "10" && !keys().includes("ABC-51"), p.text("#pageTop h1") + badge() + keys());
+    ok("J2 both lists are on one page, what's in a sprint first, and a short list first", shown() === "sec-in-add,sec-in-copy" && keys().length === 7 && keys()[0] === "ABC-2" && keys()[1] === "ABC-50", shown() + keys());
+    p.$('#inSeveral + *, #sec-in-add [data-all]').click(); ok("J3 …then all when you ask", keys().length === 10, keys().length);
+    p.$('[data-in="ABC-9"] [data-fk^=not]').click(); await wait(30); ok("J4 Not now sets one aside, and the counts follow", !keys().includes("ABC-9") && badge() === "9" && /Show 1 you set aside/.test(p.text("#inAside")), badge() + p.text("#inAside"));
+    p.$("#inAside").click(); p.$('[data-aside="ABC-9"] button').click(); await wait(30); ok("J5 …and Bring back undoes it", keys().includes("ABC-9") && badge() === "10", badge());
+    p.$('[data-in="ABC-50"] [data-fk^=add]').click(); await wait(20); p.$('#addMenu [data-lane="l2"]').click(); await wait(30); ok("J6 Add puts a story on the workstream you pick", p.ev("S.bars.some(b=>b.jira === 'ABC-50' && b.lane === 'l2')") && !keys().includes("ABC-50"));
+    ok("J7 a change to copy says what, who asked and when", /ABC-50: Move to Sprint 43/.test(p.text('[data-copy=p1]')) && /Blake Rivera asked, 2 days ago\. Now Sprint 42\./.test(p.text('[data-copy=p1]')) && /2 changes are waiting to be copied into Jira/.test(p.text("#pageSub")), p.text('[data-copy=p1]'));
+    const before = p.ev("JSON.stringify(S.proposals)"); p.$('[data-copy=p1] [data-fk^=done]').click(); ok("J8 Done takes it off this browser's list and changes nothing in the plan", !p.$("[data-copy=p1]") && p.ev("JSON.stringify(S.proposals)") === before && /1 change is waiting/.test(p.text("#pageSub")), p.text("#pageSub"));
+    p.ev("JIRA.generatedAt = new Date(Date.now() + 6e4).toISOString(); render()"); ok("J9 …until a newer sync finds Jira still doesn't have it", !!p.$("[data-copy=p1]"));
+    p.ev("present = true; goPart('work-sort'); render()"); ok("J10 someone only reading can't add, set aside or mark done", !p.$('[data-fk^=add],[data-fk^=not],[data-fk^=done]') && !!p.$("[data-in]"));
+    ok("J11 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+    const q = await open({plan:PLAN()}); q.ev("goPart('work-sort')"); ok("J12 without Jira the page says so, with the way to connect it", q.text("#pageTop h1") === "Jira isn't connected" && !!q.$("#inConnect") && !/null|undefined/.test(q.text("#ws-plan .sections")) && !q.$("#inSeveral"));
+  });
+  await sec("H", async()=>{
+    const at = (n, h = 0) => new Date(Date.now() - n * DAY - h * 36e5).toISOString(), plan = PLAN({changes:Array.from({length:12}, (_, i)=>({id:"c" + i, at:at(i), by:i % 2 ? "pb" : "pa", what:"change " + i, n:1, ops:[]}))});
+    const p = await open({plan}), shown = () => p.$$("#ws-plan [data-plan]").filter(x=>!x.hidden).map(x=>x.id).join(); p.ev("goPart('delivery-activity')");
+    ok("H1 History opens with how much changed lately and who was last", p.text("#pageTop h1") === "3 changes in the last three days" && /The latest was by Avery Stone, today\./.test(p.text("#pageSub")), p.text("#pageTop"));
+    ok("H2 both lists are on one page, the newest first, eight before you ask for all", shown() === "sec-hist-who,sec-hist-saved" && p.$$("#histList [data-change]").length === 8 && p.$("#histList [data-change]").dataset.change === "c0" && /Show all 12 changes/.test(p.text("#histAll")), shown());
+    const sel = p.$("#histBy"); sel.value = "pb"; sel.dispatchEvent(new p.w.Event("change")); ok("H3 one person's changes", p.$$("#histList [data-change]").every(x=>/Blake Rivera/.test(x.textContent)) && p.$$("#histList [data-change]").length === 6);
+    p.$("#histSave").click(); p.$("#histName").value = "What we promised"; p.$("#sec-hist-saved form").dispatchEvent(new p.w.Event("submit", {cancelable:true, bubbles:true})); await wait(40);
+    ok("H4 Save a copy now keeps one with the name you give", p.ev("S.snapshots.map(x=>x.name).join()") === "What we promised" && /No project has moved since/.test(p.text("#histCopies")), p.text("#sec-hist-saved"));
+    p.ev("S.bars[0].span += 2; render()"); ok("H5 …and says how many projects have moved since", /1 project has moved since/.test(p.text("#histCopies")), p.text("#histCopies"));
+    p.$("#histCopies button").click(); ok("H6 Compare opens the comparison", p.ev("UI.planTab") === "snapshots" && /Since "What we promised"/.test(p.text("#snapCmp")));
+    p.ev("goPart('delivery-activity')"); p.$("#histList [data-change] button").click(); ok("H7 See opens that change in the full list", p.ev("UI.planTab") === "activity" && !!p.$("#actList details[open]"));
+    ok("H8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

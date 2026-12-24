@@ -900,7 +900,7 @@ body:not(.hasSel) #side.floating{display:none}
 .btn.onbtn{border-color:var(--accent);color:var(--accent);background:var(--surface);font-weight:600}.btn.onbtn:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .egroup{background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);padding:8px 12px}.egroup summary{font-weight:700;cursor:pointer;padding:4px 0}
 .elist{display:flex;flex-direction:column}.erow{display:grid;grid-template-columns:18px auto 1fr auto;column-gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule-2);font-size:13px}
-.erow .hint{grid-column:3;font-size:12px}.erow .eacts{grid-column:4;grid-row:1 / span 2;display:flex;gap:6px;align-self:center}.erow .ek{font-weight:700;white-space:nowrap}
+.erow .hint{grid-column:3;font-size:12px}.erow .eacts{grid-column:4;grid-row:1 / span 2;display:flex;gap:6px;align-self:center}.erow .ek{font-weight:700;white-space:nowrap}.erow.prow{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:9px 0}.erow.prow .hint{grid-column:2}.erow.prow .eacts{grid-column:3}
 .eswitch{font-size:13px;color:var(--ink-3)}.eswitch.on{color:var(--ok)}.egroup.parked .erow{opacity:.75}.jfirst .qrow{margin-top:8px}
 .jbatch{position:sticky;top:calc(var(--toph,60px) + var(--wsh,46px) + 4px);z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-radius:var(--rad);background:var(--surface);border:1px solid var(--accent);box-shadow:var(--drawer-shadow)}
 .erow .epick{margin:0;align-self:center}.menu .mh.sub{font-weight:600;color:var(--ink-3);font-size:11.5px}.menu-pick{padding:6px 8px}.menu-pick select{width:100%}
@@ -1595,6 +1595,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .sec.pl{padding:0;gap:10px}#ws-plan .sec.pl.wide{grid-column:auto}.sec.pl>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px}.sec.pl .ezacts{margin:0}
 .planrows .ezp{grid-template-columns:76px minmax(0,1fr) auto auto;gap:4px 16px}.planrows .ezp .e{text-align:left;white-space:normal}.planrows .ezp .go{grid-column:4;pointer-events:none;display:inline-flex;align-items:center}.planrows .ezp .w{margin-top:2px}
 .plrow{display:flex;gap:12px;align-items:center}.plrow .ezp{flex:1;min-width:0}.plrow>.ezbtn{flex:none}
+.pllist>li{display:flex;gap:16px;align-items:center;min-height:44px;padding:12px 0}.pllist .g{flex:1;min-width:0}.pllist .g>b{display:block;font-weight:700;font-size:17px;overflow-wrap:anywhere}.pllist .g>span{display:block;color:var(--ez-muted);font-size:14px;overflow-wrap:anywhere}.pllist a{color:inherit;text-underline-offset:3px}.pllist .when{flex:none;width:84px;font-weight:700}.pllist .acts{display:flex;gap:8px;flex:none}
+.sec.pl .ezlink{margin:0;justify-self:start}.sec.pl .plnote{color:var(--ez-muted);font-size:14px;margin:0}.sec.pl .plfoot{display:flex;gap:8px 24px;flex-wrap:wrap}.plname{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.plname input{flex:1 1 200px;min-height:44px;font:inherit}
 .plneed{margin:0 0 14px 92px;font-size:15px}.plneed p{margin:0 0 4px;font-size:14px}.plneed ul{list-style:none;margin:0;padding:0}.plneed li{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;min-height:36px}.plneed li button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere}.plneed li button:hover{text-decoration:underline;text-underline-offset:3px}
 .planrows .ezp{font:inherit}.planrows .ezlist>li{padding:0}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
 .planrows>.hint{font-size:14px;margin:0 0 10px}.planrows .ezlink{margin:14px 0}
@@ -1742,9 +1744,9 @@ body.paged>*{flex:none;min-width:0}
 .pgside{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 :is(.ez,.pl) .ezbtn.sm{min-height:36px;padding:0 14px;font-size:15px}
 .ez .pick{display:inline-flex;gap:8px}.ez .pick .ezbtn[aria-pressed="false"]{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
-.ez select.ezbtn,.ez select.ezbtn.sm{padding-right:34px}
-.ez select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
-.ez select.ezbtn option{background:var(--surface);color:var(--ink)}
+:is(.ez,.pl) select.ezbtn,:is(.ez,.pl) select.ezbtn.sm{padding-right:34px}
+:is(.ez,.pl) select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
+:is(.ez,.pl) select.ezbtn option{background:var(--surface);color:var(--ink)}
 body.paged #wsbar{padding:6px clamp(16px,4vw,48px)}body.paged.nobar #wsbar{display:none}
 body.paged #planTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.paged #ws-timeline>.layout[hidden]{display:none}
@@ -1844,7 +1846,7 @@ body.simple #banners:empty{display:none}
   .ez.full .ezarcs{display:none}.ezlist.compact .ezp{padding:7px 0}
   .ezp .n{grid-column:1/-1;order:-1}
   .ezp .o{display:none}#ws-plan .sections.two{grid-template-columns:minmax(0,1fr)}
-  .planrows .ezp{grid-template-columns:auto minmax(0,1fr) auto}.planrows .ezp .n{grid-column:1/-1;order:-1}.planrows .ezp .go{grid-column:3}.plneed{margin-left:0}
+  .planrows .ezp{grid-template-columns:auto minmax(0,1fr) auto}.planrows .ezp .n{grid-column:1/-1;order:-1}.planrows .ezp .go{grid-column:3}.plneed{margin-left:0}.pllist>li{gap:10px 12px}.pllist>li:not(:has(.when)):has(.acts){flex-wrap:wrap}.pllist>li:not(:has(.when)):has(.acts) .g{flex:1 1 100%}.pllist .when{width:76px}
   .ezwho{grid-template-columns:minmax(0,1fr)}
   .ezask{position:static}
   .ezask form{flex-wrap:nowrap;gap:10px}
@@ -1950,7 +1952,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     <div class="snpages" id="snp-work" role="group" aria-labelledby="nav-work">
       <button type="button" class="snp" id="tab-today" data-ws="today" title="Today (1 or T)"><span class="snl">Today</span><span class="tbadge" id="todayBadge" hidden></span></button>
       <button type="button" class="snp" id="tab-standup" data-ws="standup" title="Sprint: the current Jira sprint's work as cards (5)"><span class="snl">Sprint</span></button>
-      <button type="button" class="snp" id="work-sort" data-section="epics"><span class="snl">Jira inbox</span><span class="tbadge" id="jiraBadge" hidden></span></button>
+      <button type="button" class="snp" id="work-sort" data-section="inbox"><span class="snl">Jira inbox</span><span class="tbadge" id="jiraBadge" hidden></span></button>
     </div>
   </div>
   <div class="sngroup" data-group="delivery">
@@ -1967,7 +1969,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     <div class="snpages" id="snp-updates" role="group" aria-labelledby="nav-updates">
       <button type="button" class="snp" id="delivery-status" data-section="report"><span class="snl">Status update</span></button>
       <button type="button" class="snp" id="tab-roadmap" data-ws="roadmap" title="Roadmap: what we plan to ship (6)"><span class="snl">Roadmap</span><span class="tbadge" id="amBadge" hidden></span></button>
-      <button type="button" class="snp" id="delivery-activity" data-section="activity"><span class="snl">History</span></button>
+      <button type="button" class="snp" id="delivery-activity" data-section="history"><span class="snl">History</span></button>
     </div>
   </div>
   <div class="sngroup" data-group="settings">
@@ -1982,6 +1984,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="tab-people" data-ws="people" title="Load by week and the forecast (3)"><span class="snl">Capacity</span></button>
       <button type="button" class="snp" id="set-team" data-section="team"><span class="snl">Team</span></button>
       <button type="button" class="snp" id="work-cards" data-section="cards"><span class="snl">Cards</span></button>
+      <button type="button" class="snp" id="work-add" data-section="epics"><span class="snl">Add from Jira</span></button>
       <button type="button" class="snp" id="work-proposals" data-section="proposals"><span class="snl">Jira change proposals</span></button>
       <button type="button" class="snp" id="delivery-gates" data-section="gates"><span class="snl">Gates</span></button>
       <button type="button" class="snp" id="delivery-only-decisions" data-section="only-decisions"><span class="snl">Decisions</span></button>
@@ -1989,7 +1992,8 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="set-meetings" data-section="meetings"><span class="snl">Meetings</span></button>
       <button type="button" class="snp" id="set-types" data-section="types"><span class="snl">Every sprint</span></button>
       <button type="button" class="snp" id="updates-notes" data-updates="notes"><span class="snl">Customer release notes</span></button>
-      <button type="button" class="snp" id="delivery-snapshots" data-section="snapshots"><span class="snl">Snapshots</span></button>
+      <button type="button" class="snp" id="delivery-changes" data-section="activity"><span class="snl">Changes</span></button>
+      <button type="button" class="snp" id="delivery-snapshots" data-section="snapshots"><span class="snl">Saved copies</span></button>
       <button type="button" class="snp" id="set-details" data-section="details"><span class="snl">Plan details</span></button>
       <button type="button" class="snp" id="set-tags" data-section="tags"><span class="snl">Tags</span></button>
       <button type="button" class="snp" id="set-cards" data-section="cardlayout"><span class="snl">Card layout</span></button>
@@ -2115,6 +2119,10 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     <header style="margin-top:14px"><h2>Skills</h2></header>
     <p class="hint">What people are good at and what work needs, in the team's own words. Give people skills on their card, and work its needs on its card. Your assistant reads both, as labels, not proof.</p>
     <div class="tbl" id="t-skills"></div></section>
+  <section class="sec wide pl" id="sec-in-add" data-plan="in-add"></section>
+  <section class="sec wide pl" id="sec-in-copy" data-plan="in-copy"></section>
+  <section class="sec wide pl" id="sec-hist-who" data-plan="hist-who"></section>
+  <section class="sec wide pl" id="sec-hist-saved" data-plan="hist-saved"></section>
   <section class="panel sec wide epics-sec" data-plan="epics"><div id="jiraWs" class="jiraws"></div></section>
   <section class="panel sec wide" data-plan="jira"><div id="jiraSetupWs" class="jiraws"></div></section>
   <section class="panel sec wide" data-plan="guide"><div id="planningGuideWs" class="planpane"></div><div id="storyTplWs" class="planpane"></div></section>
@@ -6362,7 +6370,7 @@ function notOursBack(keys){ const n = keys.length;
 function renderJiraWs0(host){
   if (!$("#dlgJira").open) $("#jiraBody").replaceChildren();          // one copy of the setup controls on the page at a time
   if (!JIRA && !JIRA_ISSUES){
-    host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Jira work"), h("p",{class:"hint"}, jiraDir
+    host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Add to the plan"), h("p",{class:"hint"}, jiraDir
         ? `Your browser needs your OK to read the ${jiraDir.name} folder again (it asks once per visit unless you choose to allow it every time).`
         : "Connect the jira folder next to your plan, and its epics show up here to sort.")),
       h("div",{class:"qrow"}, jiraDir ? h("button",{type:"button",class:"btn primary",id:"jiraReconnect",onclick:()=>reconnectJiraDir()}, `Reconnect ${jiraDir.name}`)
@@ -6439,7 +6447,7 @@ function renderJiraWs0(host){
   const flt = h("input",{type:"search",id:"jiraQ",placeholder:"Filter epics by key, name, status or initiative","aria-label":"Filter epics",value:UI.jiraQ || "",
     oninput:e=>{ UI.jiraQ = e.target.value; clearTimeout(jiraQT); jiraQT = setTimeout(()=>{ renderJiraWs(); const f = $("#jiraQ"); if (f){ f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 180); }});
   host.replaceChildren(...nonNull(
-    h("div",{class:"jhead"}, h("h2",{}, "Jira work"), h("p",{class:"hint"}, `Sort Jira's epics and stories onto the board. Epics on the board become initiatives, and their stories follow Jira.${JIRA ? "" : " Synced " + ageOf(JIRA_ISSUES && JIRA_ISSUES.generatedAt) + "."} Jira setup is in `, h("button",{type:"button",class:"linkish",onclick:()=>openJiraSetup()},"Settings"), "."), healthLine()),
+    h("div",{class:"jhead"}, h("h2",{}, "Add to the plan"), h("p",{class:"hint"}, `Sort Jira's epics and stories onto the board. Epics on the board become initiatives, and their stories follow Jira.${JIRA ? "" : " Synced " + ageOf(JIRA_ISSUES && JIRA_ISSUES.generatedAt) + "."} Jira setup is in `, h("button",{type:"button",class:"linkish",onclick:()=>openJiraSetup()},"Settings"), "."), healthLine()),
     firstSort, titleReview(), unresolvedNotes(), h("div",{class:"jtools"}, flt), bar, spGroup,
     group("Unsorted", uns, "nobody has decided yet", "uns", true),
     fin.length ? group("Finished in Jira", fin, "every story is done or abandoned; nothing to sort", "fin", false) : null,
@@ -9176,13 +9184,13 @@ function availDays(pp, ws){
 }
 // Load: concurrent items scaled by how much of the week the person has. Amber ≈ 2 full-week items, red ≈ 3.
 function loadClass(n, avail){ if (!n) return ""; if (avail <= 0) return "n3"; const score = n * 5 / avail; return score >= 3 ? "n3" : score >= 2 ? "n2" : "n1"; }
-const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions and risks"],["only-decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["calendar","Calendar"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["epics","Jira inbox"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","Planning guide"],["report","Status update"],["snapshots","Snapshots"],["activity","Activity"]];
+const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions and risks"],["only-decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["calendar","Calendar"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["inbox","Jira inbox"],["epics","Jira inbox: add to the plan"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","Planning guide"],["report","Status update"],["history","History"],["snapshots","Saved copies"],["activity","Changes"]];
 // Group the setup sections; the keys (and links to them) stay stable.
-const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","only-decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","snapshots","activity"]]];
+const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","only-decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["inbox","epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","history","snapshots","activity"]]];
 // A page that shows two lists side by side: which sections it draws. Every other page draws the section it's named after.
-const PLAN_SHOWS = {decisions:["decisions","risks"], "only-decisions":["decisions"]};
+const PLAN_SHOWS = {decisions:["decisions","risks"], "only-decisions":["decisions"], inbox:["in-add","in-copy"], history:["hist-who","hist-saved"]};
 const planShows = key => PLAN_SHOWS[key] || [key];
-const DELIVERY_SECTIONS = ["milestones","gates","decisions","only-decisions","risks","calendar","meetings","types","team"], WORK_SECTIONS = ["epics","cards","proposals"], SHARE_SECTIONS = ["report","activity","snapshots"];
+const DELIVERY_SECTIONS = ["milestones","gates","decisions","only-decisions","risks","calendar","meetings","types","team"], WORK_SECTIONS = ["inbox","epics","cards","proposals"], SHARE_SECTIONS = ["report","history","activity","snapshots"];
 function workspaceGroup(ws = UI.ws, section = UI.planTab){
   return ws === "settings" ? "settings" : ws === "roadmap" || (ws === "plan" && SHARE_SECTIONS.includes(section)) ? "updates" : ["today","standup"].includes(ws) || (ws === "plan" && WORK_SECTIONS.includes(section)) ? "work" : ws === "plan" && !DELIVERY_SECTIONS.includes(section) ? "settings" : "delivery";
 }
@@ -9212,12 +9220,12 @@ const HOMES = [
   {id:"projects", easy:true, name:"Projects", parts:[["projects","Short list"],["tab-list","Every task"]]},
   {id:"team", easy:true, name:"People", parts:[["team","Who's doing what"],["cap-load","Load by week"],["cap-forecast","Forecast"]], also:[["set-team","Edit the team"]]},
   {id:"tab-standup", parts:[["tab-standup","This sprint"],["work-cards","All work"]]},
-  {id:"work-sort", parts:[["work-sort","To add"],["work-proposals","To copy back"]]},
+  {id:"work-sort", parts:[["work-sort","Both"],["work-add","To add"],["work-proposals","To copy back"]]},
   {id:"delivery-milestones", parts:[["delivery-milestones","Dates"],["delivery-gates","Must be true first"]]},
   {id:"delivery-decisions", parts:[["delivery-decisions","Both"],["delivery-only-decisions","Decisions"],["delivery-risks","Risks"]]},
   {id:"set-calendar", parts:[["set-calendar","Holidays"],["set-meetings","Meetings"],["set-types","Every sprint"]]},
   {id:"tab-roadmap", parts:[["tab-roadmap","What's planned"],["updates-notes","Notes for customers"]]},
-  {id:"delivery-activity", parts:[["delivery-activity","Changes"],["delivery-snapshots","Saved copies"]]},
+  {id:"delivery-activity", parts:[["delivery-activity","Both"],["delivery-changes","Changes"],["delivery-snapshots","Saved copies"]]},
   {id:"set-home", parts:[], holds:["set-details","set-tags","set-cards","set-guide","set-jira"]}];
 const homeOf = id => HOMES.find(p=>(id === "tab-people" ? p.id === "team" : p.id === id || [...p.parts, ...(p.also || [])].some(x=>x[0] === id) || (p.holds || []).includes(id)));
 const homeId = id => { const p = homeOf(id); return p ? p.id : id; };
@@ -9342,6 +9350,8 @@ function renderWs(){
   amRestore();
   { const b = $("#amBadge"), n = AM && AM.file && !AM.error ? amRows().filter(r=>r.group !== "completed").length : 0; if (b){ b.hidden = !n; b.textContent = n ? String(n) : ""; b.title = n ? `${n} amendment${n === 1 ? "" : "s"} from your assistant waiting` : ""; } }
   if (ws === "plan" && UI.planTab === "epics") renderJiraWs();
+  if (ws === "plan" && UI.planTab === "inbox") renderInbox();
+  if (ws === "plan" && UI.planTab === "history") renderHistory();
   if (ws === "plan" && UI.planTab === "activity") renderActivity();
   if (ws === "plan" && UI.planTab === "jira") renderJiraSetup();
   if (ws === "plan" && UI.planTab === "tags") renderTags();
@@ -9350,11 +9360,8 @@ function renderWs(){
   if (ws === "plan" && UI.planTab === "proposals") renderProposals();
   if (ws === "plan" && UI.planTab === "cards") renderCardsWs();
   if (ws === "plan" && UI.planTab === "cardlayout") renderCardLayout();
-  { const L = jiraEpicList(), SR = sprintRows(L), e = SR.epics.length, st = SR.loose.length, sp = e + st;
-    const n = L.filter(x=>x.state === "unsorted" && !x.finished && !SR.SW.byEpic.has(x.key)).length, b = $("#jiraBadge");
-    const words = [e ? `${e} epic${e===1?"":"s"}` : "", st ? `${st} stor${st===1?"y":"ies"}` : ""].filter(Boolean).join(", ");
-    b.hidden = !n && !sp; b.replaceChildren(...(sp || n ? [String(sp || n), h("span",{class:"vh"}, sp ? `${words} in a sprint` : `${n} to sort`)] : [])); b.classList.toggle("hot", !!sp);
-    b.title = [sp ? `${words} in a sprint and not on the board` : "", n ? `${n} epic${n===1?"":"s"} to sort` : ""].filter(Boolean).join("; "); }
+  { const L = inboxItems(), n = L.length, sp = L.filter(x=>x.at < Infinity).length, b = $("#jiraBadge"), words = `${n} to add${sp ? `, ${sp} in a sprint` : ""}`;      // the same count as the page
+    b.hidden = !n; b.replaceChildren(...(n ? [String(n), h("span",{class:"vh"}, words)] : [])); b.classList.toggle("hot", !!sp); b.title = n ? words : ""; }
   { const rm = rowsMode(); $("#rLanes").setAttribute("aria-pressed", String(rm === "lanes")); $("#rPeople").setAttribute("aria-pressed", String(rm === "people")); $("#rEpics").setAttribute("aria-pressed", String(rm === "epics")); $("#rEpics").hidden = !hasJiraTree(); }
   $("#layerSeg").hidden = (ws !== "timeline" && ws !== "standup" && ws !== "list") || (!hasJiraWork() && !(S.changes || []).length && !mineOnly());
   $("#lyAll").setAttribute("aria-pressed", String(layerOf() === "all")); $("#lyJira").setAttribute("aria-pressed", String(jiraOnly())); $("#lyMine").setAttribute("aria-pressed", String(mineOnly()));
@@ -10870,7 +10877,7 @@ function renderProposals(){
   const show = UI.propShow || "open", all = (S.proposals || []).map(p=>({p, st:proposalState(p)}));
   const list = all.filter(x=>show === "all" ? true : show === "open" ? ["proposed","approved","changed"].includes(x.st) : x.st === show).sort((a, z)=>(z.p.added && z.p.added.at || "") < (a.p.added && a.p.added.at || "") ? -1 : 1);
   const text = () => list.map(({p, st})=>`${p.key}: ${proposalLine(p)} [${PSTATE[st]}]` + (p.why ? ` because ${p.why}` : "") + (p.added ? ` (${personOrFormer(p.added.by)})` : "")).join("\n");
-  host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Proposals"), h("p",{class:"hint"}, "Changes people want made in Jira. Sightline doesn't change Jira: whoever maintains Jira works through this list, and the next sync marks each one as in Jira now.")),
+  host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Changes to copy into Jira"), h("p",{class:"hint"}, "Changes people want made in Jira. Sightline doesn't change Jira: whoever maintains Jira works through this list, and the next sync marks each one as in Jira now.")),
     h("div",{class:"qrow"}, h("span",{class:"seg",role:"group","aria-label":"Show"}, ...[["open","Open"],["landed","In Jira now"],["all","All"]].map(([v,t])=>h("button",{type:"button","aria-pressed":String(show === v),onclick:()=>{ UI.propShow = v; saveUI(); renderProposals(); }}, t))),
       list.length ? h("button",{type:"button",class:"btn",id:"propCopy",onclick:()=>{ const t = text(); if (navigator.clipboard) navigator.clipboard.writeText(t).then(()=>setStatus("Copied the list"), ()=>openDialog(t, true)); else openDialog(t, true); }},"Copy as text") : null),
     list.length ? h("div",{class:"elist",id:"propList"}, ...list.map(({p, st})=>h("div",{class:"erow prow st-" + st,"data-prop":p.id},
@@ -13481,29 +13488,29 @@ function snapCompare(sn){
 }
 const SNAP_KIND = {bar:"Initiative", task:"Task", ms:"Milestone", deliverable:"Deliverable"};
 function saveSnapshot(name){
-  name = String(name || "").trim().slice(0, 60) || `Snapshot, ${fmtDay(todayDay())}`;
-  if ((S.snapshots || []).length >= SNAP_MAX){ setStatus(`A plan keeps up to ${SNAP_MAX} snapshots. Delete an old one first.`); return Promise.resolve(false); }
+  name = String(name || "").trim().slice(0, 60) || `Copy, ${fmtDay(todayDay())}`;
+  if ((S.snapshots || []).length >= SNAP_MAX){ setStatus(`A plan keeps up to ${SNAP_MAX} saved copies. Delete an old one first.`); return Promise.resolve(false); }
   const sn = snapOf(name);          // what's on screen now, Jira's dates included
   { let over = ""; try { const rec = changeRecord(`snapshot: ${name}`, [{op:"add", type:"snapshots", id:sn.id, value:sn}]);   // the save also logs it in Activity
       over = overLimit(serialize(planOfRecord({...S, snapshots:[...(S.snapshots || []), sn], changes:pruneChanges([...(S.changes || []), ...(rec ? [rec] : [])])}), (file.handle && file.handle.name) || "plan.json")); } catch(e){}
-    if (over){ setStatus(over.replace(/^Not saved: the plan would/, "No snapshot saved: with it, the plan would").replace(/then save\.$/, "then try again.")); return Promise.resolve(false); } }   // a snapshot is a copy of every item: refuse it before it makes the plan unsavable
+    if (over){ setStatus(over.replace(/^Not saved: the plan would/, "No copy saved: with it, the plan would").replace(/then save\.$/, "then try again.")); return Promise.resolve(false); } }   // a snapshot is a copy of every item: refuse it before it makes the plan unsavable
   return quickSave(`snapshot: ${name}`, s=>{ s.snapshots = s.snapshots || []; if (s.snapshots.length >= SNAP_MAX) return NOCHANGE; s.snapshots.push(sn); })
-    .then(ok=>{ if (ok){ UI.snapCmp = sn.id; saveUI(); render(); setStatus(`Saved the snapshot "${name}".`); } return ok; });
+    .then(ok=>{ if (ok){ UI.snapCmp = sn.id; saveUI(); render(); setStatus(`Saved the copy "${name}".`); } return ok; });
 }
 function renderSnapshots(){
   const host = $("#snapWs"); if (!host) return;
   const list = histList("snapshots").slice().sort(histNewestFirst("takenAt")), can = !present && !tooNew(), away = histOnlyIds("snapshots");
   const cmp = list.find(x=>x.id === UI.snapCmp) || null, onTl = id => S.baseline && S.baseline.snap === id;
-  const inp = h("input",{id:"snapName","aria-label":"Snapshot name",maxlength:"60",placeholder:"e.g. Q4 commit",autocomplete:"off"});
+  const inp = h("input",{id:"snapName","aria-label":"Name for the copy",maxlength:"60",placeholder:"e.g. Q4 commit",autocomplete:"off"});
   const form = can ? h("form",{class:"row",id:"snapAdd",onsubmit:e=>{ e.preventDefault(); saveSnapshot(inp.value); }},
-    inp, h("button",{type:"submit",class:"btn primary",id:"snapGo",disabled:(S.snapshots || []).length >= SNAP_MAX},"Save snapshot"),
+    inp, h("button",{type:"submit",class:"btn primary",id:"snapGo",disabled:(S.snapshots || []).length >= SNAP_MAX},"Save a copy"),
     (S.snapshots || []).length >= SNAP_MAX ? h("span",{class:"hint"}, `The limit is ${SNAP_MAX}. Delete one to save another.`) : null) : null;
   const row = x => h("tr",{"data-snap":x.id, class: cmp && cmp.id === x.id ? "selected" : null},
     h("td",{}, h("b",{}, x.name), away.has(x.id) ? h("span",{class:"hint histfrom",title:"Kept in the history files beside the plan"}, " · history file") : null, onTl(x.id) ? h("span",{class:"dvb dvb-ready",title:"The Timeline's slip marks compare with this one"}, "On the Timeline") : null),
     h("td",{}, x.takenAt ? `${fmtDay(isoToDay(x.takenAt.slice(0, 10)))}` : "", x.by ? h("span",{class:"hint"}, ` · ${personName(x.by)}`) : null),
     h("td",{class:"acts"}, h("button",{type:"button",class:"btn","data-snapcmp":x.id,"aria-pressed":String(!!(cmp && cmp.id === x.id)),onclick:()=>{ UI.snapCmp = cmp && cmp.id === x.id ? null : x.id; saveUI(); render(); }}, "Compare"),
-      can && !onTl(x.id) ? h("button",{type:"button",class:"btn","data-snaptl":x.id,title:"Show how far items moved since this snapshot, on the Timeline",onclick:()=>quickSave(`slip since ${x.name}`, s=>{ const y = (s.snapshots || []).find(z=>z.id === x.id) || (away.has(x.id) ? x : null); if (!y) return NOCHANGE; s.baseline = {...clone(y.base), name:y.name, snap:y.id}; })}, "Show slip on the Timeline") : null,
-      can && !away.has(x.id) ? h("button",{type:"button",class:"btn","data-snapdel":x.id,onclick:()=>{ if (!window.confirm(`Delete the snapshot "${x.name}"? Everyone loses it.`)) return;
+      can && !onTl(x.id) ? h("button",{type:"button",class:"btn","data-snaptl":x.id,title:"Show how far items moved since this copy, on the Timeline",onclick:()=>quickSave(`slip since ${x.name}`, s=>{ const y = (s.snapshots || []).find(z=>z.id === x.id) || (away.has(x.id) ? x : null); if (!y) return NOCHANGE; s.baseline = {...clone(y.base), name:y.name, snap:y.id}; })}, "Show slip on the Timeline") : null,
+      can && !away.has(x.id) ? h("button",{type:"button",class:"btn","data-snapdel":x.id,onclick:()=>{ if (!window.confirm(`Delete the saved copy "${x.name}"? Everyone loses it.`)) return;
         quickSave(`deleted snapshot ${x.name}`, s=>{ const n = (s.snapshots || []).length; s.snapshots = (s.snapshots || []).filter(z=>z.id !== x.id); if (s.snapshots.length === n) return NOCHANGE; }); }}, "Delete") : null));
   let body = null;
   if (cmp){ const C = snapCompare(cmp), MAX = 20;
@@ -13515,8 +13522,8 @@ function renderSnapshots(){
     body = h("div",{class:"snapcmp",id:"snapCmp"}, h("h3",{}, `Since "${cmp.name}"`, h("span",{class:"hint"}, ` · ${cmp.takenAt ? fmtDay(isoToDay(cmp.takenAt.slice(0, 10))) : ""}`)),
       h("p",{class:"hint",id:"snapSum"}, none ? "Nothing has changed since then." : [`${n("slipped")} later`, `${n("earlier")} earlier`, `${n("added")} added`, `${n("removed")} removed or dropped`, `${n("finished")} finished`, n("retimed") ? `${n("retimed")} deliverables retimed` : ""].filter(Boolean).join(" · ")),
       grp("slipped", "Later than then", C.slipped), grp("earlier", "Earlier than then", C.earlier), grp("finished", "Finished since", C.finished), grp("added", "Added since", C.added), grp("removed", "Removed, switched off or dropped", C.removed), grp("retimed", "Deliverables retimed", C.retimed)); }
-  fill(host, h("div",{class:"jhead"}, h("h2",{}, "Snapshots"), h("p",{class:"hint"}, "Save a named copy of the plan as it stands (\"Q4 commit\"), then compare today with it: what moved, what was added or dropped, what finished. Snapshots are in the shared file, so everyone sees the same ones.")),
-    form, histNotice(), list.length ? h("table",{class:"tbl",id:"snapTable"}, h("thead",{}, h("tr",{}, h("th",{},"Snapshot"), h("th",{},"Taken"), h("th",{}))), h("tbody",{}, ...list.map(row))) : h("p",{class:"hint"}, "No snapshots yet."),
+  fill(host, h("div",{class:"jhead"}, h("h2",{}, "Saved copies"), h("p",{class:"hint"}, "Save a named copy of the plan as it stands (\"Q4 commit\"), then compare today with it: what moved, what was added or dropped, what finished. Copies are in the shared file, so everyone sees the same ones.")),
+    form, histNotice(), list.length ? h("table",{class:"tbl",id:"snapTable"}, h("thead",{}, h("tr",{}, h("th",{},"Copy"), h("th",{},"Saved"), h("th",{}))), h("tbody",{}, ...list.map(row))) : h("p",{class:"hint"}, "No saved copies yet."),
     body);
 }
 // Status update: a draft built from the plan in five parts, which you edit, copy and save.
@@ -13627,7 +13634,7 @@ function renderActivity(){
   const pick = h("select",{id:"actBy","aria-label":"Whose changes",onchange:e=>{ UI.actBy = e.target.value; saveUI(); renderActivity(); }},
     h("option",{value:"",selected:!who},"Everyone"), ...people.map(id=>h("option",{value:id,selected:who === id}, id ? personOrFormer(id) : "Not recorded")));
   const when = c => { const d = new Date(c.at); return isNaN(d) ? "" : `${fmtDay(isoToDay(d.toISOString().slice(0,10)))} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
-  fill(host, h("div",{class:"jhead"}, h("h2",{}, "Activity"), h("p",{class:"hint"}, `Every quick update and save, newest first: who, when, and what changed. It's a record kept in the plan file${histOn() ? " and its history files" : ""}, so it's a guide, not proof.`)),
+  fill(host, h("div",{class:"jhead"}, h("h2",{}, "Changes"), h("p",{class:"hint"}, `Every quick update and save, newest first: who, when, and what changed. It's a record kept in the plan file${histOn() ? " and its history files" : ""}, so it's a guide, not proof.`)),
     planSizeLine(), histLine(), histNotice(true),
     h("div",{class:"qrow"}, h("label",{for:"actBy"}, "Show "), pick, h("span",{class:"hint"}, `${list.length} change${list.length===1?"":"s"}` + (away.size ? ` · ${away.size} from the history files` : S.changes && S.changes.length ? " · the last 30 days" : ""))),
     list.length ? h("div",{class:"elist",id:"actList"}, ...list.slice(0, UI.actShown || 50).map(c=>h("details",{class:"actrow","data-change":c.id,ontoggle:e=>{ const d = e.currentTarget; if (!d.open || d.dataset.filled) return; d.dataset.filled = "1"; const ul = d.querySelector(".actops"); if (ul && c.ops) ul.replaceChildren(...describeUnsaved(c.ops).slice(0, 50).map(r=>h("li",{}, r.line))); }},
@@ -19436,9 +19443,108 @@ const pageBtn = () => MAIN_NAV.parts.find(pageOn), pageLabel = () => { const p =
 function pageHead(){
   try { const x = UI.ws === "today" ? todayHead() : UI.ws === "standup" ? sprintHead() : UI.ws === "timeline" ? tlHead() : UI.ws === "settings" ? setHead() : UI.ws === "plan" ? planHead() : null; if (x) return x; } catch(e){ console.error(e); }
   const id = curPart(); return {title:pageLabel(), sub:EZ_ABOUT[id] || EZ_ABOUT[pageBtn()?.id] || "", full:true}; }
+// ---- Jira inbox: what Jira has that the plan doesn't, beside the changes people want made in Jira ----
+// One line per thing to add: each epic nobody has placed or set aside, and each story that no epic on that list or on the
+// plan covers. What's in a sprint comes first, soonest first. The menu's count is the length of this list.
+let inboxMemo = null, inboxAside = false, inboxAt = null;
+function inboxItems(){
+  const L = jiraEpicList(), P = sortPile(), SW = sprintWork(); if (inboxMemo && inboxMemo.L === L && inboxMemo.P === P && inboxMemo.SW === SW) return inboxMemo.list;
+  const list = L.filter(x=>x.state === "unsorted" && !x.finished).map(x=>{ const it = (SW.byEpic.get(x.key) || []).slice().sort((a, z)=>a.start - z.start)[0]; return {key:x.key, epic:true, name:x.j ? x.j.summary : x.key, sprint:it ? it.sprint : "", at:it ? Math.min(it.start, 1e9) : Infinity}; });
+  const waiting = new Set(list.map(x=>x.key)), aside = new Set(L.filter(x=>x.state === "parked").map(x=>x.key));
+  P.forEach(x=>{ if (waiting.has(x.epic) || aside.has(x.epic) || (x.owner && (x.owner.parked || (x.owner.storiesOff || []).includes(x.key)))) return;
+    list.push({key:x.key, epic:false, name:x.j.summary || x.key, sprint:x.sprint, at:x.sprint ? x.j.sprintStart ? isoToDay(x.j.sprintStart) : 1e9 : Infinity, item:x}); });
+  list.sort((a, z)=>(a.at === z.at ? 0 : a.at - z.at) || z.epic - a.epic || a.key.localeCompare(z.key, undefined, {numeric:true}));
+  inboxMemo = {L, P, SW, list}; return list; }
+const inboxSetAside = () => [...jiraEpicList().filter(x=>x.state === "parked").map(x=>({key:x.key, name:x.j ? x.j.summary : x.key, bar:x.bar, sprint:(sprintWork().byEpic.get(x.key) || [])[0]?.sprint || ""})), ...notOursHidden().map(k=>({key:k, name:issueOf(k).summary || k}))];
+// Changes to make in Jira by hand. Done takes one off this browser's list; the next sync is what proves it, so a change
+// Jira still doesn't have comes back then.
+const copyDone = p => { const t = Date.parse((UI.propDone || {})[p.id] || ""); return !!t && !(JIRA && Date.parse(JIRA.generatedAt) > t); };
+const toCopy = () => (S.proposals || []).map(p=>({p, st:proposalState(p)})).filter(x=>["proposed","approved","changed"].includes(x.st) && !copyDone(x.p)).sort((a, z)=>(Date.parse(z.p.added?.at) || 0) - (Date.parse(a.p.added?.at) || 0));
+const copyLine = p => { const v = valText(p.field, p.value); return p.field === "sprint" ? v === "none" ? "Take it out of its sprint" : `Move to ${/^sprint\b/i.test(v) ? v : "sprint " + v}` : `${PROPOSAL_FIELDS.find(f=>f[0] === p.field)[1]} ${v}`; };
+const dayWord = day => { const n = todayDay() - day; return n === 0 ? "today" : n === 1 ? "yesterday" : n > 1 && n < 14 ? `${n} days ago` : "on " + fmtDay(day); };
+function inboxHead(){
+  const synced = JIRA ? `Synced ${jiraAge()}.` : "", c = toCopy().length;
+  if (UI.planTab === "proposals") return {title:c ? `${ezN(c, "change")} to copy into Jira` : "Nothing to copy into Jira", sub:c ? synced : "Ask for a change from any Jira item, and it waits here."};
+  const n = inboxItems().length, waits = c && UI.planTab === "inbox" ? `${ezN(c, "change is", "changes are")} waiting to be copied into Jira.` : "";
+  if (!JIRA && !JIRA_ISSUES) return {title:jiraDir ? "Jira needs your OK" : "Jira isn't connected", sub:waits || "Once it is, what's new in Jira waits here to be added."};
+  return {title:n ? `${ezN(n, "thing")} in Jira ${n === 1 ? "isn't" : "aren't"} in the plan` : "Everything in Jira is in the plan", sub:[waits, synced].filter(Boolean).join(" ")}; }
+const jiraKeyEl = k => jiraUrl(k) ? h("a",{href:jiraUrl(k),target:"_blank",rel:"noopener noreferrer"}, k) : k;
+// A story goes on a workstream. The one where its assignee already has work comes first.
+function storyOnMenu(x, el){
+  const sug = suggestLane([x.item]), lanes = lanesByStart(), first = sug && lanes.find(l=>l.id === sug.lane);
+  const go = l => { closeAddMenu(false); setStatus("Saving…"); sortMove([x.key], "lane:" + l.id).then(ok=>{ if (ok) placedToast([x.key], l.id); }); };
+  if (lanes.length === 1){ go(lanes[0]); return; }
+  addMenuReturn = el; addMenu.setAttribute("aria-label", `Add ${x.key} to the plan`);
+  addMenu.replaceChildren(h("div",{class:"mh"}, `Add ${x.key} to`), ...(first ? [first, ...lanes.filter(l=>l !== first)] : lanes).map(l=>h("button",{type:"button",role:"menuitem","data-lane":l.id,onclick:()=>go(l)}, icon("lane"), l.name, l === first ? h("span",{class:"hint"}, " suggested") : null)));
+  const r = el.getBoundingClientRect();
+  setTimeout(()=>{ addMenu.hidden = false; addMenu.style.left = Math.max(8, Math.min(innerWidth - 300, r.left)) + "px"; const hgt = addMenu.getBoundingClientRect().height || 320;
+    addMenu.style.top = (r.bottom + 4 + hgt > innerHeight ? Math.max(8, r.top - hgt - 4) : r.bottom + 4) + "px"; addMenu.querySelector("button")?.focus(); }, 0); }
+const plRow = (attrs, name, meta, ...acts) => h("li",attrs, h("div",{class:"g"}, h("b",{}, name), meta ? h("span",{}, ...[].concat(meta)) : null), acts.some(Boolean) ? h("div",{class:"acts"}, ...nonNull(...acts)) : null);
+// The first few, then all of them here, or the part of the page made for long lists when there are too many to read here.
+function plMore(id, n, first, what, run, part){ const all = !!ezListAll[id];
+  return n <= first ? null : n > 200 ? h("button",{type:"button",class:"ezlink","data-all":id,onclick:()=>goPart(part)}, `Show all ${n.toLocaleString("en-US")} ${what}`)
+    : h("button",{type:"button",class:"ezlink","data-all":id,"aria-expanded":String(all),onclick:()=>{ ezListAll[id] = !all; run(); $(`#ws-plan [data-all="${id}"]`)?.focus({preventScroll:true}); }}, all ? `Show the first ${first}` : `Show all ${n} ${what}`); }
+const plShown = (id, xs, first) => ezListAll[id] && xs.length <= 200 ? xs : xs.slice(0, first);
+function renderInbox(){
+  const can = !present && !tooNew(), add = $("#sec-in-add"), copy = $("#sec-in-copy"), a = document.activeElement, was = a && add.contains(a) && a.dataset.fk || "";
+  const items = inboxItems(), aside = JIRA || JIRA_ISSUES ? inboxSetAside() : [], sm = (label, cls, fk, say, run) => h("button",{type:"button",class:"ezbtn sm" + cls,"data-fk":fk,"aria-label":say,onclick:run}, label);
+  const asideIn = aside.filter(x=>x.sprint).length;      // set aside, and since then Jira gave it a sprint: worth another look
+  if (!aside.length) inboxAside = false;
+  const row = (x, i) => plRow({"data-in":x.key}, ezCut(x.name, 110), [jiraKeyEl(x.key), `, ${x.epic ? "project" : "story"}${x.sprint ? ", " + x.sprint : ""}`],
+    can ? sm("Add", "", "add:" + x.key, `Add ${x.key} to the plan`, e=>{ inboxAt = i; (x.epic ? epicOnMenu : (k, el)=>storyOnMenu(x, el))(x.key, e.currentTarget); }) : null,
+    can ? sm("Not now", " second", "not:" + x.key, `Not now: set ${x.key} aside`, ()=>{ inboxAt = i; x.epic ? epicPark(x.key) : sortMove([x.key], "skip"); }) : null);
+  const back = x => plRow({"data-aside":x.key}, ezCut(x.name, 110), [jiraKeyEl(x.key), x.sprint ? `, in ${x.sprint} in Jira` : ""], can ? sm("Bring back", " second", "back:" + x.key, `Bring ${x.key} back`, ()=>x.bar ? epicBackOn(x.key) : notOursBack([x.key])) : null);
+  add.replaceChildren(...nonNull(h("header",{}, h("h2",{}, "Add to the plan"), can && items.length ? h("button",{type:"button",class:"ezbtn second sm",id:"inSeveral",onclick:()=>goPart("work-add")}, "Pick several") : null),
+    !JIRA && !JIRA_ISSUES ? h("p",{class:"plnote"}, jiraDir ? `Your browser asks again before it reads the ${jiraDir.name} folder.` : "Connect the Jira folder next to your plan. Sightline only ever reads it.") : null,
+    !JIRA && !JIRA_ISSUES && !present ? h("div",{class:"plfoot"}, h("button",{type:"button",class:"ezbtn sm",id:"inConnect",onclick:()=>jiraDir ? reconnectJiraDir() : openJiraSetup()}, jiraDir ? `Reconnect ${jiraDir.name}` : "Connect Jira")) : null,
+    items.length ? h("ul",{class:"ezlist pllist",id:"inList"}, ...plShown("in-add", items, 7).map(row)) : JIRA || JIRA_ISSUES ? h("p",{class:"plnote"}, "Nothing new. The next sync adds what's new in Jira here.") : null,
+    items.length > 7 || aside.length ? h("div",{class:"plfoot"}, ...nonNull(plMore("in-add", items.length, 7, "things", renderInbox, "work-add"),
+      aside.length ? h("button",{type:"button",class:"ezlink",id:"inAside","aria-expanded":String(inboxAside),onclick:()=>{ inboxAside = !inboxAside; renderInbox(); $("#inAside")?.focus({preventScroll:true}); }}, inboxAside ? "Hide what you set aside" : `Show ${aside.length} you set aside${asideIn ? `, ${asideIn} in a sprint` : ""}`) : null)) : null,
+    inboxAside ? h("ul",{class:"ezlist pllist",id:"inAsideList"}, ...aside.slice(0, 200).map(back)) : null,
+    inboxAside && aside.length > 200 ? h("p",{class:"plnote"}, `The first 200 of ${aside.length}. To add has them all.`) : null));
+  if (was) add.querySelector(`[data-fk="${CSS.escape(was)}"]`)?.focus({preventScroll:true});
+  if (inboxAt != null && !add.contains(document.activeElement) && addMenu.hidden && (document.activeElement === document.body || !document.activeElement)){ const rows = add.querySelectorAll("#inList > li"); (rows[Math.min(inboxAt, rows.length - 1)]?.querySelector("button") || $("#inAside"))?.focus({preventScroll:true}); inboxAt = null; }
+  const list = toCopy();
+  const cRow = ({p, st}) => { const line = copyLine(p), was = p.field.startsWith("labels") ? "none" : valText(p.field, st === "changed" ? jiraValue(jiraOf(p.key), p.field) : p.seen.value), now = was === "none" ? "" : `Now ${was}.`, day = stampDay(p.added?.at), who = p.added ? p.added.by === meId() && meId() ? "You" : personOrFormer(p.added.by) : "";
+    return plRow({"data-copy":p.id}, [jiraKeyEl(p.key), `: ${line}`], [[who ? `${who} asked${day == null ? "" : ", " + dayWord(day)}.` : "", st === "changed" ? "Jira changed since." : "", now, p.why].filter(Boolean).join(" ")],
+      sm("Copy", "", "copy:" + p.id, `Copy the change to ${p.key}`, ()=>{ const t = `${p.key}: ${line}${now ? ` (now ${was})` : ""}${p.why ? `. ${p.why}` : ""}`; if (navigator.clipboard) navigator.clipboard.writeText(t).then(()=>setStatus(`Copied the change to ${p.key}.`), ()=>openDialog(t, true)); else openDialog(t, true); }),
+      can ? sm("Done", " second", "done:" + p.id, `Done: ${p.key} is changed in Jira`, ()=>{ const ids = new Set((S.proposals || []).map(x=>x.id)), keep = Object.fromEntries(Object.entries(UI.propDone || {}).filter(([id])=>ids.has(id)));
+        UI.propDone = {...keep, [p.id]:new Date().toISOString()}; saveUI(); render(); copy.querySelector("button")?.focus({preventScroll:true}); showToast(`${p.key} is off your list. The next sync checks it in Jira.`, "Undo", ()=>{ const o = {...UI.propDone}; delete o[p.id]; UI.propDone = o; saveUI(); render(); }); }) : null); };
+  copy.replaceChildren(...nonNull(h("header",{}, h("h2",{}, "Copy into Jira")),
+    list.length ? h("ul",{class:"ezlist pllist",id:"copyList"}, ...plShown("in-copy", list, 7).map(cRow)) : null, plMore("in-copy", list.length, 7, "changes", renderInbox, "work-proposals"),
+    h("p",{class:"plnote"}, `Sightline never changes Jira itself. Ask for a change from any Jira item, and it waits here.`))); }
+// ---- History: who changed what, beside the saved copies ----
+const histDays = () => { const t0 = todayDay() - 2; return histList("changes").filter(c=>{ const d = stampDay(c.at); return d != null && d >= t0; }).length; };
+function historyHead(){
+  if (UI.planTab === "snapshots"){ const c = histList("snapshots").slice().sort(histNewestFirst("takenAt"))[0], n = histList("snapshots").length, d = c && stampDay(c.takenAt); return {title:n ? ezN(n, "saved copy", "saved copies") : "No saved copies yet", sub:c ? `The latest is "${ezCut(c.name, 60)}"${d == null ? "" : `, saved ${dayWord(d)}`}.` : "Save a copy now, and see later what moved."}; }
+  const all = histList("changes"), last = all.reduce((a, c)=>!a || (Date.parse(c.at) || 0) > (Date.parse(a.at) || 0) ? c : a, null), n = histDays(), d = last && stampDay(last.at);
+  if (!last) return {title:"No changes yet", sub:"Who changed what shows up here as people save."};
+  return {title:n ? `${n.toLocaleString("en-US")} change${n === 1 ? "" : "s"} in the last three days` : "Nothing changed in the last three days", sub:`The latest was by ${last.by ? personOrFormer(last.by) : "someone"}${d == null ? "" : ", " + dayWord(d)}.`}; }
+let saveCopyOpen = false;
+function renderHistory(){
+  const who = $("#sec-hist-who"), saved = $("#sec-hist-saved"), can = !present && !tooNew(), all = histList("changes"), by = UI.actBy || "", people = [...new Set(all.map(c=>c.by))], focused = who.contains(document.activeElement) && document.activeElement.id;
+  const list = all.filter(c=>!by || c.by === by).slice().sort(histNewestFirst("at")), when = c => { const d = stampDay(c.at), n = d == null ? null : todayDay() - d; return n == null ? "" : n === 0 ? "Today" : n === 1 ? "Yesterday" : fmtDay(d); };
+  const openChange = c => { goPart("delivery-changes"); const el = document.querySelector(`#actList [data-change="${CSS.escape(c.id)}"]`); if (el){ el.open = true; el.scrollIntoView?.({block:"center"}); el.querySelector("summary").focus({preventScroll:true}); } };
+  who.replaceChildren(...nonNull(h("header",{}, h("h2",{}, "Who changed what"), people.length > 1 || by ? h("select",{class:"ezbtn sm",id:"histBy","aria-label":"Whose changes",onchange:e=>{ UI.actBy = e.target.value; saveUI(); renderHistory(); }}, h("option",{value:"",selected:!by}, "Everyone"), ...people.map(id=>h("option",{value:id,selected:by === id}, id ? personOrFormer(id) : "Not recorded"))) : null),
+    list.length ? h("ul",{class:"ezlist pllist",id:"histList"}, ...list.slice(0, 8).map(c=>h("li",{"data-change":c.id}, h("span",{class:"when"}, when(c)), h("div",{class:"g"}, h("b",{}, c.by ? personOrFormer(c.by) : "Someone"), h("span",{}, ezCut(c.what || "changes", 160))),
+      h("div",{class:"acts"}, h("button",{type:"button",class:"ezbtn second sm","aria-label":`See what changed: ${c.what || "changes"}`,onclick:()=>openChange(c)}, "See"))))) : h("p",{class:"plnote"}, by ? "No changes by this person." : "Nothing yet. Changes show up here as people save."),
+    list.length > 8 ? h("button",{type:"button",class:"ezlink",id:"histAll",onclick:()=>goPart("delivery-changes")}, `Show all ${list.length.toLocaleString("en-US")} changes`) : null));
+  if (focused) document.getElementById(focused)?.focus({preventScroll:true});
+  const copies = histList("snapshots").slice().sort(histNewestFirst("takenAt")), ends = new Map(S.bars.filter(b=>!b.parent && !b.parked).map(b=>[b.id, dayToIso(barEndDay(b))]));
+  const moved = x => { const B = x.info && x.info.b; if (!B) return ""; let n = 0; ends.forEach((e, id)=>{ if (B[id] && B[id][2] && B[id][2] !== e) n++; }); return n ? `${ezN(n, "project has", "projects have")} moved since` : "No project has moved since"; };
+  const full = (S.snapshots || []).length >= SNAP_MAX, name = h("input",{id:"histName",type:"text","aria-label":"Name for the copy",maxlength:"60",placeholder:"Name it, like What we promised",autocomplete:"off"}), typed = $("#histName")?.value || ""; name.value = typed;
+  const inName = document.activeElement?.id === "histName";
+  saved.replaceChildren(...nonNull(h("header",{}, h("h2",{}, "Saved copies"), can ? h("button",{type:"button",class:"ezbtn sm",id:"histSave",disabled:full,"aria-expanded":String(saveCopyOpen),onclick:()=>{ saveCopyOpen = !saveCopyOpen; renderHistory(); (saveCopyOpen ? $("#histName") : $("#histSave")).focus(); }}, "Save a copy now") : null),
+    full && can ? h("p",{class:"plnote"}, `A plan keeps up to ${SNAP_MAX} saved copies. Delete an old one to save another.`) : null,
+    saveCopyOpen && can && !full ? h("form",{class:"plname",onsubmit:e=>{ e.preventDefault(); const v = name.value; saveSnapshot(v).then(ok=>{ if (ok){ saveCopyOpen = false; const el = $("#histName"); if (el) el.value = ""; render(); $("#histSave")?.focus({preventScroll:true}); } }); }}, name, h("button",{type:"submit",class:"ezbtn sm"}, "Save")) : null,
+    copies.length ? h("ul",{class:"ezlist pllist",id:"histCopies"}, ...plShown("hist-saved", copies, 6).map(x=>{ const d = stampDay(x.takenAt);
+      return plRow({"data-snap":x.id}, x.name, [`${[d == null ? "" : fmtDay(d), x.by ? personName(x.by) : ""].filter(Boolean).join(", ")}. ${moved(x)}`], h("button",{type:"button",class:"ezbtn second sm","aria-label":`Compare with ${x.name}`,onclick:()=>{ UI.snapCmp = x.id; goPart("delivery-snapshots"); $("#snapCmp")?.scrollIntoView?.({block:"start"}); }}, "Compare")); }))
+      : h("p",{class:"plnote"}, "A saved copy is the plan as it is today, to compare with later."), plMore("hist-saved", copies.length, 6, "copies", renderHistory, "delivery-snapshots")));
+  if (inName) $("#histName")?.focus({preventScroll:true}); }
 // Dates, and Decisions and risks: the next one, or how many are open.
 function planHead(){
   const at = homeId(curPart());
+  if (at === "work-sort") return inboxHead(); if (at === "delivery-activity") return historyHead();
   if (at === "delivery-milestones"){
     const ms = planRowsOf("milestones").open, next = ms.find(r=>r.L.day != null), gates = planRowsOf("gates").open.length, first = gates ? `${ezN(gates, "thing")} must be true first.` : "";
     if (UI.planTab === "gates") return {title:gates ? `${ezN(gates, "thing")} must be true first` : "Nothing has to be true first", sub:gates ? "What has to happen before a date can." : "Add what has to happen before a date can, such as a review or a sign-off."};

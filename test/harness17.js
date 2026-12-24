@@ -38,10 +38,10 @@ const rows = (d, g) => [...d.querySelectorAll(`#jiraWs .egroup.${g} .erow`)].map
 
   // ---- T1: where it lives ----
   await sec(async ()=>{ const {d, ev} = await page();
-    ok("T1: Sort Jira work's badge counts epics nobody has sorted", d.querySelector("#work-sort #jiraBadge .vh")?.textContent === "12 to sort" && !d.querySelector("#tab-plan #jiraBadge") && !d.querySelector("#tab-jira"));
+    ok("T1: Sort Jira work's badge counts epics nobody has sorted", d.querySelector("#work-sort #jiraBadge .vh")?.textContent === "12 to add" && !d.querySelector("#tab-plan #jiraBadge") && !d.querySelector("#tab-jira"));
     ev("openEpics()");
     ok("T1: Epics is a list under Plan", ev("UI.ws") === "plan" && ev("UI.planTab") === "epics" && !!d.querySelector("#ws-plan [data-plan=epics] #jiraWs .egroup.uns"));
-    ok("T1: the menu says how many epics are waiting, on Jira inbox under Work", /Jira inbox/.test(d.querySelector('#snp-work [data-section="epics"]')?.textContent || "") && /12 to sort/.test(d.querySelector('#snp-work [data-section="epics"]').textContent) && !d.querySelector('#snp-settings [data-section="epics"]'));
+    ok("T1: the menu says how many epics are waiting, on Jira inbox under Work", /Jira inbox/.test(d.querySelector('#snp-work [data-section="inbox"]')?.textContent || "") && /12 to add/.test(d.querySelector('#snp-work [data-section="inbox"]').textContent) && !d.querySelector('#snp-settings [data-section="epics"]'));
     ev("setWs('timeline')"); d.querySelector("#set-jira").click();
     ok("T1: Settings, then Jira connection, opens it, and File no longer has a second way in", !d.querySelector("#fileMenu #jiraMenu") && ev("UI.ws") === "plan" && ev("UI.planTab") === "jira" && !d.querySelector("#dlgJira").open);
     ok("T1: Plan, then Jira holds all of the Jira setup", !!d.querySelector("#jiraSetupWs .jfolder") && !!d.querySelector("#jiraSetupWs #jiraMap, #jiraSetupWs .jsprints, #jiraSetupWs .jfolder"));
