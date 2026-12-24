@@ -182,9 +182,9 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
 
     { const lab = id => [...(d.querySelectorAll(`#${id} .snl`) || [])].map(x=>x.textContent.trim());
       const del = lab("snp-delivery"), set = lab("snp-settings");
-      ok("W11 hints and messages name places by their menu labels: Delivery, then Activity and Decisions; Settings, then Work calendar; Copy instructions with data",
-        del.includes("Activity") && del.includes("Decisions") && set.includes("Work calendar") && d.getElementById("offHint").textContent.includes("Settings → Work calendar") &&
-        html.includes("See Delivery, then Activity.") && html.includes("It's in Delivery, Decisions.") && html.includes("Copy for my assistant and Copy instructions with data put") &&
+      ok("W11 hints and messages name places by their menu labels: History, Decisions and risks, Holidays and meetings; Copy instructions with data",
+        del.includes("Decisions and risks") && del.includes("Holidays and meetings") && set.includes("Settings") && lab("snp-updates").includes("History") && d.getElementById("offHint").textContent.includes("Holidays and meetings") &&
+        html.includes("See More, then History.") && html.includes("It's in More, then Decisions and risks.") && html.includes("Copy for my assistant and Copy instructions with data put") &&
         !/See Settings, then Activity|It's in Plan, Decisions|Copy with data put|Settings → Calendar\./.test(html), JSON.stringify({del, set})); }
     ok("Z1 no page errors", !X("window.errs").length, X("window.errs.join(' | ')"));
   } catch(e){ ok("crash", false, e.stack); }

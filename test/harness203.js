@@ -37,11 +37,11 @@ async function open({ui, hash, plan, jira} = {}){
   const two = [{id:"l1", name:"Search"}, {id:"l2", name:"Platform"}];
   await sec("P", async()=>{
     const p = await open({plan:PLAN()}); p.ev("goWs('today')");
-    ok("P1 a page under More has a headline, then your pages in a row with Settings at the end", p.$$("#pageTop h1").length === 1 && p.$$("#pgTabs button:not(.ezlink)").map(b=>b.firstChild.textContent).join() === "Today,Sprint,Timeline,Capacity,Settings" && p.$('#pgTabs [aria-current="page"]').textContent.startsWith("Today"), p.text("#pgTabs"));
+    ok("P1 a page under More has a headline, then your pages in a row with Settings at the end", p.$$("#pageTop h1").length === 1 && p.$$("#pgTabs button:not(.ezlink)").map(b=>b.firstChild.textContent).join() === "Today,Sprint,Timeline,Settings" && p.$('#pgTabs [aria-current="page"]').textContent.startsWith("Today"), p.text("#pgTabs"));
     p.$("#pg-tab-standup").click(); ok("P2 a page in the row opens that page", p.ev("UI.ws") === "standup" && p.$('#pgTabs [aria-current="page"]').id === "pg-tab-standup");
-    p.ev("goWs('roadmap')"); ok("P3 a page that isn't pinned joins the row while you're on it", p.text('#pgTabs [aria-current="page"]') === "Roadmap" && p.$$("#pgTabs button:not(.ezlink)").length === 6);
+    p.ev("goWs('roadmap')"); ok("P3 a page that isn't pinned joins the row while you're on it", p.text('#pgTabs [aria-current="page"]') === "Roadmap" && p.$$("#pgTabs button:not(.ezlink)").length === 5);
     p.$("#pgMenu").click(); ok("P4 Change opens the menu of every page", !p.$("#sidenav").hidden && p.$("#pgMenu").getAttribute("aria-expanded") === "true"); p.ev("showNav(false)");
-    p.ev("setPin('delivery-gates', true)"); ok("P5 pinning a page puts it in the row at once", !!p.$("#pg-delivery-gates"));
+    p.ev("setPin('delivery-milestones', true)"); ok("P5 pinning a page puts it in the row at once", !!p.$("#pg-delivery-milestones"));
     ok("P6 the ask bar is on these pages too", !!p.$("#pageAsk #ezAskIn"));
     p.$("#ezAskIn").value = "Move it"; p.$("#ezAskIn").dispatchEvent(new p.w.Event("input", {bubbles:true})); p.$("#ezAskIn").focus(); p.ev("render()"); ok("P7 …and a redraw keeps what you typed", p.$("#ezAskIn").value === "Move it", p.$("#ezAskIn").value);
     p.ev("present = true; render()"); ok("P8 presenting shows the page alone", p.$("#pageTop").hidden && p.$("#pageAsk").hidden && p.$("#sidenav").hidden); p.ev("present = false; render()");
@@ -88,7 +88,7 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("S", async()=>{
     const p = await open({plan:PLAN(), jira:JIRA}); p.ev("goWs('today')"); p.$("#pg-settings").click();
     ok("S1 Settings is a page of its own: where the plan is, Jira, then every setting", p.ev("UI.ws") === "settings" && /only in this browser/.test(p.text("#pageTop h1")) && !!p.$("#setSave") && /Jira is connected/.test(p.text("#settingsWs")) && p.$$("#setCols section").length === 3);
-    ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /2 people on the team/.test(p.text("[data-set=team]")) && /1 holiday/.test(p.text("[data-set=calendar]")) && /Coming up/.test(p.text("[data-set=start]")), p.text("#setCols"));
+    ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /None yet/.test(p.text("[data-set=tags]")) && /Not connected yet/.test(p.text("[data-set=assistant]")) && /Coming up/.test(p.text("[data-set=start]")), p.text("#setCols"));
     p.$("[data-set=details]").click(); ok("S3 a setting opens where you change it", p.ev("UI.ws") === "plan" && p.ev("UI.planTab") === "details");
     const n = p.$("#planName"); ok("S4 Plan details has the plan's name", n.value === "Sample"); n.value = "New name"; n.dispatchEvent(new p.w.Event("input", {bubbles:true})); ok("S5 …and typing there renames it", p.ev("S.meta.title") === "New name", p.ev("S.meta.title"));
     p.ev("jiraDir = {name:'jira', queryPermission:async()=>'granted', getFileHandle:async()=>{ throw new Error('gone'); }}; goWs('settings')"); p.$("#setJiraReload").click(); await new Promise(r=>setTimeout(r, 60));

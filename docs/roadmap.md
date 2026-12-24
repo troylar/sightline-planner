@@ -33,7 +33,7 @@ Since then (to 1.184.0, from [the release history](../CHANGELOG.md)):
   work by person. A separate **Cards** page for the plan's Jira work arrived in 1.125.0. The retrospective and the
   free-form canvas haven't shipped.
 - **Step 7, proposed changes:** also made by dragging a card to another status or sprint on Cards (1.125.0), and
-  listed under **Work → Jira change proposals**.
+  listed under **Jira inbox → To copy back**.
 - **Step 9, write-back:** not shipped. The sync has no apply command and only makes GET requests to Jira.
 - **Sizes:** plans have opened up to 5 MB since 1.19.0, while saves stay under 2 MB. Since 1.175.5 a save is also
   refused past 60,000 entries, and a plan opens up to 400,000. Since 1.178.0 and 1.179.0, older snapshots, status

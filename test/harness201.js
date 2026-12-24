@@ -78,8 +78,8 @@ async function open({ui, hash, plan, jira} = {}){
     ok("P1 Projects lists what's in progress and what starts later, soonest finish first", p.$$("#projectsWs [data-project]").map(x=>x.dataset.project).join() === "b1,b2" && /Starting later/.test(p.text("#projectsWs")), p.$$("#projectsWs [data-project]").map(x=>x.dataset.project).join());
     ok("P2 …with its status as a word, and what's done behind a button", /Stuck/.test(p.text('[data-project="b1"]')) && /Not started/.test(p.text('[data-project="b2"]')) && p.text("#ezDone") === "Show 1 done");
     p.go("team"); ok("P3 People shows each person's projects and time off", /Search relevance/.test(p.text('[data-who="pa"]')) && /Away /.test(p.text('[data-who="pb"]')) && /Here \d+ of \d+ days/.test(p.text('[data-who="pa"]')), p.text("#ezPeople"));
-    p.go("more"); const pages = p.$$("#sidenav .snp").map(x=>x.id).filter(Boolean), there = p.$$("#ezMore [data-page]").map(x=>x.dataset.page);
-    ok("P4 More has every page of the full menu, each with a line on what it's for", pages.length > 15 && pages.every(x=>there.includes(x)) && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent), [pages.length, there.length, p.$$("#ezMore [data-page]").filter(x=>!x.querySelector("span").textContent).map(x=>x.dataset.page)].join());
+    p.go("more"); const pages = p.$$("#sidenav .sngroup .snp").map(x=>x.id), there = p.$$("#ezMore [data-page]").map(x=>x.dataset.page);
+    ok("P4 More has every page of the full menu, each with a line on what it's for", pages.length === 11 && pages.every(x=>there.includes(x)) && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent), [pages.length, there.length, p.$$("#ezMore [data-page]").filter(x=>!x.querySelector("span").textContent).map(x=>x.dataset.page)].join());
     p.$('#ezMore [data-page="tab-today"]').click(); ok("P5 …and opens it", p.ev("UI.ws") === "today" && !p.d.body.classList.contains("simple"));
     ok("P6 going through the pages leaves the plan as it was", p.ev("JSON.stringify(S)") === was);
     ok("P7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));

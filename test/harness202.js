@@ -20,16 +20,16 @@ const set = (p, k, v) => { p.$("#tool-" + k).value = v; }, save = p => p.$("#dlg
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
   await sec("S", async()=>{
     const p = await open(), was = p.ev("JSON.stringify(S)"); ok("S1 someone with only Sightline sees no switcher", !!p.$("#otherTools") && !p.shown());
-    p.$('#ezNav [data-easy="more"]').click(); p.$("#ezTools").click(); set(p, "dailies", " http://127.0.0.1:8765/now "); save(p);
-    ok("S2 linking Dailies on More shows it beside Sightline, and leaves out Flightdeck", p.shown() && p.tiles() === "sightline,dailies", p.tiles());
+    p.ev("goWs('settings')"); p.$("[data-set=tools]").click(); set(p, "dailies", " http://127.0.0.1:8765/now "); save(p);
+    ok("S2 linking Dailies in Settings shows it beside Sightline, and leaves out Flightdeck", p.shown() && p.tiles() === "sightline,dailies", p.tiles());
     const a = p.$('#otherTools [data-tool="dailies"]'); ok("S3 it opens Dailies in a new tab that can't reach back", a.tagName === "A" && a.href === "http://127.0.0.1:8765/now" && a.target === "_blank" && /noopener/.test(a.rel) && a.getAttribute("aria-label") === "Open Dailies");
     ok("S4 Sightline's own square says you're here and isn't a link", p.$('#otherTools [data-tool="sightline"]').tagName === "SPAN" && p.$('#otherTools [data-tool="sightline"]').getAttribute("aria-label") === "You're in Sightline");
     ok("S5 the links are kept in this browser, never in the plan", /8765/.test(p.w.localStorage.getItem(KEY)) && p.ev("JSON.stringify(S)") === was && !p.$("#dlgTools"));
-    p.$("#ezTools").click(); set(p, "dailies", ""); save(p); ok("S6 clearing the last link takes the switcher away", !p.shown());
+    p.$("[data-set=tools]").click(); set(p, "dailies", ""); save(p); ok("S6 clearing the last link takes the switcher away", !p.shown());
     ok("S7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   await sec("B", async()=>{
-    const p = await open(); p.$('#ezNav [data-easy="more"]').click(); p.$("#ezTools").click(); const kept = [];
+    const p = await open(); p.ev("goWs('settings')"); p.$("[data-set=tools]").click(); const kept = [];
     for (const bad of ["javascript:alert(1)", "data:text/html,x", "dailies", "https://user:pw@example.com/", "file:///tmp/run.sh"]){ set(p, "dailies", bad); save(p); if (!p.$("#dlgTools") || !p.$("#toolsMsg").textContent || p.shown()) kept.push(bad); }
     ok("B1 an address that isn't a page to open is refused with a reason", !kept.length, kept.join(" | "));
     set(p, "dailies", "file:///home/avery/dailies.html"); save(p); ok("B2 an HTML file's address works", p.tiles() === "sightline,dailies" && p.$('#otherTools [data-tool="dailies"]').href === "file:///home/avery/dailies.html");

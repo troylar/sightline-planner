@@ -16,10 +16,10 @@ Before a first session, ask the assistant what it can't see yet:
 > List what `coverage.context` says is missing: workstreams without a description, people without skills,
 > and work without a story or needs. Propose descriptions for the three busiest workstreams. Do not guess skills.
 
-Point at a workstream's name to check its description, and keep the team's skills in **Settings → Team**.
+Point at a workstream's name to check its description, and keep the team's skills in **People → Edit the team**.
 
 For a grooming session, ask for *prep our grooming*. The skill returns a short agenda that starts with decisions: at
-most five topics, each with why, the evidence and the result to aim for. **Work → Today** shows the same kind of
+most five topics, each with why, the evidence and the result to aim for. **More → Today** shows the same kind of
 agenda under **Prep our grooming** (since 1.184.0), with **Copy the agenda** for the invite, and **Sightline noticed**
 on Today points out up to three things: a request that came up twice in two weeks, top work with no
 estimate or no Jira link, committed work queued behind work that's only if there's room, and guidance that ends, or
@@ -53,7 +53,7 @@ For leadership, ask:
 > Explain what changed, what needs attention, and the next decision. Name the scope and freshness. Use a
 > previous snapshot only if one is supplied; otherwise describe the current state without inventing a change history.
 
-Use **Delivery → Status update** for the shared delivery conversation and **Product updates → Customer release notes**
+Use **More → Status update** for the shared delivery conversation and **More → Roadmap → Notes for customers**
 for customer wording. A proposed or planned outcome is not something that shipped.
 
 ## Capture what comes up
@@ -93,7 +93,7 @@ Neither saves anything to the plan (since 1.134.0).
 
 When someone states a priority ("the VP wants Dashboard first"), the skill records it as their request. The work
 order and an outcome's priority change only when the team decides. Try the change first with **What if we take on something new, or move something up?** in
-**Delivery → Capacity**, Forecast, then use **Record this as a decision** under the work order so the reason stays
+**People → Forecast**, then use **Record this as a decision** under the work order so the reason stays
 with it, citing what matters now if it relied on it.
 
 A date doesn't commit a capture, and handing it off doesn't mark anything done: those stay roadmap decisions. A Jira
@@ -102,9 +102,9 @@ say them in the room.
 
 ## Between meetings
 
-- Start in **Work → Today**: your own list and Jira issues first (in Mine), then attention, blockers and due decisions.
-- Use **Work → Sprint** for the current Jira sprint, and **Delivery → Timeline** for sequencing.
-- Use **Product updates → Roadmap** for outcomes and the wider horizon. Its whole-plan scope differs from saved Timeline filters.
+- Start in **More → Today**: your own list and Jira issues first (in Mine), then attention, blockers and due decisions.
+- Use **More → Sprint** for the current Jira sprint, and **More → Timeline** for sequencing.
+- Use **More → Roadmap** for outcomes and the wider horizon. Its whole-plan scope differs from saved Timeline filters.
 - Read **From Jira** and **Added here** as distinct ownership; planning does not alter Jira facts.
 
 Choose yourself for personal views and author stamps. This is not a login or verified identity.

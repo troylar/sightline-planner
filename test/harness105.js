@@ -115,7 +115,7 @@ async function page(){
     ok("daily Sort workspace is not listed under Settings",!d.querySelector('#snp-settings [data-section="epics"]'));
     ev("goMainGroup('delivery'); goMainGroup('work')");
     ok("Work remembers its Sort Jira page",ev("UI.ws==='plan' && UI.planTab==='epics'"));
-    d.querySelector("#set-jira").click(); ok("Settings still opens connection configuration",ev("workspaceGroup()==='settings' && UI.planTab==='jira'") && d.querySelector("#set-jira").getAttribute("aria-current")==="page");
+    d.querySelector("#set-jira").click(); ok("Settings still opens connection configuration",ev("workspaceGroup()==='settings' && UI.planTab==='jira'") && d.querySelector("#set-home").getAttribute("aria-current")==="page");
     ev("openEpics();"); ok("old Sort Jira entry keeps working",ev("UI.ws==='plan' && UI.planTab==='epics'"));
     const identity=d.querySelector("#identityBtn"); ok("identity is visible outside Notes",!!identity && !identity.hidden && identity.textContent.includes(ev("personName(S.people[0].id)")));
     identity?.click(); await wait(10); ok("identity opens the existing browser-local person chooser",d.querySelector("#addMenu").getAttribute("aria-label")==="Who are you?" && !d.querySelector("#addMenu").hidden);

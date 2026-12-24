@@ -30,10 +30,10 @@ const checks = [], ok = (name, pass)=>checks.push(`${pass ? 'PASS' : 'FAIL'} ${n
     ok('D4 task movement is behind disclosure', !!d.querySelector('#itemOptions #f-tbar') && !d.querySelector('#itemOptions').open);
     for(const section of ['report','decisions','risks']){
       ev(`sel=null;UI.planTab='${section}';goWs('plan')`);
-      const cur=d.querySelector('#sidenav [aria-current="page"]'), gates=d.querySelector('#delivery-gates');
-      ok(`D5 ${section}: supporting lists sit beside it in the menu, reachable by Tab`,!!cur && cur.dataset.section===section && cur.closest('.sngroup')===gates.closest('.sngroup') && gates.closest('.sngroup').classList.contains('open') && gates.tabIndex>=0);
-      gates.focus();gates.click();await new Promise(r=>setTimeout(r,10));
-      ok(`D6 ${section}: the menu opens Gates`,ev("UI.planTab==='gates'") && d.querySelector('#delivery-gates').getAttribute('aria-current')==='page');
+      const cur=d.querySelector('#sidenav [aria-current="page"]'), want=section==='report'?'delivery-status':'delivery-decisions', dates=d.querySelector('#delivery-milestones');
+      ok(`D5 ${section}: the menu marks its page, and Dates is one Tab stop away`,!!cur && cur.id===want && dates.tabIndex>=0 && !dates.closest('#snParts'));
+      dates.click();await new Promise(r=>setTimeout(r,10));const gates=d.querySelector('#pt-delivery-gates');gates.click();await new Promise(r=>setTimeout(r,10));
+      ok(`D6 ${section}: Dates holds the gates, one button away`,ev("UI.planTab==='gates'") && dates.getAttribute('aria-current')==='page' && d.querySelector('#pt-delivery-gates').getAttribute('aria-pressed')==='true');
     }
     ev("JIRA=null;goWs('roadmap')");d.querySelector('#updates-notes').click();
     ok('D7 release notes explain empty connection',d.querySelector('#customerReleasesDialog')?.open && d.querySelector('#customerReleasesDialog').textContent.includes('No Jira releases'));

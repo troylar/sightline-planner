@@ -33,17 +33,24 @@ Links still open the page they point to.
 
 ## Every other page
 
-A row under the headline holds the pages you keep: Today, Sprint, Timeline and Capacity until you change them, then
-**Settings**. When you open another page, it joins the row while you're on it. **Change**, or the `\` key, opens the menu of every
-page; Esc or a click outside closes it. In the menu, every page has one home in a group:
+Sightline has fifteen pages: **Coming up**, **Projects**, **People** and **More** at the top, and eleven under **More**. A page with
+more than one part has a button for each part, so nothing is more than a press away from its page:
 
-- **Work**: Today starts with your own list, then shows attention and next actions. Sprint shows the current sprint by person, workstream or epic. Sort Jira work places synced issues on the plan. Cards shows the plan's Jira work as cards by workstream. Jira change proposals reviews what the sync suggests.
-- **Delivery**, in three parts. Plan: Timeline shows planned work. List shows the same work as rows. Capacity shows the forecast, people and time off. Review: Status update, Milestones, Gates, Decisions and Risks support delivery reviews. History: Snapshots and Activity. Activity also shows how full the plan file is and is where you connect the plan's folder for its history files.
-- **Product updates**: Roadmap explains what the team plans to ship. Customer release notes opens the customer wording approved for each Jira release.
-- **Settings**: Plan (Plan details, Tags, Cards, Planning guide), Team (Team, Work calendar, Meetings, Timeboxes and ceremonies) and Connections (Jira connection).
+- **Projects**: Short list, and Every task (the plan's work as rows).
+- **People**: Who's doing what, Load by week (with time off and Jira users), Forecast, and Edit the team (people, groups and skills).
+- **Work**: Today starts with your own list, then shows attention and next actions. Sprint has This sprint (the current sprint by person, workstream or epic) and All work (the plan's Jira work as cards). Jira inbox has To add (synced issues that aren't on the plan yet) and To copy back (changes someone asked for in Jira).
+- **Plan**: Timeline shows planned work. Dates has the milestones, and Must be true first has the gates. Decisions and risks has both. Holidays and meetings has Holidays, Meetings, and Every sprint (timeboxes, ceremonies and process blocks).
+- **Share**: Status update is the one you send out. Roadmap explains what the team plans to ship, and Notes for customers opens the wording approved for each Jira release. History has Changes and Saved copies (snapshots and the baseline). Changes also shows how full the plan file is and is where you connect the plan's folder for its history files.
+- **Settings**: Plan details, Workstreams, Tags, Card layout, Planning guide, the Jira connection, your assistant, your other tools and this browser.
+
+Pages keep the names they had in **Find**: typing Milestones, Capacity or Cards still takes you there, and old links open the same thing.
+
+A row under the headline holds the pages you keep: Today, Sprint and Timeline until you change them, then
+**Settings**. When you open another page, it joins the row while you're on it. **All pages**, or the `\` key, opens the menu;
+Esc or a click outside closes it. In the menu, every page has one home in a group.
 
 Groups start closed. Click a group's heading to open or fold it; the group you're in opens unless its page is pinned.
-A number shows only when something needs you, such as high risks on Risks or what needs attention on Today, and a
+A number shows only when something needs you, such as high risks on Decisions and risks or what needs attention on Today, and a
 closed group shows a dot when something inside it does. To pin a page, point at it in its group and click the pin, or
 focus it in the menu and press P (the arrow keys move through the menu). A filled pin means it's pinned. Unpin it the
 same way, from its group or from the top. You can pin up to five pages; pins stay in this browser and
@@ -81,7 +88,7 @@ Rows can also be people or epics. Columns are status (to do, in progress, done, 
 **Mine**. Each total says what it leaves out: cards not estimated, cards you hid, and cards the filters hide, each counted
 on its own.
 
-- **Drag a card to another workstream or onto an initiative** to place it there. It's the same change Sort Jira work
+- **Drag a card to another workstream or onto an initiative** to place it there. It's the same change Jira inbox
   makes: a story leaves its epic's initiative (switched off there), and a Jira task leaves its initiative. One save, with
   Undo. A one-issue initiative moves between workstreams; to put it inside another initiative, change its parent in its panel.
 - **Drag a card to another status or sprint** to propose that change for Jira. Jira doesn't change. When a status column
@@ -94,7 +101,7 @@ on its own.
 
 With more than 50 cards, rows open and close with a press. The first row with work starts open (yours, by person), and an open row draws 50 cards, unfinished ones first, until you choose **Show all**. You can still drop a card on a closed row.
 
-**Settings > Cards** sets what a card shows: the fields and their order, the density (compact, normal or detailed) and
+**Settings > Card layout** sets what a card shows: the fields and their order, the density (compact, normal or detailed) and
 whether cards get wider for more points. The plan holds the team's layout (change it while editing). **Mine** is your own
 layout in this browser, with **Reset to the team's layout**. A plan with a team layout or hide reasons opens read-only in
 an older copy of Sightline.
@@ -114,7 +121,7 @@ an older copy of Sightline.
 
 ## List
 
-**List** (Delivery, next to Timeline, or press L) reads the plan top to bottom, like a checklist. It shows the work Timeline draws for the same filters: initiatives with their tasks, and Jira stories placed on the plan or counted under an epic. Each row has Start, End, Item, Workstream, Owner, Waits on and Status.
+**Every task**, the List (a button on Projects, or press L), reads the plan top to bottom, like a checklist. It shows the work Timeline draws for the same filters: initiatives with their tasks, and Jira stories placed on the plan or counted under an epic. Each row has Start, End, Item, Workstream, Owner, Waits on and Status.
 
 - **Layouts:** By workstream, the default (each workstream in its order, with its color, its initiatives and their tasks under it; the Workstream column is left out, since each group names it), By initiative (initiatives are group headers with their own dates, owner and item count), By person (a task with two owners appears under each, marked shared), By start date (everything in one list), and By connection (each chain of linked work as its own group, named for where it starts (every starting point, when it has more than one), in the order it has to happen: what a row waits for comes before it; chains go by when they start, a chain holding linked work you picked comes first, a chain with a loop says so, and work with no links is last; filters hide rows but never move one to another group), By order (steps from what waits for what: step 1 waits for nothing, each later step waits only on earlier ones, waiting for an initiative means waiting for everything in it, and work in a loop is set apart; filters hide rows but never change a step; waiting and unstaffed rows are listed apart, last). Steps show order, not what's ready: a done item still counts, so a step 2 item whose step 1 work is done can start now. Ties keep initiative order, then plan order. The layout stays in your browser for each plan; it isn't part of a saved view.
 - **Dates** are Timeline's own: weekends, holidays and owners' time off are already skipped.
@@ -185,7 +192,7 @@ Open the menu at the right of the header (**Choose yourself**, or your initials 
 
 **Text size** makes the page's text larger or smaller without browser zoom: **A+** and **A−** move in 10% steps from 90% to 150%, and **Reset** goes back to 100%. Text never goes below 9 pixels. The setting stays in this browser and never goes in the plan. There's no keyboard shortcut, so Ctrl or Cmd with + and − still zoom the whole browser.
 
-**File** holds only what you do with the plan file: the shared file, importing a copy and exporting one. The plan's start date, default sprint length, whether linked items move automatically and where Jira links go are in **Settings → Plan details**. **Set baseline** is on **Delivery → Snapshots**, and the page Sightline opens on is under **Start Sightline with…** in the menu at the right of the header. Each Settings page is titled with its name in the menu.
+**File** holds only what you do with the plan file: the shared file, importing a copy and exporting one. The plan's start date, default sprint length, whether linked items move automatically and where Jira links go are in **Settings → Plan details**. **Set baseline** is on **More → History → Saved copies**, and the page Sightline opens on is under **Start Sightline with…** in the menu at the right of the header. Each Settings page is titled with its name in the menu.
 
 **The Time button.** On the Timeline, the time controls (Weeks and Days, the sprint picker, **‹** **›**, the presets and **+** **−**) sit behind one **Time** button that says what's on screen, for example **Time: Weeks · S2 (Oct 19 – Oct 30)**. It starts closed; click it to open the controls in place, where the button shrinks to its arrow so the toolbar stays one row, and this browser remembers whether you left it open. The shortcuts and Find work either way, and the button keeps up with them. Warnings about the plan, like the late count, never go inside it.
 

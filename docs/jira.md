@@ -7,7 +7,7 @@ The HTML never contacts Jira. [Back to the tour](../README.md#how-it-works).
 ## Try the example before connecting a server
 
 Open [the Northstar plan](../examples/northstar/plan.json), then connect its sibling **jira** folder in
-**Settings → Jira connection**. It contains synthetic files and needs no token. Choose **Work → Sort Jira work**
+**Settings → Jira connection**. It contains synthetic files and needs no token. Choose **More → Jira inbox**
 to see how incoming issues can be placed without editing Jira facts.
 
 ## Configure your own trusted helper
@@ -26,8 +26,8 @@ python3 /trusted/helpers/sightline-jira-sync.py fields
 store. Do not put tokens in a shared folder, plan, command argument or screenshot. `fields` helps identify your
 server's Epic Link, Sprint, Story Points and Parent Link fields. Use each command's `--help` for local field overrides.
 If your Jira puts a feature (or another level) between epics and stories through Parent Link, the sync needs that
-field to trace each story to its epic. Without it, the sync says so after each run, and **Sort Jira work** explains
-why such stories show with **No epic**. Sort Jira work groups a story under the first epic above it, through any
+field to trace each story to its epic. Without it, the sync says so after each run, and **Jira inbox** explains
+why such stories show with **No epic**. Jira inbox groups a story under the first epic above it, through any
 feature in between, even when that epic isn't on the plan.
 
 Save a JSON plan first. Then, with an explicit Jira board ID and JQL that you choose locally:
@@ -55,7 +55,7 @@ and `forget` removes a stored token.
 2. Choose **Settings → Jira connection**, then connect the local **jira** output folder.
 3. Check the sync timestamp, coverage and any setup warnings. If the plan's sprints differ, inspect **See the change
    first** before choosing to follow Jira's sprints.
-4. Use **Work → Sort Jira work** to arrange returned issues. Open an item: **From Jira** stays read-only;
+4. Use **More → Jira inbox** to arrange returned issues. Open an item: **From Jira** stays read-only;
    **Added here** is your planning context.
    Your assistant can propose where each issue goes (the **sightline-plan** skill, which since 1.184.0 also sorts Jira work); you review every placement in
    **Changes** before anything joins the plan, and nothing is written to Jira. See

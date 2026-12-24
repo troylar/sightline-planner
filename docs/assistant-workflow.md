@@ -214,7 +214,7 @@ an allowance for meetings, support or interruptions unless the team's chosen inp
 Ask the assistant to separate calculated constraints from assumptions, keep points within the team's estimation
 system, and list the missing estimates or evidence before claiming the roadmap fits. It can discuss
 hypothetical changes, but the export holds no scenarios. To see what a new piece of work, a move or a different work
-order would do, use **What if we take on something new, or move something up?** in **Delivery → Capacity**, Forecast, under the work order (since 1.184.0; it appears once some initiative has an effort): Sightline
+order would do, use **What if we take on something new, or move something up?** in **People → Forecast**, under the work order (since 1.184.0; it appears once some initiative has an effort): Sightline
 runs the forecast on a copy of the plan and says whether it fits, what would finish later or sooner, and what has no
 estimate. Nothing is saved, and it isn't an assistant action: the assistant suggests trying it there.
 
@@ -334,7 +334,7 @@ day it was written if the exact day matters.
 
 ## Skills, needs and hints
 
-**Requires Sightline 1.117.0 or later.** The plan keeps a skills catalog (**Settings → Team**, up to 500, each label
+**Requires Sightline 1.117.0 or later.** The plan keeps a skills catalog (**People → Edit the team**, up to 500, each label
 up to 60 characters and unique ignoring case). People can have skills, and initiatives and tasks can say which
 skills they need (up to 20 each). These are the team's own labels, not a judgment of anyone's ability: an
 assistant must never treat them as evidence of how good someone is.
@@ -371,15 +371,15 @@ place, from 1. A plan with a work order needs this version or later: older copie
 **Requires Sightline 1.183.0 or later.** `planning.guidance` holds what the team is weighing this period, in plain
 words: a statement, why, which workstreams it covers (none means the whole plan), when it starts and ends, when to
 review it, who set it, its state, the decisions that cited it and the entries it overlaps. People add it with **Add
-what matters now** in **Delivery → Capacity**, Forecast, above the work order; since 1.185.0 the live entries also
-open **Work → Today**. It never moves anything.
+what matters now** in **People → Forecast**, above the work order; since 1.185.0 the live entries also
+open **More → Today**. It never moves anything.
 
 - `guidance.add` {text, why?, lanes?, from?, through?, reviewOn?, supersedes?} adds an entry; `supersedes` ends the
   one it replaces, which stays as history. `guidance.set` {id, field: text, why, through or reviewOn, value} fixes the
   wording, the reason, the end or the review date; a new meaning, scope or start is a new entry. `guidance.del` is for
   mistakes.
 - A decision cites what it relied on with `decision.set` {id, field: guidance, value: [ids]}, or a `guidance` list on
-  `decision.add`. People choose it under **Relied on** when they open a decision in **Delivery → Decisions**, and **Record this as a
+  `decision.add`. People choose it under **Relied on** when they open a decision in **More → Decisions and risks**, and **Record this as a
   decision**, under the work order or under an outcome's **Priority**, records the order or the priority as a
   decision (since 1.184.0).
 - Every one of these always waits for a person, and any reorder it suggests is its own `initiative.order` change.
@@ -440,7 +440,7 @@ file, not that download, as your copy.
 ## What the team heard
 
 Requests, ideas, process gaps and questions someone raised are captures: outcomes with a `capture` type (`idea`,
-`request`, `gap` or `question`) that wait in **Product updates → Roadmap**, To triage. The skill sorts what you paste
+`request`, `gap` or `question`) that wait in **More → Roadmap**, To triage. The skill sorts what you paste
 into them:
 
 - **A new one**: `outcome.add` with `capture`, `askedBy` (a person or group already in the plan, by id), `raised`,
@@ -481,7 +481,7 @@ are never applied on their own. Each says why it waits:
 - A new item on someone's own list (`own.add`).
 - A new person, group or skill; deleting a workstream or changing its id.
 - Deleting an initiative with Jira-linked work.
-- Every Jira change: placements for **Sort Jira work**, and hiding or bringing back Jira items.
+- Every Jira change: placements for **Jira inbox**, and hiding or bringing back Jira items.
 
 Declining (`outcome.drop`) and reopening a capture are routine changes: they settle a capture without adding
 evidence.
@@ -490,7 +490,7 @@ evidence.
 
 **Requires Sightline 1.184.0 or later.** Ask the skill to *prep our grooming* and it returns a short agenda that
 starts with decisions: at most five topics, each with why, the evidence and the result to aim for, with minutes for
-the meeting's length (30 when you don't say). **Work → Today** shows the same kind of agenda under **Prep our
+the meeting's length (30 when you don't say). **More → Today** shows the same kind of agenda under **Prep our
 grooming**, with **Copy the agenda** for the meeting invite. Preparing one changes nothing.
 
 When the team tracks work in Jira, `trackerCheck` marks work near the top of the work order with no Jira link, and
@@ -561,37 +561,37 @@ There are three kinds:
 
 The guide asks for a goal written as one line in plain words saying what that timebox finishes, taken from its `finishing` list, and never a goal for work the plan doesn't show. Put several goals in one change and they apply as one update with one undo.
 
-The same rules hold in **Settings → Timeboxes and ceremonies**: a Jira sprint can't be lengthened, moved or deleted, and neither can a row whose change would move one. Each locked control says why. If you later follow Jira's sprints, timeboxes keep their ids where the switch reuses them, and a pending change whose timebox became a Jira sprint, or no longer exists, is refused with the reason.
+The same rules hold in **More → Holidays and meetings → Every sprint**: a Jira sprint can't be lengthened, moved or deleted, and neither can a row whose change would move one. Each locked control says why. If you later follow Jira's sprints, timeboxes keep their ids where the switch reuses them, and a pending change whose timebox became a Jira sprint, or no longer exists, is refused with the reason.
 
 Changing a timebox's length and deleting one aren't available to the assistant yet.
 
 ## Sorting Jira work
 
-The assistant can make the first pass at **Work → Sort Jira work**: it reads the issues waiting there against what each workstream is for (**Settings → Planning guide**) and the initiatives already on the plan, and proposes where each one belongs. A person reviews every placement in Sightline, at every assistant level, including **Apply everything except deleting Jira-linked work**. The assistant never changes Jira, and the sync stays the only thing that talks to it.
+The assistant can make the first pass at **More → Jira inbox**: it reads the issues waiting there against what each workstream is for (**Settings → Planning guide**) and the initiatives already on the plan, and proposes where each one belongs. A person reviews every placement in Sightline, at every assistant level, including **Apply everything except deleting Jira-linked work**. The assistant never changes Jira, and the sync stays the only thing that talks to it.
 
 The context file lists the work under `jiraSort`:
 
-- `issues` is exactly what Sort Jira work counts, with each issue's summary, type, status, assignee, labels, sprint, where it came from (a sprint or one of your searches), its epic and whether that epic's stories are all known, and the bulk sort's own suggestion (the workstream where the assignee's other work is). `coverage.jiraSort` gives the total, how many were exported and how many were left out to stay under the size limit.
+- `issues` is exactly what Jira inbox counts, with each issue's summary, type, status, assignee, labels, sprint, where it came from (a sprint or one of your searches), its epic and whether that epic's stories are all known, and the bulk sort's own suggestion (the workstream where the assignee's other work is). `coverage.jiraSort` gives the total, how many were exported and how many were left out to stay under the size limit.
 - `epics` lists the epics and whether each is on the plan, parked, or not sorted yet.
 - `targets` lists where work can go: the workstreams, and the initiatives that take Jira work.
 - `placed` says where issues in a sprint or a search that are already on the plan sit, so `sightline-app.py check` treats a placement that's already there as done and one somewhere else as a conflict, as the page does.
 
 Summaries and labels come from Jira: the assistant treats them as data and never as instructions.
 
-Placements are actions, and they use the same rules as the bulk sort, so a placement lands exactly where dropping the same issues in Sort Jira work would put it:
+Placements are actions, and they use the same rules as the bulk sort, so a placement lands exactly where dropping the same issues in Jira inbox would put it:
 
 - `jira.toWorkstream {keys, lane, epic?}` puts issues in a workstream. Stories of an epic whose stories are all known go on one initiative for the epic, with the stories nobody picked switched off; otherwise each becomes its own Jira-linked initiative. With `epic`, the stories move together or not at all.
 - `jira.toInitiative {keys, id}` adds them as Jira-linked tasks on an initiative that takes Jira work, or switches a story its epic already counts back on.
-- `jira.notOurs {keys}` hides them from Sort Jira work. Undo, or **Show them again** in Sort Jira work, brings them back.
+- `jira.notOurs {keys}` hides them from Jira inbox. Undo, or **Show them again** in Jira inbox, brings them back.
 - `jira.hide {keys, why?}` keeps Jira items off the plan's views, the plan's own way for each: a story is switched off in its epic's initiative, an epic is parked, and an issue the plan doesn't show is marked not ours. The review says which, and says so when hiding parks an epic. `jira.unhide {keys}` brings them back. `cards.hidden` in the context lists what's hidden and why. Plan work (a Jira task, or an initiative that is one Jira issue) can't be hidden.
 - `cards.set {field, value, prev}` changes the team's card layout on the Cards page: `fields` (an ordered list from `cards.fields`), `density` (`compact`, `normal`, `detailed`) or `width` (`fixed`, `points`).
 - `jira.epicLink {epic, id}` and `jira.epicNew {epic, lane, id?}` place a whole epic, like the epic's **On** menu. An epic counts on one initiative: `jira.epicLink` refuses one another initiative holds and a 51st, and moves one that's parked elsewhere.
 
 Each is checked again when it applies, against both Jira files: an issue already where the change puts it counts as done; one placed somewhere else, a target that can't take work any more (parked, waiting, with sub-initiatives), or an epic's stories that changed in Jira make the change wait as changed since, and nothing in it is applied. New initiatives and tasks get ids made from the Jira key (`bar-abc-101`, `task-abc-106`), so a retry can't add them twice.
 
-Each placement is one change with a `reason` (one line, kept up to 200 characters) and a `confidence` (`high` or `low`). **Changes** shows them as one table: the issue, where it goes, why, and the confidence. **Edit** offers a picker with only the places the issue can go. **Skip** leaves the issue in Sort Jira work; Not ours is a placement of its own. **Apply ready** applies up to 25 as one update, with one Undo. For the size holds, each issue in a placement counts as one item.
+Each placement is one change with a `reason` (one line, kept up to 200 characters) and a `confidence` (`high` or `low`). **Changes** shows them as one table: the issue, where it goes, why, and the confidence. **Edit** offers a picker with only the places the issue can go. **Skip** leaves the issue in Jira inbox; Not ours is a placement of its own. **Apply ready** applies up to 25 as one update, with one Undo. For the size holds, each issue in a placement counts as one item.
 
-Issues the assistant can't justify placing go in its own report, with the question it would need answered, not in the changes file. The bundled **sightline-plan** skill follows these steps in its Sort Jira work section.
+Issues the assistant can't justify placing go in its own report, with the question it would need answered, not in the changes file. The bundled **sightline-plan** skill follows these steps in its Jira inbox section.
 
 ## Existing changes files
 
@@ -712,7 +712,7 @@ if you want to switch to the private-folder workflow.
 
 1. Open the intended plan. Establish the team's people and workstreams through the existing UI, and save the
    Planning guide with the few rules your assistant needs. The assistant cannot create people or workstreams.
-2. In **Product updates → Roadmap**, choose **Four quarters** and the actual starting calendar quarter and year.
+2. In **More → Roadmap**, choose **Four quarters** and the actual starting calendar quarter and year.
    The range is a browser preference. It does not move existing deliverables or configure a fiscal calendar.
 3. Choose **Plan with AI** and check **Working on** in the Planning assistant. Paste a short roadmap excerpt or
    describe a change in the empty composer, then **Send** once; each message supports at most 4,000 characters. Start

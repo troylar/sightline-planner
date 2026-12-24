@@ -180,7 +180,7 @@ class Demo:
         n_stories = sum(len(v) for v in self.stories_of.values())
         orphans = sum(1 for v in self.issues.values() if not v["isEpic"] and not v["epic"])
         print(f"Wrote {out}/plan.json and {out}/jira/ ({len(epic_keys)} epics, {n_stories} stories, {orphans} with no parent).")
-        print(f"Open {out}/plan.json in Sightline, then connect {out}/jira through Settings > Jira connection. Use Work > Sort Jira work to place issues.")
+        print(f"Open {out}/plan.json in Sightline, then connect {out}/jira through Settings > Jira connection. Use More > Jira inbox to place issues.")
 
 
 def board_sprints(start: dt.date, count: int, weekday: int, parking: str) -> list:

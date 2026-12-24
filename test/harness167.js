@@ -11,7 +11,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
   const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/", virtualConsole:new VirtualConsole(), beforeParse(w){
     const RealDate = w.Date, now = new RealDate("2026-10-07T14:00:00").getTime();
     w.Date = class extends RealDate {constructor(...a){ a.length ? super(...a) : super(now); } static now(){ return now; }};
-    w.indexedDB = undefined; w.confirm = ()=>true; w.alert = ()=>{}; w.prompt = ()=>"T"; w.Element.prototype.scrollIntoView = ()=>{};
+    w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; }; w.HTMLDialogElement.prototype.close = function(){ this.open = false; }; w.indexedDB = undefined; w.confirm = ()=>true; w.alert = ()=>{}; w.prompt = ()=>"T"; w.Element.prototype.scrollIntoView = ()=>{};
     w.HTMLCanvasElement.prototype.getContext = ()=>null; w.CSS = w.CSS || {}; w.CSS.escape = s=>s; w.errs = []; w.addEventListener("error", e=>w.errs.push(e.message)); }});
   const w = dom.window, d = w.document, ev = s=>w.eval(s), J = s=>JSON.parse(ev(`JSON.stringify(${s})`));
   const T = s => { try { return J(s); } catch(e){ return undefined; } };
@@ -102,7 +102,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     ok("K23 / while composing doesn't open Find", $("#findPop").hidden);
     ok("K24 the row commands don't claim R, which steps through groupings instead: each has its own Shift key", T(`JSON.stringify(COMMANDS.filter(c=>/^rows-/.test(c.id)).map(c=>c.keys))`) === JSON.stringify([["Shift+W"],["Shift+O"],["Shift+E"]]));
     ev(`sel = null; render();`);
-    ok("K25 actions match the start of a word: \"lis\" offers Go to List, \"s\" doesn't", acts("lis").includes("Go to List") && !acts("s").includes("Go to List"), [acts("lis").join("|"), acts("s").join("|")].join(" / "));
+    ok("K25 actions match the start of a word: \"lis\" offers Projects, every task (it was List), \"s\" doesn't", acts("lis").includes("Go to Projects: every task") && !acts("s").includes("Go to Projects: every task"), [acts("lis").join("|"), acts("s").join("|")].join(" / "));
     ok("K26 a one- or two-letter search offers at most three actions, so plan items stay in view", acts("s").length <= 3 && acts("sh").length <= 3 && open("s").some(b=>!b.classList.contains("fcmd")), acts("s").join("|"));
     ev(`closeFind()`);
     const enter = () => $("#findIn").dispatchEvent(new w.KeyboardEvent("keydown", {key:"Enter", bubbles:true}));

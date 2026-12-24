@@ -73,11 +73,11 @@ async function page(){
     ok("Updates opens the existing Roadmap", ev("UI.ws") === "roadmap" && !d.querySelector("#ws-roadmap").hidden);
     d.querySelector("#delivery-status").click();
     ok("delivery status opens the existing whole-plan report", ev("UI.ws") === "plan" && ev("UI.planTab") === "report" && !d.querySelector("#ws-plan").hidden);
-    d.querySelector("#set-calendar").click();
+    d.querySelector("#set-details").click();
     ev("goMainGroup('delivery')"); ev("goMainGroup('settings')");
-    ok("Settings remembers Calendar after a visit to Delivery", ev("UI.ws") === "plan" && ev("UI.planTab") === "calendar" && [...d.querySelectorAll('#ws-plan [data-plan="calendar"]')].every(section=>!section.hidden));
+    ok("Settings remembers Plan details after a visit to Delivery", ev("UI.ws") === "plan" && ev("UI.planTab") === "details" && [...d.querySelectorAll('#ws-plan [data-plan="details"]')].every(section=>!section.hidden));
     d.querySelector("#tab-plan").click();
-    ok("clicking the Settings heading keeps the selected Calendar section", ev("UI.planTab") === "calendar" && d.querySelector('#set-calendar').getAttribute("aria-current") === "page");
+    ok("clicking the Settings heading keeps the selected section", ev("UI.planTab") === "details" && d.querySelector('#set-home').getAttribute("aria-current") === "page");
     ok("workspace transitions raise no page errors", !w.errors.length, w.errors.join(" | "));
     await wait(30);
   });
