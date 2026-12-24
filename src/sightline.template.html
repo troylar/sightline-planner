@@ -709,7 +709,7 @@ textarea.celltext{field-sizing:content;min-height:0;width:100%;resize:none;font:
 .tacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .tacts .btn{font-size:11.5px;padding:3px 7px}
 /* J / K land on a row: the whole row shows where you are, like the List */
-.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.tbl tbody tr:focus-visible,.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
+.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.planrows li:has(>.ezp:focus-visible),.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
 .trow:has(.tname:focus-visible) .tname:focus-visible,.rmideas li:has(.dvidea:focus-visible) .dvidea:focus-visible{outline:none}
 .trow:focus-visible,.trow:has(.tname:focus-visible){padding-inline:6px;margin-inline:-6px}.rmideas li:has(.dvidea:focus-visible){padding:4px 8px;margin:-4px -8px}.trow .tname{display:block;max-width:100%}
 @media (max-width:700px){.trow{grid-template-columns:1fr auto}.tmeta{grid-column:1/-1}.tacts{grid-column:1/-1;justify-content:flex-start}}
@@ -1591,7 +1591,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezlist li>.ezitem{margin:4px 0 18px}
 /* Milestones, Gates, Decisions and Risks: the same lines as Projects; the open one shows its fields under it */
 .planrows{--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);font-size:16px;line-height:1.4;overflow:visible}
-.planrows .ezp{font:inherit}.planrows .ezp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.planrows .ezp .n{font-size:17px}
+.planrows .ezp{font:inherit}.planrows .ezlist>li{margin:0 -8px;padding:0 8px}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
 .planrows>.hint{font-size:14px;margin:0 0 10px}.planrows .ezlink{margin:14px 0}
 .planedit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;padding:4px 0 22px}
 .planedit .full{grid-column:1/-1}.planedit .field{min-width:0;gap:5px}.planedit .flabel{font-size:14px}
@@ -18687,7 +18687,7 @@ function renderTables(){
 // Milestones, Gates, Decisions and Risks: a line each, with its status, name, owner and date. What's still open comes
 // first, soonest first; what's settled or past is folded away. Pressing a line opens its fields under it, one at a time.
 const planOpen = {}, planPast = {};
-const PLAN_ONE = {milestones:"milestone", gates:"gate", decisions:"decision", risks:"risk"}, PLAN_PAST = {milestones:"earlier", gates:"earlier", decisions:"decided", risks:"closed"};
+const ROW_ONE = {milestones:"milestone", gates:"gate", decisions:"decision", risks:"risk"}, ROW_PAST = {milestones:"earlier", gates:"earlier", decisions:"decided", risks:"closed"};
 function planLine(key, x){
   const t = todayDay(), iso = v => validIso(v) ? isoToDay(v) : null, names = ownerNames(x).join(", "), ask = iso(x.escalateBy);
   const follow = [x.next ? `Next: ${x.next}` : "", x.waitingOn ? `Waiting on ${x.waitingOn}` : ""].filter(Boolean).join(". ");
@@ -18708,7 +18708,7 @@ function planFieldText(row, f, opts){ const v = row[f];
   if (opts === "msdate") return v == null ? "" : fmtDay(nearWeekday(atToDay(v))); if (opts === "isodate" || opts === "gdate") return validIso(v) ? fmtDay(isoToDay(v)) : "";
   if (opts === "item") return v ? (n => n ? n : "")(barById(v) ? chartLabel(barById(v)) : (dvById(v) || {}).name) : ""; if (Array.isArray(opts)) return v ? optWord(v) : ""; return String(v ?? ""); }
 function renderPlanRows(key){
-  const host = $("#t-" + key), one = PLAN_ONE[key], can = editable() && !present, a = document.activeElement, was = a && host.contains(a) ? {id:a.closest("[data-row]")?.dataset.row, f:a.closest("[data-f]")?.dataset.f, all:a.dataset.all, past:a.matches(".planpast")} : null;
+  const host = $("#t-" + key), one = ROW_ONE[key], can = editable() && !present, a = document.activeElement, was = a && host.contains(a) ? {id:a.closest("[data-row]")?.dataset.row, f:a.closest("[data-f]")?.dataset.f, all:a.dataset.all, past:a.matches(".planpast")} : null;
   const {open, past} = planRowsOf(key), over = open.filter(r=>r.L.over).length, openId = planOpen[key];
   const fill = (btn, L) => btn.replaceChildren(h("span",{class:"ezst"}, ezIcon(L.icon, "var(--ez-inv)"), L.say), h("span",{class:"n",title:L.name || null}, h("b",{}, L.name || `Untitled ${one}`, L.off ? h("span",{class:"misflag",title:L.off,"aria-label":L.off}, " \u26a0") : null), L.note ? h("span",{class:"w"}, L.note) : null), h("span",{class:"o"}, L.who || "No owner yet"), h("span",{class:"e"}, L.day != null ? fmtDay(L.day) : L.when || "No date"));
   const draw = ({x, i, L}) => { const on = openId === x.id, btn = h("button",{type:"button",class:"ezp","aria-expanded":String(on),"aria-label":[L.name || `Untitled ${one}`, L.say, L.who || "No owner yet", L.day != null ? fmtDay(L.day) : L.when || "No date"].join(", "),
@@ -18723,7 +18723,7 @@ function renderPlanRows(key){
   host.replaceChildren(...nonNull(
     S[key].length ? h("p",{class:"hint"}, [key === "milestones" || key === "gates" ? `${open.length} ahead` : `${open.length} open`, over ? `${over} overdue or to escalate` : ""].filter(Boolean).join(", ")) : h("p",{class:"hint"}, `No ${one}s yet.` + (can ? " Use + Add to write the first one." : "")),
     ...(open.length ? far(open, "plan-" + key) : []),
-    past.length ? h("button",{type:"button",class:"ezlink planpast","aria-expanded":String(!!planPast[key]),onclick:()=>{ planPast[key] = !planPast[key]; if (!planPast[key] && past.some(r=>r.x.id === openId)) planOpen[key] = ""; renderPlanRows(key); host.querySelector(".planpast").focus(); }}, planPast[key] ? `Hide the ${past.length} ${PLAN_PAST[key]}` : `Show ${past.length} ${PLAN_PAST[key]}`) : null,
+    past.length ? h("button",{type:"button",class:"ezlink planpast","aria-expanded":String(!!planPast[key]),onclick:()=>{ planPast[key] = !planPast[key]; if (!planPast[key] && past.some(r=>r.x.id === openId)) planOpen[key] = ""; renderPlanRows(key); host.querySelector(".planpast").focus(); }}, planPast[key] ? `Hide the ${past.length} ${ROW_PAST[key]}` : `Show ${past.length} ${ROW_PAST[key]}`) : null,
     ...(past.length && planPast[key] ? far(past, "planpast-" + key) : [])));
   if (was && !host.contains(document.activeElement)){ const li = was.id && planRowEl(key, was.id), el = was.all ? host.querySelector(`[data-all="${was.all}"]`) : was.past ? host.querySelector(".planpast") : li && ((was.f && li.querySelector(`[data-f="${was.f}"] :is(textarea,input,select,button)`)) || li.querySelector("button.ezp")); if (el) el.focus({preventScroll:true}); }
 }
