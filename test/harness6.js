@@ -134,9 +134,11 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   ok("SN8: attached notes survive save/load", ev(`parseText(serialize(S,"x.json")).notes.some(n=>n.on==="task:t1")`));
   // --- fix dependency conflicts in one click ---
   ev(`S.meta.autoSchedule = false; barById("Z").start = 0; barById("X").span = 3; render()`);
-  ok("DF1: the warning offers 'Move them later'", ev(`depProblems(barById("Z")).length`) > 0 && !!d.querySelector("#fixDeps"));
-  d.querySelector("#fixDeps").click();
-  ok("DF2: one click clears the conflicts (auto-move stays off)", ev(`depProblems(barById("Z")).length`) === 0 && ev("S.meta.autoSchedule") === false && !d.querySelector("#fixDeps"));
+  ok("DF1: the warning offers a review", ev(`depProblems(barById("Z")).length`) > 0 && !!d.querySelector("#fixDeps"));
+  { const was = ev("JSON.stringify(S)"); d.querySelector("#fixDeps").click();
+    ok("DF1b: the review says what would move and moves nothing", /^Move \d+ items? later\?$/.test(d.querySelector("#dlgMove h2").textContent) && ev("JSON.stringify(S)") === was, d.querySelector("#dlgMove h2").textContent); }
+  d.querySelector("#moveYes").click();
+  ok("DF2: saying yes clears the conflicts (auto-move stays off)", ev(`depProblems(barById("Z")).length`) === 0 && ev("S.meta.autoSchedule") === false && !d.querySelector("#fixDeps"));
   ev("undo(); S.meta.autoSchedule = true; render()");
   // --- "Move them later" at the end of the plan and after waiting blocks ---
   { const keep = ev("JSON.stringify(S)");

@@ -1,5 +1,58 @@
 [
 {
+  "version": "1.194.0",
+  "date": "2026-12-24",
+  "headline": "Adding your first project is easier, and fewer surprises",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "Every simple page",
+      "title": "Add a project without leaving the page",
+      "before": "+ Add > Project took you to the full Timeline and opened a long panel.",
+      "now": "A small form asks for the name, the dates and who owns it. Save it and you're still on the same page.",
+      "where": "+ Add > Project on Coming up, Projects, People or More"
+    },
+    {
+      "kind": "new",
+      "area": "Coming up",
+      "title": "Set up a new plan in three steps",
+      "before": "Set up this plan opened an empty chart.",
+      "now": "It asks what the plan is called, who is on the team and what the first project is. You can leave any step for later.",
+      "where": "Coming up, in a plan with nothing in it yet"
+    },
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "See what would move before it moves",
+      "before": "Move them later moved every item that started too early in one click, sometimes by years.",
+      "now": "The button now says Review. It lists what would move and to when, and says when the last work would end. Nothing moves until you say yes.",
+      "where": "The bar at the top when work starts before what it waits for"
+    },
+    {
+      "kind": "improved",
+      "area": "Holidays",
+      "title": "A holiday needs a name and a day first",
+      "before": "Adding a holiday put a nameless day in the plan right away, and moved work.",
+      "now": "It asks for the name, the first day and, for a longer break, the last day. The plan changes when you press Add holiday.",
+      "where": "+ Add > Holiday, or Settings > Work calendar"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "A new project starts today",
+      "before": "It started on Monday of this week, so it could be late from the moment you added it.",
+      "now": "It starts on the day you add it, or on the next working day. On the Projects page, a project that starts today no longer counts as past its start date."
+    },
+    {
+      "kind": "fixed",
+      "area": "Item panel",
+      "title": "The first click on another field works",
+      "before": "After you typed a title, the first click on Owner was lost, and the letters you typed next ran shortcuts.",
+      "now": "The field you press gets the cursor. After you press an empty part of the panel, letters don't run shortcuts until you press something on the page."
+    }
+  ]
+},
+{
   "version": "1.193.0",
   "date": "2026-12-23",
   "headline": "Timeline, Today, Sprint and Settings get the simple look",

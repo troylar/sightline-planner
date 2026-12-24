@@ -8,7 +8,7 @@ const R = []; const ok = (n, c, x = "") => R.push(`${c ? "PASS" : "FAIL"}  ${n}$
 setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 60000).unref();
 const wait = ms => new Promise(r=>setTimeout(r, ms));
 (async()=>{
-  const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/#ws=timeline", virtualConsole:new VirtualConsole(), beforeParse(w){
+  const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/#ws=timeline", virtualConsole:new VirtualConsole(), beforeParse(w){ w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; }; w.HTMLDialogElement.prototype.close = function(){ this.open = false; };
     const RealDate = w.Date, now = new RealDate("2026-10-07T14:00:00").getTime();
     w.Date = class extends RealDate {constructor(...a){ a.length ? super(...a) : super(now); } static now(){ return now; }};
     w.indexedDB = undefined; w.confirm = ()=>true; w.alert = ()=>{}; w.prompt = ()=>"T"; w.Element.prototype.scrollIntoView = ()=>{};
@@ -35,10 +35,10 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     ev(`cycleReview("dep");`);
     ok("T5 cycling the conflicts selects the task", J(`sel`)?.type === "task" && J(`sel`)?.id === "b");
     ev(`present = false; sel = null; render();`);
-    ok("T6 for one, the button says Move it later", $("#fixDeps")?.textContent === "Move it later", $("#fixDeps")?.textContent);
-    ev(`fixDeps();`);
+    ok("T6 for one, the button says Review it", $("#fixDeps")?.textContent === "Review it", $("#fixDeps")?.textContent);
+    $("#fixDeps").click(); $("#moveYes").click();
     const st = $("#status")?.textContent || "";
-    ok("T7 Move them later moves it after what it waits for, and nothing is left; the done task keeps its dates", T(`taskById("b").t.start`) === "2026-10-16" && T(`taskById("c").t.start`) === "2026-10-05" && T(`depClashes().length`) === 0 && /^Moved 1 item so it starts after what it waits for\./.test(st), `${T(`taskById("b").t.start`)} | ${st}`);
+    ok("T7 saying yes moves it after what it waits for, and nothing is left; the done task keeps its dates", T(`taskById("b").t.start`) === "2026-10-16" && T(`taskById("c").t.start`) === "2026-10-05" && T(`depClashes().length`) === 0 && /^Moved 1 item so it starts after what it waits for\./.test(st), `${T(`taskById("b").t.start`)} | ${st}`);
     ok("E1 no page errors", !J("errs").length, J("errs").join("; "));
   } catch(e){ R.push("FAIL  harness threw: " + e.stack); }
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length;

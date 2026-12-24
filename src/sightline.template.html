@@ -1658,6 +1658,24 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .othertools>a:hover{outline:2px solid var(--on-brand);outline-offset:2px}
 .othertools>a:focus-visible{outline:3px solid var(--on-brand);outline-offset:2px}
 #dlgTools{max-width:480px}#dlgTools label{display:block;margin-top:12px;font-weight:600}#dlgTools input{display:block;width:100%;min-height:40px;margin-top:5px;padding:0 10px;border:1px solid var(--ink);border-radius:var(--rad);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}#toolsMsg{margin-top:12px}#toolsMsg:empty{display:none}
+.smalldlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--rad-card);background:var(--surface);color:var(--ink);font-size:16px;line-height:1.4;overflow:auto}
+.smalldlg::backdrop{background:rgb(26 46 26 / 60%)}
+.smalldlg form{padding:24px;border-top:12px solid var(--brand)}
+.smalldlg h2{margin:0 0 12px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.smalldlg p{margin:0;font-size:16px;line-height:1.4}.smalldlg p.hint,.smalldlg .sdstep{font-size:14px;color:var(--ink-3)}
+.smalldlg .sdbody,.smalldlg .sdform{display:flex;flex-direction:column;gap:16px}
+.smalldlg .sdtwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.smalldlg .sdfield{display:flex;flex-direction:column;gap:6px;min-width:0}.smalldlg label{font-weight:700;font-size:16px}
+.smalldlg :is(.sdfield>input,select,textarea,.opick){width:100%;min-height:44px;height:auto;padding:8px 16px;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:var(--surface);color:var(--ink);font:inherit;font-weight:500}
+.smalldlg .opick{padding:4px 12px}.smalldlg .opick input{font:inherit;font-weight:500;min-height:32px;color:var(--ink)}.smalldlg .ochip{font-size:14px}.smalldlg .ochip .ox{min-width:28px;min-height:28px}
+.smalldlg .olist{position:static;order:9;flex:1 0 100%;border:0;box-shadow:none;max-height:176px;overflow:auto}.smalldlg .olist[hidden]{display:none}.smalldlg .oopt{font-size:16px;min-height:44px}
+.smalldlg :is(input,select,textarea,.opick:focus-within,button):is(:focus-visible,.opick){outline:3px solid var(--ink);outline-offset:2px}.smalldlg .opick:not(:focus-within){outline:0}.smalldlg .opick input,.smalldlg .opick input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
+.smalldlg .sdmsg{margin-top:16px;font-weight:700}.smalldlg .sdmsg:empty{display:none}.smalldlg .sdmsg::before{content:"! ";color:var(--bad)}
+.smalldlg .sdfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:24px}
+.sdbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ink);color:var(--surface);font:inherit;font-weight:700;cursor:pointer}.sdbtn.second{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.smalldlg .sdlist{list-style:none;margin:0;padding:0;max-height:min(320px,34vh);overflow:auto;border-top:1px solid var(--rule)}.smalldlg .sdlist li{display:flex;gap:18px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)}.smalldlg .sdlist .n{font-weight:700;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.smalldlg .sdlist .d{flex:none;color:var(--ink-3);font-size:14px;padding-top:2px}
+.smalldlg .sdfact{font-weight:700}.smalldlg .linkish{align-self:flex-start;min-height:44px;font-size:16px;font-weight:700}
+@media (max-width:480px){.smalldlg form{padding:18px}.smalldlg .sdtwo{grid-template-columns:1fr}.smalldlg .sdfoot .sdbtn{flex:1 1 auto}}
 /* The menu carries the olive across the corner; the page you're on has a solid olive edge. */
 .sidenav{padding-top:0;border-right-color:var(--rule)}
 .snbar{align-items:center;justify-content:space-between;min-height:60px;margin:0 -8px 10px;padding:0 10px 0 18px;font-weight:700;font-size:16px;color:var(--on-brand);background:var(--brand);flex:none}
@@ -3048,7 +3066,7 @@ function findCycles(){
 function taskReaches(fromId, toId){ const seen = new Set(), st = [fromId]; while (st.length){ const id = st.pop(); if (id === toId) return true; if (seen.has(id)) continue; seen.add(id); const f = taskById(id); if (f) st.push(...(f.t.dependsOn || [])); } return false; }
 const jiraFixed = o => { const L = jiraLockOf(o); return !!(L && L.dates); };
 function reschedule(){
-  if (S.meta.autoSchedule === false) return {moved:0};
+  if (S.meta.autoSchedule === false) return {moved:0, ids:new Set()};
   const sd = startDay(), hs = HS(), none = new Set(), gates = new Map(S.gates.map(g=>[g.id,g])), bars = new Map(S.bars.map(b=>[b.id,b]));
   const tasks = new Map(); S.bars.forEach(b=>(b.tasks||[]).forEach(t=>tasks.set(t.id, t)));
   const looped = taskLoops();                      // A waits for B waits for A: leave them where they are, or every edit pushes both later
@@ -3083,7 +3101,7 @@ function reschedule(){
   }
   S.milestones.forEach(m=>{ const bs = (m.after || []).map(id=>bars.get(id)).filter(Boolean); if (!bs.length) return;
     const at = (nearWeekday(Math.max(...bs.map(barEndDay))) - sd)/7; if (m.at == null || Math.abs(m.at - at) > 1e-6){ m.at = at; movedIds.add(m.id); } });
-  return {moved:movedIds.size};
+  return {moved:movedIds.size, ids:movedIds};
 }
 // Everything linked to an item (for highlighting and the detail card).
 function linksOf(type, id){
@@ -5390,17 +5408,45 @@ function drawBanners(){
     host.append(h("div",{class:"banner warn",role:"status"},
       late.length ? h("span",{}, h("b",{}, `${late.length} late${partialView() ? " in the whole plan" : ""}: `), ...list(late)) : null,
       dep.length ? h("span",{}, h("b",{}, dep.length === 1 ? "1 starts before what it waits for finishes: " : `${dep.length} start before what they wait for finishes: `), ...list(dep), " ",
-        editable() ? h("button",{type:"button",class:"btn",id:"fixDeps",title:"Push each one to start after what it waits for (and anything after it)",onclick:()=>fixDeps()}, dep.length === 1 ? "Move it later" : "Move them later")
+        editable() ? h("button",{type:"button",class:"btn",id:"fixDeps",title:"See what would move, and to when, before anything does",onclick:()=>openMoveReview()}, dep.length === 1 ? "Review it" : `Review ${dep.length}`)
           : file.handle && !present ? h("span",{class:"hint"},"(Start editing to fix)") : null) : null,
       cyc.length ? h("span",{}, h("b",{}, `Dependency loop: `), ...list(cyc)) : null,
       dead.length ? h("span",{}, h("b",{}, `${dead.length} wait${dead.length===1?"s":""} for something canceled: `), dead.slice(0,4).join(", ") + (dead.length > 4 ? "…" : ""), " (open them to re-link or drop the link)") : null));
   }
 }
 
-// One click: push everything that starts before what it waits for, even with automatic moving turned off.
+// What pushing everything that starts too early would do, worked out on a copy: the plan itself isn't touched.
+function moveTrial(){
+  const keep = S, ends = p => p.bars.reduce((m, b)=>b.parked ? m : Math.max(m, barEndDay(b, p)), -Infinity);
+  const spans = ()=>{ const m = new Map(), hs = HS(); S.bars.forEach(b=>{ m.set(b.id, {name:chartLabel(b), s:wkDay(b.start)}); (b.tasks || []).forEach(t=>m.set(t.id, {name:taskTitle(t), s:taskSpan(t, hs).s})); });
+    S.milestones.forEach(x=>{ if (x.at != null) m.set(x.id, {name:x.what || "Milestone", s:wkDay(x.at)}); }); blockInstances().forEach(x=>m.set(x.id, {name:x.label, s:x.s})); return m; };
+  try {
+    dropJiraMemos(); const was = spans(), end0 = ends(S), weeks0 = S.meta.weeks;
+    S = clone(keep); dropJiraMemos(); S.meta.autoSchedule = true; const r = reschedule(); fitAfter(S, Math.max(0, ...S.bars.map(b=>b.start + b.span)));
+    const now = spans(), rows = [...r.ids].map(id=>{ const a = was.get(id), b = now.get(id); return {id, name:(b || a || {}).name || "Untitled", from:a ? a.s : null, to:b ? b.s : null}; }).sort((a, b)=>(b.to - b.from || 0) - (a.to - a.from || 0));
+    return {moved:r.moved, rows, weeks0, weeks:S.meta.weeks, end0, end:ends(S), left:depClashes().length};
+  } finally { S = keep; dropJiraMemos(); }
+}
+// The warning's button: how many would move, how far, and what it does to the plan's end. Nothing moves until you say so.
+function openMoveReview(){
+  if (!editable()) return;
+  const n = depClashes().length, T = moveTrial(), yr = d => dayToDate(d).getUTCFullYear(), far = T.rows.some(r=>[r.from, r.to].some(d=>d != null && yr(d) !== yr(todayDay()))), day = far ? fmtDayY : fmtDay, things = k => `${k} item${k === 1 ? "" : "s"}`, D = smallDialog("dlgMove", !T.moved ? "Nothing here can move" : `Move ${things(T.moved)} later?`, ()=>{ if (T.moved){ D.shut(); fixDeps(); } });
+  const list = h("ul",{class:"sdlist","aria-label":"What would move"}), draw = all => list.replaceChildren(...(all ? T.rows : T.rows.slice(0, 8)).map(r=>h("li",{}, h("span",{class:"n",title:r.name}, r.name), h("span",{class:"d"}, r.from == null || r.to == null ? "" : `${day(r.from)} to ${day(r.to)}`))));
+  draw(false);
+  D.body.append(...nonNull(
+    h("p",{}, !T.moved ? `${n === 1 ? "It starts" : "They start"} too early, but the dates come from Jira, or the work waits for itself in a loop. Open ${n === 1 ? "it" : "them"} to check the links.`
+      : `${n === 1 ? "1 item starts" : `${n} items start`} before what ${n === 1 ? "it waits" : "they wait"} for finishes. ${T.moved === 1 ? "It would start after it." : "Moving them later also moves the work that waits for them."}`),
+    T.moved ? h("p",{class:"sdfact",id:"moveEnd"}, T.end > T.end0 ? `The last work would end ${fmtDayY(T.end)} instead of ${fmtDayY(T.end0)}.` : "The last work would still end the same day.", T.weeks > T.weeks0 ? ` The plan would grow from ${T.weeks0} to ${T.weeks} weeks.` : "") : null,
+    T.moved && T.left ? h("p",{}, `${things(T.left)} would still start too early after that. Open ${T.left === 1 ? "it" : "them"} to check what ${T.left === 1 ? "it waits" : "they wait"} for.`) : null,
+    T.moved ? list : null,
+    T.rows.length > 8 ? h("button",{type:"button",class:"linkish",id:"moveAll",onclick:e=>{ draw(true); e.target.remove(); list.tabIndex = 0; list.focus(); }}, `Show all ${T.rows.length}`) : null));
+  D.foot.append(...nonNull(h("button",{type:"button",class:"sdbtn second",id:"moveNo",onclick:()=>D.shut()}, T.moved ? "Leave them" : "Close"), T.moved ? h("button",{type:"submit",class:"sdbtn",id:"moveYes"}, `Move ${things(T.moved)}`) : null));
+  D.show("#moveNo");
+}
+// Push everything that starts before what it waits for, even with automatic moving turned off.
 function fixDeps(){
   const n0 = depClashes().length, weeks0 = S.meta.weeks; let moved = 0;
-  const ok = commit(()=>{ const was = S.meta.autoSchedule; S.meta.autoSchedule = true; moved = reschedule().moved; S.meta.autoSchedule = was; if (!moved) return NOCHANGE; }, {quiet:true, grow:true});
+  const ok = commit(()=>{ const was = S.meta.autoSchedule; S.meta.autoSchedule = true; moved = reschedule().moved; S.meta.autoSchedule = was; if (!moved) return NOCHANGE; fitAfter(S, Math.max(0, ...S.bars.map(b=>b.start + b.span))); }, {quiet:true, grow:true});
   render();
   const left = depClashes().length;
   setStatus(!ok ? "Nothing needed moving." : `Moved ${moved} item${moved===1?"":"s"} so ${n0 === 1 ? "it starts" : "they start"} after what ${n0 === 1 ? "it waits" : "they wait"} for` + (left ? `, but ${left} still conflict${left===1?"s":""}. Open ${left===1?"it":"them"} to check the links.` : ".") + (S.meta.weeks > weeks0 ? ` The plan now runs ${S.meta.weeks} weeks.` : "") + (file.handle ? " Click Save to keep it." : " Undo puts them back."));
@@ -6799,7 +6845,7 @@ const HELP = [
     h("h3",{},"Moving and nesting"),
     h("ul",{}, h("li",{}, "Drag a bar to move it, drag its edges to resize, drag it to another workstream to move it there."), h("li",{}, "Hold a dragged bar over another one for a moment to put it inside."), h("li",{}, "In Days view, drag the ⋮⋮ grip in the name column to reorder or nest. The panel also has Part of, Indent, Outdent and ↑ ↓.")),
     h("h3",{},"Dependencies"),
-    h("p",{}, "Drag from an item's dot to another item, or tick \"Starts after these finish\" in its panel. When something runs longer, what waits for it moves later automatically (you can turn that off with Move linked items automatically, in an initiative's panel). If the warning bar says items start before what they wait for, initiatives or open tasks, click ", h("b",{},"Move them later"), ". Finished tasks keep the dates they ran on."),
+    h("p",{}, "Drag from an item's dot to another item, or tick \"Starts after these finish\" in its panel. When something runs longer, what waits for it moves later automatically (you can turn that off with Move linked items automatically, in an initiative's panel). If the warning bar says items start before what they wait for, initiatives or open tasks, click ", h("b",{},"Review"), " to see what would move, then say yes or leave them. Finished tasks keep the dates they ran on."),
     h("h3",{},"Calendar"),
     h("p",{}, "Holidays (Settings → Work calendar) and each person's time off (Delivery → Capacity) are skipped when counting working days. ", h("b",{},"Set baseline"), " (Delivery → Snapshots) before a review; afterwards moved items show how far they slipped.")]],
   ["views", "Views and finding", ()=>[
@@ -7421,6 +7467,95 @@ function openOtherTools(){
     field("dailies", "Dailies", "http://127.0.0.1:8765/now"), field("flightdeck", "Flightdeck", "https://"), h("p",{id:"toolsMsg",class:"hint",role:"alert"}),
     h("div",{class:"dlg-actions"}, h("button",{type:"button",class:"btn",onclick:()=>{ dlg.close(); dlg.remove(); }}, "Cancel"), h("button",{type:"submit",class:"btn primary",id:"toolsSave"}, "Save"))));
   document.body.append(dlg); dlg.showModal(); dlg.querySelector("input").focus(); }
+// ================= small questions, asked on the page you're on =================
+// One look and one behavior: a title, what it asks, what's wrong (if anything), and two buttons. Esc and Cancel change
+// nothing, and closing goes back to where you were.
+function smallDialog(id, title, onSave){
+  document.getElementById(id)?.remove();
+  const at = document.activeElement, from = at && at !== document.body ? at : addMenuReturn, body = h("div",{class:"sdbody"}), msg = h("p",{class:"sdmsg",role:"alert"}), foot = h("div",{class:"sdfoot"}), head = h("h2",{id:id + "H"}, title);
+  const dlg = h("dialog",{id,class:"smalldlg","aria-labelledby":id + "H"}, h("form",{novalidate:true,onsubmit:e=>{ e.preventDefault(); msg.textContent = ""; onSave(); }}, head, body, msg, foot));
+  const gone = ()=>{ if (!dlg.isConnected) return; dlg.remove(); (from && from.isConnected && from.offsetParent ? from : $("#addBtn"))?.focus?.(); };
+  dlg.addEventListener("close", gone);
+  return {dlg, head, body, foot, shut:()=>{ dlg.close(); gone(); }, say:(t, q)=>{ msg.textContent = t; if (q) dlg.querySelector(q)?.focus(); },
+    show:q=>{ document.body.append(dlg); dlg.showModal(); dlg.querySelector(q)?.focus(); }};
+}
+const sdField = (id, label, input, hint) => h("div",{class:"sdfield"}, h("label",{for:id}, label), input, hint ? h("p",{class:"hint",id:id + "-h"}, hint) : null);
+// A new project's few questions. Used by + Add on the simple pages and by the last step of setting up a plan.
+function projectForm(D){
+  let owners = [], fresh = [], endPicked = false;
+  const hs = HS(), start0 = nextWork(Math.max(todayDay(), startDay()), hs), endFor = d => dayToIso(addWork(nextWork(d, hs), 10, hs));
+  const name = h("input",{type:"text",id:"np-name",maxlength:"200",autocomplete:"off"}), from = h("input",{type:"date",id:"np-from",value:dayToIso(start0),min:S.meta.start}), to = h("input",{type:"date",id:"np-to",value:endFor(start0)});
+  from.addEventListener("change", ()=>{ if (!endPicked && validIso(from.value)) to.value = endFor(isoToDay(from.value)); });
+  to.addEventListener("change", ()=>{ endPicked = true; });
+  const lane = S.lanes.length > 1 ? h("select",{id:"np-lane"}, ...S.lanes.map(l=>h("option",{value:l.id}, l.name || "Untitled"))) : null, who = h("div",{});
+  const drawWho = ()=>who.replaceChildren(ownerPicker("np-owner", ()=>owners, null, {outside:true, draft:fresh, save:(next, np)=>{ if (np) fresh.push(np); owners = next; fresh = fresh.filter(x=>owners.includes(x.id)); drawWho(); }}));
+  drawWho();
+  const el = h("div",{class:"sdform"}, sdField("np-name", "Project name", name), h("div",{class:"sdtwo"}, sdField("np-from", "Starts", from), sdField("np-to", "Ends (your best guess)", to)), sdField("np-owner", "Owner (optional)", who), lane ? sdField("np-lane", "Workstream", lane) : null);
+  const save = ()=>{
+    const label = name.value.trim(), typed = ($("#np-owner")?.value || "").trim();
+    if (!label){ D.say("Give the project a name.", "#np-name"); return false; }
+    if (!validIso(from.value)){ D.say("Pick the day it starts.", "#np-from"); return false; }
+    const s0 = nextWork(isoToDay(from.value), hs);
+    if (isoToDay(from.value) < startDay()){ D.say(`This plan starts ${fmtDayY(startDay())}. Pick that day or later.`, "#np-from"); return false; }
+    if (!validIso(to.value)){ D.say("Pick the day it ends. You can change it later.", "#np-to"); return false; }
+    const e = isoToDay(to.value), days = workBetween(s0, e, hs);
+    if (e < isoToDay(from.value)){ D.say("It ends before it starts. Pick a later end.", "#np-to"); return false; }
+    if (days < 3){ D.say(`A project lasts at least three working days. The first end that works is ${fmtDayY(addWork(s0, 3, hs))}.`, "#np-to"); return false; }
+    if ((e - startDay()) / 7 > 519){ D.say("That end is too far away for one plan. Check the year.", "#np-to"); return false; }
+    if (typed){ const p = S.people.find(x=>!x.inactive && lc(x.name) === lc(typed)); if (p){ if (!owners.includes(p.id)) owners = [...owners, p.id]; } else { D.say(`Pick ${typed} from the list to make them the owner, or clear the box.`, "#np-owner"); return false; } }
+    const id = newId("bar"), weeks0 = S.meta.weeks;
+    const done = commit(s=>{ fresh.forEach(np=>s.people.push(mkPerson(np.id, np.name, s.people.length, np.ext)));
+      if (act("initiative.add", {id, lane:lane ? lane.value : s.lanes[0]?.id, start:0, label, owners, ...(filterTags().length ? {tags:[...filterTags()]} : {})}) === NOCHANGE) return NOCHANGE;
+      const b = s.bars.find(x=>x.id === id); b.start = (s0 - startDay()) / 7; b.span = days / 5; fitAfter(s, b.start + b.span); });
+    if (!done){ D.say($("#status").textContent || "That couldn't be added."); return false; }
+    const t = todayDay(); setStatus(`Added ${label}. It ${s0 === t ? "starts today" : (s0 < t ? "started " : "starts ") + fmtDay(s0)} and ends ${fmtDay(barEndDay(barById(id)))}.` + (S.meta.weeks > weeks0 ? ` The plan now runs ${S.meta.weeks} weeks.` : ""));
+    return true;
+  };
+  return {el, save};
+}
+function openNewProject(){
+  if (!editable()) return;
+  let P; const D = smallDialog("dlgProject", "New project", ()=>{ if (P.save()) D.shut(); }); P = projectForm(D);
+  D.body.append(P.el); D.foot.append(h("button",{type:"button",class:"sdbtn second",onclick:()=>D.shut()}, "Cancel"), h("button",{type:"submit",class:"sdbtn",id:"np-save"}, "Add project"));
+  D.show("#np-name");
+}
+function openHoliday(){
+  if (!editable()) return;
+  const D = smallDialog("dlgHoliday", "Add a holiday", ()=>{ const nm = name.value.trim();
+    if (!nm){ D.say("Name it, so people know why the day is off.", "#nh-name"); return; }
+    if (!validIso(from.value)){ D.say("Pick the day.", "#nh-from"); return; }
+    if (to.value && !validIso(to.value) || to.validity?.badInput){ D.say("Pick the last day, or leave it empty for one day.", "#nh-to"); return; }
+    if (to.value && to.value < from.value){ D.say("The last day is before the first day.", "#nh-to"); return; }
+    let why = ""; if (!addDaysOff(nm, from.value, to.value, t=>{ why = t; })){ D.say(why || $("#status").textContent, "#nh-from"); return; }
+    const i = S.holidays.findIndex(x=>x.date >= from.value && x.name === nm); D.shut();
+    const row = $("#hol-" + i)?.closest("tr"); if (row){ row.scrollIntoView?.({block:"center"}); row.classList.add("flash"); setTimeout(()=>row.classList.remove("flash"), 1600); } });
+  const name = h("input",{type:"text",id:"nh-name",maxlength:"60",autocomplete:"off"}), from = h("input",{type:"date",id:"nh-from"}), to = h("input",{type:"date",id:"nh-to"});
+  D.body.append(h("p",{}, "The whole team is off. Work that runs through it ends later."), h("div",{class:"sdform"}, sdField("nh-name", "Name", name), h("div",{class:"sdtwo"}, sdField("nh-from", "First day", from), sdField("nh-to", "Last day (if more than one)", to))));
+  D.foot.append(h("button",{type:"button",class:"sdbtn second",onclick:()=>D.shut()}, "Cancel"), h("button",{type:"submit",class:"sdbtn",id:"nh-save"}, "Add holiday"));
+  D.show("#nh-name");
+}
+// Set up this plan: its name, who is on the team, the first project. Each step is kept as you go on, and any can be left empty.
+function openSetup(){
+  if (!editable()){ if (file.handle && !present && !tooNew()) Promise.resolve(startEditing(false)).then(()=>{ if (editable()) openSetup(); }); return; }
+  let at = 0, P = null;
+  const D = smallDialog("dlgSetup", "", ()=>{ if (keep()){ if (at === 2) D.shut(); else { at++; draw(); } } });
+  const keep = ()=>{
+    if (at === 0){ const v = $("#su-name").value.trim(); return !v || v === S.meta.title || commit(s=>{ s.meta.title = v; }) || (D.say($("#status").textContent), false); }
+    if (at === 1){ const have = new Set(S.people.map(p=>lc(p.name))), add = []; $("#su-team").value.split(/[\n,;]+/).forEach(x=>{ const n = x.trim().slice(0, 60); if (n && !have.has(lc(n))){ have.add(lc(n)); add.push(n); } });
+      return !add.length || commit(s=>add.forEach(n=>s.people.push(mkPerson(newId("person"), n, s.people.length)))) || (D.say($("#status").textContent), false); }
+    return P.save();
+  };
+  const draw = ()=>{
+    const step = [["What is this plan called?", "#su-name"], ["Who is on the team?", "#su-team"], ["What is the first project?", "#np-name"]][at], had = team();
+    D.head.textContent = step[0]; D.say("");
+    D.body.replaceChildren(h("p",{class:"sdstep"}, `Step ${at + 1} of 3`), at === 0 ? sdField("su-name", "Plan name", h("input",{type:"text",id:"su-name",maxlength:"200",autocomplete:"off",value:S.meta.title === "New timeline" ? "" : S.meta.title || ""}), "It names the browser tab and anything you export.")
+      : at === 1 ? h("div",{class:"sdform"}, had.length ? h("p",{}, `Already here: ${had.slice(0, 12).map(p=>p.name).join(", ")}${had.length > 12 ? ` and ${had.length - 12} more` : ""}.`) : null, sdField("su-team", had.length ? "Add more names, one on each line" : "Names, one on each line", h("textarea",{id:"su-team",rows:"5",spellcheck:"false"}), "Include yourself. You can add people later too."))
+      : (P = projectForm(D)).el);
+    D.foot.replaceChildren(...nonNull(at ? h("button",{type:"button",class:"sdbtn second",id:"su-back",onclick:()=>{ at--; draw(); }}, "Back") : null, h("button",{type:"button",class:"sdbtn second",id:"su-later",onclick:()=>D.shut()}, at === 2 ? "Add it later" : "Finish later"), h("button",{type:"submit",class:"sdbtn",id:"su-next"}, at === 2 ? "Add project" : "Next")));
+    if (D.dlg.isConnected) D.dlg.querySelector(step[1]).focus(); else D.show(step[1]);
+  };
+  draw();
+}
 const NAV_SEL = ["bar","task","ms","gate","note","meeting","lane","story","release","person","block","deliverable"];
 function navState(){
   const st = {ws: UI.ws, plan: S.meta.planId};
@@ -9743,7 +9878,7 @@ defAction("initiative.del", {done:(p, a)=>!actBar(p, a.id), scope:"initiatives",
 const TASK_SET = {label:"str", owners:"ids", story:"str", needs:"ids", aiHint:"str", rough:"bool"};
 const wkName = n => ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow(n)];
 const tooEarly = (t, s) => !!(t.dependsOn || []).length && (n => n != null && isoToDay(n) > s)(afterStart(S, t.dependsOn, t));
-// Open tasks that start before what they wait for finishes, counted with the initiatives that do (banner, review, Move them later).
+// Open tasks that start before what they wait for finishes, counted with the initiatives that do (banner, review, moving them later).
 const earlyTasks = () => { const hs = HS(), out = []; S.bars.forEach(b=>(b.tasks || []).forEach(t=>{ if (t.status !== "done" && tooEarly(t, taskSpan(t, hs).s)) out.push({id:t.id, label:taskTitle(t), isTask:true}); })); return out; };
 const depClashes = () => [...S.bars.filter(b=>depProblems(b).length), ...earlyTasks()];
 // What a task waits for that ran late and isn't done: nothing can start the day after a finish that has passed.
@@ -12479,7 +12614,7 @@ function createAt0(type, laneId, day){
   day = nearWeekday(Math.min(startDay() + S.meta.weeks*7 - 3, Math.max(startDay(), day ?? todayDay())));
   const lane = laneId || S.lanes[0]?.id;
   if (type === "initiative"){
-    const W = S.meta.weeks, at = Math.max(0, Math.min(W-1, Math.floor(dayToAt(day)*2)/2)), id = newId("bar");
+    const W = S.meta.weeks, at = Math.max(0, Math.min(W-1, dayToAt(nextWork(day, HS())))), id = newId("bar");      // the day itself: Monday of this week would be late already
     if (commit(()=>act("initiative.add", {id, lane, start:at, ...(ft.length ? {tags:[...ft]} : {})}))){ select("bar",id); focusSoon("#f-label"); return true; }
   } else if (type.startsWith("block:")){
     const t = typeById(type.slice(6)); if (!t) return false; const id = newId("blk");
@@ -12594,7 +12729,8 @@ function openAddMenu(rect, ctx){
   const first = ctx.chart ? [] : keyed(PAGE), rest = isEasy() ? [] : keyed(items.filter(x=>!PAGE.some(p=>p[0]===x[0])));
   const run = t => { closeAddMenu(false);
     if (t === "person") return $("#addPerson").click();
-    if (t === "holiday"){ if (isEasy()){ UI.planTab = "calendar"; goWs("plan"); } return $("#addHoliday").click(); }
+    if (t === "holiday") return openHoliday();
+    if (t === "initiative" && isEasy()) return openNewProject();
     if (t === "timeoff"){ setWs("people"); return setTimeout(()=>{ $("#offFrom")?.focus(); $("#sec-off")?.scrollIntoView({block:"nearest"}); }, 0); }
     if (t === "type") return createAt("type");
     if (t === "ceremony") return $("#addCeremony").click();
@@ -13023,7 +13159,22 @@ function deliversField(b){
 const laneOpts = (cur, allowNone) => [allowNone ? h("option",{value:"",selected:!cur},"— not on chart —") : null, ...S.lanes.map(l=>h("option",{value:l.id,selected:l.id===cur},l.name))];
 // text fields: one undo step per field edit
 let liveT = null;                       // a title typed in a card shows on the chart as you type (render keeps the caret)
-const textIn = (id, get, set, extra={}) => h(extra.tag || "input", Object.assign({id, value:get(), onfocus:endCoalesce, oninput:e=>{ commit(()=>set(e.target.value),{quiet:true,coalesce:id,text:!!extra.live,deferDerived:true}); if (extra.live) liveTitle(); }, onchange:()=>{ endCoalesce(); warnBlackout(); render(); }}, extra.attrs||{}), extra.tag==="textarea" ? get() : null);
+// Leaving a field redraws the panel. When you left it by pressing something else in the panel, the redraw waits until that
+// press is finished: redrawing between the press and the click would throw away what you pressed.
+let panelPress = null, pressIn = false; const afterPress = [];
+function pressDone(){ panelPress = null; while (afterPress.length) afterPress.shift()(); }
+document.addEventListener("mousedown", e=>{ if (afterPress.length) pressDone(); const t = e.target.nodeType === 1 ? e.target : null; panelPress = t && t.closest("#side") ? t : null; }, true);
+document.addEventListener("pointerdown", e=>{ pressIn = !!e.target.closest?.("#side"); }, true);      // a bar on the chart cancels its mousedown to be dragged, so this one listens to the pointer
+document.addEventListener("mouseup", ()=>{ if (panelPress) setTimeout(pressDone, 0); }, true);
+document.addEventListener("keydown", ()=>{ if (afterPress.length) pressDone(); }, true);
+window.addEventListener("blur", ()=>{ if (afterPress.length) pressDone(); });
+document.addEventListener("change", e=>{ const t = e.target;
+  if (!panelPress || e.late || panelPress === t || !t.closest?.("#side") || !t.matches('textarea,input:not([type="checkbox"]):not([type="radio"])')) return;
+  if (!t.dataset.typed && !panelPress.closest("input,textarea,select,.opick,label")) return;      // pressing a button uses what was typed, so that is kept first
+  e.stopImmediatePropagation(); afterPress.push(()=>{ const c = new Event("change", {bubbles:true}); c.late = true; t.dispatchEvent(c); }); }, true);
+// The last press was on an empty part of the panel, so letters typed now were meant for a field, not as shortcuts.
+const pressedPanel = () => !!(pressIn && $("#side").childElementCount && (!document.activeElement || document.activeElement === document.body));
+const textIn = (id, get, set, extra={}) => h(extra.tag || "input", Object.assign({id, "data-typed":"1", value:get(), onfocus:endCoalesce, oninput:e=>{ commit(()=>set(e.target.value),{quiet:true,coalesce:id,text:!!extra.live,deferDerived:true}); if (extra.live) liveTitle(); }, onchange:()=>{ endCoalesce(); warnBlackout(); render(); }}, extra.attrs||{}), extra.tag==="textarea" ? get() : null);
 // A title typed in a card shows on the chart as you type: patch just that item's label, not the whole timeline.
 // Things without a label to patch (a milestone's flag, say) redraw once you pause.
 function liveTitle(){ clearTimeout(liveT); liveT = setTimeout(()=>{
@@ -13079,14 +13230,14 @@ function msDate(id, m, stretch){
 function ownerPicker(id, getIds, setIds, opts = {}){
   const wrap = h("div",{class:"opick"});
   const ids = getIds(), focusBack = () => setTimeout(()=>$("#"+id)?.focus(), 0);
-  const chips = ids.map(pid=>{ const pp = personById(pid);
+  const chips = ids.map(pid=>{ const pp = personById(pid) || (np => np && {...mkPerson(np.id, np.name, S.people.length, np.ext)})((opts.draft || []).find(x=>x.id === pid));      // draft: people named here and not on the team yet
     return h("span",{class:"ochip"}, h("i",{class:"ini",style:{background:pp?.color||"#888", color:iniFg(pp?.color||"#888")}}, pp?.initials || "?"), pp ? pp.name : "Unknown",
       h("button",{type:"button",class:"ox","aria-label":`Remove ${pp ? pp.name : "person"}`,onclick:()=>{ (opts.save ? opts.save(getIds().filter(x=>x!==pid)) : commit(()=>setIds(getIds().filter(x=>x!==pid)))); focusBack(); }},"×")); });
   const inp = h("input",{id, placeholder: ids.length ? "Add…" : "Pick people…", autocomplete:"off", role:"combobox", "aria-expanded":"false", "aria-autocomplete":"list", "aria-controls":id+"-list"});
   const list = h("div",{class:"olist",role:"listbox",id:id+"-list",hidden:true});
   const save = (next, np) => opts.save ? opts.save(next, np) : commit(s=>{ if (np) s.people.push(mkPerson(np.id, np.name, s.people.length, np.ext)); setIds(next); });   // opts.save: a quick update instead of an edit
   const pick = pid => { save([...getIds(), pid]); focusBack(); };
-  const addNew = (name, ext = opts.external) => { name = name.trim().slice(0,60); if (!name) return; const pid = newId("person"); save([...getIds(), pid], {id:pid, name, ext}); setStatus(ext ? `Added ${name} as an outside owner` : `Added ${name} to the team`); focusBack(); };
+  const addNew = (name, ext = opts.external) => { name = name.trim().slice(0,60); if (!name) return; const pid = newId("person"); save([...getIds(), pid], {id:pid, name, ext}); if (!opts.draft) setStatus(ext ? `Added ${name} as an outside owner` : `Added ${name} to the team`); focusBack(); };
   const refresh = () => {
     const q = lc(inp.value), taken = getIds();
     const cand = S.people.filter(pp=>!taken.includes(pp.id) && !pp.inactive && (!q || lc(pp.name).includes(q) || lc(pp.initials).startsWith(q)) && (opts.external || opts.outside || !pp.external)).sort((a,b)=>(a.external?1:0)-(b.external?1:0)).slice(0,8);
@@ -13104,7 +13255,7 @@ function ownerPicker(id, getIds, setIds, opts = {}){
     if (e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); if (!opts.length) return; if (opts[i]){ opts[i].classList.remove("act"); opts[i].setAttribute("aria-selected","false"); } i = (i + (e.key==="ArrowDown" ? 1 : -1) + opts.length) % opts.length; opts[i].classList.add("act"); opts[i].setAttribute("aria-selected","true"); inp.setAttribute("aria-activedescendant", opts[i].id); opts[i].scrollIntoView?.({block:"nearest"}); }
     else if (e.key==="Enter"){ e.preventDefault(); (opts[i] || opts[0])?.click(); }
     else if (e.key==="Backspace" && !inp.value && getIds().length){ save(getIds().slice(0,-1)); focusBack(); }
-    else if (e.key==="Escape" && !list.hidden){ e.stopPropagation(); list.hidden = true; inp.setAttribute("aria-expanded","false"); inp.removeAttribute("aria-activedescendant"); }
+    else if (e.key==="Escape" && !list.hidden){ e.preventDefault(); e.stopPropagation(); list.hidden = true; inp.setAttribute("aria-expanded","false"); inp.removeAttribute("aria-activedescendant"); }
   });
   wrap.addEventListener("click", e=>{ if (e.target === wrap) inp.focus(); });
   wrap.append(...chips, inp, list);
@@ -14150,22 +14301,22 @@ function holidayChange(mutator, what){
   const parts = [];
   if (later) parts.push(`${later} task${later===1?"":"s"} now end${later===1?"s":""} later`);
   if (earlier) parts.push(`${earlier} task${earlier===1?"":"s"} now end${earlier===1?"s":""} earlier`);
-  if (initMoved) parts.push(`${initMoved} initiative${initMoved===1?" ends":"s end"} on a different day`);
+  if (initMoved) parts.push(`${initMoved} ${isEasy() ? "project" : "initiative"}${initMoved===1?" ends":"s end"} on a different day`);
   setStatus(`${what}. ` + (parts.length ? parts.join(" · ") + "." : "No scheduled tasks fall on that day, so nothing moved."));
   return true;
 }
 // Days off for everyone: one day, a range ("Winter shutdown", Dec 24 to Jan 2) or a preset list. A range is stored as
 // its working days, each with the range's name, so older copies read it as ordinary holidays; the table shows it as
 // one row you can rename or remove together.
-function addDaysOff(name, fromIso, toIso){
-  if (!validIso(fromIso) || !validIso(toIso || fromIso)){ setStatus("Pick a start date (and an end date for a range)."); return false; }
+function addDaysOff(name, fromIso, toIso, say = setStatus){
+  if (!validIso(fromIso) || !validIso(toIso || fromIso)){ say("Pick a start date (and an end date for a range)."); return false; }
   let a = isoToDay(fromIso), z = isoToDay(toIso || fromIso); if (z < a) [a, z] = [z, a];
-  if (z - a > 60){ setStatus("A range is at most two months. Add longer breaks in parts."); return false; }
+  if (z - a > 60){ say("A range is at most two months. Add longer breaks in parts."); return false; }
   const have = new Set(S.holidays.map(x=>x.date)), days = []; for (let d = a; d <= z; d++) if (!isWeekend(d) && !have.has(dayToIso(d))) days.push(dayToIso(d));
-  if (!days.length){ setStatus("Those days are already off (weekends or holidays)."); return false; }
+  if (!days.length){ say("Those days are already off (weekends or holidays)."); return false; }
   const nm = String(name || "").trim().slice(0, 60);
   return holidayChange(s=>{ days.forEach(date=>s.holidays.push({date, name:nm})); s.holidays.sort((x, y)=>x.date < y.date ? -1 : 1); },
-    `Added ${nm || "days off"}: ${days.length} working day${days.length===1?"":"s"}, ${fmtDay(a)} – ${fmtDay(z)}`);
+    `Added ${nm || "days off"}: ${days.length} working day${days.length===1?"":"s"}, ${fmtDay(a)}${z > a ? ` – ${fmtDay(z)}` : ""}`);
 }
 // US federal holidays for a year, on the weekday they're observed (a Saturday one moves to Friday, a Sunday one to Monday).
 function usHolidays(y){
@@ -18551,13 +18702,7 @@ $("#dlgOk").onclick = ()=>{ try { if (loadExternal($("#dlgText").value, "pasted 
   el.addEventListener("change", ()=>{ endCoalesce(); document.title = S.meta.title ? `${S.meta.title} · Sightline` : "Sightline"; }); });
 $("#undo").onclick = undo; $("#redo").onclick = redo;
 $("#addLane").onclick = ()=>{ const id = newId("lane"); if (commit(s=>s.lanes.push({id,name:"New workstream",members:[],note:"",color:"#5c6878"}))){ select("lane",id); setTimeout(()=>$("#f-lname")?.select(),0); } };
-$("#addHoliday").onclick = ()=>{
-  const hs = HS(); let n = Math.max(todayDay(), startDay()) + 7; while (isWeekend(n) || hs.has(n)) n++;
-  const iso = dayToIso(n);
-  if (!holidayChange(s=>{ s.holidays.push({date:iso, name:""}); s.holidays.sort((a,b)=>a.date<b.date?-1:1); }, `Added a holiday on ${fmtDay(n)} — change the date and name in the Holidays table`)) return;
-  const i = S.holidays.findIndex(x=>x.date===iso);
-  setTimeout(()=>{ const el = $("#hol-"+i); if (el){ el.scrollIntoView?.({block:"center"}); el.focus(); el.closest("tr")?.classList.add("flash"); setTimeout(()=>el.closest("tr")?.classList.remove("flash"), 1600); } }, 0);
-};
+$("#addHoliday").onclick = ()=>openHoliday();
 function goWorkspaceTab(t){
   if (t.dataset.section){ UI.planTab = t.dataset.section; sel = null; goWs("plan"); }
   else if (t.dataset.ws === "timeline") openTimeline(); else goWs(t.dataset.ws);
@@ -18806,12 +18951,13 @@ function showRunway(){ const f = sel && sel.type === "ms" ? $("#f-mrunway") : nu
   const fold = f.closest("details.pfold"); if (fold && !fold.open) fold.open = true;
   f.scrollIntoView?.({block:"nearest"}); const b = f.querySelector(".rwopen"); if (b) b.focus(); else { f.tabIndex = -1; f.focus(); } }
 document.addEventListener("keydown", e=>{
-  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"") || document.activeElement?.isContentEditable || !!document.activeElement?.closest?.('[contenteditable]:not([contenteditable="false"])') || e.isComposing || e.keyCode === 229 || dlg.open || dd.open || $("#dlgHelp").open || $("#dlgReleases").open;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"") || document.activeElement?.isContentEditable || !!document.activeElement?.closest?.('[contenteditable]:not([contenteditable="false"])') || e.isComposing || e.keyCode === 229 || dlg.open || dd.open || !!document.querySelector("dialog[open]");
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (mod && k==="s"){ e.preventDefault(); flushEditing(); if (file.handle) save(); else $("#saveJson").click(); return; }
   if (typing) return;
   if (e.key !== "Escape" && e.target && e.target.closest && e.target.closest(".menu")) return;   // keys inside menus belong to the menu
   if (!mod && !e.altKey && e.key.length === 1 && UI.charKeys === false) return;   // single-key shortcuts switched off (Keyboard shortcuts page)
+  if (!mod && !e.altKey && /^[a-z]$/i.test(e.key) && pressedPanel()){ setStatus("Press a field to type in it. To use letter shortcuts, press the item on the page first."); return; }
   if (!mod && !e.altKey && moreKeys(e)){ e.preventDefault(); return; }
   if (tlSimple() && !mod && !e.altKey && (/^[wdr+=_[\]-]$/i.test(e.key) || e.shiftKey && /^Digit[0-3]$/.test(e.code || ""))) toChart();      // zoom and rows are the chart's; J and K step through the projects here
   if (mod && k==="z"){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
@@ -19043,7 +19189,7 @@ function ezEmpty(){
       FS_OK && window.showSaveFilePicker ? h("button",{type:"button",class:"ezbtn second",id:"ezNewPlan",onclick:async ()=>{ await newSharedPlan(); }}, "Start a new shared plan") : null,
       h("button",{type:"button",class:"ezbtn second",id:"ezLocal",onclick:()=>{ UI.noWelcome = true; saveUI(); render(); setTimeout(()=>askWhoOnStart(), 50); }}, "Just this browser")))];
   return ["Nothing planned yet", h("div",{}, h("p",{}, "Tell your assistant what's coming up, or add the first things yourself."),
-    h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezSetup",onclick:()=>goWs("timeline")}, "Set up this plan")))]; }
+    h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezSetup",onclick:()=>openSetup()}, "Set up this plan")))]; }
 function renderUpcoming(){
   const host = $("#upcomingWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
   const n = ezWeeks(), a = mondayOf(todayDay()), D = ezData(a, a + n*7 - 1), D6 = n === 6 ? D : ezData(a, a + 41), words = {2:"two", 4:"four", 6:"six"}[n], t = todayDay(), late = ezProjects().filter(b=>effStatus(b) !== "done" && b.kind !== "waiting" && ezEnd(b) < t).length;
@@ -19065,10 +19211,10 @@ function ezRowList(id, items, draw){ const far = !!ezSel && ezSel.x.kind === "ba
 function renderProjects(){
   const t = todayDay(), all = ezProjects().sort((a, b)=>ezEnd(a) - ezEnd(b) || ezStart(a) - ezStart(b)), open = all.filter(b=>effStatus(b) !== "done"), done = all.filter(b=>effStatus(b) === "done").reverse();
   const now = open.filter(b=>ezStart(b) <= t || effStatus(b) !== "notstarted"), next = open.filter(b=>!now.includes(b)), used = new Set(S.bars.flatMap(b=>b.delivers || []));
-  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length, going = now.filter(b=>effStatus(b) !== "notstarted").length, wait = now.length - going;
+  const later = (S.deliverables || []).filter(d=>["idea","planned"].includes(d.stage) && !used.has(d.id)), need = open.filter(b=>ezWhy(b).length).length, going = now.filter(b=>effStatus(b) !== "notstarted").length, wait = now.filter(b=>effStatus(b) === "notstarted" && ezStart(b) < t).length;      // one that starts today isn't late
   const sec = (id, title, list) => list.length ? h("section",{"aria-labelledby":id}, h("h2",{id}, title), ...ezRowList(id, list, ezProjectRow)) : null, host = $("#projectsWs");
   const title = !open.length ? done.length ? "Every project is done" : "No projects yet" : `${going ? ezN(going, "project") : "No projects"} in progress`;
-  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${wait ? `. ${wait} past ${wait === 1 ? "its" : "their"} start date and not started` : ""}${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or add it on the Timeline.")), true,
+  host.replaceChildren(ezPage(ezSlab(title, h("p",{class:"sub"}, open.length ? `In the order they finish${wait ? `. ${wait} past ${wait === 1 ? "its" : "their"} start date and not started` : ""}${need ? `. ${need} need${need === 1 ? "s" : ""} a look` : ""}` : "Ask your assistant to add one, or use + Add.")), true,
     all.length > EZ_FULL && !present ? h("div",{}, h("button",{type:"button",class:"ezbtn second",id:"ezFindProject",onclick:()=>openFind()}, "Find a project")) : null,
     sec("ezNowH", "Now", now), sec("ezLaterH", "Starting later", next),
     later.length ? h("section",{"aria-labelledby":"ezIdeaH"}, h("h2",{id:"ezIdeaH"}, "On the roadmap, not started"), h("ul",{class:"ezlist"}, ...later.slice(0, 8).map(d=>h("li",{}, h("button",{type:"button",class:"ezp","data-outcome":d.id,onclick:()=>goTo("deliverable", d.id)},
