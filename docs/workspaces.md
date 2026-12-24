@@ -39,7 +39,7 @@ more than one part has a button for each part, so nothing is more than a press a
 - **Projects**: Short list, and Every task (the plan's work as rows).
 - **People**: Who's doing what, Load by week (with time off and Jira users), Forecast, and Edit the team (people, groups and skills).
 - **Work**: Today starts with your own list, then shows attention and next actions. Sprint has This sprint (the current sprint by person, workstream or epic) and All work (the plan's Jira work as cards). Jira inbox has To add (synced issues that aren't on the plan yet) and To copy back (changes someone asked for in Jira).
-- **Plan**: Timeline shows planned work. Dates has the milestones, and Must be true first has the gates. Decisions and risks has both. Holidays and meetings has Holidays, Meetings, and Every sprint (timeboxes, ceremonies and process blocks).
+- **Plan**: Timeline shows planned work. Dates lists the milestones, each with the gates its projects wait for under it; Must be true first lists every gate. Decisions and risks shows both lists side by side, or one of them. Holidays and meetings has Holidays, Meetings, and Every sprint (timeboxes, ceremonies and process blocks).
 - **Share**: Status update is the one you send out. Roadmap explains what the team plans to ship, and Notes for customers opens the wording approved for each Jira release. History has Changes and Saved copies (snapshots and the baseline). Changes also shows how full the plan file is and is where you connect the plan's folder for its history files.
 - **Settings**: Plan details, Workstreams, Tags, Card layout, Planning guide, the Jira connection, your assistant, your other tools and this browser.
 

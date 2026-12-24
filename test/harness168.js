@@ -101,7 +101,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     ev(`S.deliverables = [{id:"dv1", name:"Faster search", stage:"idea"}, {id:"dv2", name:"Shared filters", stage:"idea"}]; S = normalize(JSON.parse(JSON.stringify(S)), false); sel = null; goWs("roadmap"); render(); document.activeElement && document.activeElement.blur();`); await wait(20);
     const rm = d.querySelectorAll("#roadmapWs .dvcard[data-dv], #roadmapWs li[data-idea]").length; key("j"); await wait(15);
     ok("N16 J on the Roadmap stays there and focuses its first deliverable or idea, opening nothing", X("UI.ws") === "roadmap" && rm >= 2 && !!at()?.closest?.("#roadmapWs [data-dv], #roadmapWs li[data-idea]") && /^1 of /.test(live()) && !X("sel"), [rm, live(), JSON.stringify(T("sel"))].join(" "));
-    ev(`S.decisions = [{id:"dec-a", text:"Pick the search index", state:"open", owners:[]}, {id:"dec-b", text:"Who runs the pilot", state:"open", owners:[]}]; UI.planTab = "decisions"; goWs("plan"); render();`); await wait(20); at()?.blur?.();
+    ev(`S.decisions = [{id:"dec-a", text:"Pick the search index", state:"open", owners:[]}, {id:"dec-b", text:"Who runs the pilot", state:"open", owners:[]}]; UI.planTab = "only-decisions"; goWs("plan"); render();`); await wait(20); at()?.blur?.();
     const decRows = [...d.querySelectorAll("#t-decisions button.ezp")], p1 = X("JSON.stringify(S)");
     key("j"); await wait(15); const r1 = at(); key("j"); await wait(15); const r2 = at();
     ok("N17 J on Decisions focuses each decision's row in turn and reads it out", r1 === decRows[0] && r2 === decRows[1] && /^2 of 2: Who runs the pilot/.test(live()), [r1?.tagName, r2?.tagName, live()].join(" | "));

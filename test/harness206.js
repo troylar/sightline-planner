@@ -34,7 +34,7 @@ async function open({ui, hash, plan, jira} = {}){
 (async()=>{
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
   const old = {"tab-today":"tab-today","tab-standup":"tab-standup","work-cards":"tab-standup","work-sort":"work-sort","work-proposals":"work-sort","tab-timeline":"tab-timeline","delivery-milestones":"delivery-milestones",
-    "delivery-gates":"delivery-milestones","delivery-decisions":"delivery-decisions","delivery-risks":"delivery-decisions","set-calendar":"set-calendar","set-meetings":"set-calendar","set-types":"set-calendar",
+    "delivery-gates":"delivery-milestones","delivery-decisions":"delivery-decisions","delivery-risks":"delivery-decisions","delivery-only-decisions":"delivery-decisions","set-calendar":"set-calendar","set-meetings":"set-calendar","set-types":"set-calendar",
     "delivery-status":"delivery-status","tab-roadmap":"tab-roadmap","delivery-activity":"delivery-activity","delivery-snapshots":"delivery-activity","set-details":"set-home","set-tags":"set-home","set-cards":"set-home","set-guide":"set-home","set-jira":"set-home"};
   await sec("M", async()=>{
     const p = await open({plan:PLAN()}); p.go("more");
@@ -63,6 +63,30 @@ async function open({ui, hash, plan, jira} = {}){
     p.ev("S.risks = [{id:'r1', what:'Vendor slips', sev:'high'}]; goWs('today'); render()"); ok("O2 a high risk still shows in the menu, on Decisions and risks", /1 high/.test(p.text("#delivery-decisions")), p.text("#delivery-decisions"));
     const names = JSON.parse(p.ev("JSON.stringify(COMMANDS.map(c=>c.label + ' ' + (c.also || '')))")).join("|").toLowerCase(), gone = ["gates","risks","snapshots","activity","work calendar","meetings","capacity","jira change proposals","tags","planning guide","customer release notes"].filter(x=>!names.includes(x));
     ok("O3 Find knows every old name", !gone.length, gone.join()); ok("O4 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
+  // Dates, and Decisions and risks, as one page each (1.197.0)
+  await sec("D", async()=>{
+    const G = (id, gate, date) => ({id, gate, date, neededBy:"", blocks:"", owners:["pa"]}), plan = PLAN({gates:[G("g1", "Security review is signed off", day(12)), G("g2", "Pilot teams have access", day(-9)), G("g3", "Nobody waits for this", day(20))]});
+    plan.bars[0].waitsFor = ["g1", "g2"]; plan.milestones = [{id:"m1", what:"Search goes live", lane:"l1", at:6.2, status:"commit", after:["b1"]}, {id:"m2", what:"Price change", lane:"l1", at:8.2, status:"commit"}];
+    const p = await open({plan}); p.ev("goPart('delivery-milestones')"); const row = id => p.$(`#t-milestones [data-row="${id}"]`), need = row("m1").querySelector(".plneed")?.textContent || "";
+    ok("D1 Dates opens with the next date", /^Search goes live is next, /.test(p.text("#pageTop h1")) && /2 dates ahead\. 2 things must be true first\./.test(p.text("#pageSub")), p.text("#pageTop"));
+    ok("D2 a date lists the gates its projects wait for, and only those", [...row("m1").querySelectorAll("[data-gate]")].map(x=>x.dataset.gate).join() === "g1,g2" && !row("m2").querySelector("[data-gate]"));
+    ok("D3 …saying when each is due, never that one was met because its day passed", /By /.test(need) && /Was due /.test(need), need);
+    ok("D4 a date you promised says so", /Promised/.test(row("m1").textContent));
+    row("m1").querySelector("[data-gate=g1]").click(); await wait(20); ok("D5 pressing a gate opens it", p.ev("UI.planTab") === "gates" && !!p.$('#t-gates [data-row="g1"] .planedit') && p.text("#pageTop h1") === "2 things must be true first", p.text("#pageTop h1"));
+    ok("D6 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
+  await sec("R", async()=>{
+    const plan = PLAN({decisions:Array.from({length:12}, (_, i)=>({id:"d" + i, text:"Choice " + i, state:"open", owners:[], due:day(9 + i)})), risks:[{id:"r1", text:"Vendor slips", sev:"high", owners:["pa"]}, {id:"r2", text:"Gone", sev:"high", state:"closed", owners:[]}]});
+    const p = await open({plan}), shown = () => p.$$("#ws-plan [data-plan]").filter(x=>!x.hidden).map(x=>x.id).join(); p.ev("goPart('delivery-decisions')");
+    ok("R1 both lists are on one page", shown() === "sec-decisions,sec-risks" && p.$$("#t-risks [data-row]").length === 1 && p.text("#pageTop h1") === "12 decisions are still open" && /1 risk to watch, 1 high/.test(p.text("#pageSub")), shown() + p.text("#pageTop"));
+    ok("R2 …each a short list first, then all when you ask", p.$$("#t-decisions [data-row]").length === 8 && (p.$("#t-decisions [data-all]").click(), p.$$("#t-decisions [data-row]").length === 12));
+    p.$("[data-decided=d0]").click(); await wait(20); ok("R3 Decided settles one in a press", p.ev("S.decisions[0].state") === "decided" && p.text("#pageTop h1") === "11 decisions are still open", p.text("#pageTop h1"));
+    p.ev("undo()"); ok("R4 …and Undo puts it back", p.ev("S.decisions[0].state") === "open");
+    ok("R5 the menu counts open high risks only", /1 high/.test(p.text("#delivery-decisions")), p.text("#delivery-decisions"));
+    p.$("#pt-delivery-only-decisions").click(); const one = shown(); p.$("#pt-delivery-risks").click(); ok("R6 the buttons show one list", one === "sec-decisions" && shown() === "sec-risks" && p.text("#pageTop h1") === "1 risk to watch, 1 high", one + shown());
+    p.ev("present = true; goPart('delivery-decisions'); render()"); ok("R7 someone only reading has no Decided button", !p.$("[data-decided]"));
+    ok("R8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

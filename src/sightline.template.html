@@ -1497,7 +1497,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ez :focus-visible{outline:3px solid var(--ez-ink);outline-offset:2px}
 .ez .ezslab :focus-visible,.ez .ezask :focus-visible{outline-color:var(--ez-on)}
 .ez button:not(.ezlink){font:inherit}
-.ezst svg.ezi,.ez svg.ezi{flex:none;width:20px;height:20px}
+.ezst svg.ezi,:is(.ez,.pl) svg.ezi{flex:none;width:20px;height:20px}
 .ezslab{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;background:var(--ez-tool);color:var(--ez-on);padding:14px var(--ez-gut) 20px}
 .ezslab::after{content:"";position:absolute;inset:auto 0 0;height:20px;background:var(--stripes)}
 .ezslab>div{min-width:0;padding:6px 0 26px}
@@ -1515,8 +1515,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezbody h2{font-size:20px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
 .ezbody p{margin:0}
 .ez .muted{color:var(--ez-muted)}
-.ez .ezbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
-.ez .ezbtn.second{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
+:is(.ez,.pl) .ezbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
+:is(.ez,.pl) .ezbtn.second{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
 .ezlink{font:inherit;border:0;background:transparent;padding:4px 0;min-height:32px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
 .ez .ezacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 /* six weeks at a glance */
@@ -1590,8 +1590,13 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezp .n>b{font-weight:700}
 .ezlist li>.ezitem{margin:4px 0 18px}
 /* Milestones, Gates, Decisions and Risks: the same lines as Projects; the open one shows its fields under it */
-.planrows{--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);font-size:16px;line-height:1.4;overflow:visible}
-.planrows .ezp{font:inherit}.planrows .ezlist>li{margin:0 -8px;padding:0 8px}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
+.pl,.planrows{--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);font-size:16px;line-height:1.4;overflow:visible}
+#ws-plan .sections.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.sec.pl{padding:0;gap:10px}#ws-plan .sec.pl.wide{grid-column:auto}.sec.pl>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px}.sec.pl .ezacts{margin:0}
+.planrows .ezp{grid-template-columns:76px minmax(0,1fr) auto auto;gap:4px 16px}.planrows .ezp .e{text-align:left;white-space:normal}.planrows .ezp .go{grid-column:4;pointer-events:none;display:inline-flex;align-items:center}.planrows .ezp .w{margin-top:2px}
+.plrow{display:flex;gap:12px;align-items:center}.plrow .ezp{flex:1;min-width:0}.plrow>.ezbtn{flex:none}
+.plneed{margin:0 0 14px 92px;font-size:15px}.plneed p{margin:0 0 4px;font-size:14px}.plneed ul{list-style:none;margin:0;padding:0}.plneed li{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;min-height:36px}.plneed li button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere}.plneed li button:hover{text-decoration:underline;text-underline-offset:3px}
+.planrows .ezp{font:inherit}.planrows .ezlist>li{padding:0}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
 .planrows>.hint{font-size:14px;margin:0 0 10px}.planrows .ezlink{margin:14px 0}
 .planedit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;padding:4px 0 22px}
 .planedit .full{grid-column:1/-1}.planedit .field{min-width:0;gap:5px}.planedit .flabel{font-size:14px}
@@ -1735,7 +1740,7 @@ body.paged>*{flex:none;min-width:0}
 .pgtabs .ezlink{margin-left:12px;min-height:44px;white-space:nowrap}
 .homebar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:-8px}.ez .homesw{flex-wrap:wrap}
 .pgside{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ez .ezbtn.sm{min-height:36px;padding:0 14px;font-size:15px}
+:is(.ez,.pl) .ezbtn.sm{min-height:36px;padding:0 14px;font-size:15px}
 .ez .pick{display:inline-flex;gap:8px}.ez .pick .ezbtn[aria-pressed="false"]{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
 .ez select.ezbtn,.ez select.ezbtn.sm{padding-right:34px}
 .ez select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
@@ -1838,7 +1843,8 @@ body.simple #banners:empty{display:none}
   .ezp{grid-template-columns:minmax(0,1fr) auto}
   .ez.full .ezarcs{display:none}.ezlist.compact .ezp{padding:7px 0}
   .ezp .n{grid-column:1/-1;order:-1}
-  .ezp .o{display:none}.planrows .ezp .o{display:block;grid-column:1/-1;order:1}
+  .ezp .o{display:none}#ws-plan .sections.two{grid-template-columns:minmax(0,1fr)}
+  .planrows .ezp{grid-template-columns:auto minmax(0,1fr) auto}.planrows .ezp .n{grid-column:1/-1;order:-1}.planrows .ezp .go{grid-column:3}.plneed{margin-left:0}
   .ezwho{grid-template-columns:minmax(0,1fr)}
   .ezask{position:static}
   .ezask form{flex-wrap:nowrap;gap:10px}
@@ -1978,6 +1984,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="work-cards" data-section="cards"><span class="snl">Cards</span></button>
       <button type="button" class="snp" id="work-proposals" data-section="proposals"><span class="snl">Jira change proposals</span></button>
       <button type="button" class="snp" id="delivery-gates" data-section="gates"><span class="snl">Gates</span></button>
+      <button type="button" class="snp" id="delivery-only-decisions" data-section="only-decisions"><span class="snl">Decisions</span></button>
       <button type="button" class="snp" id="delivery-risks" data-section="risks"><span class="snl">Risks</span></button>
       <button type="button" class="snp" id="set-meetings" data-section="meetings"><span class="snl">Meetings</span></button>
       <button type="button" class="snp" id="set-types" data-section="types"><span class="snl">Every sprint</span></button>
@@ -2134,12 +2141,11 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
   <section class="panel sec setup" data-plan="calendar"><header><h2>Holidays</h2><button class="btn edit" id="addHoliday">+ Holiday</button></header>
     <p class="hint">Holidays are working days nobody has. Anything that spans one (tasks and initiatives) ends a day later, and sprints show how many working days they really have. Waiting blocks don't change.</p>
     <div class="tbl" id="t-holidays"></div></section>
-  <section class="panel sec wide" id="sec-milestones" data-plan="milestones"><header><h2>Milestones</h2><div class="edit" style="display:flex;gap:6px"><button class="btn" id="placeMs" title="Put each milestone on the chart at the date its label says">Place from labels</button><button class="btn" data-add="milestones">+ Add</button></div></header>
-    <p class="hint edit">Pick a workstream and a date to put a milestone on the chart. A stretch date is one you hope for; it draws a dashed marker. You can also hover the chart and click +.</p>
+  <section class="sec wide pl" id="sec-milestones" data-plan="milestones"><header><h2>Coming</h2><div class="edit ezacts"><button class="ezbtn second sm" id="placeMs" title="Put each date on the chart where its own words say">Place from labels</button><button class="ezbtn sm" data-add="milestones">Add a date</button></div></header>
     <div class="planrows" id="t-milestones"></div></section>
-  <section class="panel sec wide" id="sec-gates" data-plan="gates"><header><h2>Gates</h2><button class="btn edit" data-add="gates">+ Add</button></header><div class="planrows" id="t-gates"></div></section>
-  <section class="panel sec wide" id="sec-decisions" data-plan="decisions"><header><h2>Decisions</h2><button class="btn edit" data-add="decisions">+ Add</button></header><div class="planrows" id="t-decisions"></div></section>
-  <section class="panel sec wide" id="sec-risks" data-plan="risks"><header><h2>Risks</h2><button class="btn edit" data-add="risks">+ Add</button></header><div class="planrows" id="t-risks"></div></section>
+  <section class="sec wide pl" id="sec-gates" data-plan="gates"><header><h2>Must be true first</h2><button class="ezbtn sm edit" data-add="gates">Add one</button></header><div class="planrows" id="t-gates"></div></section>
+  <section class="sec wide pl" id="sec-decisions" data-plan="decisions"><header><h2>To decide</h2><button class="ezbtn sm edit" data-add="decisions">Add a decision</button></header><div class="planrows" id="t-decisions"></div></section>
+  <section class="sec wide pl" id="sec-risks" data-plan="risks"><header><h2>Risks</h2><button class="ezbtn sm edit" data-add="risks">Add a risk</button></header><div class="planrows" id="t-risks"></div></section>
 </div>
 </div>
 
@@ -7114,7 +7120,7 @@ function stepItem(dir){
 // (Enter does that). Timeline and List select as they go (stepItem).
 const NAV_STOPS = {today:"#today li.trow", standup:"#standupWs .sucard[data-card]", people:"#ws-people tr[data-fc], #load .lgrid > .lrow", roadmap:"#roadmapWs .dvcard[data-dv], #roadmapWs li[data-idea]"};
 // On the Plan pages: the rows of the page's table (Decisions, Risks, Milestones, Gates) and the cards on Cards.
-const navStops = () => tlSimple() ? "#tlRows .ezit[data-ez]" : UI.ws !== "plan" ? NAV_STOPS[UI.ws] : COLS[UI.planTab] ? `#t-${UI.planTab} button.ezp` : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
+const navStops = () => tlSimple() ? "#tlRows .ezit[data-ez]" : UI.ws !== "plan" ? NAV_STOPS[UI.ws] : planShows(UI.planTab).some(k=>COLS[k]) ? planShows(UI.planTab).map(k=>`#t-${k} button.ezp`).join() : UI.planTab === "cards" && !cvPick ? "#cardsWs .cvcard[data-card]" : "";
 function stepFocus(dir){
   const q = navStops(); if (!q) return false;
   const stops = [...document.querySelectorAll(q)].filter(el=>!el.closest("[hidden]")).map(row=>({row, el:row.matches("button,a") ? row : row.querySelector("button.cvt") || row.querySelector("button.tname, a.tname, .tname button, button.dvidea, td button, a") || row}));
@@ -9169,10 +9175,13 @@ function availDays(pp, ws){
 }
 // Load: concurrent items scaled by how much of the week the person has. Amber ≈ 2 full-week items, red ≈ 3.
 function loadClass(n, avail){ if (!n) return ""; if (avail <= 0) return "n3"; const score = n * 5 / avail; return score >= 3 ? "n3" : score >= 2 ? "n2" : "n1"; }
-const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["calendar","Calendar"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["epics","Jira inbox"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","Planning guide"],["report","Status update"],["snapshots","Snapshots"],["activity","Activity"]];
+const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions and risks"],["only-decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["calendar","Calendar"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["epics","Jira inbox"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","Planning guide"],["report","Status update"],["snapshots","Snapshots"],["activity","Activity"]];
 // Group the setup sections; the keys (and links to them) stay stable.
-const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","snapshots","activity"]]];
-const DELIVERY_SECTIONS = ["milestones","gates","decisions","risks","calendar","meetings","types","team"], WORK_SECTIONS = ["epics","cards","proposals"], SHARE_SECTIONS = ["report","activity","snapshots"];
+const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","only-decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","snapshots","activity"]]];
+// A page that shows two lists side by side: which sections it draws. Every other page draws the section it's named after.
+const PLAN_SHOWS = {decisions:["decisions","risks"], "only-decisions":["decisions"]};
+const planShows = key => PLAN_SHOWS[key] || [key];
+const DELIVERY_SECTIONS = ["milestones","gates","decisions","only-decisions","risks","calendar","meetings","types","team"], WORK_SECTIONS = ["epics","cards","proposals"], SHARE_SECTIONS = ["report","activity","snapshots"];
 function workspaceGroup(ws = UI.ws, section = UI.planTab){
   return ws === "settings" ? "settings" : ws === "roadmap" || (ws === "plan" && SHARE_SECTIONS.includes(section)) ? "updates" : ["today","standup"].includes(ws) || (ws === "plan" && WORK_SECTIONS.includes(section)) ? "work" : ws === "plan" && !DELIVERY_SECTIONS.includes(section) ? "settings" : "delivery";
 }
@@ -9204,7 +9213,7 @@ const HOMES = [
   {id:"tab-standup", parts:[["tab-standup","This sprint"],["work-cards","All work"]]},
   {id:"work-sort", parts:[["work-sort","To add"],["work-proposals","To copy back"]]},
   {id:"delivery-milestones", parts:[["delivery-milestones","Dates"],["delivery-gates","Must be true first"]]},
-  {id:"delivery-decisions", parts:[["delivery-decisions","Decisions"],["delivery-risks","Risks"]]},
+  {id:"delivery-decisions", parts:[["delivery-decisions","Both"],["delivery-only-decisions","Decisions"],["delivery-risks","Risks"]]},
   {id:"set-calendar", parts:[["set-calendar","Holidays"],["set-meetings","Meetings"],["set-types","Every sprint"]]},
   {id:"tab-roadmap", parts:[["tab-roadmap","What's planned"],["updates-notes","Notes for customers"]]},
   {id:"delivery-activity", parts:[["delivery-activity","Changes"],["delivery-snapshots","Saved copies"]]},
@@ -9375,14 +9384,15 @@ function renderWs(){
       if (back) $("#hsMore").focus(); }
     hs.classList.toggle("folded", ps.length >= 2); hs.hidden = !ps.length; }
   const pt = PLAN_TABS.some(x=>x[0]===UI.planTab) ? UI.planTab : jiraDir || JIRA || S.bars.some(b=>(b.epics || []).length) ? "epics" : "milestones";
-  const mis = S.milestones.filter(m=>labelMismatch(m,false) || labelMismatch(m,true)).length, hi = S.risks.filter(r=>r.sev==="high").length;
+  const mis = S.milestones.filter(m=>labelMismatch(m,false) || labelMismatch(m,true)).length, hi = S.risks.filter(r=>r.sev === "high" && r.state !== "closed").length;
   MAIN_NAV.pages.forEach(b=>{ const k = b.dataset.section; if (!k) return;
     const extra = [k === "milestones" && mis ? h("span",{class:"warnc",title:`${mis} label${mis===1?"":"s"} disagree with the chart`}, "⚠ " + mis) : null,
       k === "decisions" && hi ? h("span",{class:"warnc",title:`${hi} high risk${hi===1?"":"s"}`}, `${hi} high`) : null].filter(Boolean);
     const key = extra.map(x=>x.textContent).join("|"); if (b.dataset.extra === key) return; b.dataset.extra = key;
     b.querySelectorAll(":scope > .snc, :scope > .warnc").forEach(x=>x.remove()); b.append(...extra); });
   renderPins(curPage());
-  document.querySelectorAll("#ws-plan [data-plan]").forEach(sec=>{ sec.hidden = sec.dataset.plan !== pt; });
+  document.querySelectorAll("#ws-plan [data-plan]").forEach(sec=>{ sec.hidden = !planShows(pt).includes(sec.dataset.plan); });
+  $("#ws-plan .sections").classList.toggle("two", planShows(pt).length === 2);
   // A Settings page's title is its name in Settings, word for word; the other pages carry their own.
   { const t = $("#planTitle"), nm = ws === "plan" && (workspaceGroup() === "settings" || ["team","calendar","meetings","types"].includes(pt)) ? MAIN_NAV.parts.find(b=>b.dataset.section === pt)?.querySelector(".snl").textContent || "" : "";
     t.hidden = !nm; if (t.textContent !== nm) t.textContent = nm; $("#ws-plan").setAttribute("aria-labelledby", nm ? "planTitle" : "tab-plan"); }
@@ -14235,7 +14245,7 @@ function fitAfter(s, end){ while (end > s.meta.weeks + 1e-6){ const last = s.spr
 
 // ================= tables =================
 // The words people read for a choice the plan saves in short.
-const optWord = v => ({commit:"Committed", gated:"Depends on a gate", unconfirmed:"Not confirmed yet", high:"High", med:"Medium", low:"Low", open:"Open", decided:"Decided", closed:"Closed"})[v] || String(v);
+const optWord = v => ({commit:"Promised", gated:"Depends on a gate", unconfirmed:"Not confirmed yet", high:"High", med:"Medium", low:"Low", open:"Open", decided:"Decided", closed:"Closed"})[v] || String(v);
 const COLS = {
   milestones:[["what","Milestone"],["at","Date","msdate"],["date","Date in words"],["stretchAt","Stretch date","msdate"],["stretch","Stretch date in words"],["status","Status",MSTATUS],["owners","Owner","people"],["lane","Workstream","lanes"],["dep","Depends on"]],
   gates:[["gate","Gate"],["date","Needed by","gdate"],["neededBy","Date in words"],["blocks","Blocks"],["owners","Owner","people"]],
@@ -18714,25 +18724,28 @@ function renderTables(){
   if (section === "meetings") renderMeetings();
   if (section === "types"){ renderSprints(); renderTypes(); renderCeremonies(); }
   $("#placeMs").hidden = !S.milestones.some(m=>labelMismatch(m,false) || labelMismatch(m,true));
-  if (COLS[section]) renderPlanRows(section);
+  planShows(section).filter(k=>COLS[k]).forEach(renderPlanRows);
 }
-// Milestones, Gates, Decisions and Risks: a line each, with its status, name, owner and date. What's still open comes
-// first, soonest first; what's settled or past is folded away. Pressing a line opens its fields under it, one at a time.
+// Dates (milestones), what must be true first (gates), decisions and risks: a line each, with when, what, who and its status.
+// A date lists the gates its projects wait for. What's still open comes first, soonest first; what's settled or past is folded away. Pressing a line opens its fields under it, one at a time.
 const planOpen = {}, planPast = {};
-const ROW_ONE = {milestones:"milestone", gates:"gate", decisions:"decision", risks:"risk"}, ROW_PAST = {milestones:"earlier", gates:"earlier", decisions:"decided", risks:"closed"};
+const ROW_ONE = {milestones:"milestone", gates:"gate", decisions:"decision", risks:"risk"}, ROW_PAST = {milestones:"past", gates:"past", decisions:"decided", risks:"closed"};
 function planLine(key, x){
   const t = todayDay(), iso = v => validIso(v) ? isoToDay(v) : null, names = ownerNames(x).join(", "), ask = iso(x.escalateBy);
   const follow = [x.next ? `Next: ${x.next}` : "", x.waitingOn ? `Waiting on ${x.waitingOn}` : ""].filter(Boolean).join(". ");
   if (key === "decisions"){ const day = iso(x.due), done = x.state === "decided", over = !done && ((day != null && day < t) || (ask != null && ask <= t));
     return {name:x.text, done, icon:done ? "done" : over ? "need" : "todo", say:done ? "Decided" : over ? day != null && day < t ? "Overdue" : "Escalate" : "Open", over, who:x.decider ? personName(x.decider) : names, day, note:done ? "" : follow, rank:0}; }
   if (key === "risks"){ const done = x.state === "closed", over = !done && ask != null && ask <= t;
-    return {name:x.text, done, icon:done ? "done" : over ? "need" : "todo", say:done ? "Closed" : optWord(x.sev), over, who:names, day:ask, note:done ? "" : [over ? "Time to escalate" : "", follow].filter(Boolean).join(". "), rank:["high","med","low"].indexOf(x.sev)}; }
+    return {name:x.text, done, icon:done ? "done" : over ? "need" : "todo", say:done ? "Closed" : optWord(x.sev), sev:x.sev, over, who:names, day:ask, note:done ? "" : [over ? "Time to escalate" : "", follow].filter(Boolean).join(". "), rank:["high","med","low"].indexOf(x.sev)}; }
   if (key === "gates"){ const day = iso(x.date), done = day != null && day < t;
     return {name:x.gate, done, icon:done ? "done" : "todo", say:done ? "Past" : "Ahead", who:names, day, when:day == null ? x.neededBy : "", note:x.blocks ? `Blocks ${x.blocks}` : "", rank:0}; }
   const day = x.at == null ? null : nearWeekday(atToDay(x.at)), done = day != null && day < t, slip = slipMs(x), lane = S.lanes.find(l=>l.id === x.lane), off = labelMismatch(x, false) || labelMismatch(x, true);
-  return {name:x.what, done, icon:done ? "done" : x.status === "commit" ? "todo" : "need", say:done ? "Past" : x.status === "commit" ? "Committed" : x.status === "gated" ? "On a gate" : "Unconfirmed", who:names, day, when:day == null ? msDateText(x, false) : "", off,
+  return {name:x.what, done, icon:done ? "done" : x.status === "commit" ? "todo" : "need", say:done ? "Past" : x.status === "commit" ? "Promised" : x.status === "gated" ? "On a gate" : "Unconfirmed", who:names, day, when:day == null ? msDateText(x, false) : "", off,
     note:[lane ? lane.name : "", slip ? fmtW(slip) : "", x.dep ? `Depends on ${x.dep}` : ""].filter(Boolean).join(". "), rank:0};
 }
+// The gates a date depends on: the ones that the projects it waits for (or their parts) are waiting on.
+function gatesOfMs(m){ const ids = new Set(), seen = new Set(), walk = b => { if (!b || seen.has(b.id)) return; seen.add(b.id); (b.waitsFor || []).forEach(g=>ids.add(g)); kidsOf(b.id).forEach(walk); };
+  (m.after || []).map(barById).forEach(walk); return S.gates.filter(g=>ids.has(g.id)); }
 function planRowsOf(key){ const xs = S[key].map((x, i)=>({x, i, L:planLine(key, x)})), by = (a, b) => a.L.rank - b.L.rank || (a.L.day ?? 1e9) - (b.L.day ?? 1e9) || a.i - b.i;
   return {open:xs.filter(r=>!r.L.done).sort(by), past:xs.filter(r=>r.L.done).sort((a, b)=>(b.L.day ?? -1e9) - (a.L.day ?? -1e9) || a.i - b.i)}; }
 function planFieldText(row, f, opts){ const v = row[f];
@@ -18742,26 +18755,35 @@ function planFieldText(row, f, opts){ const v = row[f];
 function renderPlanRows(key){
   const host = $("#t-" + key), one = ROW_ONE[key], can = editable() && !present, a = document.activeElement, was = a && host.contains(a) ? {id:a.closest("[data-row]")?.dataset.row, f:a.closest("[data-f]")?.dataset.f, all:a.dataset.all, past:a.matches(".planpast")} : null;
   const {open, past} = planRowsOf(key), over = open.filter(r=>r.L.over).length, openId = planOpen[key];
-  const fill = (btn, L) => btn.replaceChildren(h("span",{class:"ezst"}, ezIcon(L.icon, "var(--ez-inv)"), L.say), h("span",{class:"n",title:L.name || null}, h("b",{}, L.name || `Untitled ${one}`, L.off ? h("span",{class:"misflag",title:L.off,"aria-label":L.off}, " \u26a0") : null), L.note ? h("span",{class:"w"}, L.note) : null), h("span",{class:"o"}, L.who || "No owner yet"), h("span",{class:"e"}, L.day != null ? fmtDay(L.day) : L.when || "No date"));
-  const draw = ({x, i, L}) => { const on = openId === x.id, btn = h("button",{type:"button",class:"ezp","aria-expanded":String(on),"aria-label":[L.name || `Untitled ${one}`, L.say, L.who || "No owner yet", L.day != null ? fmtDay(L.day) : L.when || "No date"].join(", "),
+  const when = L => L.day != null ? fmtDay(L.day) : L.when || (key === "risks" ? "" : "No date"), quiet = key === "decisions" || key === "risks";
+  const fill = (btn, L) => btn.replaceChildren(...nonNull(key === "risks" ? h("span",{class:"e"}, L.done ? "Closed" : optWord(L.sev)) : h("span",{class:"e"}, when(L)),
+    h("span",{class:"n",title:L.name || null}, h("b",{}, L.name || `Untitled ${one}`, L.off ? h("span",{class:"misflag",title:L.off,"aria-label":L.off}, " \u26a0") : null),
+      h("span",{class:"w"}, [L.who || "No owner yet", L.note, key === "risks" && L.day != null ? `Escalate by ${fmtDay(L.day)}` : ""].filter(Boolean).join(". "))),
+    quiet && !L.over ? null : h("span",{class:"ezst"}, ezIcon(L.icon, "var(--ez-inv)"), key === "risks" ? "Escalate" : L.say), key === "decisions" && !L.done && can ? null : h("span",{class:"go ezbtn second sm","aria-hidden":"true"}, can ? "Open" : "Details")));
+  const draw = ({x, i, L}) => { const on = openId === x.id, btn = h("button",{type:"button",class:"ezp","aria-expanded":String(on),"aria-label":[L.name || `Untitled ${one}`, L.say, L.who || "No owner yet", when(L)].filter(Boolean).join(", "),
       onclick:e=>{ planOpen[key] = on ? "" : x.id; renderPlanRows(key); const li = planRowEl(key, x.id); if (!li) return; (!on && can && e.detail === 0 && li.querySelector(".planedit :is(textarea,input,select)") || li.querySelector("button.ezp")).focus(); }});      // opened from the keyboard: into its first field
     fill(btn, L);
-    return h("li",{"data-row":x.id}, btn, !on ? null : can ? h("div",{class:"planedit",oninput:()=>fill(btn, planLine(key, x))}, ...COLS[key].map(([f, label, opts])=>h("div",{class:"field" + (["text","what","gate"].includes(f) ? " full" : ""),"data-f":f}, h("span",{class:"flabel","aria-hidden":"true"}, label), cell(x, f, label, opts, key, i))),
+    const need = key === "milestones" && !L.done ? gatesOfMs(x).map(g=>({g, G:planLine("gates", g)})) : [];
+    return h("li",{"data-row":x.id}, h("div",{class:"plrow"}, btn, key === "decisions" && !L.done && can ? h("button",{type:"button",class:"ezbtn second sm","data-decided":x.id,"aria-label":`Decided: ${L.name || "this decision"}`,onclick:()=>{ if (commit(()=>{ x.state = "decided"; })){ setStatus("Marked as decided. Undo puts it back."); $("#t-decisions button.ezp, #t-decisions .planpast")?.focus(); } }}, "Decided") : null),
+      need.length ? h("div",{class:"plneed"}, h("p",{class:"muted"}, "Must be true first"), h("ul",{}, ...need.map(({g, G})=>h("li",{}, ezIcon("todo", "var(--ez-inv)"), h("button",{type:"button","data-gate":g.id,onclick:()=>goPlanRow("gates", g.id)}, G.name || "Untitled gate"), h("span",{class:"muted"}, `${G.day == null ? G.when ? `By ${G.when}` : "No date" : G.done ? `Was due ${fmtDay(G.day)}` : `By ${fmtDay(G.day)}`}. ${G.who || "No owner yet"}`))))) : null, !on ? null : can ? h("div",{class:"planedit",oninput:()=>fill(btn, planLine(key, x))}, ...COLS[key].map(([f, label, opts])=>h("div",{class:"field" + (["text","what","gate"].includes(f) ? " full" : ""),"data-f":f}, h("span",{class:"flabel","aria-hidden":"true"}, label), cell(x, f, label, opts, key, i))),
         h("div",{class:"full planacts"}, h("button",{type:"button",class:"sdbtn","data-done":x.id,onclick:()=>{ planOpen[key] = ""; renderPlanRows(key); planRowEl(key, x.id)?.querySelector("button.ezp").focus(); }}, "Done"),
           h("button",{type:"button",class:"sdbtn second","aria-label":`Remove this ${one}`,onclick:()=>{ planOpen[key] = ""; if (commit(st=>{ const at = st[key].findIndex(y=>y.id === x.id); if (at < 0) return NOCHANGE; st[key].splice(at, 1); })) setStatus(`Removed the ${one}. Undo puts it back.`); }}, "Remove")))
       : h("dl",{class:"planread"}, ...COLS[key].filter(([, , opts])=>opts !== "guidance").map(([f, label, opts])=>[label, planFieldText(x, f, opts)]).filter(([, v])=>v).flatMap(([k, v])=>[h("dt",{}, k), h("dd",{}, v)]))); };
-  const far = (list, id) => { if (openId && list.slice(EZ_PAGE).some(r=>r.x.id === openId)) ezListAll[id] = true; return planRowList(key, id, list, draw); };
+  const far = (list, id) => { if (openId && list.slice(planPage()).some(r=>r.x.id === openId)) ezListAll[id] = true; return planRowList(key, id, list, draw); };
   if (openId && past.some(r=>r.x.id === openId)) planPast[key] = true;
   host.replaceChildren(...nonNull(
-    S[key].length ? h("p",{class:"hint"}, [key === "milestones" || key === "gates" ? `${open.length} ahead` : `${open.length} open`, over ? `${over} overdue or to escalate` : ""].filter(Boolean).join(", ")) : h("p",{class:"hint"}, `No ${one}s yet.` + (can ? " Use + Add to write the first one." : "")),
+    S[key].length ? open.length ? null : h("p",{class:"hint"}, PLAN_NONE[key][1]) : h("p",{class:"hint"}, PLAN_NONE[key][0]),
     ...(open.length ? far(open, "plan-" + key) : []),
     past.length ? h("button",{type:"button",class:"ezlink planpast","aria-expanded":String(!!planPast[key]),onclick:()=>{ planPast[key] = !planPast[key]; if (!planPast[key] && past.some(r=>r.x.id === openId)) planOpen[key] = ""; renderPlanRows(key); host.querySelector(".planpast").focus(); }}, planPast[key] ? `Hide the ${past.length} ${ROW_PAST[key]}` : `Show ${past.length} ${ROW_PAST[key]}`) : null,
     ...(past.length && planPast[key] ? far(past, "planpast-" + key) : [])));
   if (was && !host.contains(document.activeElement)){ const li = was.id && planRowEl(key, was.id), el = was.all ? host.querySelector(`[data-all="${was.all}"]`) : was.past ? host.querySelector(".planpast") : li && ((was.f && li.querySelector(`[data-f="${was.f}"] :is(textarea,input,select,button)`)) || li.querySelector("button.ezp")); if (el) el.focus({preventScroll:true}); }
 }
+const PLAN_NONE = {milestones:["No dates yet.","No dates ahead."], gates:["Nothing has to be true first yet.","Nothing ahead has to be true first."], decisions:["No decisions yet.","Nothing left to decide."], risks:["No risks yet.","No risks to watch."]};
+const planPage = () => planShows(UI.planTab).length > 1 ? 8 : EZ_PAGE;      // two lists side by side start shorter
+const goPlanRow = (key, id) => { UI.planTab = key; planOpen[key] = id; goWs("plan"); showPlanRow(key, id); };
 const planRowEl = (key, id) => $("#t-" + key).querySelector(`[data-row="${CSS.escape(id)}"]`);
 function planRowList(key, id, list, draw){ const all = !!ezListAll[id];
-  return [h("ul",{class:"ezlist" + (list.length > EZ_FULL ? " compact" : "")}, ...(all ? list : list.slice(0, EZ_PAGE)).map(draw)), list.length > EZ_PAGE ? h("button",{type:"button",class:"ezlink","data-all":id,"aria-expanded":String(all),onclick:()=>{ ezListAll[id] = !all; if (all) planOpen[key] = ""; renderPlanRows(key); }}, all ? `Show the first ${EZ_PAGE}` : `Show all ${list.length}`) : null].filter(Boolean); }
+  return [h("ul",{class:"ezlist" + ((all ? list.length : Math.min(list.length, planPage())) > EZ_FULL ? " compact" : "")}, ...(all ? list : list.slice(0, planPage())).map(draw)), list.length > planPage() ? h("button",{type:"button",class:"ezlink","data-all":id,"aria-expanded":String(all),onclick:()=>{ ezListAll[id] = !all; if (all) planOpen[key] = ""; renderPlanRows(key); }}, all ? `Show the first ${planPage()}` : `Show all ${list.length}`) : null].filter(Boolean); }
 // Open one row and bring it into view: from a search, a marker on the chart, or just added (then ready to type).
 function showPlanRow(key, id, type){ planOpen[key] = id; renderPlanRows(key); const li = planRowEl(key, id); if (!li) return; li.scrollIntoView?.({block:"center"}); li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"), 1600);
   if (type) li.querySelector(".planedit :is(textarea,input):not([type=date])")?.focus({preventScroll:true}); }
@@ -19411,8 +19433,22 @@ const isPaged = () => !present && !isEasy();
 const pageBtn = () => MAIN_NAV.parts.find(pageOn), pageLabel = () => { const p = homeOf(curPart()), b = p && p.id === "set-home" ? pageBtn() : curPage(); return p && p.name || (b ? b.querySelector(".snl").textContent : "Timeline"); };
 // What the page says first. A page without an answer of its own says its name and what it's for.
 function pageHead(){
-  try { const x = UI.ws === "today" ? todayHead() : UI.ws === "standup" ? sprintHead() : UI.ws === "timeline" ? tlHead() : UI.ws === "settings" ? setHead() : null; if (x) return x; } catch(e){ console.error(e); }
+  try { const x = UI.ws === "today" ? todayHead() : UI.ws === "standup" ? sprintHead() : UI.ws === "timeline" ? tlHead() : UI.ws === "settings" ? setHead() : UI.ws === "plan" ? planHead() : null; if (x) return x; } catch(e){ console.error(e); }
   const id = curPart(); return {title:pageLabel(), sub:EZ_ABOUT[id] || EZ_ABOUT[pageBtn()?.id] || "", full:true}; }
+// Dates, and Decisions and risks: the next one, or how many are open.
+function planHead(){
+  const at = homeId(curPart());
+  if (at === "delivery-milestones"){
+    const ms = planRowsOf("milestones").open, next = ms.find(r=>r.L.day != null), gates = planRowsOf("gates").open.length, first = gates ? `${ezN(gates, "thing")} must be true first.` : "";
+    if (UI.planTab === "gates") return {title:gates ? `${ezN(gates, "thing")} must be true first` : "Nothing has to be true first", sub:gates ? "What has to happen before a date can." : "Add what has to happen before a date can, such as a review or a sign-off."};
+    if (!ms.length) return {title:S.milestones.length ? "No dates ahead" : "No dates yet", sub:first || "Add a date your team has promised or is aiming for."};
+    return {title:next ? `${ezCut(next.L.name || "Untitled date", 60)} is ${next.L.day === todayDay() ? "today" : "next, " + ezLong(next.L.day)}` : `${ezN(ms.length, "date")} ahead`, sub:[`${ezN(ms.length, "date")} ahead.`, first].filter(Boolean).join(" ")}; }
+  if (at === "delivery-decisions"){
+    const de = planRowsOf("decisions").open, ri = planRowsOf("risks").open, over = [...de, ...ri].filter(r=>r.L.over).length, high = ri.filter(r=>r.x.sev === "high").length;
+    const risks = ri.length ? `${ezN(ri.length, "risk")} to watch${high ? `, ${high} high` : ""}` : "", late = over ? `${over} overdue or to escalate.` : "";
+    if (UI.planTab === "risks") return {title:risks || "No risks to watch", sub:late || (ri.length ? "What could go wrong, the most serious first." : "Add what could go wrong, and who's watching it.")};
+    return {title:de.length ? `${ezN(de.length, "decision is", "decisions are")} still open` : S.decisions.length ? "Everything is decided" : "No decisions yet", sub:[late, UI.planTab === "decisions" ? (risks || "No risks to watch") + "." : ""].filter(Boolean).join(" ") || "What's still open, soonest first."}; }
+  return null; }
 function pageSide(){      // what this page lets you switch, at the right of the row
   const out = [homeOf(curPart())?.easy ? null : homeSwitch()].filter(Boolean), pick = (label, ...bs) => h("div",{class:"pick",role:"group","aria-label":label}, ...bs), one = (id, t, on, run) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(on),onclick:run}, t);
   if (UI.ws === "today"){ const me = meId(), mine = todayScope() === "me";
