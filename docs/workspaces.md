@@ -27,7 +27,7 @@ a new tab and are kept in this browser, never in the plan. Until you link one th
 address each time it starts, so start it with `dailies web --port 8765` and link `http://127.0.0.1:8765/now`.
 
 These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
-page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar. To open
+page. **+ Add** asks for a project's name, dates and owner, or a holiday's name and days, and keeps you on the page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar. To open
 Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices.
 Links still open the page they point to.
 

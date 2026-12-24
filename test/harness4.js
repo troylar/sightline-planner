@@ -68,7 +68,9 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   // holidays table
   ev("UI.planTab='calendar';setWs('plan')");
   const hb = d.querySelectorAll("#t-holidays tbody tr").length; d.querySelector("#addHoliday").click();
-  ok("add holiday", d.querySelectorAll("#t-holidays tbody tr").length===hb+1);
+  ok("add holiday asks first: nothing is added yet", d.querySelectorAll("#t-holidays tbody tr").length===hb && !!d.querySelector("#dlgHoliday"));
+  d.querySelector("#nh-name").value = "Founders Day"; d.querySelector("#nh-from").value = "2026-10-28"; d.querySelector("#nh-save").click();
+  ok("add holiday", d.querySelectorAll("#t-holidays tbody tr").length===hb+1 && !d.querySelector("#dlgHoliday"));
   ev("setWs('timeline')");
   // task ids unique across plan
   let e=""; try{ ev(`normalize({lanes:[{id:"a"}],bars:[{id:"x",lane:"a",tasks:[{id:"q"}]},{id:"y",lane:"a",tasks:[{id:"q"}]}]},true)`);}catch(x){e=x.message;}
@@ -284,8 +286,10 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   ev("UI.planTab='calendar';setWs('plan')");
   ok("weekend holiday flagged and moves nothing", /nothing moved/.test(d.querySelector("#status").textContent) && d.querySelectorAll("#t-holidays .misflag").length===1);
   ev("undo()");
-  d.querySelector("#addHoliday").click(); await until("the new holiday row to take focus", ()=>d.activeElement && /^hol-/.test(d.activeElement.id));
-  ok("+ Holiday focuses the new row and reports", d.activeElement && /^hol-/.test(d.activeElement.id) && /Added a holiday on/.test(d.querySelector("#status").textContent));
+  d.querySelector("#addHoliday").click(); d.querySelector("#nh-save").click();
+  ok("+ Holiday won't add one without a name", /Name it/.test(d.querySelector("#dlgHoliday .sdmsg").textContent) && d.activeElement.id === "nh-name");
+  d.querySelector("#nh-name").value = "Team day"; d.querySelector("#nh-from").value = "2026-10-29"; d.querySelector("#nh-save").click();
+  ok("+ Holiday marks the new row and reports", !!d.querySelector("#t-holidays tr.flash") && /^Added Team day: 1 working day, Oct 29\./.test(d.querySelector("#status").textContent), d.querySelector("#status").textContent);
   ev("undo();setWs('timeline')");
   // --- holidays take working days from initiatives too ---
   ev(`S = normalize({meta:{start:"2026-09-21",weeks:12},lanes:[{id:"a"}],bars:[{id:"i1",lane:"a",start:2,span:2,label:"Spans Columbus Day"},{id:"i2",lane:"a",start:4,span:1,label:"Next",dependsOn:["i1"]},{id:"w1",lane:"a",start:2,span:2,kind:"waiting",label:"Wait"}],sprints:[{name:"S0",weeks:2},{name:"S1",weeks:2},{name:"S2",weeks:2},{name:"S3",weeks:2},{name:"S4",weeks:2},{name:"S5",weeks:2}],holidays:[]},false); resetHistory(); setZoom("weeks")`);
