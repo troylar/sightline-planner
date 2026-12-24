@@ -709,7 +709,7 @@ textarea.celltext{field-sizing:content;min-height:0;width:100%;resize:none;font:
 .tacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .tacts .btn{font-size:11.5px;padding:3px 7px}
 /* J / K land on a row: the whole row shows where you are, like the List */
-.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.planrows li:has(>.ezp:focus-visible),.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
+.trow:focus-visible,.trow:has(.tname:focus-visible),.lgrid>.lrow:focus-visible,.planrows li:has(>.plrow>.ezp:focus-visible),.rmideas li:has(.dvidea:focus-visible),.dvcard:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad)}
 .trow:has(.tname:focus-visible) .tname:focus-visible,.rmideas li:has(.dvidea:focus-visible) .dvidea:focus-visible{outline:none}
 .trow:focus-visible,.trow:has(.tname:focus-visible){padding-inline:6px;margin-inline:-6px}.rmideas li:has(.dvidea:focus-visible){padding:4px 8px;margin:-4px -8px}.trow .tname{display:block;max-width:100%}
 @media (max-width:700px){.trow{grid-template-columns:1fr auto}.tmeta{grid-column:1/-1}.tacts{grid-column:1/-1;justify-content:flex-start}}
@@ -1598,7 +1598,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .pllist>li{display:flex;gap:16px;align-items:center;min-height:44px;padding:12px 0}.pllist .g{flex:1;min-width:0}.pllist .g>b{display:block;font-weight:700;font-size:17px;overflow-wrap:anywhere}.pllist .g>span{display:block;color:var(--ez-muted);font-size:14px;overflow-wrap:anywhere}.pllist a{color:inherit;text-underline-offset:3px}.pllist .when{flex:none;width:84px;font-weight:700}.pllist .acts{display:flex;gap:8px;flex:none}
 .sec.pl .ezlink{margin:0;justify-self:start}.sec.pl .plnote{color:var(--ez-muted);font-size:14px;margin:0}.sec.pl .plfoot{display:flex;gap:8px 24px;flex-wrap:wrap}.plname{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.plname input{flex:1 1 200px;min-height:44px;font:inherit}
 .plneed{margin:0 0 14px 92px;font-size:15px}.plneed p{margin:0 0 4px;font-size:14px}.plneed ul{list-style:none;margin:0;padding:0}.plneed li{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;min-height:36px}.plneed li button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere}.plneed li button:hover{text-decoration:underline;text-underline-offset:3px}
-.planrows .ezp{font:inherit}.planrows .ezlist>li{padding:0}.planrows .ezp:focus-visible{outline:none}.planrows .ezp .n{font-size:17px}
+.planrows .ezp{font:inherit}.planrows .ezlist>li{padding:0}.planrows .ezp:focus-visible{outline:none}.planrows li:has(>.plrow>.ezp:focus-visible){outline-offset:3px}.planrows .ezp .n{font-size:17px}
 .planrows>.hint{font-size:14px;margin:0 0 10px}.planrows .ezlink{margin:14px 0}
 .planedit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;padding:4px 0 22px}
 .planedit .full{grid-column:1/-1}.planedit .field{min-width:0;gap:5px}.planedit .flabel{font-size:14px}
