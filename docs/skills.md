@@ -9,7 +9,7 @@ specialist skills earlier versions shipped, so every assistant on the team follo
 ## Start with your normal conversation
 
 Get the skill from the HTML: open **Connect assistant**, then **Setup and files → Planning skills and team guidance →
-Planning skills** (or **Settings → Planning guide → Get planning skills**), and choose **Download skills ZIP** or
+Planning skills** (or **Settings → How your team plans → Get planning skills**), and choose **Download skills ZIP** or
 **Install to folder…**. Or use a source checkout's **skills/** folder: point a file-capable assistant at it, or copy
 the `sightline-plan` folder wherever it discovers skills. From a trusted source checkout, this local command copies
 only the skills and refuses to overwrite different files:
@@ -43,7 +43,7 @@ Sightline tab writing its outputs. [Connect the folder and complete a session](a
 | Prep our grooming | A short agenda that starts with decisions, at most five topics |
 | A tracker check or a Jira draft | Whether top work needs an issue, and a draft in the reply. Sightline never creates issues |
 | Jira inbox | Placements with reasons, and a list of what it couldn't place |
-| Planning guide text | Copy-ready guidance for Settings, Planning guide |
+| Planning guide text | Copy-ready guidance for Settings, How your team plans |
 
 ### Upgrading from the seven skills
 

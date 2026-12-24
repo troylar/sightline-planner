@@ -1591,7 +1591,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezlist li>.ezitem{margin:4px 0 18px}
 /* Milestones, Gates, Decisions and Risks: the same lines as Projects; the open one shows its fields under it */
 .pl,.planrows{--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);font-size:16px;line-height:1.4;overflow:visible}
-#ws-plan .sections.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+#ws-plan .sections.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}#ws-plan .sections.three{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px;align-items:start}
 .sec.pl{padding:0;gap:10px}#ws-plan .sec.pl.wide{grid-column:auto}.sec.pl>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px}.sec.pl .ezacts{margin:0}
 .planrows .ezp{grid-template-columns:76px minmax(0,1fr) auto auto;gap:4px 16px}.planrows .ezp .e{text-align:left;white-space:normal}.planrows .ezp .go{grid-column:4;pointer-events:none;display:inline-flex;align-items:center}.planrows .ezp .w{margin-top:2px}
 .plrow{display:flex;gap:12px;align-items:center}.plrow .ezp{flex:1;min-width:0}.plrow>.ezbtn{flex:none}
@@ -1961,7 +1961,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="tab-timeline" data-ws="timeline" title="Timeline (2)"><span class="snl">Timeline</span></button>
       <button type="button" class="snp" id="delivery-milestones" data-section="milestones"><span class="snl">Dates</span></button>
       <button type="button" class="snp" id="delivery-decisions" data-section="decisions"><span class="snl">Decisions and risks</span></button>
-      <button type="button" class="snp" id="set-calendar" data-section="calendar"><span class="snl">Holidays and meetings</span></button>
+      <button type="button" class="snp" id="set-calendar" data-section="cal"><span class="snl">Holidays and meetings</span></button>
     </div>
   </div>
   <div class="sngroup" data-group="updates">
@@ -1989,6 +1989,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="delivery-gates" data-section="gates"><span class="snl">Gates</span></button>
       <button type="button" class="snp" id="delivery-only-decisions" data-section="only-decisions"><span class="snl">Decisions</span></button>
       <button type="button" class="snp" id="delivery-risks" data-section="risks"><span class="snl">Risks</span></button>
+      <button type="button" class="snp" id="set-days" data-section="calendar"><span class="snl">Holidays</span></button>
       <button type="button" class="snp" id="set-meetings" data-section="meetings"><span class="snl">Meetings</span></button>
       <button type="button" class="snp" id="set-types" data-section="types"><span class="snl">Every sprint</span></button>
       <button type="button" class="snp" id="updates-notes" data-updates="notes"><span class="snl">Customer release notes</span></button>
@@ -1997,7 +1998,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
       <button type="button" class="snp" id="set-details" data-section="details"><span class="snl">Plan details</span></button>
       <button type="button" class="snp" id="set-tags" data-section="tags"><span class="snl">Tags</span></button>
       <button type="button" class="snp" id="set-cards" data-section="cardlayout"><span class="snl">Card layout</span></button>
-      <button type="button" class="snp" id="set-guide" data-section="guide"><span class="snl">Planning guide</span></button>
+      <button type="button" class="snp" id="set-guide" data-section="guide"><span class="snl">How your team plans</span></button>
       <button type="button" class="snp" id="set-jira" data-section="jira"><span class="snl">Jira connection</span></button>
   </div>
 </nav>
@@ -2109,7 +2110,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
   <section class="panel sec wide" data-plan="details"><header><h2>Dates and scheduling</h2><button class="btn edit" id="settings">Edit plan details…</button></header>
     <div class="field planname"><label for="planName">Plan name</label><input id="planName" maxlength="200" autocomplete="off"></div>
     <dl class="setlist" id="detailsList"></dl>
-    <p class="hint" id="detailsHint">Jira connection, tags and the planning guide have their own pages in Settings.</p></section>
+    <p class="hint" id="detailsHint">Jira connection, tags and how your team plans have their own pages in Settings.</p></section>
   <section class="panel sec wide" data-plan="team"><header><h2>People</h2><button class="btn edit" id="addPerson">+ Person</button></header>
     <p class="hint">Owners are picked from this list. Working days per week and time off feed people load, and a person's time off pushes their tasks out, like a holiday.</p>
     <div class="tbl" id="t-team"></div>
@@ -2119,6 +2120,9 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
     <header style="margin-top:14px"><h2>Skills</h2></header>
     <p class="hint">What people are good at and what work needs, in the team's own words. Give people skills on their card, and work its needs on its card. Your assistant reads both, as labels, not proof.</p>
     <div class="tbl" id="t-skills"></div></section>
+  <section class="sec wide pl" id="sec-cal-off" data-plan="cal-off"></section>
+  <section class="sec wide pl" id="sec-cal-meet" data-plan="cal-meet"></section>
+  <section class="sec wide pl" id="sec-cal-sprint" data-plan="cal-sprint"></section>
   <section class="sec wide pl" id="sec-in-add" data-plan="in-add"></section>
   <section class="sec wide pl" id="sec-in-copy" data-plan="in-copy"></section>
   <section class="sec wide pl" id="sec-hist-who" data-plan="hist-who"></section>
@@ -6137,7 +6141,7 @@ function renderDetails(){
   const m = S.meta, sp = S.sprints || [];
   $("#detailsList").replaceChildren(h("dt",{},"Starts"), h("dd",{}, fmtDay(isoToDay(m.start))), h("dt",{},"Sprints"), h("dd",{}, `${sp.length} (${m.sprintWeeks} weeks by default)`),
     h("dt",{},"Moves linked items"), h("dd",{}, m.autoSchedule === false ? "No" : "Yes: work moves when what it waits on moves"), h("dt",{},"Jira links go to"), h("dd",{}, m.jiraBase || "Not set"));
-  $("#detailsHint").textContent = editable() && !present ? "Jira connection, tags and the planning guide have their own pages in Settings." : "Choose Start editing to change these. Jira connection, tags and the planning guide have their own pages in Settings.";
+  $("#detailsHint").textContent = editable() && !present ? "Jira connection, tags and how your team plans have their own pages in Settings." : "Choose Start editing to change these. Jira connection, tags and how your team plans have their own pages in Settings.";
 }
 // Picking several epics, then one decision and one save for all of them (a save per click is slow on OneDrive).
 let jiraPicks = new Set(), storyPicks = new Set(), jiraQT = null;          // picked epics, and picked stories with no epic
@@ -8740,7 +8744,7 @@ const COMMANDS = [
     ["delivery-milestones","Dates","milestones"],["delivery-gates","Dates: what must be true first","gates"],["delivery-decisions","Decisions and risks","decisions"],["delivery-risks","Decisions and risks: the risks","risks"],
     ["set-calendar","Holidays and meetings","work calendar days off closed settings"],["set-meetings","Holidays and meetings: meetings","settings meetings"],["set-types","Holidays and meetings: every sprint","timeboxes and ceremonies scrum process blocks settings"],
     ["delivery-status","Status update","report"],["updates-notes","Roadmap: notes for customers","customer release notes"],["delivery-activity","History","activity who changed"],["delivery-snapshots","History: saved copies","snapshots baseline compare"],
-    ["set-details","Settings: plan details","name start date"],["set-tags","Settings: tags","labels"],["set-cards","Settings: card layout","cards fields"],["set-guide","Settings: planning guide","assistant rules"],["set-jira","Settings: Jira connection","sync connect"]]
+    ["set-details","Settings: plan details","name start date"],["set-tags","Settings: tags","labels"],["set-cards","Settings: card layout","cards fields"],["set-guide","Settings: how your team plans","planning guide assistant rules"],["set-jira","Settings: Jira connection","sync connect"]]
     .map(([id, label, also])=>({id:"go-" + id, label:"Go to " + label, also, run:()=>goPart(id)}))
 ];
 const cmdOn = c => { try { return !c.when || !!c.when(); } catch(e){ return false; } };
@@ -9184,13 +9188,13 @@ function availDays(pp, ws){
 }
 // Load: concurrent items scaled by how much of the week the person has. Amber ≈ 2 full-week items, red ≈ 3.
 function loadClass(n, avail){ if (!n) return ""; if (avail <= 0) return "n3"; const score = n * 5 / avail; return score >= 3 ? "n3" : score >= 2 ? "n2" : "n1"; }
-const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions and risks"],["only-decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["calendar","Calendar"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["inbox","Jira inbox"],["epics","Jira inbox: add to the plan"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","Planning guide"],["report","Status update"],["history","History"],["snapshots","Saved copies"],["activity","Changes"]];
+const PLAN_TABS = [["details","Plan details"],["milestones","Milestones"],["gates","Gates"],["decisions","Decisions and risks"],["only-decisions","Decisions"],["risks","Risks"],["tags","Tags"],["team","Team"],["cal","Holidays and meetings"],["calendar","Holidays"],["meetings","Meetings"],["types","Timeboxes & ceremonies"],["inbox","Jira inbox"],["epics","Jira inbox: add to the plan"],["cards","Cards"],["proposals","Proposals"],["cardlayout","Card layout"],["jira","Jira connection"],["guide","How your team plans"],["report","Status update"],["history","History"],["snapshots","Saved copies"],["activity","Changes"]];
 // Group the setup sections; the keys (and links to them) stay stable.
-const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","only-decisions","risks","tags"]], ["Team", ["team","calendar","meetings","types"]], ["Jira", ["inbox","epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","history","snapshots","activity"]]];
+const PLAN_GROUPS = [["Lists", ["milestones","gates","decisions","only-decisions","risks","tags"]], ["Team", ["team","cal","calendar","meetings","types"]], ["Jira", ["inbox","epics","cards","proposals","cardlayout","jira"]], ["Assistant", ["guide"]], ["Reports", ["report","history","snapshots","activity"]]];
 // A page that shows two lists side by side: which sections it draws. Every other page draws the section it's named after.
-const PLAN_SHOWS = {decisions:["decisions","risks"], "only-decisions":["decisions"], inbox:["in-add","in-copy"], history:["hist-who","hist-saved"]};
+const PLAN_SHOWS = {decisions:["decisions","risks"], "only-decisions":["decisions"], inbox:["in-add","in-copy"], history:["hist-who","hist-saved"], cal:["cal-off","cal-meet","cal-sprint"]};
 const planShows = key => PLAN_SHOWS[key] || [key];
-const DELIVERY_SECTIONS = ["milestones","gates","decisions","only-decisions","risks","calendar","meetings","types","team"], WORK_SECTIONS = ["inbox","epics","cards","proposals"], SHARE_SECTIONS = ["report","history","activity","snapshots"];
+const DELIVERY_SECTIONS = ["milestones","gates","decisions","only-decisions","risks","cal","calendar","meetings","types","team"], WORK_SECTIONS = ["inbox","epics","cards","proposals"], SHARE_SECTIONS = ["report","history","activity","snapshots"];
 function workspaceGroup(ws = UI.ws, section = UI.planTab){
   return ws === "settings" ? "settings" : ws === "roadmap" || (ws === "plan" && SHARE_SECTIONS.includes(section)) ? "updates" : ["today","standup"].includes(ws) || (ws === "plan" && WORK_SECTIONS.includes(section)) ? "work" : ws === "plan" && !DELIVERY_SECTIONS.includes(section) ? "settings" : "delivery";
 }
@@ -9223,7 +9227,7 @@ const HOMES = [
   {id:"work-sort", parts:[["work-sort","Both"],["work-add","To add"],["work-proposals","To copy back"]]},
   {id:"delivery-milestones", parts:[["delivery-milestones","Dates"],["delivery-gates","Must be true first"]]},
   {id:"delivery-decisions", parts:[["delivery-decisions","Both"],["delivery-only-decisions","Decisions"],["delivery-risks","Risks"]]},
-  {id:"set-calendar", parts:[["set-calendar","Holidays"],["set-meetings","Meetings"],["set-types","Every sprint"]]},
+  {id:"set-calendar", parts:[["set-calendar","All"],["set-days","Holidays"],["set-meetings","Meetings"],["set-types","Every sprint"]]},
   {id:"tab-roadmap", parts:[["tab-roadmap","What's planned"],["updates-notes","Notes for customers"]]},
   {id:"delivery-activity", parts:[["delivery-activity","Both"],["delivery-changes","Changes"],["delivery-snapshots","Saved copies"]]},
   {id:"set-home", parts:[], holds:["set-details","set-tags","set-cards","set-guide","set-jira"]}];
@@ -9337,6 +9341,7 @@ function revealWs(){
   return ws;
 }
 function renderWs(){
+  calGen++;
   const ws = revealWs(), chart = ws === "timeline" && !tlSimple();
   renderMainNav();
   ["#timeControls","#zoomSeg","#zoomBar","#rowsSeg"].forEach(q=>{ $(q).hidden = !chart; });
@@ -9350,6 +9355,7 @@ function renderWs(){
   amRestore();
   { const b = $("#amBadge"), n = AM && AM.file && !AM.error ? amRows().filter(r=>r.group !== "completed").length : 0; if (b){ b.hidden = !n; b.textContent = n ? String(n) : ""; b.title = n ? `${n} amendment${n === 1 ? "" : "s"} from your assistant waiting` : ""; } }
   if (ws === "plan" && UI.planTab === "epics") renderJiraWs();
+  if (ws === "plan" && UI.planTab === "cal") renderCal();
   if (ws === "plan" && UI.planTab === "inbox") renderInbox();
   if (ws === "plan" && UI.planTab === "history") renderHistory();
   if (ws === "plan" && UI.planTab === "activity") renderActivity();
@@ -9400,9 +9406,9 @@ function renderWs(){
     b.querySelectorAll(":scope > .snc, :scope > .warnc").forEach(x=>x.remove()); b.append(...extra); });
   renderPins(curPage());
   document.querySelectorAll("#ws-plan [data-plan]").forEach(sec=>{ sec.hidden = !planShows(pt).includes(sec.dataset.plan); });
-  $("#ws-plan .sections").classList.toggle("two", planShows(pt).length === 2);
+  $("#ws-plan .sections").classList.toggle("two", planShows(pt).length === 2); $("#ws-plan .sections").classList.toggle("three", planShows(pt).length === 3);
   // A Settings page's title is its name in Settings, word for word; the other pages carry their own.
-  { const t = $("#planTitle"), nm = ws === "plan" && (workspaceGroup() === "settings" || ["team","calendar","meetings","types"].includes(pt)) ? MAIN_NAV.parts.find(b=>b.dataset.section === pt)?.querySelector(".snl").textContent || "" : "";
+  { const t = $("#planTitle"), nm = ws === "plan" && (workspaceGroup() === "settings" || pt === "team") ? MAIN_NAV.parts.find(b=>b.dataset.section === pt)?.querySelector(".snl").textContent || "" : "";
     t.hidden = !nm; if (t.textContent !== nm) t.textContent = nm; $("#ws-plan").setAttribute("aria-labelledby", nm ? "planTitle" : "tab-plan"); }
   if (ws === "plan" && pt === "details") renderDetails();
   { const on = id => [...$(id).querySelectorAll("button")].find(b=>!b.hidden && b.getAttribute("aria-pressed") === "true"), rows = $("#rowsSeg").hidden ? null : on("#rowsSeg"), src = $("#layerSeg").hidden ? null : on("#layerSeg");
@@ -13826,7 +13832,7 @@ function renderSide0(){
   if ((sel.type === "bar" || sel.type === "task" || sel.type === "ms") && selObj()) put(storyPanel(selObj(), sel.type));
   if (sel.type === "lane" && actLane(S, sel.id)){ const l = actLane(S, sel.id);
     put(mdPanel({key:"lane:" + l.id, id:"f-lguide", label:"What it's for", text:planningGuideValue("lane:" + l.id), empty:"No description yet.", max:PG_TEXT,
-      hint:"The same text as Settings, Planning guide. It shows when someone points at this workstream, and your assistant reads it.", save:v=>commit(()=>act("guide.setWorkstream", {lane:l.id, value:v}))})); }
+      hint:"The same text as Settings, How your team plans. It shows when someone points at this workstream, and your assistant reads it.", save:v=>commit(()=>act("guide.setWorkstream", {lane:l.id, value:v}))})); }
   if (sel.type === "gate" && gateById(sel.id)){ const g = gateById(sel.id);
     put(mdPanel({key:"gate:" + g.id, id:"f-gdesc", label:"Description", text:g.description || "", empty:"No description yet.", max:DESC_MAX, save:v=>commit(()=>act("gate.set", {id:g.id, field:"description", value:v}))})); }
   // A Jira item's card comes in two parts: From Jira (read-only), then Added here (the plan's). A plan item's card is
@@ -16928,9 +16934,9 @@ function amendBody(put, setup){
   put(assistantChatPanel()); chatRenderUpdates();
   setup.push(...assistantChatSetup());
   setup.push(h("details",{id:"assistantGuidance"},h("summary",{},"Planning skills and team guidance"),
-    h("p",{class:"asnote"},"Skills that teach your assistant how this team plans come inside this HTML file. Your team's Planning guide tells it what each workstream is for."),
+    h("p",{class:"asnote"},"Skills that teach your assistant how this team plans come inside this HTML file. Your answers in How your team plans tell it what each workstream is for."),
     h("div",{class:"asacts"},h("button",{type:"button",class:"btn sm",id:"assistantSkills",onclick:()=>openPlanningSkills()},"Planning skills"),
-      h("button",{type:"button",class:"btn sm",id:"assistantPlanningGuide",onclick:()=>{ sel = null; UI.planTab = "guide"; goWs("plan"); }},"Open the Planning guide"))));
+      h("button",{type:"button",class:"btn sm",id:"assistantPlanningGuide",onclick:()=>{ sel = null; UI.planTab = "guide"; goWs("plan"); }},"Open How your team plans"))));
   setup.push(h("details",{id:"assistantAnalysis",open:!AM},h("summary",{},"Use any AI assistant"),
     h("p",{class:"asnote"},"For Copilot, ChatGPT or any assistant you can paste into. Copy the plan, paste it with whatever you heard or want to ask, then paste its proposed changes back here to review."),
     h("div",{class:"asacts"},h("button",{type:"button",class:"btn sm primary",id:"planCopy",title:"The sightline-plan skill and the plan's data, without notes.",onclick:()=>copyPlanPaste()},"Copy for my assistant"),
@@ -18348,7 +18354,7 @@ const planningGuideDrafts = new Map();
 function planningGuideFocus(id){
   if (UI.ws !== "plan" || UI.planTab !== "guide") return;
   const field = document.getElementById("pg-" + id), target = field && !field.disabled ? field : $("#pgPreview");
-  if (target){ if (target.id === "pgPreview") $("#pgPreviewDetails").open = true; target.focus({preventScroll:true}); }
+  if (target){ if (target.id === "pgPreview") $("#pgPreviewDetails").open = true; else if (target.closest("#pgMore")) $("#pgMore").open = true; target.focus({preventScroll:true}); }
 }
 function planningGuideDraft(id, value){
   const pid = S.meta.planId;
@@ -18409,17 +18415,19 @@ function renderPlanningGuide(){
     return h("div",{class:"egroup",style:{marginBottom:"16px"}}, h("label",{class:"field"},h("span",{class:"flabel"},label), h("span",{class:"hint"},help + ` Up to ${PG_TEXT} characters; longer drafts are kept until shortened.`), input),
       missing && can ? h("button",{type:"button",class:"linkish","data-pg-remove":id,onclick:()=>{ planningGuideDraft(id, ""); renderPlanningGuide(); planningGuideFocus(id); setStatus("Guidance removed from the draft. Save guide to apply the removal."); }},"Remove guidance") : null);
   };
-  const laneIds = new Set(S.lanes.map(l=>"lane:" + l.id));
-  const orphanIds = [...new Set([...(S.planningGuide || []).map(row=>row.id), ...(drafts ? drafts.keys() : [])])].filter(id=>id.startsWith("lane:") && !laneIds.has(id));
+  const moreOpen = !!host.querySelector("#pgMore")?.open, laneIds = new Set(S.lanes.map(l=>"lane:" + l.id));
+  const orphanIds = [...new Set([...(S.planningGuide || []).map(row=>row.id), ...(drafts ? drafts.keys() : [])])].filter(id=>id.startsWith("lane:") && !laneIds.has(id)), more = [...PG_SECTIONS.slice(1).map(x=>x.id), ...laneIds, ...orphanIds];
   host.replaceChildren(...nonNull(h("div",{class:"jhead"},h("p",{class:"hint"},"Describe how your team organizes work so an assistant can interpret ideas consistently. This shared guide provides planning context; Sightline's rules still apply."),
     h("button",{type:"button",class:"btn",id:"pgSkills",onclick:()=>openPlanningSkills()},"Get planning skills"),
       h("p",{class:"hint"},"The guide supplies context. Optional chat uses a separately configured local companion; saving this guide does not connect an endpoint or organize ideas automatically. Avoid secrets: anyone who can open the plan can read this guide.")),
     !can ? h("p",{class:"hint",id:"pgReadonly"},present ? "Leave presentation mode to edit the planning guide." : tooNew() || locked ? "Guide editing is unavailable while this plan is read-only." : "Click Start editing to change the planning guide.") : null,
-    ...PG_SECTIONS.map(section=>field(section.id, section.label, section.help)),
+    field(PG_SECTIONS[0].id, PG_SECTIONS[0].label, PG_SECTIONS[0].help),
+    h("details",{id:"pgMore",open:moreOpen}, h("summary",{}, `${ezN(more.length, "more question")} for when you want to say more`, h("span",{class:"hint"}, ` ${more.filter(id=>drafts?.has(id) || planningGuideValue(id)).length} answered`)),
+    ...PG_SECTIONS.slice(1).map(section=>field(section.id, section.label, section.help)),
     h("h3",{},"Workstream guidance"),h("p",{class:"hint"},"Describe what belongs in each existing workstream. Names update when workstreams are renamed; guidance follows their stable IDs."),
     ...S.lanes.map(l=>field("lane:" + l.id, l.name, "What belongs here, what belongs elsewhere, and useful examples.")),
     !S.lanes.length ? h("p",{class:"hint"},"Add a workstream to describe how work should be placed there.") : null,
-    ...orphanIds.map(id=>field(id,"Missing workstream: " + id.slice(5),"This workstream is no longer in the plan. Its guidance is retained for review; edit or deliberately remove it.",true)),
+    ...orphanIds.map(id=>field(id,"Missing workstream: " + id.slice(5),"This workstream is no longer in the plan. Its guidance is retained for review; edit or deliberately remove it.",true))),
     h("div",{class:"qrow"},h("button",{type:"button",class:"btn primary",id:"pgSave",disabled:!can || !pending,onclick:()=>planningGuideSave()},"Save guide"),
       h("button",{type:"button",class:"linkish",id:"pgDiscard",disabled:!pending,onclick:()=>{ if (!window.confirm("Discard the unapplied planning guide draft? The current guide is kept.")) return; const first = planningGuideDrafts.get(S.meta.planId)?.keys().next().value; planningGuideDrafts.delete(S.meta.planId); renderPlanningGuide(); planningGuideFocus(first); setStatus("Discarded the planning guide draft."); }},"Discard draft")),
     h("p",{class:"hint",id:"pgDraftState",role:"status"}),
@@ -19399,7 +19407,7 @@ const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","ta
   "delivery-status":"Write the update you send out","tab-roadmap":"What you plan to ship, and what to tell customers","delivery-activity":"Who changed what, and saved copies to compare","set-home":"The plan, Jira, your assistant and this browser",
   "tab-list":"Every project and task as rows","tab-people":"Each person's load, week by week","cap-forecast":"When the work is likely to finish, and why","set-team":"Who's on the team","work-cards":"All the team's work as cards","work-proposals":"Changes to copy into Jira",
   "delivery-gates":"What has to be true before work can go on","delivery-risks":"What could go wrong","set-meetings":"Meetings that repeat","set-types":"Sprints, ceremonies and other set times","updates-notes":"What to tell customers","delivery-snapshots":"The plan as it was",
-  "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"How your team plans, for your assistant","set-jira":"Where Jira's work comes from"};
+  "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"One question to start, for your assistant","set-jira":"Where Jira's work comes from"};
 function renderMore(){ const go = (id, label, run) => h("button",{type:"button",class:"ezbtn second sm",id,onclick:run}, label);
   $("#moreWs").replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, `${MAIN_NAV.pages.length} pages. Find knows the old page names too.`)), true,
     h("div",{class:"homebar",id:"ezMoreGo"}, go("ezFind", "Find anything", e=>{ e.stopPropagation(); openFind(); }), go("ezHelp", "Help and shortcuts", ()=>openHelp()), go("ezNews", "What's new", ()=>$("#whatsNew").click())),
@@ -19443,6 +19451,39 @@ const pageBtn = () => MAIN_NAV.parts.find(pageOn), pageLabel = () => { const p =
 function pageHead(){
   try { const x = UI.ws === "today" ? todayHead() : UI.ws === "standup" ? sprintHead() : UI.ws === "timeline" ? tlHead() : UI.ws === "settings" ? setHead() : UI.ws === "plan" ? planHead() : null; if (x) return x; } catch(e){ console.error(e); }
   const id = curPart(); return {title:pageLabel(), sub:EZ_ABOUT[id] || EZ_ABOUT[pageBtn()?.id] || "", full:true}; }
+// ---- Holidays and meetings: the days off ahead, the meetings, and what happens every sprint, side by side ----
+let calMemo = null;
+// Days off ahead (a run of days with one name is one line), and each meeting with the next day it happens. One that's over
+// isn't here; Meetings has them all.
+function calRows(){
+  const t = todayDay(); if (calMemo && calMemo.S === S && calMemo.t === t && calMemo.at === calGen) return calMemo;
+  const off = holidayGroups().filter(g=>g.z >= t), meets = S.meetings.filter(m=>!(m.recur && m.recur.freq === "sprint")).map(m=>({m, next:occurrences(m, t, t + 400)[0]})).filter(x=>x.next != null).sort((a, b)=>a.next - b.next || (a.m.time || "").localeCompare(b.m.time || "") || a.m.title.localeCompare(b.m.title));
+  const each = [...S.meetings.filter(m=>m.recur && m.recur.freq === "sprint").map(m=>({kind:"meeting", id:m.id, name:m.title, say:ruleText({anchor:m.recur.anchor, n:m.recur.sn}), time:m.time, end:m.end, rule:{anchor:m.recur.anchor, n:m.recur.sn}})),
+    ...(S.types || []).filter(x=>x.rule).map(x=>({kind:"type", id:x.id, name:x.name, say:ruleText(x.rule), rule:x.rule}))].sort((a, b)=>a.rule.anchor === b.rule.anchor ? a.rule.anchor === "start" ? a.rule.n - b.rule.n : b.rule.n - a.rule.n : a.rule.anchor === "start" ? -1 : 1);      // in the order they happen
+  return calMemo = {S, t, at:calGen, off, meets, each}; }
+let calGen = 0;      // one draw reads the plan once
+const calDay = g => { const n = g.a - todayDay(); return n <= 0 ? "today" : n === 1 ? "tomorrow" : ezLong(g.a); };
+function calHead(){
+  const {off, meets, each} = calRows(), rep = meets.filter(x=>x.m.recur && x.m.recur.freq !== "none").length, once = meets.length - rep, f = off[0], hol = f ? `${ezCut(f.name || "The next day off", 60)} is ${calDay(f)}` : "No holidays ahead", on = UI.planTab;
+  if (on === "calendar") return {title:hol, sub:off.length ? `${ezN(off.length, "holiday")} ahead. Work that spans one ends a day later.` : "Add the days nobody works, so dates allow for them."};
+  if (on === "meetings"){ const n = meets[0]; return {title:n ? `${ezCut(n.m.title, 60)} is ${n.next === todayDay() ? "today" : n.next === todayDay() + 1 ? "tomorrow" : "next, " + ezLong(n.next)}` : "No meetings ahead", sub:n ? [rep ? `${ezN(rep, "meeting")} that ${rep === 1 ? "repeats" : "repeat"}.` : "", once ? `${ezN(once, "meeting")} that ${once === 1 ? "happens" : "happen"} once.` : ""].filter(Boolean).join(" ") : "Add the ones your team plans around."}; }
+  if (on === "types") return {title:each.length ? `${ezN(each.length, "thing happens", "things happen")} every sprint` : "Nothing set for every sprint yet", sub:"Meetings, code freezes and other set times, and the sprints themselves."};
+  const parts = [off.length ? `${ezN(off.length, "holiday")} ahead` : "", rep ? `${ezN(rep, "meeting")} that ${rep === 1 ? "repeats" : "repeat"}` : once ? `${ezN(once, "meeting")} ahead` : "", each.length ? "what happens every sprint" : ""].filter(Boolean);
+  return {title:hol, sub:parts.length ? cap1(listAnd(parts)) + "." : "Days off, meetings, and what happens every sprint."}; }
+function sprintAddMenu(e){ const el = e.currentTarget, b = (label, id, hint) => h("button",{type:"button",role:"menuitem","data-cal":id,onclick:()=>{ closeAddMenu(false); $("#" + id).click(); }}, label, h("span",{class:"hint"}, " " + hint));
+  addMenuReturn = el; addMenu.setAttribute("aria-label", "Add something that happens every sprint");
+  addMenu.replaceChildren(h("div",{class:"mh"}, "Every sprint"), b("A meeting", "addCeremony", "planning, review, retro"), b("A set time", "addType", "code freeze, release"), b("The usual set", "addPack", "you can change or remove any of it"));
+  const r = el.getBoundingClientRect(); setTimeout(()=>{ placePop(addMenu, el); addMenu.style.top = (r.bottom + 4) + "px"; addMenu.querySelector("button")?.focus(); }, 0); }
+function renderCal(){
+  const {off, meets, each} = calRows(), can = editable() && !present, a = document.activeElement, was = a && a.closest("#ws-plan [data-plan^=cal-]") && a.dataset.fk;
+  const add = (say, run) => can ? h("button",{type:"button",class:"ezbtn sm","data-fk":"add:" + say,"aria-label":`Add ${say}`,onclick:run}, "Add") : null, open = (kind, id, name) => h("button",{type:"button",class:"ezbtn second sm","data-fk":kind + ":" + id,"aria-label":`${can ? "Edit" : "Open"} ${name}`,onclick:()=>select(kind, id)}, can ? "Edit" : "Open");
+  const time = m => m.time ? `, ${fmtClock(m.time)}${m.end ? ` to ${fmtClock(m.end)}` : ""}` : "", list = (id, xs, n, row, what, part, none) => nonNull(xs.length ? h("ul",{class:"ezlist pllist",id}, ...plShown(id, xs, n).map(row)) : h("p",{class:"plnote"}, none), plMore(id, xs.length, n, what, renderCal, part));
+  const range = g => g.a === g.z ? fmtDay(g.a) : dayToDate(g.a).getUTCMonth() === dayToDate(g.z).getUTCMonth() ? `${fmtDay(g.a)} to ${dayToDate(g.z).getUTCDate()}` : `${fmtDay(g.a)} to ${fmtDay(g.z)}`;
+  const sec = (id, title, btn, body) => $(id).replaceChildren(...nonNull(h("header",{}, h("h2",{}, title), btn), ...body));
+  sec("#sec-cal-off", "Holidays", add("a holiday", ()=>openHoliday()), list("calOff", off, 7, g=>h("li",{"data-off":dayToIso(g.a)}, h("span",{class:"when"}, range(g)), h("div",{class:"g"}, h("b",{}, g.name || "Day off"), g.ix.length > 1 ? h("span",{}, `${g.ix.length} working days`) : null)), "holidays", "set-days", S.holidays.length ? "No holidays ahead." : "No holidays yet."));
+  sec("#sec-cal-meet", "Meetings", add("a meeting", ()=>$("#addMeeting").click()), list("calMeet", meets, 6, ({m, next})=>plRow({"data-meet":m.id}, m.title, [m.recur && m.recur.freq !== "none" ? cap1(patternText(m.recur)) : fmtDay(next), time(m)], open("meeting", m.id, m.title)), "meetings", "set-meetings", S.meetings.length ? "No meetings ahead." : "No meetings yet."));
+  sec("#sec-cal-sprint", "Every sprint", add("something that happens every sprint", sprintAddMenu), list("calSprint", each, 6, x=>plRow({"data-each":x.id}, x.name, [cap1(x.say), time(x)], open(x.kind, x.id, x.name)), "of them", "set-types", "Nothing happens every sprint yet, like planning or a code freeze."));
+  if (was) document.querySelector(`#ws-plan [data-fk="${CSS.escape(was)}"]`)?.focus({preventScroll:true}); }
 // ---- Jira inbox: what Jira has that the plan doesn't, beside the changes people want made in Jira ----
 // One line per thing to add: each epic nobody has placed or set aside, and each story that no epic on that list or on the
 // plan covers. What's in a sprint comes first, soonest first. The menu's count is the length of this list.
@@ -19544,7 +19585,7 @@ function renderHistory(){
 // Dates, and Decisions and risks: the next one, or how many are open.
 function planHead(){
   const at = homeId(curPart());
-  if (at === "work-sort") return inboxHead(); if (at === "delivery-activity") return historyHead();
+  if (at === "set-calendar") return calHead(); if (at === "work-sort") return inboxHead(); if (at === "delivery-activity") return historyHead();
   if (at === "delivery-milestones"){
     const ms = planRowsOf("milestones").open, next = ms.find(r=>r.L.day != null), gates = planRowsOf("gates").open.length, first = gates ? `${ezN(gates, "thing")} must be true first.` : "";
     if (UI.planTab === "gates") return {title:gates ? `${ezN(gates, "thing")} must be true first` : "Nothing has to be true first", sub:gates ? "What has to happen before a date can." : "Add what has to happen before a date can, such as a review or a sign-off."};
@@ -19652,8 +19693,8 @@ function renderSettings(){
   const r = (k, label, now, run) => h("li",{}, h("button",{type:"button","data-set":k,onclick:run}, h("b",{}, label), h("span",{}, now))), col = (t, ...k) => h("section",{}, h("h2",{}, t), h("ul",{}, ...k)), few = xs => xs.slice(0, 3).join(", ") + (xs.length > 3 ? ` and ${xs.length - 3} more` : "");
   host.replaceChildren(h("div",{class:"ezbody"}, setJiraCard(), h("div",{class:"ezcols",id:"setCols"},
     col("Plan", r("details", "Plan details", `${ezCut(m.title || "No name yet", 40)}, ${ezN(m.weeks, "week")} from ${fmtDay(startDay())}`, page("details")), r("lanes", "Workstreams", lanes.length ? `${lanes.length}: ${few(lanes)}` : "None yet", ()=>openTimeline("chart")), r("tags", "Tags", (S.tags || []).length ? ezN(S.tags.length, "tag") : "None yet", page("tags")),
-      r("cards", "Card layout", "What each card shows", page("cardlayout")), r("guide", "Planning guide", EZ_ABOUT["set-guide"], page("guide"))),
-    col("Connections", r("assistant", "Your assistant", AM && AM.dir ? "Connected" : "Not connected yet", ()=>openAssistant()), r("tools", "Your other tools", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools())),
+      r("cards", "Card layout", "What each card shows", page("cardlayout")), r("guide", "How your team plans", (S.planningGuide || []).length ? `${ezN(S.planningGuide.length, "answer")} for your assistant` : "One question to start, for your assistant", page("guide"))),
+    col("Connections", r("assistant", "Your assistant", AM && AM.dir ? "Connected" : "Not connected yet", ()=>openAssistant()), r("tools", "Dailies and Flightdeck", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools())),
     col("This browser", r("theme", "Light or dark", {auto:"Follows your computer", light:"Light", dark:"Dark"}[theme] || "", ()=>$("#theme").click()), r("start", "Start on", (START_WITH.find(x=>x[0] === startChoice()) || START_WITH[0])[1], ()=>openStartWith()), r("pages", "Your pages", pins.length ? pins.join(", ") : "None pinned", e=>{ e?.stopPropagation?.(); showNav(true); }))))); }
 
 // ================= startup =================

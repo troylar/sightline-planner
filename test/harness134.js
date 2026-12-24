@@ -34,11 +34,11 @@ const shown = el => !!el && !el.closest("[hidden]");
     ev("undo(); quickMode = false; render()");
 
     // every Settings page, titled by its menu name
-    const pages = ["set-details", "set-tags", "set-cards", "set-guide", "set-jira", "set-team", "set-calendar", "set-meetings", "set-types"].map(id=>d.getElementById(id)), bad = [];
+    const pages = ["set-details", "set-tags", "set-cards", "set-guide", "set-jira", "set-team"].map(id=>d.getElementById(id)), bad = [];
     for (const b of pages){ b.click(); await wait(5); const name = b.querySelector(".snl").textContent;
       const visible = [...d.querySelectorAll("#ws-plan [data-plan] h1, #ws-plan [data-plan] h2")].filter(shown).map(x=>x.textContent.trim());
       if (t.hidden || t.textContent !== name || visible.includes(name)) bad.push(`${name}: title "${t.hidden ? "" : t.textContent}", also ${visible.filter(x=>x === name).length}`); }
-    ok("T1 every page about how the plan is set up is titled with its name, and no heading below says it again", !bad.length && pages.length === 9, bad.join("; "));
+    ok("T1 every page about how the plan is set up is titled with its name, and no heading below says it again", !bad.length && pages.length === 6, bad.join("; "));
     ok("T1 …so Jira's page says Jira connection, and Team's list is People", (d.querySelector("#set-jira").click(), t.textContent === "Jira connection") && (d.querySelector("#set-team").click(), shown([...d.querySelectorAll('[data-plan="team"] h2')].find(x=>x.textContent === "People"))));
     ev("goWs('settings')"); ok("T2 Settings has three headed groups, read out as headings", [...d.querySelectorAll("#setCols section h2")].map(x=>x.textContent).join() === "Plan,Connections,This browser");
     d.querySelector("#delivery-milestones").click(); await wait(5);

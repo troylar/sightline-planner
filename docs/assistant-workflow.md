@@ -118,7 +118,7 @@ keeps a whole percent of the team's time back for unplanned work (null for none)
 
 ## Give the assistant project context
 
-Open **Settings → Planning guide**, or choose **Planning guide** from the assistant panel. Describe the project's
+Open **Settings → How your team plans**, or choose **Open How your team plans** from the assistant panel. Describe the project's
 purpose and scope, what belongs in each workstream, how to distinguish initiatives from tasks, team terminology,
 planning rules, and examples of good organization. Start with the few distinctions that repeatedly come up in
 meetings. Empty sections are allowed; Sightline does not fill them with assumed requirements.
@@ -240,7 +240,7 @@ state and can include unsaved applied edits. Neither path establishes cloud fres
 the work exists, what it delivers and when it's done. Hover an item to see the first lines; click it to read the
 whole story at the top of the details panel, or Edit to write one with a live preview (an item with no story yet
 folds it under **Story**). A new story starts from the plan's
-template for that kind of item (**Settings → Planning guide**, Story templates). An initiative's panel also lists its tasks and
+template for that kind of item (**Settings → How your team plans**, Story templates). An initiative's panel also lists its tasks and
 whether each has a story, so you can walk the breakdown; Up and Down move to the next item while the panel is open.
 
 Once an item is linked to Jira, the issue's description is shown instead, marked From Jira, and the plan's own
@@ -425,7 +425,7 @@ with a former id needs this version or later: older copies open it read-only.
 `coverage.context` lists, counted from the whole plan before anything is trimmed: workstreams without guidance,
 people without skills, open work without a story or needs, and milestones in the next 12 weeks without a story.
 Each gap has `checked`, `missing`, up to 50 `ids` (with `idsOmitted` for the rest), and `notApplicable` with the
-reason. **Settings → Planning guide** shows the same list.
+reason. **Settings → How your team plans** shows the same list.
 
 When a context is too large, free text is trimmed first, in this order: hints (`aiHintOmitted`), then stories
 (`storyOmitted`), then Jira and gate descriptions (`descriptionOmitted`). `coverage.hints`, `coverage.stories` and
@@ -567,7 +567,7 @@ Changing a timebox's length and deleting one aren't available to the assistant y
 
 ## Sorting Jira work
 
-The assistant can make the first pass at **More → Jira inbox**: it reads the issues waiting there against what each workstream is for (**Settings → Planning guide**) and the initiatives already on the plan, and proposes where each one belongs. A person reviews every placement in Sightline, at every assistant level, including **Apply everything except deleting Jira-linked work**. The assistant never changes Jira, and the sync stays the only thing that talks to it.
+The assistant can make the first pass at **More → Jira inbox**: it reads the issues waiting there against what each workstream is for (**Settings → How your team plans**) and the initiatives already on the plan, and proposes where each one belongs. A person reviews every placement in Sightline, at every assistant level, including **Apply everything except deleting Jira-linked work**. The assistant never changes Jira, and the sync stays the only thing that talks to it.
 
 The context file lists the work under `jiraSort`:
 

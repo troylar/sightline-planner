@@ -10,7 +10,7 @@ only paste into, you don't need to install anything: **Copy for my assistant** i
 ## Open the collection
 
 Choose **Connect assistant** in the menu under your name (or, once an assistant is connected, the assistant button in the toolbar), then **Setup and files → Planning skills and team guidance → Planning skills**. You can also open
-**Settings → Planning guide → Get planning skills**. The dialog shows the bundled Sightline version and what the
+**Settings → How your team plans → Get planning skills**. The dialog shows the bundled Sightline version and what the
 skill does. You don't need to connect a plan or an AI endpoint to get the files.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/bundled-skills-dark.png"><img src="images/bundled-skills-light.png" alt="Sightline's Planning skills dialog shows the one bundled skill, sightline-plan, says it replaces the seven earlier skills, and offers Download skills ZIP and Install to folder." width="1000"></picture>
