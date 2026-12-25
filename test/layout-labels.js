@@ -81,6 +81,17 @@ function setup([FIX, z]){
       await late.goto("file://" + HTML + "#ws=timeline"); await late.waitForTimeout(300);
       const n = await late.evaluate(async ()=>{ let n = 0; const real = renderGantt; renderGantt = (...a)=>{ n++; return real(...a); }; (window.__go || []).forEach(f=>f()); await new Promise(r=>setTimeout(r, 300)); return {ws:UI.ws, n}; });
       ok("F2 a Timeline drawn before its font arrived places its labels again, once", n.ws === "timeline" && n.n === 1, JSON.stringify(n)); await late.close(); }
+    for (const z of ["weeks", "days"]){   // sixteen quarter-long deliverables, seen from the middle: names, not a page of dashed lines
+      const page = await b.newPage({viewport:{width:1200, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
+      await page.goto("file://" + HTML); await page.waitForTimeout(300); await page.evaluate(()=>document.fonts.ready.then(()=>1)); await page.evaluate(setup, [FIX, z === "days" ? "days" : 1]);
+      await page.evaluate(()=>{ const n = "A deliverable with a long name that needs plenty of room to be read in full, "; S.deliverables = Array.from({length:16}, (_, i)=>({id:"dv-" + i, name:(i % 2 ? n : "Item ") + i, stage:i % 5 ? "planned" : "done", target:quarterOf(startDay() + 14)})); UI.dvAll = true; UI.zoomN = 1; UI.zoomSp = null; render(); });
+      await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+      const look = ()=>page.evaluate(()=>{ const sc = $("#gscroll"), g = $("#gantt"), box = e => e.getBoundingClientRect(), edge = box(sc).left + parseFloat(g.style.getPropertyValue("--lw")), all = [...g.querySelectorAll(".dvtl")].filter(e=>box(e).left < edge - 2 && box(e).right > edge + 60);
+        return {n:all.length, bad:all.filter(e=>{ const q = box(e.querySelector(".dvtl-name")); return !(q.left >= edge - 1 && q.width >= 12 && q.right <= box(e).right + 0.5); }).length}; });
+      await page.evaluate(()=>scrollViewTo(startDay() + 35)); await page.waitForTimeout(150); const mid = await look();
+      await page.evaluate(()=>{ const r = [...document.querySelectorAll(".dvtl")][0], sc = $("#gscroll"), lw = parseFloat($("#gantt").style.getPropertyValue("--lw")); sc.scrollLeft += r.getBoundingClientRect().right - sc.getBoundingClientRect().left - lw - 90; }); await page.waitForTimeout(150); const end = await look();
+      ok(`D1 ${z}: a deliverable that starts off to the left keeps its name in view`, mid.n === 16 && !mid.bad, JSON.stringify(mid));
+      ok(`D2 ${z}: …and inside its box when only the end of it shows`, end.n >= 1 && !end.bad, JSON.stringify(end)); await page.close(); }
     for (const rows of ["lanes", "people"]){   // Fit squeezes short bars hardest: the peer saw "late" cut to "lat" here
       const page = await b.newPage({viewport:{width:1200, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
       await page.addInitScript(() => { const RD = Date, now = new RD("2026-10-07T14:00:00").getTime(); window.Date = class extends RD { constructor(...a){ a.length ? super(...a) : super(now); } static now(){ return now; } }; });
