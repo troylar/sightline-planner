@@ -34,7 +34,9 @@ async function page(){
       ok(`${ws}: no hidden Timeline rendering`, !w.calls.renderGantt && !w.calls.renderDays);
       ok(`${ws}: no unrelated setup tables`, setupNames.every(name=>!w.calls[name]));
     }
-    ok('hidden Timeline DOM and scroll are retained', d.querySelector('#gantt').firstChild===first && d.querySelector('#gscroll').scrollLeft===177);
+    ok('the hidden chart is let go, so it slows no other page', first && !d.querySelector('#gantt').firstChild);
+    d.querySelector('#gscroll').scrollLeft=0; ev("goWs('timeline')");
+    ok('...and coming back draws it where it was scrolled to', !!d.querySelector('#gantt').firstChild && d.querySelector('#gscroll').scrollLeft===177);
     const map={team:['renderTeam','renderGroups'],calendar:['renderHolidays'],meetings:['renderMeetings'],types:['renderSprints','renderTypes','renderCeremonies']};
     for(const [section,names] of Object.entries(map)){
       reset(); w.SECTION=section; ev("UI.planTab=SECTION;goWs('plan')");
