@@ -108,7 +108,7 @@ async function page(opts = {}){
     ok("M6 the selected pill slides from the option that was on to the one picked", !!pill && /translateX\(-?\d+px\) scaleX\(1\)/.test(pill.k[0].transform) && pill.k[1].transform === "none", pill ? pill.k[0].transform : "no animation");
     ev(`JIRA = {issues:{}, sprints:[], rollups:{}}; jiraEpicList = () => Array.from({length:7}, (_, i)=>({key:"ABC-" + (i + 1), state:"unsorted", finished:false})); render();`);
     const jb = d.querySelector("#jiraBadge");
-    ok("B1 the Settings badge is a short count; the words go to the tooltip and screen readers", !jb.hidden && jb.firstChild.nodeType === 3 && jb.firstChild.textContent === "7" && jb.querySelector(".vh").textContent === "7 to sort" && /7 epics to sort/.test(jb.title), jb.textContent);
+    ok("B1 the Settings badge is a short count; the words go to the tooltip and screen readers", !jb.hidden && jb.firstChild.nodeType === 3 && jb.firstChild.textContent === "7" && jb.querySelector(".vh").textContent === "7 to add" && /7 to add/.test(jb.title), jb.textContent);
     ok("B1 …the words are hidden visually, not removed", has(/^\.vh$/, r=>/clip-path:\s*inset\(50%\)/.test(r.text) && /position:\s*absolute/.test(r.text)));
     ok("B2 counts and warnings in the menu stay on one line", has(/^\.snp \.warnc$/, r=>/white-space:\s*nowrap/.test(r.text)));
     ok("B3 the menu's focus ring sits inside its rows", has(/\.snh, \.snp/, r=>/:focus-visible/.test(r.sel) && /outline-offset:\s*-2px/.test(r.text)));

@@ -51,7 +51,7 @@ async function page(opts = {}){
     ok("N3: What's new says it's about Sightline", /What's new in Sightline/.test(d.querySelector("#relTitle").textContent));
     ev(`UI.planTab = "types"; setWs("plan"); render();`); await wait(10);
     const tabs = [...d.querySelectorAll("#snp-settings [data-section]")].map(b=>b.dataset.section + ":" + b.querySelector(".snl").textContent.trim()), work = [...d.querySelectorAll("#snp-work [data-section]")].map(b=>b.dataset.section);
-    ok("N4: Settings holds Jira connection, Holidays and meetings holds Every sprint, and Jira inbox is under Work", !tabs.some(t=>t.startsWith("epics:")) && work.includes("epics") && ev("homeId('set-jira')") === "set-home" && ev("homeId('set-types')") === "set-calendar", tabs.join(" "));
+    ok("N4: Settings holds Jira connection, Holidays and meetings holds Every sprint, and Jira inbox is under Work", !tabs.some(t=>t.startsWith("inbox:")) && work.includes("inbox") && ev("homeId('set-jira')") === "set-home" && ev("homeId('set-types')") === "set-calendar", tabs.join(" "));
     ok("N5: each timebox says whether it's a Jira sprint or the plan's own", /Plan timebox|Jira sprint/.test(d.querySelector("#t-sprints tbody")?.textContent || "") && /From/.test(d.querySelector("#t-sprints thead").textContent));
     ev(`S.types = S.types.filter(t=>!/release/i.test(t.name)); addScrumPack();`);
     ok("P1: the Scrum pack's release block is Release day", ev(`S.types.some(t=>t.name === "Release day")`));

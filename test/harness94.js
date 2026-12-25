@@ -29,15 +29,15 @@ async function page(fileText){
   const sec = async fn => { try { await fn(); } catch(e){ ok("section crashed", false, String(e.message).slice(0,140)); } };
   await sec(async ()=>{ const {ev, d, w} = await page(); await wait(300); ev(`UI.navOpen = {}; UI.navPins = []; UI.navRail = false; UI.ws = "today"; render();`);   // no pins: each page shows in its group (pins: harness164) await wait(10);
     const pagesOf = g => [...d.querySelectorAll(`#snp-${g} .snp`)].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates).join();
-    ok("R1 Work holds Today, Sprint and Jira inbox", pagesOf("work") === "today,standup,epics", pagesOf("work"));
+    ok("R1 Work holds Today, Sprint and Jira inbox", pagesOf("work") === "today,standup,inbox", pagesOf("work"));
     ok("R2 Plan holds Timeline, Dates, Decisions and risks, Holidays and meetings", pagesOf("delivery") === "timeline,milestones,decisions,calendar", pagesOf("delivery"));
-    ok("R2a Share holds Status update, Roadmap and History", pagesOf("updates") === "report,roadmap,activity", pagesOf("updates"));
+    ok("R2a Share holds Status update, Roadmap and History", pagesOf("updates") === "report,roadmap,history", pagesOf("updates"));
     ok("R2b Settings is one page", pagesOf("settings") === "settings", pagesOf("settings"));
     const all = [...d.querySelectorAll("#sidenav .snp")].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates);
     ok("R3 every page has exactly one home in the menu", all.length === new Set(all).size && !d.querySelector(".tabs, #plannav, #primaryNav, #tabMore"), all.join());
     ok("R3a each page belongs to the group it sits under", [...d.querySelectorAll("#sidenav .sngroup .snp")].filter(b=>b.id !== "set-home").every(b=>ev(`workspaceGroup(${JSON.stringify(b.dataset.section ? "plan" : b.dataset.ws)}, ${JSON.stringify(b.dataset.section || "")})`) === b.closest(".sngroup").dataset.group));
     d.querySelector("#work-sort").click(); await wait(10);
-    ok("R4 Jira inbox opens in Work and stays there", ev("UI.ws") === "plan" && ev("UI.planTab") === "epics" && ev("workspaceGroup()") === "work" && d.querySelector("#work-sort").getAttribute("aria-current") === "page" && d.querySelector('.sngroup[data-group="work"]').classList.contains("here"));
+    ok("R4 Jira inbox opens in Work and stays there", ev("UI.ws") === "plan" && ev("UI.planTab") === "inbox" && ev("workspaceGroup()") === "work" && d.querySelector("#work-sort").getAttribute("aria-current") === "page" && d.querySelector('.sngroup[data-group="work"]').classList.contains("here"));
     d.querySelector("#work-proposals").click(); await wait(10);
     ok("R4a Jira change proposals is a Work page", ev("UI.planTab") === "proposals" && ev("workspaceGroup()") === "work");
     d.querySelector("#set-details").click(); await wait(10);

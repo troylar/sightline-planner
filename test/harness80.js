@@ -55,7 +55,7 @@ async function page(fileText){
     ok("Z10 a file's snapshots are checked: all 15 kept (merges may pass 12; 24 at most), no unsafe keys, known statuses", B.length === 15 && Object.keys(B[0].info.b).join() === "ok1" && Object.getPrototypeOf(B[0].info.b) === Object.prototype && B[0].info.b.ok1[3] === "notstarted");
     ev(`S.snapshots = [...Array(12)].map((_, i)=>({id:"s" + i, name:"n" + i, takenAt:"2026-09-01T00:00:00Z", by:"", base:{}, info:{b:{}, t:{}, m:{}, dv:{}}}))`);
     const r = await ev(`saveSnapshot("one too many")`);
-    ok("Z11 a 13th is refused with the reason", r === false && /up to 12 snapshots/.test(ev("document.querySelector('#status')?.textContent || ''")));
+    ok("Z11 a 13th is refused with the reason", r === false && /up to 12 saved copies/.test(ev("document.querySelector('#status')?.textContent || ''")));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();
