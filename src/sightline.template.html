@@ -1730,6 +1730,45 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 }
 @media print{.tpctl,.tpkeep,.tp .homesw{display:none!important}.tpticks{position:static}}
 @media (forced-colors:active){.tpbar,.tpc,.tpkeep,.tpsp{border:1px solid CanvasText}.tpbar>i{background:Highlight;forced-color-adjust:none}}
+/* ---- For you: one question at a time ---- */
+.trio{display:flex;gap:2px;flex:none;align-self:center;margin-bottom:12px}
+.ez .trio button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--rad);background:transparent;color:var(--ez-on);font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ez .trio button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.ez .trio button[aria-current]{background:var(--ez-on);color:var(--ez-tool);font-weight:700;text-decoration:none}
+.trio i{font-style:normal;font-size:15px;font-weight:700;min-width:24px;box-sizing:border-box;text-align:center;padding:0 6px;line-height:24px;border-radius:var(--rad);box-shadow:inset 0 0 0 1px currentColor}
+.fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px 56px;padding-top:22px}.fy .homesw,.sh .homesw{grid-column:1/-1}
+.fymain{display:flex;flex-direction:column;gap:16px;min-width:0;align-items:flex-start}
+.fyq{width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);padding:22px 28px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.fyq p{margin:0;max-width:64ch;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.fyq .muted{font-size:16px}.fyq ul{margin:0;padding-left:20px;line-height:1.5}
+.fy .fyq h2{margin:0;font-family:var(--head);font-size:clamp(24px,2.3vw,32px);line-height:1.15;letter-spacing:0;overflow-wrap:anywhere;outline:none;max-width:30ch}.fy .fyq h2.long{font-size:21px;line-height:1.3;max-width:56ch}
+.fyq .fydots{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:15px;color:var(--ez-muted)}.fydots i{width:11px;height:11px;box-sizing:border-box;border:1.5px solid var(--ez-ink);border-radius:50%}.fydots i.on{background:var(--ez-ink)}.fydots i.now{background:var(--ez-soft)}.fydots span{margin-left:5px}
+.fyq .fyk{display:flex;gap:9px;align-items:center;font-size:16px;font-weight:700}
+.fyacts,.fymore{display:flex;flex-wrap:wrap;gap:10px}.fymore{gap:2px 24px}.fymore .ezlink{min-height:44px;display:inline-flex;align-items:center}
+.fy .ezbtn,.sh .ezbtn{border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none;text-align:left}.fy .fyq .ezbtn.second,.fyside .ezbtn.second,.sh .ezbtn.second{box-shadow:inset 0 0 0 1px var(--ez-ink)}.fy .fyq .ezbtn:disabled{opacity:.6;cursor:default}
+.fyform,.fyadd{display:flex;flex-wrap:wrap;gap:8px 10px;width:100%}.fyform label{flex:1 0 100%;font-weight:700}
+.ez :is(.fyform,.fyadd,.shedit,.shpick) :is(input,textarea){flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);color:var(--ez-ink);padding:0 12px;font:inherit;box-shadow:none}
+.fysaid{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;min-height:32px}
+.fyrest{padding-top:30px}.fyrest .ezarcs{position:static;width:120px;height:60px;margin-bottom:6px}
+.fyside{display:flex;flex-direction:column;gap:26px;min-width:0}.fy .fyside h2,.sh .fyside h2{margin:0 0 6px;font-size:18px;font-weight:700}.fyside p{margin:0 0 10px}
+.fylist{list-style:none;margin:0;padding:0}.fylist li{display:flex;gap:4px;align-items:flex-start;border-bottom:1px solid var(--ez-line);padding:2px 0}.fylist li>span{padding:10px 0;min-width:0;overflow-wrap:anywhere;line-height:1.4}.fylist li>.ezi{margin:12px 8px 0 0}.fylist small{display:block;font-size:15px;color:var(--ez-muted)}.fylist .off>span{color:var(--ez-muted);text-decoration:line-through}
+.ez .fytick{width:44px;height:44px;flex:none;margin-left:-12px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}.fytick:hover{background:var(--hov)}
+.fyadd{margin-top:12px}
+@media (prefers-reduced-motion:no-preference){.fyq.fresh{animation:fyin .22s ease-out}@keyframes fyin{from{opacity:.2;transform:translateY(10px)}}}
+@media (max-width:900px){.fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ez .tpslab{flex-wrap:wrap;gap:0}.tpslab>div{padding-bottom:6px!important}.trio{width:100%;margin-bottom:14px}.ez .trio button{flex:1;justify-content:center;padding:0 8px}.fyq{padding:18px}.fyacts{width:100%}.fyacts .ezbtn{flex:1 1 100%;justify-content:center;text-align:center}.fy .tpseg,.fyform .ezbtn{width:100%;justify-content:center}}
+/* ---- Share: an update written from the plan ---- */
+.shtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;width:100%}
+.shsheet{width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);padding:24px 30px 26px;display:flex;flex-direction:column;gap:14px}
+.sh .shsheet h2{margin:0;font-family:var(--head);font-size:clamp(23px,2vw,28px);line-height:1.2;letter-spacing:0;outline:none;overflow-wrap:anywhere}.shsheet h3{margin:6px 0 2px;font-size:17px;font-weight:700}.shsheet p{margin:0;overflow-wrap:anywhere}.shsheet .lead{font-size:18px;font-weight:600}
+.ez #shNote{width:100%;box-sizing:border-box;min-height:44px;border:0;border-bottom:1px solid var(--ez-line);border-radius:0;background:transparent;color:var(--ez-ink);padding:10px 0;font:inherit;resize:vertical;box-shadow:none}
+.shsheet ul{list-style:none;margin:0;padding:0}.shsheet li{line-height:1.45}.shsheet li:not(:has(button,form)){display:flex;gap:10px;align-items:flex-start;padding:7px 0}.shsheet li.muted:not(:has(button)){padding-left:30px}
+.ez .shl{display:flex;gap:10px;align-items:flex-start;width:calc(100% + 16px);margin:0 -8px;min-height:38px;padding:7px 8px;border:0;border-radius:var(--rad);background:transparent;color:inherit;text-align:left;line-height:1.45;cursor:text}.shl:hover{background:var(--hov)}
+.shsheet .ezi{flex:none;margin-top:2px}.shsheet i.dia{margin:7px 6px 0 5px}.shsheet .n{min-width:0;overflow-wrap:anywhere}.shsheet .n small{display:block;font-size:15px;color:var(--ez-muted)}
+.shedit{display:flex;flex-direction:column;gap:10px;padding:8px 0 12px}.ez .shedit textarea{flex:none;width:100%;padding:9px 12px;line-height:1.45;resize:none;field-sizing:content}
+.shpic{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.shpic canvas{width:100%;height:auto;border:1px solid var(--ez-line);border-radius:var(--rad);display:block;box-sizing:border-box}
+.shpick{display:flex;flex-direction:column;gap:8px;align-items:stretch}.ez .shpick input[type=search]{flex:none}.shpicks{list-style:none;margin:0;padding:0}.shpicks label{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--ez-line);cursor:pointer}.shpicks span{flex:1;min-width:0;overflow-wrap:anywhere}.shpicks small{font-size:15px;color:var(--ez-muted);white-space:nowrap}
+.ez .shpicks input{flex:none;width:20px;height:20px;min-height:0;margin:0 0 0 2px;accent-color:var(--ez-ink);padding:0}
+@media (max-width:760px){.shsheet{padding:18px}.shtop .fyacts .ezbtn{flex:1 1 40%}}
+@media print{.shtop,.sh .fyside,.sh .homesw,.trio{display:none!important}.shsheet{border:0;padding:0}}
 /* a long list: one line each, 44px */
 .ezlist.compact .ezp{padding:0;min-height:44px;gap:0 18px}
 .ezlist.compact .ezp .n{font-size:16px;display:flex;align-items:baseline;gap:10px;min-width:0}
@@ -2176,6 +2215,8 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 </div>
 <div id="ws-upcoming" role="region" aria-label="Coming up" hidden><div id="upcomingWs"></div></div>
 <div id="ws-theplan" role="region" aria-label="The plan" hidden><div id="theplanWs"></div></div>
+<div id="ws-foryou" role="region" aria-label="For you" hidden><div id="foryouWs"></div></div>
+<div id="ws-share" role="region" aria-label="Share" hidden><div id="shareWs"></div></div>
 <div id="ws-projects" role="region" aria-label="Projects" hidden><div id="projectsWs"></div></div>
 <div id="ws-team" role="region" aria-label="People" hidden><div id="teamWs"></div></div>
 <div id="ws-more" role="region" aria-label="More" hidden><div id="moreWs"></div></div>
@@ -7282,7 +7323,7 @@ function openEpicLink(){
 // ================= zoom (per-browser view settings, not saved in the file) =================
 const UI = {ws:"timeline", zoom:"weeks", focus:null, collapsed:{}};
 try { Object.assign(UI, JSON.parse(localStorage.getItem("timeline-planner-ui") || "{}")); } catch(e){}
-if (!["today","timeline","list","people","plan","standup","roadmap","settings","upcoming","projects","team","more","theplan"].includes(UI.ws)) UI.ws = "timeline";
+if (!["today","timeline","list","people","plan","standup","roadmap","settings","upcoming","projects","team","more","theplan","foryou","share"].includes(UI.ws)) UI.ws = "timeline";
 UI.rmHorizon = UI.rmHorizon === "long" ? "long" : "four";
 UI.filter = normFilter(UI.filter); UI.pinTop = UI.pinTop === true; UI.timeOpen = UI.timeOpen === true; UI.charKeys = UI.charKeys !== false; UI.hiddenOpen = UI.hiddenOpen === true; UI.labelW = normLW(UI.labelW); UI.notes = ["all","mine","others","none"].includes(UI.notes) ? UI.notes : "all"; UI.rows = ["people","epics"].includes(UI.rows) ? UI.rows : "lanes"; if (!UI.epicOpen || typeof UI.epicOpen !== "object") UI.epicOpen = {};
 UI.view = UI.view && typeof UI.view === "object" && ["team","personal"].includes(UI.view.src) ? {src:UI.view.src, id:str(UI.view.id)} : null;
@@ -7495,7 +7536,7 @@ function dayCols(){
 // ================= rendering =================
 function remember(){ const a = document.activeElement; if (!a || !a.dataset) return null; return a.dataset.key || (a.id && a.closest("#side") ? "#" + a.id : null); }
 function restore(key){ if (!key) return; const el = key[0] === "#" ? document.getElementById(key.slice(1)) : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (el && !el.disabled) el.focus({preventScroll:true}); }
-const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; tpMemo = null; };   // after any change to the plan, Jira data or the day
+const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; tpMemo = null; fyMemo = null; };   // after any change to the plan, Jira data or the day
 // Selecting an item, or closing its panel, keeps the chart on screen when nothing it shows has changed since it was drawn:
 // the highlight moves to the elements tagged data-sel and the rest of the page draws as usual. Anything else draws in full:
 // another page or zoom, an edit, Jira, a new day or width, a kind of item not listed here, an item that isn't drawn yet, or
@@ -7568,7 +7609,7 @@ let navApplying = false, navPending = typeof location !== "undefined" ? parseNav
 setTimeout(()=>{ navPending = null; }, 8000);      // if its plan never opens, stop holding the address for it
 // Start with (yours, in this browser): the page Sightline opens on when it's opened fresh. A link or a reload still opens
 // where it points; left unset, Sightline opens on Coming up.
-const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["theplan", "The plan"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
+const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["theplan", "The plan"], ["foryou", "For you"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
 const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "upcoming";
 function applyStartWith(){ const k = startChoice(); if (!k || !START_WITH.some(x=>x[0] === k)) return;
   UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team"; if (k === "timeline") UI.tl = UI.tlPick === "chart" ? "chart" : "projects";
@@ -8773,6 +8814,8 @@ const undoable = redo => quickUndoable() ? quickStack(redo ? quickUndone : quick
 const COMMANDS = [
   {id:"go-upcoming", label:"Go to Coming up", also:"home start overview next weeks holidays sprints ceremonies releases away", run:()=>goWs("upcoming")},
   {id:"go-theplan", label:"Go to The plan", also:"picture projects people dates move drag what changed", run:()=>goWs("theplan")},
+  {id:"go-foryou", label:"Go to For you", also:"questions one at a time answer decide needs me my list", run:()=>goWs("foryou")},
+  {id:"go-share", label:"Go to Share", also:"update email leaders customers copy status written", run:()=>goWs("share")},
   {id:"go-projects", label:"Go to Projects", also:"initiatives finish status owners", run:()=>goWs("projects")},
   {id:"go-team", label:"Go to People", also:"team who away capacity time off holiday vacation", run:()=>goWs("team")},
   {id:"go-more", label:"Go to More: every other page", also:"menu settings all pages", run:()=>goWs("more")},
@@ -9326,6 +9369,8 @@ const MAIN_NAV = {nav:$("#sidenav"), plan:$("#ws-plan"), assistant:$("#assistant
 const HOMES = [
   {id:"projects", easy:true, name:"Projects", parts:[["theplan","The plan"],["projects","Short list"],["tab-list","Every task"]]},
   {id:"team", easy:true, name:"People", parts:[["team","Who's doing what"],["cap-load","Load by week"],["cap-forecast","Forecast"]], also:[["set-team","Edit the team"]]},
+  {id:"tab-today", parts:[["foryou","One at a time"],["tab-today","Everything"]]},
+  {id:"delivery-status", parts:[["share","Written for you"],["delivery-status","Write it yourself"]]},
   {id:"tab-standup", parts:[["tab-standup","This sprint"],["work-cards","All work"]]},
   {id:"work-sort", parts:[["work-sort","Both"],["work-add","To add"],["work-proposals","To copy back"]]},
   {id:"delivery-milestones", parts:[["delivery-milestones","Dates"],["delivery-gates","Must be true first"]]},
@@ -9339,7 +9384,7 @@ const homeId = id => { const p = homeOf(id); return p ? p.id : id; };
 // Capacity's two halves are parts of People. Jumps to one of them say which; the 3 key opens the one you last had.
 let capPart = "load";
 const goCap = part => { capPart = part; goWs("people"); };
-function goPart(id){ if (["theplan", "projects", "team"].includes(id)) goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else $("#" + id).click(); }
+function goPart(id){ if (["theplan", "foryou", "share", "projects", "team"].includes(id)) goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else $("#" + id).click(); }
 const curPart = () => UI.ws === "people" ? "cap-" + capPart : isEasy() ? UI.ws : MAIN_NAV.parts.find(pageOn)?.id || "";
 function homeSwitch(){ const cur = curPart(), p = homeOf(cur); if (!p || !p.parts.length) return null;
   const b = (id, label, cls) => h("button",{type:"button",class:"ezbtn sm" + cls,id:"pt-" + id,"aria-pressed":String(id === cur),onclick:()=>{ goPart(id); $("#pt-" + id)?.focus({preventScroll:true}); }}, label);
@@ -9422,7 +9467,7 @@ function renderMainNav(){
     const fresh = !$("#meBtn .wn-dot").hidden, name = (me ? label : "Choose yourself") + ". Text size, theme, what's new and help" + (fresh ? ". Something new to see" : "");
     mb.setAttribute("aria-label", name); mb.title = (me ? label : "Choose who you are") + ", text size, theme, what's new and help"; }
 }
-const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more","theplan"];   // the order is the number keys 1-6
+const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more","theplan","foryou","share"];   // the order is the number keys 1-6
 function setWs(ws){ if (!WS_LIST.includes(ws)) return; if (ws === "timeline") UI.tl = "chart"; UI.ws = ws; navShown = false; saveUI(); render(); }
 const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira setup lives in Settings, then Jira connection
 // The Timeline has two views: your projects in a few lines each, and the full chart, where things are moved. Opening the
@@ -13681,12 +13726,11 @@ const repTitle = (at = new Date().toISOString()) => `${S.meta.title || "Plan"} Â
 function repText(r, md){ const st = (REP_STATUS.find(x=>x[0] === r.status) || REP_STATUS[0])[1];
   return md ? `## ${mdEsc(String(r.title || "").replace(/[\r\n]+/g, " "))}\n\n**Status:** ${st}\n**Scope:** Whole plan\n` + REP_SECTIONS.map(([k, t])=>`\n### ${t}\n\n${(r.sections[k] || "").trim()}\n`).join("")
     : `${r.title}\nStatus: ${st}\nScope: Whole plan\n` + REP_SECTIONS.map(([k, t])=>`\n${t}\n${(r.sections[k] || "").trim()}\n`).join(""); }
-function saveReport(){
-  const d = repDraft(); if (!d) return Promise.resolve(false);
+function saveReport(){ const d = repDraft(); if (!d) return Promise.resolve(false);
+  return putReport(d).then(ok=>{ if (ok){ repPut(null); render(); setStatus("Saved the status update. The next one compares with it."); } return ok; }); }
+function putReport(d){
   const at = new Date().toISOString(), r = {id:newId("rep"), at, by:meId() || "", status:d.status, title:repTitle(at), sections:Object.fromEntries(REP_SECTIONS.map(([k])=>[k, String(d.sections[k] || "").slice(0, REP_TEXT)])), info:snapOf("").info};
-  return quickSave(`status update: ${fmtDay(todayDay())}`, s=>{ const all = [r, ...(s.reports || []).map(x=>{ const {info, ...rest} = x; return rest; })], cap = repCap(s.meta); all.slice(cap).forEach(x=>histTrimmed.add(x.id)); s.reports = all.slice(0, cap); })
-    .then(ok=>{ if (ok){ repPut(null); render(); setStatus("Saved the status update. The next one compares with it."); } return ok; });
-}
+  return quickSave(`status update: ${fmtDay(todayDay())}`, s=>{ const all = [r, ...(s.reports || []).map(x=>{ const {info, ...rest} = x; return rest; })], cap = repCap(s.meta); all.slice(cap).forEach(x=>histTrimmed.add(x.id)); s.reports = all.slice(0, cap); }); }
 function renderReport(){
   const host = $("#reportWs"); if (!host) return;
   const can = !present && !tooNew(); let d = repDraft();
@@ -19269,7 +19313,7 @@ window.addEventListener("beforeunload", e=>{ flushPersist(); if (!refreshing && 
 // they finish, who has room and who's away, and every other page by name. Sightline opens here (see START_WITH). They only
 // read: a change goes through your assistant, or through the item's full details on the Timeline. What this browser keeps:
 // which rows you turned on or off (UI.upRows).
-const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = [...EASY.map(x=>x[0]), "theplan"];      // The plan opens from Projects
+const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = [...EASY.map(x=>x[0]), "theplan", "foryou", "share"];      // the three that go together, each a part of an older page (HOMES)
 const isEasy = () => EASY_WS.includes(UI.ws);
 const EZ_ROWS = [["sprints","Sprints"],["holidays","Holidays"],["dates","Dates"],["ceremonies","Ceremonies"],["projects","Projects"],["away","Away"]];
 let ezSel = null, ezNeedOpen = false, ezNextAll = false, ezDoneOpen = false, ezRowsOpen = false, ezRowOpen = {}, ezAsk = "", ezAskNote = false;    // this visit only
@@ -19531,22 +19575,22 @@ function ezAskBar(){
   return h("section",{class:"ezask","aria-label":"Ask your assistant"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask your assistant"),
       h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, AM && AM.dir ? "Send" : "Copy")),
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
-const EZ_HOSTS = {theplan:"#theplanWs", upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
+const EZ_HOSTS = {theplan:"#theplanWs", foryou:"#foryouWs", share:"#shareWs", upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
 function renderEasy(){
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
-  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "theplan") renderThePlan(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
+  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "theplan") renderThePlan(); else if (UI.ws === "foryou") renderForYou(); else if (UI.ws === "share") renderShare(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
   else if (UI.ws === "timeline"){ if (tlSimple()) renderTlSimple(); else $("#tlEasy").replaceChildren(); }
   drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
-function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
-  const attr = inIt && !a.id ? ["data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter", "fyIn", "fyAdd", "shIn", "shNote", "shFind"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
+  const attr = inIt && !a.id ? ["data-trio","data-fya","data-fyall","data-fyon","data-fyscope","data-shl","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
-function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() ? homeOf(curPart())?.easy ? homeId(curPart()) : "more" : homeId(UI.ws))) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() || homeOf(UI.ws) ? homeOf(curPart())?.easy ? homeId(curPart()) : "more" : UI.ws)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
 $("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
 drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KEY) drawOtherTools(); });      // linked in another tab
 $("#navHome").onclick = ()=>goWs("upcoming");
-window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming" || UI.ws === "theplan" || tlSimple()) renderEasyKept(); }, 150); }; })());
+window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (["upcoming", "theplan"].includes(UI.ws) || tlSimple()) renderEasyKept(); }, 150); }; })());
 
 // ================= every other page: its answer on top, your pages in a row, then the page =================
 // Same top as the simple pages. The row holds the pages you pinned (up to five), Settings, and the page you're on when it
@@ -19863,7 +19907,7 @@ function tpUndo(){ tpKept = null; undo(); if (UI.ws === "theplan") renderEasy();
 function tpRedraw(focus){ renderEasy(); if (focus){ const el = document.querySelector("#theplanWs " + focus); el?.focus({preventScroll:true}); } }
 
 // ---- what the top says ----
-function tpHead(ix){
+function tpTop(ix){      // the headline and the line under it: what the page, and an update, open with
   const t = ix.t, open = ix.rows.filter(r=>!r.done), late = open.filter(r=>r.late), stuck = open.filter(r=>!r.late && r.st[0] === "stuck"), hot = [...late, ...stuck], sub = [];
   const look = open.filter(r=>r.why.length), rest = n => n > 0 && look.length < 2 ? ". Everything else is on track" : "";
   const title = !ix.rows.length ? "No projects yet" : !open.length ? "Every project is done" : late.length === 1 && !stuck.length ? `${ezCut(late[0].name, 60)} was due ${fmtDay(late[0].e)}${rest(open.length - 1)}`
@@ -19872,7 +19916,8 @@ function tpHead(ix){
     if (sp && (sp.src === "jira" || ezSprintsUsed())) sub.push(`${sp.name}, day ${Math.max(1, workBetween(sp.s, t, hs))} of ${Math.max(1, workBetween(sp.s, sp.e, hs))}`);
     if (nx) sub.push(`Next: ${ezCut(nx.name, 50)}, ${nx.s > t + 1 ? fmtDay(nx.s) : lc(ezDate(nx.s))}`);
     if (off.length) sub.push(off.length > 3 ? `${off.length} people are away today` : `${tpAnd(off)} ${off.length === 1 ? "is" : "are"} away today`); }
-  return h("header",{class:"ezslab tpslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), sub.length ? h("p",{class:"sub"}, sub.join(". ")) : null)); }
+  return {title, sub:sub.join(". ")}; }
+const tpHead = ix => { const x = tpTop(ix); return trioSlab(x.title, x.sub, "theplan"); };
 let tpDatesMemo = null;
 function tpDates(a, z){ const m = tpDatesMemo; if (m && m.S === S && m.J === JIRA && m.gen === calGen && m.a === a && m.z === z) return m.D; const D = ezData(a, z, true); tpDatesMemo = {S, J:JIRA, gen:calGen, a, z, D}; return D; }
 // The three most pressing things, and a way to see only those.
@@ -19888,8 +19933,8 @@ function tpShow(only){ tpOnly = only; tpSince = ""; tpAll = {}; tpGroupOpen = {}
 let tpUnsavedMemo = null;      // your edits since the last save, which the plan's records don't have yet
 function tpUnsaved(){ if (!file.handle || !file.dirty || !file.baseText) return []; const m = tpUnsavedMemo; if (m && m.S === S && m.gen === calGen && m.text === file.baseText) return m.recs;
   let recs = []; try { recs = [{at:new Date().toISOString(), ops:diffPlans(parseText(file.baseText), planOfRecord(S)).filter(o=>o.type === "bars")}]; } catch(e){} tpUnsavedMemo = {S, gen:calGen, text:file.baseText, recs}; return recs; }
-function tpBefore(){ if (!tpSince) return null; const was = new Map(), gone = [];
-  if (tpSince !== "week"){ const sn = (S.snapshots || []).find(x=>x.id === tpSince); if (!sn){ tpSince = ""; return null; } const B = sn.info && sn.info.b || {};
+function tpBefore(since = tpSince){ if (!since) return null; const was = new Map(), gone = [];
+  if (since !== "week"){ const sn = (S.snapshots || []).find(x=>x.id === since); if (!sn){ tpSince = ""; return null; } const B = sn.info && sn.info.b || {};
     Object.entries(B).forEach(([id, [name, s, e, st, , parked]])=>{ if (parked) return; const b = barById(id); if (!b) gone.push(name); else was.set(id, {s:tpIso(s), e:tpIso(e), done:st === "done"}); });
     return {was, gone, label:sn.name, isNew:id=>!B[id]}; }
   const from = Date.now() - 7 * 864e5, M = new Map(), add = new Set();
@@ -20053,6 +20098,246 @@ function renderThePlan(){
   const c = host.querySelector(".tpcard"); if (c && y && sel === tpSel) c.scrollTop = y; }
 $("#theplanWs").addEventListener("pointerdown", tpDown);
 $("#theplanWs").addEventListener("keydown", e=>{ if (e.key !== "Escape" || e.defaultPrevented) return; if (tpTrial){ e.preventDefault(); tpBack(); } else if (tpEdit){ e.preventDefault(); const k = tpEdit; tpEdit = ""; tpRedraw(`[data-tpw="${k}"]`); } else if (tpSel || ezSel){ e.preventDefault(); tpClose(); } });
+
+// ================= For you: one question at a time =================
+// Today's lists as questions with their answers on buttons, the most pressing first and seven at a sitting, beside your own
+// list. Every question is worked out from the plan on each draw and never stored: an answer changes the plan, so the
+// question goes away by itself. "Not now" is this browser's (UI.fyLater) and lasts until tomorrow.
+const FY_SIT = 7, FY_MANY = 5, FY_LIST = 7;      // questions at a sitting; more of one kind than FY_MANY is asked about once, together
+let fyN = 0, fyGoal = FY_SIT, fyCur = "", fySaid = null, fyBusy = false, fyDraft = {}, fyLates = false, fyBack = "", fyShown = "", fyAll = {}, fyTry = null;      // this visit only
+const fyMine = () => todayScope() === "me", fyTeam = () => !fyMine();
+// UI.fyLater: a question, and the day it may come back. "Not now" is tomorrow; "that's all right" is two weeks.
+const fyLater = id => (UI.fyLater || {})[id] > dayToIso(todayDay()), fyTomorrow = () => dayToIso(todayDay() + 1);
+function fyPutOff(id, days = 1){ const now = dayToIso(todayDay()); UI.fyLater = {...Object.fromEntries(Object.entries(UI.fyLater || {}).filter(([, d])=>d > now)), [id]:dayToIso(todayDay() + days)}; saveUI(); }
+const fyWho = ids => { const xs = (ids || []).map(personById).filter(Boolean).map(p=>p.name); return xs.length ? tpNames(xs, 2) : ""; };
+const fyFirst = ids => (personById((ids || [])[0]) || {}).name || "";
+const fyDays = n => n === 1 ? "a day" : `${n} days`;
+
+// ---- the questions ----
+// {id, rank, at, k: the kind, st: its shape, h: the question, t: what to know, a: [label, answer, look], form?, lines?}
+// An answer is {save, what, said}, {later}, {go}, {href} or {run}.
+function fyQueue(){
+  const t = todayDay(), hs = HS(), me = meId(), mine = fyMine(), ix = tpIndex(), out = [], can = tpCan() && !tooNew(), mineP = r => !mine || r.who.includes(me);
+  const waiting = new Map(); ix.rows.forEach(r=>{ if (!r.done) (r.b.dependsOn || []).forEach(id=>waiting.set(id, [...(waiting.get(id) || []), r])); });
+  const holds = r => { const w = waiting.get(r.id) || []; return w.length ? ` ${tpNames(w.map(x=>x.name), 2)} ${w.length === 1 ? "waits" : "wait"} for it.` : ""; };
+  const add = q => { if (!fyLater(q.id)) out.push(q); }, no = {later:true}, put = ["Not now", no];
+  const look = (id, label) => [label, {go:()=>{ tpSel = id; tpEdit = ""; tpOnly = ""; tpSince = ""; goWs("theplan"); $("#tpCardH")?.focus({preventScroll:true}); }}];
+  const ask = (ids, text) => { const n = fyFirst(ids); return n ? [n === personName(me) ? "" : `Copy a question for ${n}`, {copy:text, said:`Copied a question for ${n}. Paste it where you two talk.`, later:true}] : ["", no]; };
+  const jira = key => [`Open ${upKey(key)} in Jira`, {href:jiraUrl(key)}], setSt = (r, v) => ({what:`${r.name}: ${optWord(v).toLowerCase()}`, save:s=>act("initiative.setStatus", {id:r.id, status:v}, s)});
+  const pctSay = r => { const p = tpPct(r.b); return p ? ` and is ${p}% done` : ""; };
+  const lateInside = new Map(); if (ix.rows.some(r=>!r.late && r.why.length && r.why[0].rank === 3)) workItems().forEach(it=>{ if (it.obj.status === "done" || isBlocked(it.obj)) return; const sp = itemSpan(it); if (sp.e >= t) return; const k = topBarOf(it.b).id; if (k !== it.id) lateInside.set(k, [...(lateInside.get(k) || []), {...it, sp}]); });
+  // late projects: those that hold up other work first
+  const late = ix.rows.filter(r=>r.late && mineP(r)).sort((p, q)=>!!waiting.get(q.id) - !!waiting.get(p.id) || p.e - q.e);
+  if (late.length > FY_MANY && !fyLates){ const H = late.filter(r=>waiting.has(r.id)).length, old = late.reduce((a, r)=>r.e < a.e ? r : a);
+    add({id:"lates", rank:2, at:0, k:"Late", st:"need", h:`${late.length} projects are late. Where do we start?`, t:H ? `${H === 1 ? "One of them holds" : `${H} of them hold`} up other work, so ${H === 1 ? "that comes" : "those come"} first. The oldest was due ${fmtDay(old.e)}.` : `None of them holds up other work. The oldest was due ${fmtDay(old.e)}.`,
+      a:[["Go through them one at a time", {run:()=>{ fyLates = true; }, stay:true}], ["See them on The plan", {go:()=>{ tpFind = ""; tpSel = ""; goWs("theplan"); tpShow("need"); }}], put]}); }
+  else late.forEach(r=>{ const L = jiraLockOf(r.b), pct = tpPct(r.b), who = fyWho(r.who), roll = rolls(r.b), fixed = !!(L && L.dates), tied = derived(r.b);
+    const to = prevWork(ezFriday(t + 7), hs), base = `${pct ? `It's ${pct}% done. ` : ""}${who ? `${who} ${r.who.length === 1 ? "is" : "are"} on it.` : "No one is on it."}${holds(r)}`;
+    add({id:"late:" + r.id, rank:2, at:r.e - (waiting.has(r.id) ? 1e5 : 0), k:"Late", st:"need", h:`${r.name} was due ${fmtDay(r.e)}. What now?`, t:base + (fixed ? " Its dates come from Jira, so they change there." : tied ? " Its end comes from the work inside it." : ""),
+      a:[fixed ? jiraUrl(r.b.jira) ? jira(r.b.jira) : look(r.id, "See it on The plan") : tied ? look(r.id, "See the work in it") : [`Give it until ${fmtDay(to)}`, {what:`${r.name}: new end`, save:s=>{ const b = s.bars.find(x=>x.id === r.id); return b ? act("initiative.move", {id:r.id, span:Math.max(.5, workBetween(r.s, to, hs) / 5)}, s) : NOCHANGE; }, said:`${r.name} now ends ${fmtDay(to)}.`, tries:r.id}],
+        roll || (L && L.status) ? null : ["It's done", {...setSt(r, "done"), said:`${r.name} is done.`}], ask(r.who, `${r.name} was due ${fmtDay(r.e)}. When do you think it will be done?`), fixed || tied ? null : look(r.id, "Something else"), put]}); });
+  // on time, but something about it needs a look: the same reasons The plan and Projects give
+  const watch = ix.rows.filter(r=>!r.late && r.why.length && ![0, 1].includes(r.why[0].rank) && mineP(r)).sort(tpPress);
+  if (watch.length > FY_MANY) add({id:"watch", rank:3.5, at:0, k:"Needs a look", st:"need", h:`${watch.length} projects are on time but need a look`, t:`${tpNames(watch.map(r=>r.name), 2)}: late work inside, someone away at the end, or a start that's too early.`, a:[["See them on The plan", {go:()=>{ tpFind = ""; tpSel = ""; goWs("theplan"); tpShow("need"); }}], put]});
+  else watch.forEach(r=>{ const w = r.why[0], L = jiraLockOf(r.b), fixed = !!(L && L.dates) || derived(r.b), q = {id:`watch:${r.id}:${w.rank}:${r.e}`, rank:3.5, at:w.rank * 1e6 + r.e, k:w.short, st:"need"}, see = look(r.id, "See it on The plan"), move = (start, label, said) => [label, {what:`${r.name} moved`, save:s=>act("initiative.move", {id:r.id, start:Math.max(0, (start - startDay()) / 7)}, s), said, tries:r.id}];
+    if (w.rank === 3){ const xs = lateInside.get(r.id) || [], one = xs.length === 1 ? xs[0] : null, k = one && jiraLockOf(one.obj);
+      if (one) add({...q, h:`${itemLabel(one)} was due ${fmtDay(one.sp.e)}. Is it done?`, t:`It's part of ${r.name}, which ends ${fmtDay(r.e)}.${fyWho(itemOwners(one)) ? ` ${fyWho(itemOwners(one))} ${itemOwners(one).length === 1 ? "is" : "are"} on it.` : ""}`,
+        a:[k && k.status ? jiraUrl(one.obj.jira) ? jira(one.obj.jira) : null : ["Yes, it's done", {what:`${itemLabel(one)}: done`, save:s=>act(one.type === "task" ? "task.setStatus" : "initiative.setStatus", {id:one.id, status:"done"}, s), said:`${itemLabel(one)} is done.`}], ask(itemOwners(one), `${itemLabel(one)} was due ${fmtDay(one.sp.e)}. When do you think it will be done?`), see, put]});
+      else add({...q, h:xs.length ? `${xs.length} things in ${r.name} are late` : w.text, t:`${r.name} still ends ${fmtDay(r.e)}.`, lines:xs.slice(0, 4).map(x=>`${itemLabel(x)}, was due ${fmtDay(x.sp.e)}`), a:[look(r.id, "See the work in it"), ask(r.who, `Some work in ${r.name} is late. Will it still end ${fmtDay(r.e)}?`), put]}); }
+    else if (w.rank === 4) add({...q, h:`${w.text}. Is that all right?`, t:`It ends ${fmtDay(r.e)}${pctSay(r)}.${r.who.length > 1 ? "" : " No one else is on it."}`, a:[["Yes, we're ready", {later:14, said:"Good. It won't ask again unless the dates change."}], r.who.length > 1 || L && L.dates ? null : ["Add someone", {go:()=>{ tpSel = r.id; tpEdit = "who"; tpOnly = ""; tpSince = ""; goWs("theplan"); $("#tpWho")?.focus(); }}, "second"], see]});
+    else if (w.rank === 5) add({...q, h:`Is ${r.name} still at risk?`, t:`It ends ${fmtDay(r.e)}${pctSay(r)}.${holds(r)}`, a:[["No, it's fine now", {...setSt(r, "inprogress"), said:`${r.name} is on track again.`}], ["Yes, still", {later:14, said:"Kept as at risk."}, "second"], ask(r.who, `Is ${r.name} still at risk?`), see]});
+    else { const deps = (r.b.dependsOn || []).map(id=>ix.by.get(id)).filter(x=>x && x.e >= r.s), to = deps.length ? nextWork(Math.max(...deps.map(x=>x.e)) + 1, hs) : null;
+      add({...q, h:deps.length ? `${r.name} starts before ${tpNames(deps.map(x=>x.name), 2)} ${deps.length === 1 ? "finishes" : "finish"}` : w.text, t:`It starts ${fmtDay(r.s)}${to ? `, and ${deps.length === 1 ? "that finishes" : "those finish"} ${fmtDay(Math.max(...deps.map(x=>x.e)))}` : ""}.${fixed ? L && L.dates ? " Its dates come from Jira, so they change there." : " Its dates come from the work inside it." : ""}`, a:[to && !fixed ? move(to, `Start it ${fmtDay(to)}`, `${r.name} now starts ${fmtDay(to)}.`) : L && L.dates && jiraUrl(r.b.jira) ? jira(r.b.jira) : null, see, put]}); } });
+  // stuck work, a project or a task in one
+  todayBlocked(mine ? me : "").forEach(it=>{ const x = it.obj, name = itemLabel(it), since = stampDay(x.blocked.since), n = since == null ? 0 : t - since, inside = it.type === "task" ? chartLabel(it.b) : "", rs = String(x.blocked.reason || "").trim().replace(/[.\s]+$/, "");
+    add({id:"stuck:" + it.key, rank:1, at:since == null ? 0 : since, k:"Stuck", st:"stuck", h:`${name} is stuck. Is it moving again?`, t:`${rs ? rs + ". " : ""}${n > 0 ? `It's been ${fyDays(n)}.` : "Since today."}${x.blocked.waitingOn ? ` Waiting on ${x.blocked.waitingOn}.` : ""}${inside ? ` It's part of ${inside}.` : ""}`,
+      a:[["Yes, it's moving", {what:`${name}: moving again`, save:s=>{ const y = it.type === "task" ? s.bars.flatMap(b=>b.tasks || []).find(z=>z.id === x.id) : s.bars.find(z=>z.id === x.id); if (!y || !y.blocked) return NOCHANGE; delete y.blocked; }, said:`${name} isn't stuck any more.`}],
+        ask(itemOwners(it), `${name} is stuck${rs ? ` (${rs})` : ""}. Is there anything you need?`), look(topBarOf(it.b).id, "See it on The plan"), put]}); });
+  // decisions that are due, answered in a line of your own
+  (S.decisions || []).filter(x=>x.state !== "decided" && validIso(x.due) && isoToDay(x.due) <= t + 7 && (!mine || own(x).includes(me) || x.decider === me)).forEach(x=>{ const d = isoToDay(x.due), b = barById(x.item), who = x.decider ? personName(x.decider) : fyWho(own(x));
+    add({id:"decide:" + x.id, rank:d < t ? 0 : 3, at:d, k:d < t ? `To decide since ${fmtDay(d)}` : d === t ? "To decide today" : `Decide by ${fmtDay(d)}`, st:"need", h:ezCut(x.text, 160), t:[b ? `${ezCut(chartLabel(b), 80).replace(/[.\s]+$/, "")} waits for the answer.` : "", who ? `${who} decides.` : "", x.waitingOn ? `Waiting on ${x.waitingOn}.` : ""].filter(Boolean).join(" "),
+      form:{label:"What did you decide?", go:"That's decided", what:`decided: ${ezCut(x.text, 60)}`, save:v=>s=>{ const y = s.decisions.find(z=>z.id === x.id); if (!y || y.state === "decided") return NOCHANGE; const q = String(y.text).trim(); y.text = `${q}${/[.?!:]$/.test(q) ? "" : "."} Decided: ${v}`.slice(0, 4000); y.state = "decided"; }, said:"Decided, and kept with the question."},
+      a:[["Give it another week", {what:`decision moved to ${fmtDay(Math.max(d, t) + 7)}`, save:s=>act("decision.set", {id:x.id, field:"due", value:dayToIso(Math.max(d, t) + 7)}, s), said:`Moved to ${fmtDay(Math.max(d, t) + 7)}.`}], ask(x.decider ? [x.decider] : own(x), `We need an answer: ${x.text}`), put]}); });
+  // should have started
+  ix.rows.filter(r=>mineP(r) && r.st[0] === "todo" && !r.late && r.s < t - 1 && r.b.kind !== "waiting" && !rolls(r.b)).forEach(r=>{ const L = jiraLockOf(r.b), next = nextWork(mondayOf(t) + 7, hs), who = fyWho(r.who);
+    add({id:"start:" + r.id, rank:4, at:r.s, k:"Not started", st:"todo", h:`${r.name} should have started ${fmtDay(r.s)}. Has it?`, t:`${who ? `${who} ${r.who.length === 1 ? "is" : "are"} on it.` : "No one is on it."} It ends ${fmtDay(r.e)}.${holds(r)}`,
+      a:[L && L.status ? jiraUrl(r.b.jira) ? jira(r.b.jira) : null : ["Yes, it started", {...setSt(r, "inprogress"), said:`${r.name} is under way.`}],
+        L && L.dates ? null : [`Start it ${fmtDay(next)}`, {what:`${r.name} moved`, save:s=>act("initiative.move", {id:r.id, start:Math.max(0, (next - startDay()) / 7)}, s), said:`${r.name} now starts ${fmtDay(next)}.`, tries:r.id}], ask(r.who, `${r.name} was going to start ${fmtDay(r.s)}. Has it?`), put]}); });
+  // starting soon with no one on it
+  if (!mine) ix.rows.filter(r=>!r.done && !r.late && !r.who.length && r.b.kind !== "waiting" && r.s <= t + 14).forEach(r=>{ const load = new Map(); ix.rows.forEach(x=>{ if (!x.done && x.s <= t + 28) x.who.forEach(id=>load.set(id, (load.get(id) || 0) + 1)); });
+    const l = S.lanes.find(x=>x.id === r.lane), on = laneMembers(l), pool = (on.length ? team().filter(p=>on.includes(p.id)) : team()).filter(p=>!p.external && !p.inactive).sort((a, b)=>(load.get(a.id) || 0) - (load.get(b.id) || 0)).slice(0, 3);
+    add({id:"who:" + r.id, rank:5, at:r.s, k:"No one on it", st:"todo", h:`Who takes ${r.name}?`, t:`It ${r.s > t ? "starts" : "started"} ${fmtDay(r.s)}.${pool.length ? ` ${pool[0].name} has ${load.get(pool[0].id) ? ezN(load.get(pool[0].id), "project") : "nothing"} on right now.` : ""}`,
+      a:[...pool.map((p, i)=>[p.name, {what:`${r.name}: ${p.name}`, save:s=>act("initiative.set", {id:r.id, field:"owners", value:[p.id]}, s), said:`${p.name} is on ${r.name}.`}, i ? "second" : ""]), ["Someone else", {go:()=>{ tpSel = r.id; tpEdit = "who"; tpOnly = ""; tpSince = ""; goWs("theplan"); $("#tpWho")?.focus(); }}], put]}); });
+  // what your assistant suggests
+  if (can){ const rows = AM && AM.file && !AM.error && !AM.paused ? amRows().filter(x=>x.group === "ready" && x.after == null) : [], F = AM && AM.file, who = F && F.source || "Your assistant";
+    if (rows.length > FY_MANY) add({id:"am:" + F.batchId, rank:6, at:0, k:`${who} suggests`, st:"todo", h:`${ezN(rows.length, "change")} to look through`, t:"Nothing changes until you say so.", a:[["Look through them", {go:()=>openAssistant()}], put]});
+    else rows.forEach(x=>add({id:`am:${F.batchId}:${x.c.id}`, rank:6, at:x.i, k:`${who} suggests`, st:"todo", h:ezCut(x.c.summary || x.r.lines[0] || "A change to the plan", 160), t:x.c.reason ? ezCut(x.c.reason, 240) : "Nothing changes until you say so.", lines:x.c.summary ? x.r.lines.slice(0, 4) : x.r.lines.slice(1, 5),
+      a:[["Do it", {job:()=>amApply([x.c.id]), said:"Done."}], ["No, leave it", {run:()=>amMark(F.batchId, x.c, "skipped")}], put]})); }
+  // changes people want made in Jira: Sightline never makes them
+  const copy = toCopy().filter(({p})=>!mine || p.added && p.added.by === me);
+  if (copy.length > FY_MANY) add({id:"copies", rank:7, at:0, k:"To change in Jira", st:"todo", h:`${copy.length} changes to make in Jira`, t:"Sightline never changes Jira itself. Copy the list, and each one goes away when Jira says the same.", a:[["Copy them all", {copy:copy.map(({p})=>`${p.key}: ${copyLine(p)}${p.why ? `. ${p.why}` : ""}`).join("\n"), said:"Copied them all. Make them in Jira when you're there.", later:true}], ["See the list", {go:()=>goPart("work-proposals")}], put]});
+  else copy.forEach(({p, st})=>add({id:"copy:" + p.id, rank:7, at:Date.parse(p.added && p.added.at) || 0, k:"To change in Jira", st:"todo", h:`${p.key}: ${copyLine(p)}`, t:[p.added ? `${p.added.by === me ? "You" : personOrFormer(p.added.by)} asked.` : "", p.why ? p.why.trim().replace(/[^.?!]$/, "$&.") : "", st === "changed" ? "Jira changed since." : "", "Sightline never changes Jira itself."].filter(Boolean).join(" "),
+      a:[["Copy it", {copy:`${p.key}: ${copyLine(p)}${p.why ? `. ${p.why}` : ""}`, said:"Copied. Make the change in Jira when you're there.", stay:true}], can ? ["It's changed in Jira", {run:()=>{ UI.propDone = {...(UI.propDone || {}), [p.id]:new Date().toISOString()}; saveUI(); }}, "second"] : null, can ? ["We changed our minds", {job:()=>reviewProposal(p.id, "rejected"), said:"Taken off the list."}] : null, jiraUrl(p.key) ? jira(p.key) : null, put]}));
+  // new in Jira: what's in a sprint, one at a time; the rest together
+  if (!mine && can && (JIRA || JIRA_ISSUES)){ const all = inboxItems(), soon = all.filter(x=>x.at < 1e9).slice(0, 3), rest = all.length - soon.length;
+    soon.forEach((x, i)=>{ const best = x.epic ? S.bars.filter(b=>!b.parked && !b.parent && b.kind !== "waiting").map(b=>({b, sc:titleScore(x.name, chartLabel(b))})).sort((a, b)=>b.sc - a.sc)[0] : null, sug = x.epic ? null : suggestLane([x.item]), lane = sug && S.lanes.find(l=>l.id === sug.lane) || S.lanes[0];
+      add({id:"new:" + x.key, rank:8, at:i, k:"New in Jira", st:"todo", h:`Where does "${ezCut(x.name, 90)}" go?`, t:`${x.key}, ${x.epic ? "a project" : "a story"} in ${x.sprint}.`,
+        a:[best && best.sc >= .4 ? [`Add it to ${ezCut(chartLabel(best.b), 40)}`, {job:()=>epicOnLink(x.key, best.b.id), said:`It's part of ${chartLabel(best.b)} now.`}] : null, lane ? [x.epic ? `A new project in ${lane.name}` : `Put it in ${lane.name}`, {job:()=>x.epic ? epicOnNew(x.key, lane.id) : sortMove([x.key], "lane:" + lane.id), said:`It's in ${lane.name} now.`}] : null,
+          S.lanes.length > 1 || best ? ["Somewhere else", {menu:el=>x.epic ? epicOnMenu(x.key, el) : storyOnMenu(x, el)}] : null, ["Not ours", {job:()=>x.epic ? epicPark(x.key) : sortMove([x.key], "skip"), said:"Set aside. It's still in Jira inbox."}], put]}); });
+    if (rest > 0) add({id:"inbox", rank:9, at:0, k:"New in Jira", st:"todo", h:`${soon.length ? ezN(rest, "more thing") : ezN(rest, "thing")} in Jira ${rest === 1 ? "isn't" : "aren't"} in the plan`, t:"None of it is in a sprint yet, so it can wait.", a:[["Look through them", {go:()=>goPart("work-sort")}], put]}); }
+  if (!mine){ const old = (S.deliverables || []).filter(d=>capOpen(d) && capAge(d).days > 30); if (old.length) add({id:"asks", rank:9, at:1, k:"Asked for", st:"todo", h:`${ezN(old.length, "request has", "requests have")} waited over a month`, t:`${old.slice(0, 2).map(d=>ezCut(d.name, 60)).join(", ")}${old.length > 2 ? ` and ${old.length - 2} more` : ""}. Say yes, or say no.`, a:[["Look at them", {go:()=>goWs("roadmap")}], put]}); }
+  return out.map(q=>({...q, a:q.a.filter(x=>x && x[0] && (can || !x[1].save && !x[1].job))})).sort((p, q)=>p.rank - q.rank || p.at - q.at); }
+const topBarOf = b => { const a = ancestorsOf(b); return a.length ? a[a.length - 1] : b; };
+const todayBlocked = who => workItems().filter(it=>isBlocked(it.obj) && it.obj.status !== "done" && !it.b.parked && (!who || itemIsFor(it, who)));
+let fyMemo = null;      // the three pages all say how many there are: asked once per draw
+function fyQ(){ const k = [S, JIRA, JIRA_ISSUES, calGen, amVer, AM && AM.hash, todayScope(), meId(), fyLates, JSON.stringify(UI.fyLater || {}), JSON.stringify(UI.propDone || {}), todayDay(), locked, present]; if (fyMemo && fyMemo.k.every((v, i)=>v === k[i])) return fyMemo.Q; const Q = locked && !file.handle ? [] : fyQueue(); fyMemo = {k, Q}; return Q; }
+
+// ---- answering ----
+const fyCopy = text => Promise.resolve(copyText(text, "it")).then(()=>!/^Couldn't/.test($("#status").textContent));      // says whether it worked
+function fyDone(q){ fyN++; fyCur = ""; fyBack = ""; delete fyDraft[q.id]; }
+function fyRedraw(focus){ renderEasy(); (document.querySelector("#foryouWs " + (focus || "#fyH")) || $("#fyH"))?.focus({preventScroll:true}); }
+function fyDo(q, x, el){
+  if (fyBusy) return; fySaid = null; if (x.menu){ x.menu(el); return; } if (x.go){ x.go(); return; }
+  if (x.copy){ fyCopy(x.copy).then(ok=>{ if (ok && !x.stay){ fyPutOff(q.id); fyDone(q); } fySaid = ok ? {say:x.said} : {bad:`This browser won't copy it. Here it is: ${x.copy}`}; if (UI.ws === "foryou") fyRedraw(); }); return; }
+  if (x.run) x.run(); if (x.later) fyPutOff(q.id, x.later === true ? 1 : x.later);
+  if (x.save || x.job){ const run = () => { fyBusy = true; fyRedraw(); const undoWas = past.length; $("#status").textContent = "";
+      Promise.resolve(x.job ? x.job() : quickSave(x.what, x.save)).catch(e=>{ console.error(e); return false; }).then(ok=>{ fyBusy = false;
+        if (ok !== false){ fyDone(q); fySaid = {say:x.said || "Saved.", undo:x.save ? undoWas : null, id:q.id}; } else fySaid = {bad:$("#status").textContent || "That didn't save. Try again."};
+        if (UI.ws === "foryou") fyRedraw(); }); };
+    if (x.job) run(); else tpAsk(run); return; }
+  if (!x.stay || x.later) fyDone(q); if (x.later && x.said) fySaid = {say:x.said}; fyRedraw(); }
+function fyUndo(){ fyBack = fySaid ? fySaid.id : ""; fySaid = null; fyN = Math.max(0, fyN - 1); undo(); if (UI.ws === "foryou") fyRedraw(); }
+// What else would move if you say yes, worked out on a copy (once, until the plan changes).
+function fyAlso(q){ const x = q.a.map(a=>a[1]).find(a=>a.tries); if (!x) return ""; const k = q.id + "|" + calGen; if (fyTry && fyTry.k === k && fyTry.S === S) return fyTry.say;
+  const base = tpIndex(), keep = tpMemo; let say = ""; const r = tryPlan(S, p=>x.save(p) === NOCHANGE ? {ok:false} : {ok:true}); tpMemo = keep;
+  if (r.ok){ const ids = new Set(r.moves.filter(m=>m.type === "initiative").map(m=>{ const b = barById(m.id); return b ? topBarOf(b).id : m.id; })); ids.delete(x.tries); const n = [...ids].map(id=>base.by.get(id)).filter(Boolean).map(y=>y.name), ms = r.moves.filter(m=>m.type === "milestone").length;
+    say = n.length || ms ? `That also moves ${tpAnd([n.length ? tpNames(n, 2) : "", ms ? ezN(ms, "date") : ""].filter(Boolean))}.` : "Nothing else moves."; }
+  fyTry = {k, S, say}; return say; }
+
+// ---- the page ----
+// The three pages that go together, on each of them.
+function trioNav(cur){ if (present) return null; const n = fyQ().length, b = (k, t, x) => h("button",{type:"button","data-trio":k,"aria-current":k === cur ? "page" : null,onclick:()=>{ if (k !== cur){ goWs(k); window.scrollTo?.(0, 0); $(`#ws-${k} [data-trio="${k}"]`)?.focus({preventScroll:true}); } }}, t, x);
+  return h("nav",{class:"trio","aria-label":"The plan, For you and Share"}, b("theplan", "The plan"), b("foryou", "For you", n ? h("i",{"aria-label":`, ${n} waiting`}, n > 99 ? "99+" : String(n)) : null), b("share", "Share")); }
+const trioSlab = (title, sub, cur) => h("header",{class:"ezslab tpslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), sub ? h("p",{class:"sub"}, sub) : null), trioNav(cur));
+function fyQuestion(q, left){
+  const total = Math.min(fyGoal, fyN + left), also = q.a.some(a=>a[1].tries) ? fyAlso(q) : "", btns = q.a.filter(a=>a[1].later !== true || a[1].copy), main = btns.slice(0, 3), more = [...btns.slice(3), ...q.a.filter(a=>a[1].later === true && !a[1].copy)];
+  const act1 = ([label, x, look], i, link) => x.href ? h("a",{class:link ? "ezlink" : "ezbtn" + (i || q.form ? " second" : ""),href:x.href,target:"_blank",rel:"noopener noreferrer"}, label) : h("button",{type:"button",class:link ? "ezlink" : "ezbtn" + (i || q.form || look === "second" ? " second" : ""),"data-fya":String(q.a.findIndex(a=>a[1] === x)),disabled:fyBusy,onclick:e=>fyDo(q, x, e.currentTarget)}, label);
+  const F = q.form, send = () => { const v = $("#fyIn").value.trim(); if (!v){ $("#fyIn").focus(); return; } fyDo(q, {what:F.what, save:F.save(v.slice(0, 400)), said:F.said}); };
+  return h("section",{class:"fyq" + (fyShown !== q.id ? " fresh" : ""),"data-fyq":q.id,"aria-labelledby":"fyH"},
+    h("p",{class:"fydots"}, ...Array.from({length:total}, (_, i)=>h("i",{class:i < fyN ? "on" : i === fyN ? "now" : null,"aria-hidden":"true"})), h("span",{}, total - fyN === 1 ? left === 1 ? "Last one" : "Last one for now" : `${total - fyN} to go`)),
+    h("p",{class:"fyk"}, ezIcon(q.st, "var(--ez-bg)"), q.k), h("h2",{id:"fyH",tabindex:"-1",class:q.h.length > 90 ? "long" : null}, q.h), q.t ? h("p",{}, q.t) : null, q.lines && q.lines.length ? h("ul",{}, ...q.lines.map(x=>h("li",{}, x))) : null,
+    F && tpCan() ? h("form",{class:"fyform",onsubmit:e=>{ e.preventDefault(); send(); }}, h("label",{for:"fyIn"}, F.label), h("input",{type:"text",id:"fyIn",maxlength:"400",autocomplete:"off",value:fyDraft[q.id] || "",oninput:e=>{ fyDraft[q.id] = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",disabled:fyBusy}, F.go)) : null,
+    h("div",{class:"fyacts"}, ...main.map((a, i)=>act1(a, i))), also ? h("p",{class:"muted"}, also) : null, more.length ? h("div",{class:"fymore"}, ...more.map((a, i)=>act1(a, i, true))) : null); }
+function fyRest(Q, late){      // nothing left, or enough for one sitting
+  const more = Q.length, back = h("button",{type:"button",class:"ezbtn" + (more ? " second" : ""),id:"fyPlan",onclick:()=>goWs("theplan")}, "See the plan"), teamN = !more && fyMine();
+  return h("section",{class:"fyq fyrest","aria-labelledby":"fyH"}, ezArcs(), h("h2",{id:"fyH",tabindex:"-1"}, more ? `That's the ${fyN} that mattered most` : fyN ? "That's everything" : "Nothing needs you"), h("p",{}, more ? `${more} more can wait. Come back to them when you like.` : late ? "The rest is put off until tomorrow." : "Everything that needs an answer has one."),
+    h("div",{class:"fyacts"}, more ? h("button",{type:"button",class:"ezbtn",id:"fyMore",onclick:()=>{ fyGoal = fyN + FY_SIT; fyRedraw(); }}, `Answer ${Math.min(FY_SIT, more)} more`) : null, back, teamN ? h("button",{type:"button",class:"ezbtn second",id:"fyTeamGo",onclick:()=>fyScope("team")}, "See what the team needs") : null)); }
+function fyScope(k){ UI.todayScope = k; saveUI(); fyN = 0; fyGoal = FY_SIT; fyCur = ""; fyLates = false; fySaid = null; fyRedraw(`[data-fyscope="${k}"]`); }
+// Your own list (the same one as on Today), and the projects you're on.
+function fySide(){
+  const me = meId(); if (!me) return h("aside",{class:"fyside"}, h("section",{}, h("h2",{}, "Your list"), h("p",{class:"muted"}, "Say who you are, and your own list and projects show here."), team().length || editable() ? h("button",{type:"button",class:"ezbtn second",id:"fyWho",onclick:e=>whoAmI(e.currentTarget.getBoundingClientRect(), ()=>render())}, "Choose your name") : null));
+  const can = ownCan(), L = ownLists(me), open = [...L.top, ...L.rest], t = todayDay(), cut = (k, xs) => fyAll[k] ? xs : xs.slice(0, FY_LIST), all = (k, xs) => xs.length > FY_LIST ? h("button",{type:"button",class:"ezlink","data-fyall":k,"aria-expanded":String(!!fyAll[k]),onclick:()=>{ fyAll[k] = !fyAll[k]; fyRedraw(`[data-fyall="${k}"]`); }}, fyAll[k] ? `Show the first ${FY_LIST}` : `Show all ${xs.length}`) : null;
+  const tick = o => h("li",{class:o.closed ? "off" : null,"data-fyown":o.id}, can ? h("button",{type:"button",class:"fytick","aria-pressed":String(!!o.closed),"aria-label":`${o.text}: ${o.closed ? "done. Put it back" : "done?"}`,onclick:()=>{ const q = `"${cutText(o.text, 60)}"`; ownDo(o.closed ? `${q} back on the list` : `${q} done`, o.closed ? "own.reopen" : "own.close", o.closed ? {id:o.id} : {id:o.id, as:"done"}).then(()=>{ if (UI.ws === "foryou") fyRedraw(`[data-fyown="${CSS.escape(o.id)}"] button`); }); }}, ezIcon(o.closed ? "done" : "todo")) : ezIcon(o.closed ? "done" : "todo"),
+      h("span",{}, o.text, o.pin && !o.closed ? h("small",{}, isoToDay(o.pin) <= t ? "Pinned" : `For ${fmtDay(isoToDay(o.pin))}`) : null));
+  const mine = tpIndex().rows.filter(r=>!r.done && r.who.includes(me)).sort((p, q)=>q.late - p.late || p.s - q.s), next = r => r.late ? `was due ${fmtDay(r.e)}` : r.s > t ? `starts ${fmtDay(r.s)}` : `ends ${fmtDay(r.e)}`;
+  return h("aside",{class:"fyside"}, h("section",{"aria-labelledby":"fyOwnH"}, h("h2",{id:"fyOwnH"}, "Your list"), open.length || L.done.length ? h("ul",{class:"fylist"}, ...cut("own", open).map(tick), ...L.done.slice(0, 3).map(tick)) : h("p",{class:"muted"}, "Things only you need to remember. Your team can see them, but they aren't part of any project."), all("own", open),
+      can ? h("form",{class:"fyadd",onsubmit:e=>{ e.preventDefault(); const text = ownLine($("#fyAdd").value, OWN_TEXT); if (!text){ $("#fyAdd").focus(); return; } fyDraft.own = ""; ownDo(`added "${cutText(text, 60)}" to ${personName(me)}'s list`, "own.add", {id:newId("own"), text, owner:me}).then(ok=>{ if (!ok) fyDraft.own = text; if (UI.ws === "foryou") fyRedraw("#fyAdd"); }); }},
+        h("input",{type:"text",id:"fyAdd",maxlength:String(OWN_TEXT),autocomplete:"off","aria-label":"Something you need to do",placeholder:"Something you need to do",value:fyDraft.own || "",oninput:e=>{ fyDraft.own = e.target.value; }}), h("button",{type:"submit",class:"ezbtn second"}, "Add")) : null),
+    mine.length ? h("section",{"aria-labelledby":"fyOnH"}, h("h2",{id:"fyOnH"}, "You're on"), h("ul",{class:"tpls"}, ...cut("on", mine).map(r=>h("li",{}, h("button",{type:"button","data-fyon":r.id,onclick:()=>{ tpSel = r.id; tpEdit = ""; tpOnly = ""; tpSince = ""; goWs("theplan"); $("#tpCardH")?.focus({preventScroll:true}); }}, ezIcon(r.late ? "need" : r.st[0], "var(--ez-bg)"), h("span",{}, r.name), h("small",{}, next(r)))))), all("on", mine)) : null); }
+function renderForYou(){
+  const host = $("#foryouWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
+  const Q = fyQ(), mine = fyMine(), late = Object.values(UI.fyLater || {}).filter(d=>d === fyTomorrow()).length, q = Q.length && fyN < fyGoal ? fyBack && Q.find(x=>x.id === fyBack) || Q.find(x=>x.id === fyCur) || Q[0] : null; fyCur = q ? q.id : ""; if (fyCur === fyBack) fyBack = "";      // an answer you took back is asked again
+  const title = Q.length ? `${ezN(Q.length, "thing needs", "things need")} ${mine ? "you" : "an answer"}` : mine ? "Nothing needs you" : "Nothing needs an answer", sub = Q.length < 2 ? "" : Q.length > FY_SIT ? "The most pressing first, one at a time." : "One at a time.";
+  const seg = meId() ? h("div",{class:"tpseg",role:"group","aria-label":"Whose questions"}, ...[["me", "Just mine"], ["team", "The whole team"]].map(([k, t])=>h("button",{type:"button","data-fyscope":k,"aria-pressed":String((k === "me") === mine),onclick:()=>fyScope(k)}, t))) : null;
+  const said = fySaid ? h("p",{class:"fysaid",role:"status"}, h("b",{}, fySaid.bad || fySaid.say), !fySaid.bad && fySaid.undo != null && (quickUndoable() || past.length > fySaid.undo) ? h("button",{type:"button",class:"ezlink",id:"fyUndo",onclick:fyUndo}, "Put it back") : null) : fyBusy ? h("p",{class:"fysaid",role:"status"}, "Saving\u2026") : null;
+  host.replaceChildren(h("div",{class:"ez tp fy"}, trioSlab(title, sub, "foryou"), h("div",{class:"ezbody"}, h("div",{class:"fymain"}, ...nonNull(seg, said, q ? fyQuestion(q, Q.length) : fyRest(Q, late), late ? h("button",{type:"button",class:"ezlink",id:"fyLaterGo",onclick:()=>{ UI.fyLater = Object.fromEntries(Object.entries(UI.fyLater || {}).filter(([, d])=>d > fyTomorrow())); saveUI(); fyGoal = Math.max(fyGoal, fyN + FY_SIT); fyRedraw(); }}, `Bring back ${late === 1 ? "the one" : `the ${late}`} you put off`) : null)), fySide(), present ? null : homeSwitch()), present ? null : ezAskBar())); fyShown = fyCur; }
+
+// ================= Share: an update written from the plan =================
+// Written when you open it, for your team, for leaders or for customers. Press a line to say it your way, or leave it out.
+// Your words are this browser's (UI.shEdits), by plan and reader, and start over each Monday; the lines themselves are
+// worked out on each draw. Customers get only what you pick. Saving keeps the copy with the plan's other status updates.
+const SH_WHO = [["team", "Team"], ["leaders", "Leaders"], ["customers", "Customers"]], SH_CUT = {team:8, leaders:5, customers:40}, SH_PIC = 10;
+let shOpen = "", shFind = "", shPickAll = false, shSaved = "", shDrawn = null;      // this visit only
+const shWho = () => SH_WHO.some(x=>x[0] === UI.shWho) ? UI.shWho : "team";
+function shEd(who = shWho()){ const wk = dayToIso(mondayOf(todayDay())), p = ((UI.shEdits || {})[repKey()] || {})[who] || {}; return {pick:p.pick || [], names:p.names || {}, ...(p.wk === wk ? {note:p.note || "", lines:p.lines || {}} : {note:"", lines:{}}), wk}; }
+function shPut(patch, soon){ const all = UI.shEdits || {}, k = repKey(), w = shWho(); UI.shEdits = {...all, [k]:{...(all[k] || {}), [w]:{...shEd(w), ...patch}}}; clearTimeout(repSaveT); if (soon) repSaveT = setTimeout(saveUI, 400); else saveUI(); }
+const shPeople = r => { const x = fyWho(r.who); return x ? ` (${x})` : ""; };
+
+// ---- what it says ----
+// [{k, t: the heading, xs: [{k, st: shape, text}], more: what was cut}], before anyone changes a word.
+function shParts(who){
+  const ix = tpIndex(), t = ix.t, cut = SH_CUT[who], out = [], open = ix.rows.filter(r=>!r.done), team1 = who === "team", part = (k, head, xs) => { if (xs.length) out.push({k, t:head, xs:xs.slice(0, cut), more:xs.length > cut ? `and ${xs.length - cut} more` : ""}); };
+  if (who === "customers"){ const E = shEd(who), P = new Set(E.pick), M = new Map(), y0 = dayToDate(t).getUTCFullYear(); shAble().filter(x=>P.has(x.id)).forEach(x=>{ const d = dayToDate(x.at), k = x.done ? "done" : x.late ? "late" : dayToIso(x.at).slice(0, 7); if (!M.has(k)) M.set(k, {k, t:x.done ? "Ready now" : x.late ? "Coming soon" : `Coming in ${MONTHS[d.getUTCMonth()]}${d.getUTCFullYear() !== y0 ? " " + d.getUTCFullYear() : ""}`, xs:[], more:""}); M.get(k).xs.push({k:x.id, st:x.done ? "done" : "todo", text:x.name}); });
+    return [...M.values()].sort((a, b)=>["late", "done"].indexOf(b.k) - ["late", "done"].indexOf(a.k) || (a.k < b.k ? -1 : 1)); }
+  const fresh = ix.rows.filter(r=>r.done && r.b.doneAt && stampDay(r.b.doneAt) > t - 7).sort((a, b)=>stampDay(b.b.doneAt) - stampDay(a.b.doneAt));
+  part("done", "Done this week", fresh.map(r=>({k:r.id, st:"done", text:r.name + (team1 ? shPeople(r) : "")})));
+  const look = open.filter(r=>r.why.length && (team1 || r.why[0].rank < 4)).sort(tpPress), B = tpBefore("week"), C = B && tpChanged(ix, B);
+  part("look", team1 ? "Needs a look" : "Not going to plan", look.map(r=>({k:r.id, st:r.late || r.st[0] !== "stuck" ? "need" : "stuck", text:r.why[0].text + (team1 ? shPeople(r) : "")})));
+  if (C){ const by = r=>{ const w = B.was.get(r.id); return w && w.e != null ? Math.abs(r.e - w.e) : 0; }; part("changed", "Changed since last week", ix.rows.filter(r=>C.ids.has(r.id) && !r.done).sort((a, b)=>by(b) - by(a)).map(r=>{ const w = B.was.get(r.id); return {k:r.id, st:r.st[0], text:B.isNew(r.id) ? `${r.name} is new, ${ezSpan(r.s, r.e)}` : w.e !== r.e ? `${r.name} now ends ${fmtDay(r.e)}, ${r.e > w.e ? "later" : "earlier"} than ${fmtDay(w.e)}` : `${r.name} now starts ${fmtDay(r.s)}, not ${fmtDay(w.s)}`}; })); }
+  const on = open.filter(r=>r.st[0] !== "todo" && !r.late).sort((a, b)=>a.e - b.e);
+  if (open.length > TP_OPEN){ const soon = t + 28, lines = S.lanes.map(l=>({l, rs:open.filter(r=>r.lane === l.id)})).filter(x=>x.rs.length).map(x=>({...x, late:x.rs.filter(r=>r.late).length, due:x.rs.filter(r=>!r.late && r.e <= soon).length})).sort((a, b)=>b.late - a.late || b.due - a.due || b.rs.length - a.rs.length);
+    part("on", "By workstream", lines.map(({l, rs, late, due})=>({k:"l-" + l.id, st:late ? "need" : "working", text:`${l.name || "Workstream"}: ${ezN(rs.length, "project")}${late ? `, ${late} late` : ""}${due ? `, ${due} due by ${fmtDay(soon)}` : ""}`})));
+    if (team1) part("next", "Finishing next", open.filter(r=>!r.late).sort((a, b)=>a.e - b.e).map(r=>({k:r.id, st:r.st[0], text:`${r.name}, ${fmtDay(r.e)}${shPeople(r)}`}))); }
+  else { part("on", "Going on now", on.map(r=>{ const p = tpPct(r.b); return {k:r.id, st:r.st[0], text:`${r.name}, ends ${fmtDay(r.e)}${p ? `, ${p}% done` : ""}${team1 ? shPeople(r) : ""}`}; }));
+    part("next", "Starting next", open.filter(r=>r.st[0] === "todo" && r.s > t && r.s <= t + 42).sort((a, b)=>a.s - b.s).map(r=>({k:r.id, st:"todo", text:`${r.name}, starts ${fmtDay(r.s)}${team1 ? shPeople(r) : ""}`}))); }
+  const D = tpDates(t, t + 90); part("dates", "Dates to know", [...D.rows.dates.filter(x=>x.s >= t && !x.out), ...(team1 ? D.rows.holidays.filter(x=>x.s >= t && x.s <= t + 28).map(x=>({...x, off:true})) : [])].sort((a, b)=>a.s - b.s).map(x=>({k:ezKey(x), st:"date", text:`${x.name}, ${fmtDay(x.s)}${x.off ? ". Everyone is off" : ""}`})));
+  if (team1) part("away", "Away soon", team().filter(p=>!p.external).flatMap(p=>ezAway(p, t, t + 14).map(a=>({p, a}))).sort((x, y)=>x.a.s - y.a.s).map(({p, a})=>({k:p.id + a.s, st:"date", text:`${p.name}, ${ezSpan(Math.max(t, a.s), a.e)}`})));
+  part("ask", team1 ? "To decide" : "What we need from you", (S.decisions || []).filter(x=>x.state !== "decided" && (team1 || validIso(x.due) && isoToDay(x.due) <= t + 30)).sort((a, b)=>(a.due || "9999") < (b.due || "9999") ? -1 : 1).map(x=>({k:x.id, st:"need", text:`${ezCut(x.text, 160)}${validIso(x.due) ? ` (by ${fmtDay(isoToDay(x.due))})` : ""}${team1 && x.decider ? `, ${personName(x.decider)} decides` : ""}`})));
+  return out; }
+// What customers could be told about: open projects and dates in the next half year, and what was just finished.
+function shAble(){ const ix = tpIndex(), t = ix.t; return [...ix.rows.filter(r=>r.done ? r.b.doneAt && stampDay(r.b.doneAt) > t - 30 : r.b.kind !== "waiting" && r.e <= t + 183).map(r=>({id:r.id, name:r.name, at:Math.max(r.e, r.done ? 0 : t), done:r.done, late:r.late})), ...S.milestones.filter(m=>m.at != null && atToDay(m.at) >= t && atToDay(m.at) <= t + 183).map(m=>({id:"m-" + m.id, name:m.what || "Milestone", at:atToDay(m.at)}))].sort((a, b)=>!!b.done - !!a.done || a.at - b.at); }
+function shDoc(){      // with your words in it
+  const who = shWho(), E = shEd(who), ix = tpIndex(), names = who === "customers" ? E.names : {}, L = who === "customers" ? {} : E.lines; let out = 0;
+  const parts = shParts(who).map(p=>({...p, xs:p.xs.map(x=>{ const k = `${p.k}:${x.k}`, e = who === "customers" ? names[x.k] : L[k]; return {...x, id:who === "customers" ? "c:" + x.k : k, was:x.text, text:e && e.text !== undefined ? e.text : x.text, edited:!!e, stale:!!(e && e.was !== x.text)}; }).filter(x=>{ if (x.text) return true; out++; return false; })})).filter(p=>p.xs.length);
+  const title = who === "customers" ? "What's coming" : `${S.meta.title || "Our plan"}, week of ${ezLong(mondayOf(ix.t))}`; return {who, title, lead:who === "customers" ? "" : tpTop(ix).title + ".", note:E.note, parts, out}; }
+const shText = d => [d.title, "", ...[d.note, d.lead].filter(Boolean).flatMap(x=>[x, ""]), ...d.parts.flatMap(p=>[p.t, ...p.xs.map(x=>"- " + x.text), ...(p.more ? ["- " + p.more] : []), ""])].join("\n").trim() + "\n";
+function shHtml(d){ const box = h("div",{}, h("h2",{}, d.title), ...[d.note, d.lead].filter(Boolean).map(x=>h("p",{}, x)), ...d.parts.flatMap(p=>[h("h3",{}, p.t), h("ul",{}, ...p.xs.map(x=>h("li",{}, x.text)), p.more ? h("li",{}, p.more) : null)])); return box.outerHTML; }
+function shCopy(){ const d = shDoc(), text = shText(d), done = (ok = true) => { shSaved = ok ? "Copied. Paste it into your email or chat." : "This browser won't copy it. Select the words below and copy them yourself."; shRedraw("#shCopy"); }, plain = () => fyCopy(text).then(done);
+  try { if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) return navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([text], {type:"text/plain"}), "text/html":new Blob([shHtml(d)], {type:"text/html"})})]).then(()=>done(), plain); } catch(e){}
+  return plain(); }
+// Kept with the plan's status updates, in their five parts, so the next one there can say what changed.
+function shSave(){ const d = shDoc(), of = ks => d.parts.filter(p=>ks.includes(p.k)).flatMap(p=>[p.t + ":", ...p.xs.map(x=>"- " + x.text), ...(p.more ? ["- " + p.more] : [])]).join("\n");
+  const sec = {ontrack:[d.note, d.lead, of(["done", "on"])].filter(Boolean).join("\n"), changed:of(["changed"]), risk:of(["look"]), decisions:of(["ask"]), next:of(["next", "dates", "away"])};
+  whoAmI(null, ()=>putReport({status:reportDraft().status, sections:sec}).then(ok=>{ shSaved = ok ? "Saved with the plan, under Status update." : $("#status").textContent || "That didn't save. Try again."; if (UI.ws === "share") shRedraw("#shSave"); })); }
+
+// ---- the picture: the next ten to finish, drawn so it can be pasted anywhere ----
+function shPicRows(){ const ix = tpIndex(), t = ix.t; return ix.rows.filter(r=>!r.done && (r.late || r.s <= t + 41)).sort((a, b)=>a.e - b.e).slice(0, SH_PIC); }
+function shDraw(cv, rows){ const g = cv.getContext && cv.getContext("2d"); if (!g) return; const W = Math.max(300, cv.clientWidth - 2 || 480), top = 36, rh = 34, H = top + rows.length * rh + 10, k = Math.max(2, 1200 / W), t = todayDay(), a = mondayOf(t) - 7, N = 49, rx = 62, nx = Math.round((W - rx) * .46), step = W < 420 ? 21 : 14, X = d => nx + Math.max(0, Math.min(N, d - a)) / N * (W - nx - rx), F = 'font-family', fam = getComputedStyle(document.body)[F] || "sans-serif";
+  cv.width = W * k; cv.height = Math.round(H * k); g.scale(k, k); const ink = "#1a2e1a", bg = "#f3ede1", olive = "#3f6212"; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.textBaseline = "middle"; g.font = `500 15px ${fam}`;
+  const fit = (s, w) => { if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + "\u2026").width > w) s = s.slice(0, -1); return s.trimEnd() + "\u2026"; };
+  for (let d = a; d < a + N; d += 7){ g.fillStyle = ink; g.globalAlpha = .2; g.fillRect(X(d), top - 6, 1, H - top); g.globalAlpha = 1; if ((d - a) % step === 0) g.fillText(fmtDay(d), X(d) + 2, 16); }
+  rows.forEach((r, i)=>{ const y = top + i * rh + rh / 2, x0 = X(r.s), w = Math.max(4, X(r.e + 1) - x0), done = tpPct(r.b); g.fillStyle = ink; g.fillText(fit(r.name, nx - 18), 8, y); g.fillText(r.late ? "Late" : fmtDay(r.e), W - rx + 8, y);
+    if (r.e < a) return; g.fillStyle = bg; g.fillRect(x0, y - 9, w, 18); if (r.st[0] !== "todo"){ g.fillStyle = olive; g.globalAlpha = .22; g.fillRect(x0, y - 9, w, 18); g.globalAlpha = 1; } if (done){ g.fillStyle = olive; const from = X(r.s), full = (r.e + 1 - r.s) * done / 100; g.fillRect(from, y - 9, Math.max(0, X(r.s + full) - from), 18); } g.strokeStyle = olive; g.lineWidth = 1.5; g.strokeRect(x0 + .75, y - 8.25, w - 1.5, 16.5); });
+  g.fillStyle = ink; g.fillRect(X(t + .5), top - 6, 2, H - top); }
+function shPicCopy(){ const cv = $("#shPic"), say = x => { shSaved = x; shRedraw("#shPicCopy"); }, no = () => say("This browser can't copy a picture. Press and hold it, or right-click it, to save it instead."); if (!cv || !cv.toBlob || !window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) return no();
+  try { navigator.clipboard.write([new ClipboardItem({"image/png":new Promise((res, rej)=>cv.toBlob(b=>b ? res(b) : rej(new Error("no picture")), "image/png"))})]).then(()=>say("Copied the picture. Paste it under the words."), no); } catch(e){ no(); } }
+
+// ---- the page ----
+function shRedraw(focus){ renderEasy(); if (focus) document.querySelector("#shareWs " + focus)?.focus({preventScroll:true}); }
+const shSet = k => { UI.shWho = k; saveUI(); shOpen = ""; shSaved = ""; shRedraw(`[data-shwho="${k}"]`); };
+function shWrite(x, text){ const cust = shWho() === "customers", E = shEd(), k = cust ? x.id.slice(2) : x.id, was = {...(cust ? E.names : E.lines)}; if (text === null || text === x.was) delete was[k]; else was[k] = {was:x.was, text}; shOpen = ""; shSaved = "";
+  if (cust && text === "") shPut({pick:E.pick.filter(id=>id !== k), names:Object.fromEntries(Object.entries(was).filter(([id])=>id !== k))}); else shPut(cust ? {names:was} : {lines:was}); shRedraw(text === "" ? "#shH" : `[data-shl="${CSS.escape(x.id)}"]`); }
+function shLine(x, ed){ const open = shOpen === x.id, mark = x.st === "date" ? h("i",{class:"dia"}) : ezIcon(x.st, "var(--ez-bg)");
+  if (!ed) return h("li",{}, mark, h("span",{class:"n"}, x.text));
+  if (!open) return h("li",{}, h("button",{type:"button",class:"shl","data-shl":x.id,"aria-label":`${x.text}. Change this line`,onclick:()=>{ shOpen = x.id; shRedraw("#shIn"); }}, mark, h("span",{class:"n"}, x.text, x.stale ? h("small",{}, "The plan has changed since you wrote this") : null)));
+  const close = () => { shOpen = ""; shRedraw(`[data-shl="${CSS.escape(x.id)}"]`); };
+  return h("li",{}, h("form",{class:"shedit",onsubmit:e=>{ e.preventDefault(); shWrite(x, $("#shIn").value.trim().replace(/\s+/g, " ")); },onkeydown:e=>{ if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(); } }}, h("textarea",{id:"shIn",rows:"2",maxlength:"400","aria-label":"Say it your way",onkeydown:e=>{ if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); shWrite(x, e.target.value.trim().replace(/\s+/g, " ")); } }}, x.text), h("div",{class:"fyacts"}, h("button",{type:"submit",class:"ezbtn sm"}, "Save"), h("button",{type:"button",class:"ezbtn second sm",id:"shDrop",onclick:()=>shWrite(x, "")}, "Leave it out"), x.edited ? h("button",{type:"button",class:"ezbtn second sm",id:"shPlan",onclick:()=>shWrite(x, null)}, "Use the plan's words") : null, h("button",{type:"button",class:"ezlink",onclick:close}, "Cancel")), x.stale ? h("p",{class:"muted"}, `The plan now says: ${x.was}`) : null)); }
+function shPicker(){ const E = shEd("customers"), P = new Set(E.pick), all = shAble(), q = lc(shFind), xs = all.filter(x=>!q || lc(x.name).includes(q)), show = shPickAll || q ? xs.slice(0, 200) : xs.slice(0, 10);
+  return h("section",{class:"shpick","aria-labelledby":"shPickH"}, h("h2",{id:"shPickH"}, "What may customers see?"), h("p",{class:"muted"}, "Nothing is shared until you pick it."), all.length > 10 ? h("input",{type:"search",id:"shFind",autocomplete:"off","aria-label":"Find a project or date",placeholder:"Find a project",value:shFind,oninput:e=>{ shFind = e.target.value; const at = e.target.selectionStart; shRedraw("#shFind"); try { $("#shFind").setSelectionRange(at, at); } catch(x){} }}) : null,
+    show.length ? h("ul",{class:"shpicks"}, ...show.map(x=>h("li",{}, h("label",{}, h("input",{type:"checkbox","data-shpick":x.id,checked:P.has(x.id),onchange:e=>{ const next = new Set(shEd("customers").pick); e.target.checked ? next.add(x.id) : next.delete(x.id); shPut({pick:[...next]}); shSaved = ""; shRedraw(`[data-shpick="${CSS.escape(x.id)}"]`); }}), h("span",{}, x.name), h("small",{}, x.done ? "Done" : x.late ? "Late" : fmtDay(x.at)))))) : h("p",{class:"muted"}, q ? "Nothing matches." : "Nothing finishes in the next six months."),
+    !q && xs.length > 10 ? h("button",{type:"button",class:"ezlink",id:"shPickAll","aria-expanded":String(shPickAll),onclick:()=>{ shPickAll = !shPickAll; shRedraw("#shPickAll"); }}, shPickAll ? "Show the first 10" : `Show all ${xs.length}`) : null, h("button",{type:"button",class:"ezlink",id:"shNotes",onclick:()=>goPart("updates-notes")}, "Notes for a Jira release")); }
+function renderShare(){
+  const host = $("#shareWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
+  const who = shWho(), cust = who === "customers", d = shDoc(), ed = !present, empty = cust && !d.parts.length, E = shEd(who), can = tpCan() && !cust, rows = cust ? [] : shPicRows(), saved = histList("reports").length;
+  const seg = h("div",{class:"tpseg",role:"group","aria-label":"Who it's for"}, h("span",{"aria-hidden":"true"}, "For"), ...SH_WHO.map(([k, t])=>h("button",{type:"button","data-shwho":k,"aria-pressed":String(k === who),onclick:()=>shSet(k)}, t)));
+  const sheet = h("article",{class:"shsheet","aria-labelledby":"shH"}, h("h2",{id:"shH",tabindex:"-1"}, d.title), ed ? h("textarea",{id:"shNote",rows:String(Math.min(8, Math.max(1, E.note.split("\n").length))),maxlength:"2000","aria-label":"Start with your own words",placeholder:"Start with your own words, if you like",oninput:e=>{ shPut({note:e.target.value}, true); }}, E.note) : E.note ? h("p",{}, E.note) : null, d.lead ? h("p",{class:"lead"}, d.lead) : null,
+    empty ? h("p",{class:"muted"}, "Pick what customers may see, and it shows up here.") : null, ...d.parts.map(p=>h("section",{"data-shp":p.k}, h("h3",{}, p.t), h("ul",{}, ...p.xs.map(x=>shLine(x, ed)), p.more ? h("li",{class:"muted"}, p.more) : null))));
+  const pic = rows.length ? h("section",{class:"shpic"}, h("h2",{}, `The next ${rows.length === 1 ? "one" : rows.length} to finish`), h("canvas",{id:"shPic",role:"img","aria-label":rows.map(r=>`${r.name}, ${r.late ? "late, was due" : "ends"} ${fmtDay(r.e)}`).join(". ")}), h("button",{type:"button",class:"ezbtn second",id:"shPicCopy",onclick:shPicCopy}, "Copy the picture")) : null;
+  const side = h("aside",{class:"fyside"}, ...nonNull(cust && ed ? shPicker() : pic, !cust && saved ? h("button",{type:"button",class:"ezlink",id:"shPast",onclick:()=>goPart("delivery-status")}, `See ${ezN(saved, "saved update")}`) : null));
+  host.replaceChildren(h("div",{class:"ez tp sh"}, trioSlab(cust ? "What customers can expect" : "Your weekly update is ready", "Press a line to say it your way, then copy it.", "share"),
+    h("div",{class:"ezbody"}, h("div",{class:"fymain"}, h("div",{class:"shtop"}, seg, h("div",{class:"fyacts"}, h("button",{type:"button",class:"ezbtn",id:"shCopy",disabled:empty,onclick:()=>shCopy()}, "Copy it"), can ? h("button",{type:"button",class:"ezbtn second",id:"shSave",onclick:shSave}, "Save a copy") : null)),
+      ...nonNull(shSaved ? h("p",{class:"fysaid",role:"status"}, h("b",{}, shSaved)) : null, sheet, d.out ? h("button",{type:"button",class:"ezlink",id:"shBack",onclick:()=>{ const E = shEd(); shPut({lines:Object.fromEntries(Object.entries(E.lines).filter(([, v])=>v.text))}); shRedraw("#shH"); }}, `Put back ${d.out === 1 ? "the line" : `the ${d.out} lines`} you left out`) : null, ed && !cust ? h("p",{class:"muted"}, "Your words stay in this browser until Monday. Then it's written fresh from the plan.") : null)), side, present ? null : homeSwitch()), present ? null : ezAskBar()));
+  if (rows.length) shDraw($("#shPic"), rows); }
 
 // ================= startup =================
 function loadLocal(){

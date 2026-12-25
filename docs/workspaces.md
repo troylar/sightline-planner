@@ -45,6 +45,31 @@ weeks with one sentence on how things stand and up to three projects that need a
 
 By and Next are kept in this browser, never in the plan. The Timeline and the other pages are still there.
 
+The plan, For you and Share go together: a button for each is at the top right of all three.
+
+## For you
+
+**For you** asks one question at a time and saves the answer: a decision that's due, a late project, stuck work, a start that's
+overdue, a project with no one on it, a change your assistant suggests, something new in Jira. The most pressing comes first.
+
+- The answers are buttons. A button that moves a date names the date, and the line under it says what else would move.
+- After seven it stops. The rest can wait, or you can go on. More than five of one kind are asked about once, together.
+- **Not now** puts a question off until tomorrow, in this browser. **Put it back** takes your last answer back.
+- **Just mine** or **The whole team** says whose questions you see. Your own list and the projects you're on are beside them.
+- Dates and statuses that come from Jira change in Jira, so the button opens it. Sightline can't message anyone; it copies a question you can paste.
+
+The questions are worked out from the plan each time and never saved in it. **Everything** opens Today, with the full lists.
+
+## Share
+
+**Share** writes this week's update from the plan, for your **team**, for **leaders** (shorter, without who's on what) or for **customers**.
+
+- Press a line to say it your way, leave it out, or go back to the plan's words. Lines you wrote say when the plan has changed since.
+- **Copy it** copies the words, **Copy the picture** the next ten projects to finish. **Save a copy** keeps it with the plan's status updates.
+- Customers get only what you pick, by month, with no names, status or exact dates. Your picks and your words for them stay until you change them.
+
+Your words for the team and leaders are kept in this browser until Monday. **Write it yourself** opens Status update.
+
 ## Every other page
 
 Sightline has fifteen pages: **Coming up**, **Projects**, **People** and **More** at the top, and eleven under **More**. A page with
