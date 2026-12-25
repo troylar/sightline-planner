@@ -437,8 +437,8 @@ button.flag{border:0;background:transparent;font-family:inherit;cursor:pointer;c
 .ltable th.lname{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);font-family:inherit;white-space:normal}.ltable .lname,.ltable td.lw{overflow-wrap:anywhere}
 .ltable .lkey{margin-left:6px;font-size:11px;color:var(--ink-3)}.ltable .lin,.ltable .lwhy{display:block}.ltable .lshared{margin-left:6px;font-size:11px;padding:0 5px;border-radius:var(--rad);border:1px solid var(--rule);color:var(--ink-2)}.lwaits{margin:0;padding:0;list-style:none}.lwaits li{margin:0 0 2px}.ltable tr.loff td{color:var(--ink-3)}
 @media print{body.on-list>:not(#ws-list){display:none!important}body.on-list #ws-list{display:block!important}body.on-list .listbar,body.on-list .listcopy,body.on-list #listSelHidden{display:none!important}body.on-list .lwrap{overflow:visible}body.on-list .ltable th[scope=col]{position:static}body.on-list .ltable thead{display:table-header-group}body.on-list .ltable tr{break-inside:avoid}body.on-list .ltable.lfixed{table-layout:auto;width:100%!important}body.on-list .ltable .nw,body.on-list .ltable .nw *{white-space:normal}body.on-list .lrz{display:none}body.on-list .panel{border:0;box-shadow:none}}
-.fcsum{font-size:14px;margin:0 0 10px}.fcsum.incomplete{color:var(--warn)}.fctable td,.fcloadt td{padding:4px 8px;border-bottom:1px solid var(--rule-2);vertical-align:top}.fctable tr.nodate td{color:var(--ink-3)}.fcwhytd{font-size:12px;color:var(--ink-2);max-width:360px}.fch3{font-size:14px;margin:16px 0 4px}.fcchain{margin:4px 0 6px 18px;padding:0;font-size:13px}.fcloadt tr.over td:nth-child(4){color:var(--bad);font-weight:600}
-.fcload{display:block}.fcl-fixed{fill:var(--ink-3)}.fcl-used{fill:var(--accent)}.fcl-hatch{stroke:var(--warn);stroke-width:2}.fcl-cap{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fcsum{font-size:14px;margin:0 0 10px}.fcsum.incomplete{font-weight:600}.fctable td,.fcloadt td{padding:4px 8px;border-bottom:1px solid var(--rule-2);vertical-align:top}.fctable tr.nodate td{color:var(--ink-3)}.fcwhytd{font-size:12px;color:var(--ink-2);max-width:360px}.fch3{font-size:14px;margin:16px 0 4px}.fcchain{margin:4px 0 6px 18px;padding:0;font-size:13px}.fcloadt tr.over td:nth-child(4){font-weight:700}
+.fcload{display:block;max-width:100%}.fcl-fixed{fill:var(--ink-3)}.fcl-used{fill:var(--accent)}.fcl-hatch{stroke:var(--warn);stroke-width:2}.fcl-cap{fill:none;stroke:var(--ink);stroke-width:1.5}
 .fcwhy{font-size:12px;color:var(--ink-3);margin-top:4px}.fcwhy summary{cursor:pointer}.fcwhy ol{margin:4px 0 0 18px;padding:0}.fcwhy li{margin:2px 0}
 .effin{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-3)}.effin input{width:5.5em}
 .editstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 16px 0;padding:7px 12px;border-radius:var(--rad);font-size:13px;border:1px solid var(--rule);background:var(--surface)}
@@ -902,7 +902,7 @@ body:not(.hasSel) #side.floating{display:none}
 .btn.onbtn{border-color:var(--accent);color:var(--accent);background:var(--surface);font-weight:600}.btn.onbtn:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .egroup{background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);padding:8px 12px}.egroup summary{font-weight:700;cursor:pointer;padding:4px 0}
 .elist{display:flex;flex-direction:column}.erow{display:grid;grid-template-columns:18px auto 1fr auto;column-gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule-2);font-size:13px}
-.erow .hint{grid-column:3;font-size:12px}.erow .eacts{grid-column:4;grid-row:1 / span 2;display:flex;gap:6px;align-self:center}.erow .ek{font-weight:700;white-space:nowrap}.erow.prow{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:9px 0}.erow.prow .hint{grid-column:2}.erow.prow .eacts{grid-column:3}
+.erow .hint{grid-column:3;font-size:12px}.erow .eacts{grid-column:4;grid-row:1 / span 2;display:flex;gap:6px;align-self:center}.erow .ek{font-weight:700;white-space:nowrap}.erow .ek a{color:inherit}.erow.prow{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding:9px 0}.erow.prow .hint{grid-column:2}.erow.prow .eacts{grid-column:3}
 .eswitch{font-size:13px;color:var(--ink-3)}.eswitch.on{color:var(--ok)}.egroup.parked .erow{opacity:.75}.jfirst .qrow{margin-top:8px}
 .jbatch{position:sticky;top:calc(var(--toph,60px) + var(--wsh,46px) + 4px);z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-radius:var(--rad);background:var(--surface);border:1px solid var(--accent);box-shadow:var(--drawer-shadow)}
 .erow .epick{margin:0;align-self:center}.menu .mh.sub{font-weight:600;color:var(--ink-3);font-size:11.5px}.menu-pick{padding:6px 8px}.menu-pick select{width:100%}
@@ -1123,6 +1123,17 @@ fieldset.recur > select{align-self:flex-start}
 
 .sections{padding:0 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
 .sections .wide{grid-column:1/-1;min-width:0}
+/* Every task, Meetings and Forecast on a phone: each row is its name, then its details under it */
+@media screen and (max-width:700px){
+  .lwrap,#t-meetings{overflow:visible}#listWs{padding:8px 12px}.ltable{table-layout:auto!important;width:100%!important}:is(.ltable,.meettbl),:is(.ltable,.meettbl) tbody{display:block}:is(.ltable,.meettbl) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ltable colgroup{display:none}
+  .ltable tr.lrow{display:flex;flex-wrap:wrap;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule-2)}.ltable tr:is(.lgroup,.lmore),.ltable tr:is(.lgroup,.lmore)>:is(th,td){display:block;font-size:14px}
+  .ltable tr.lrow>:is(td,th){display:block;padding:0;border:0;width:auto!important;font-size:14px;overflow:visible}.ltable tr.lrow>:empty{display:none}
+  .ltable tr.lrow>.lname{order:-1;flex:1 0 100%;font-size:16px;padding:0!important}.ltable [data-col=end]::before{content:"to ";margin-left:-6px}.ltable td.lst .hint{display:none}
+  .meettbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}.meettbl td{display:block;padding:0;border:0;font-size:14px}.meettbl td:first-child .linkish{font-size:16px;font-weight:700;min-height:32px}.meettbl td.mtime{display:none}   /* the When line says the time */
+  :is(.fctable,.fcloadt),:is(.fctable,.fcloadt) tbody{display:block}:is(.fctable,.fcloadt) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:is(.fctable,.fcloadt) tbody tr{display:flex;flex-wrap:wrap;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--rule-2)}
+  :is(.fctable,.fcloadt) tbody td{display:block;padding:0;border:0;font-size:14px;text-align:left}:is(.fctable,.fcloadt) td:is(:first-child,:last-child){flex:1 0 100%;max-width:100%}.fctable td:first-child{font-size:16px}:is(.fctable,.fcloadt) td:empty{display:none}:is(.fctable,.fcloadt) td[data-label]::before{content:attr(data-label) " ";color:var(--ink-3)}
+  .meettbl .mwho .pk-ppl{display:inline-flex;flex-wrap:wrap;gap:4px 10px}.meettbl td[data-label]::before{content:attr(data-label) " ";color:var(--ink-3)}
+}
 /* Team on a phone: a block for each person, their name on its own line and the details under it, two to a line */
 @media (max-width:700px){
   #t-team{overflow:visible}.teamtbl,.teamtbl tbody{display:block}.teamtbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1342,7 +1353,7 @@ dialog.capdlg{width:min(560px,92vw)}.capdlg form{display:flex;flex-direction:col
 /* Plan size */
 .histline{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;font-size:13px}.histline p.hint{margin:0}.histprob{margin:0;padding-left:18px;color:var(--bad)}.histmiss{margin:6px 0}
 .psize{display:flex;flex-direction:column;gap:2px;margin:8px 0 12px;font-size:13px}.psize p.hint{margin:0}.psbar{display:inline-block;width:160px;height:6px;border-radius:var(--rad);background:var(--rule-2);overflow:hidden;vertical-align:middle}.psbar b{display:block;height:100%;background:var(--ok)}
-.psize.warn .psbar b{background:var(--warn)}.psize.bad .psbar b{background:var(--bad)}
+.psize:is(.warn,.bad) .psbar b{background:var(--ink)}
 /* Data checked */
 .dcline{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12px;color:var(--ink-2);margin-top:4px}.dcline .linkish{font-size:12px}.dcdot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
 .dc-warn .dcdot{background:var(--warn)}.dc-bad .dcdot{background:var(--bad)}.dc-warn .dcprob{color:var(--warn)}.dc-bad .dcprob{color:var(--bad);font-weight:600}
@@ -7597,6 +7608,7 @@ function openHoliday(){
     if (to.value && to.value < from.value){ D.say("The last day is before the first day.", "#nh-to"); return; }
     let why = ""; if (!addDaysOff(nm, from.value, to.value, t=>{ why = t; })){ D.say(why || $("#status").textContent, "#nh-from"); return; }
     const i = S.holidays.findIndex(x=>x.date >= from.value && x.name === nm); D.shut();
+    if (!$("#hol-" + i)){ longOpen.add("hol"); renderHolidays(); }
     const row = $("#hol-" + i)?.closest("tr"); if (row){ row.scrollIntoView?.({block:"center"}); row.classList.add("flash"); setTimeout(()=>row.classList.remove("flash"), 1600); } });
   const name = h("input",{type:"text",id:"nh-name",maxlength:"60",autocomplete:"off"}), from = h("input",{type:"date",id:"nh-from"}), to = h("input",{type:"date",id:"nh-to"});
   D.body.append(h("p",{}, "The whole team is off. Work that runs through it ends later."), h("div",{class:"sdform"}, sdField("nh-name", "Name", name), h("div",{class:"sdtwo"}, sdField("nh-from", "First day", from), sdField("nh-to", "Last day (if more than one)", to))));
@@ -10911,16 +10923,17 @@ function proposalsField(key){
 // Jira inbox, To copy back: every proposal, as a to-do list for whoever maintains Jira.
 function renderProposals(){
   const host = $("#proposalsWs"); if (!host) return;
-  const show = UI.propShow || "open", all = (S.proposals || []).map(p=>({p, st:proposalState(p)}));
+  const show = UI.propShow || "open", all = (S.proposals || []).map(p=>({p, st:proposalState(p)})), other = all.filter(x=>x.st === "otherServer").length;
   const list = all.filter(x=>show === "all" ? true : show === "open" ? ["proposed","approved","changed"].includes(x.st) : x.st === show).sort((a, z)=>(z.p.added && z.p.added.at || "") < (a.p.added && a.p.added.at || "") ? -1 : 1);
   const text = () => list.map(({p, st})=>`${p.key}: ${proposalLine(p)} [${PSTATE[st]}]` + (p.why ? ` because ${p.why}` : "") + (p.added ? ` (${personOrFormer(p.added.by)})` : "")).join("\n");
   host.replaceChildren(h("div",{class:"jhead"}, h("h2",{}, "Changes to copy into Jira"), h("p",{class:"hint"}, "Changes people want made in Jira. Sightline doesn't change Jira: whoever maintains Jira works through this list, and the next sync marks each one as in Jira now.")),
     h("div",{class:"qrow"}, h("span",{class:"seg",role:"group","aria-label":"Show"}, ...[["open","Open"],["landed","In Jira now"],["all","All"]].map(([v,t])=>h("button",{type:"button","aria-pressed":String(show === v),onclick:()=>{ UI.propShow = v; saveUI(); renderProposals(); }}, t))),
       list.length ? h("button",{type:"button",class:"btn",id:"propCopy",onclick:()=>{ const t = text(); if (navigator.clipboard) navigator.clipboard.writeText(t).then(()=>setStatus("Copied the list"), ()=>openDialog(t, true)); else openDialog(t, true); }},"Copy as text") : null),
-    list.length ? h("div",{class:"elist",id:"propList"}, ...list.map(({p, st})=>h("div",{class:"erow prow st-" + st,"data-prop":p.id},
+    other && show === "open" ? h("p",{class:"hint",id:"propOther"}, `${ezN(other, "more is", "more are")} for a different Jira than the one this plan reads, so there's no telling if ${other === 1 ? "it's" : "they're"} done. `, h("button",{type:"button",class:"linkish",onclick:()=>{ UI.propShow = "all"; saveUI(); renderProposals(); }}, "Show all")) : "",
+    list.length ? h("div",{class:"elist",id:"propList"}, ...firstTen(list, "prop").map(({p, st})=>h("div",{class:"erow prow st-" + st,"data-prop":p.id},
       h("span",{class:"ek"}, jiraUrl(p.key) ? h("a",{href:jiraUrl(p.key),target:"_blank",rel:"noopener noreferrer"}, p.key) : p.key),
       h("span",{class:"es"}, proposalLine(p)), h("span",{class:"hint"}, [PSTATE[st], p.added ? personOrFormer(p.added.by) : "", p.why].filter(Boolean).join(" · ")),
-      h("span",{class:"eacts"}, !present && ["proposed","approved"].includes(st) ? h("button",{type:"button",class:"btn",onclick:()=>reviewProposal(p.id, st === "proposed" ? "approved" : "rejected")}, st === "proposed" ? "Approve" : "Reject") : null)))) : h("p",{class:"hint"}, show === "open" ? "No open proposals." : "None."));
+      h("span",{class:"eacts"}, !present && ["proposed","approved"].includes(st) ? h("button",{type:"button",class:"btn",onclick:()=>reviewProposal(p.id, st === "proposed" ? "approved" : "rejected")}, st === "proposed" ? "Approve" : "Reject") : null))), allBtn(list.length, "prop", "changes", renderProposals)) : h("p",{class:"hint"}, show === "open" ? "No open proposals." : "None."));
 }
 const TAG_COLORS = ["#7a4fb3","#1f8a70","#b3541e","#2c6fbb","#b0305a","#3f7f2b","#8a6d1f","#2b6f86"];
 // The tags on an item: its own (plan items) plus those on its Jira key(s) (Jira items), and Jira's labels, which are
@@ -13021,7 +13034,7 @@ function loadChart(run, laneId, to, i){
   const last = Math.min(p.cap.length - 1, to - run.first), weeks = Math.min(104, Math.max(1, Math.ceil((last + 1) / 7))), wk = Array.from({length:weeks}, (_, w)=>{ const r = {cap:0, fixed:0, used:0, short:0};
     for (let j = w * 7; j < Math.min(w * 7 + 7, last + 1); j++) ["cap", "fixed", "used", "short"].forEach(k=>{ r[k] += p[k][j] || 0; }); return r; });
   const W = weeks * 8, H = 48, top = Math.max(FC_EPS, ...wk.map(r=>Math.max(r.cap, r.fixed + r.used + r.short))), y = v => H - v / top * (H - 4);
-  const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,class:"fcload",role:"img","aria-label":`Weekly load for ${poolName(laneId, run.people[laneId] || [])}`});
+  const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,preserveAspectRatio:"none",class:"fcload",role:"img","aria-label":`Weekly load for ${poolName(laneId, run.people[laneId] || [])}`});
   const pat = el("pattern",{id:"fcw-" + i, width:4, height:4, patternUnits:"userSpaceOnUse", patternTransform:"rotate(45)"}); pat.append(el("line",{x1:0, y1:0, x2:0, y2:4, class:"fcl-hatch"})); const defs = el("defs",{}); defs.append(pat); svg.append(defs);
   wk.forEach((r, w)=>{ let b = H; [["fixed", "fcl-fixed"], ["used", "fcl-used"], ["short", null]].forEach(([k, cls])=>{ const ht = r[k] / top * (H - 4); if (ht < 0.05) return; b -= ht;
     svg.append(el("rect",{x:w * 8 + 1, y:b, width:6, height:ht, ...(cls ? {class:cls} : {fill:`url(#fcw-${i})`, class:"fcl-wait"})})); }); });
@@ -13039,10 +13052,10 @@ function renderForecastWs(){
   const rows = sm.rows.slice().sort(([a, x], [b, y])=>(x.finish ?? Infinity) - (y.finish ?? Infinity) || chartLabel(byId.get(a)).localeCompare(chartLabel(byId.get(b))));
   host.append(h("div",{class:"gwrap"}, h("table",{class:"jptable fctable",id:"fcItems"},
     h("thead",{}, h("tr",{}, ...["Initiative", "Workstream", "Effort", "Start", "Likely", "High", "Why"].map(t=>h("th",{}, t)))),
-    h("tbody",{}, ...rows.map(([id, it])=>{ const b = byId.get(id), e = b.effort, f = F.finish(id), ln = S.lanes.find(l=>l.id === b.lane);
+    h("tbody",{}, ...firstTen(rows, "fc").map(([id, it])=>{ const b = byId.get(id), e = b.effort, f = F.finish(id), ln = S.lanes.find(l=>l.id === b.lane);
       return h("tr",{"data-fc":id, class:it.finish == null ? "nodate" : ""}, h("td",{}, h("button",{type:"button",class:"linkish",onclick:()=>select("bar", id)}, chartLabel(b))), h("td",{}, ln ? ln.name : ""),
-        h("td",{class:"num"}, e ? String(e.likely) + (e.low !== e.likely || e.high !== e.likely ? ` (${e.low}–${e.high})` : "") : "—"),
-        h("td",{}, it.start != null ? yr(it.start) : ""), h("td",{}, f.likely != null ? yr(f.likely) : "no date"), h("td",{}, f.high != null ? yr(f.high) + (f.highEarlier ? "*" : "") : ""), h("td",{class:"fcwhytd"}, reason(it))); })))));
+        h("td",{class:"num","data-label":"Effort"}, e ? String(e.likely) + (e.low !== e.likely || e.high !== e.likely ? ` (${e.low}–${e.high})` : "") : "—"),
+        h("td",{"data-label":"Start"}, it.start != null ? yr(it.start) : ""), h("td",{"data-label":"Likely"}, f.likely != null ? yr(f.likely) : "no date"), h("td",{"data-label":"High"}, f.high != null ? yr(f.high) + (f.highEarlier ? "*" : "") : ""), h("td",{class:"fcwhytd"}, reason(it))); })))), allBtn(rows.length, "fc", "initiatives", ()=>renderForecastWs()) || "");
   if (rows.some(([id])=>F.finish(id).highEarlier)) host.append(h("p",{class:"hint"}, "* The high run finished this earlier, because a higher estimate changed who got people first; the likely date is shown."));
   const last = rows.filter(([, it])=>it.finish != null).sort(([a, x], [b, y])=>y.finish - x.finish || (a < b ? -1 : 1))[0];
   if (last){ const ch = criticalChain(run, last[0]), bt = bottleneckText(run, ch, yr);
@@ -13051,8 +13064,8 @@ function renderForecastWs(){
   const to = sm.likely ?? run.end, loads = S.lanes.map((l, i)=>({l, i, x:forecastLoad(run, l.id, run.first, to)})).filter(r=>r.x && (r.x.demand > FC_EPS || r.x.capacity > FC_EPS));
   if (loads.length) host.append(h("h3",{class:"fch3"}, "Load by workstream"), h("p",{class:"hint"}, `Demand against capacity, ${yr(nextWork(run.first, holidaySet(S)))} to ${yr(to)}. Each week: Jira-dated work, forecast work, and ready work waiting (hatched), against the line of what the people have.`),
     h("div",{class:"gwrap"}, h("table",{class:"jptable fcloadt",id:"fcLoad"}, h("thead",{}, h("tr",{}, ...["Workstream", "Capacity", "Demand", "Load", "By week"].map(t=>h("th",{}, t)))),
-      h("tbody",{}, ...loads.map(({l, i, x})=>h("tr",{"data-lane":l.id, class:x.load > 1 + FC_EPS ? "over" : ""}, h("td",{}, poolName(l.id, x.people)), h("td",{class:"num"}, pw1(x.capacity)), h("td",{class:"num"}, pw1(x.demand)),
-        h("td",{class:"num"}, x.load == null ? "no one" : `${(Math.round(x.load * 10) / 10).toFixed(1)} ×`), h("td",{}, loadChart(run, l.id, to, i))))))));
+      h("tbody",{}, ...loads.map(({l, i, x})=>h("tr",{"data-lane":l.id, class:x.load > 1 + FC_EPS ? "over" : ""}, h("td",{}, poolName(l.id, x.people)), h("td",{class:"num","data-label":"Capacity"}, pw1(x.capacity)), h("td",{class:"num","data-label":"Demand"}, pw1(x.demand)),
+        h("td",{class:"num","data-label":"Load"}, x.load == null ? "no one" : `${(Math.round(x.load * 10) / 10).toFixed(1)} ×`), h("td",{}, loadChart(run, l.id, to, i))))))));
 }
 // Which guidance a decision relied on, cited by a person in the page (vision.md 23). Ended entries stay listed only
 // where they're already cited, so an old decision keeps its reasons.
@@ -14481,13 +14494,15 @@ function renderHolidays(){
       h("button",{type:"button",class:"btn",id:"hol-us",title:"New Year's Day, MLK Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving, Christmas",onclick:addUsHolidays},"+ US federal holidays")));
   }
   if (!S.holidays.length){ host.append(h("p",{class:"hint"},"No holidays yet.")); return; }
+  // A long list starts at the next one: what's passed is behind the button.
+  const G = holidayGroups(), next = G.filter(g=>g.z >= todayDay()), shown = new Set(firstTen(G, "hol").length === G.length ? G : (next.length ? next : G).slice(0, FIRST_TEN));
   const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},"Date"), h("th",{},"Holiday"), h("th",{class:"edit"}))));
   const tb = h("tbody");
-  holidayGroups().filter(g=>g.ix.length > 1).forEach(g=>{ const names = g.ix;
+  G.filter(g=>g.ix.length > 1 && shown.has(g)).forEach(g=>{ const names = g.ix;
     tb.append(h("tr",{class:"holrange","data-hrange":dayToIso(g.a)}, h("td",{style:{width:"190px"}}, `${fmtDay(g.a)} – ${fmtDay(g.z)}`, h("div",{class:"hint"}, `${g.ix.length} working days`)),
       h("td",{}, h("input",{"aria-label":"Name of the days off",placeholder:"Name",value:g.name,onfocus:endCoalesce,oninput:e=>{ const v = e.target.value; commit(s=>{ names.forEach(i=>{ if (s.holidays[i]) s.holidays[i].name = v; }); },{quiet:true,coalesce:"holr:"+g.a}); },onchange:()=>{ endCoalesce(); if (UI.zoom==="days") render(); }})),
       h("td",{class:"edit"}, h("button",{class:"x","aria-label":`Remove ${g.name}`,title:"Remove all of these days",onclick:()=>{ const drop = new Set(names.map(i=>S.holidays[i].date)); holidayChange(s=>{ s.holidays = s.holidays.filter(x=>!drop.has(x.date)); }, `Removed ${g.name} (${g.ix.length} days)`); }},"×")))); });
-  const inRange = new Set(holidayGroups().filter(g=>g.ix.length > 1).flatMap(g=>g.ix));
+  const inRange = new Set(G.filter(g=>g.ix.length > 1 || !shown.has(g)).flatMap(g=>g.ix));
   S.holidays.forEach((x,i)=>{ if (inRange.has(i)) return;
     tb.append(h("tr",{},
       h("td",{style:{width:"190px"}}, h("div",{class:"mis"},
@@ -14496,7 +14511,7 @@ function renderHolidays(){
       h("td",{}, h("input",{"aria-label":"Holiday name",placeholder:"Name",value:x.name,onfocus:endCoalesce,oninput:e=>commit(()=>x.name=e.target.value,{quiet:true,coalesce:"hol:"+i}),onchange:()=>{ endCoalesce(); if (UI.zoom==="days") render(); }})),
       h("td",{class:"edit"}, h("button",{class:"x","aria-label":"Remove holiday",title:"Remove",onclick:()=>holidayChange(s=>s.holidays.splice(i,1), `Removed ${x.name || "holiday"} (${fmtDay(isoToDay(x.date))})`)},"×"))));
   });
-  tbl.append(tb); host.append(tbl);
+  tbl.append(tb); host.append(tbl, allBtn(G.length, "hol", G.length > next.length ? "holidays, past ones too" : "holidays", renderHolidays) || "");
 }
 // Merge people: everything that points at one person (owners, notes, blockers, meetings, groups, views, history) moves
 // to another, with their time off, Jira link and capacity where the one kept has none; then the duplicate goes. For
@@ -14587,7 +14602,8 @@ function renderTeam(){
     h("ul",{}, ...dupes.map(([a, b])=>h("li",{"data-dupe":a}, h("span",{}, `${personById(a).name} (${assignedCount(a)} item${assignedCount(a)===1?"":"s"})`), " → ", h("b",{}, personById(b).name), personById(b).jira ? h("span",{class:"hint"}, " · Jira") : null, " ",
       h("button",{type:"button",class:"linkish","data-merge":a,onclick:()=>mergePeople([[a, b]])},"Merge")))),
     dupes.length > 1 ? h("button",{type:"button",class:"btn",id:"mergeAll",onclick:()=>mergePeople(dupes)}, `Merge all ${dupes.length}`) : null));
-  S.people.filter(p=>!p.inactive && !p.external).forEach((pp,i)=>{
+  const here = S.people.filter(p=>!p.inactive && !p.external);
+  firstTen(here, "team").forEach(pp=>{
     tb.append(h("tr",{},
       h("td",{class:"tcol",style:{width:"44px"}}, h("input",{type:"color","aria-label":`${pp.name} color`,value:pp.color,onchange:e=>commit(()=>pp.color=e.target.value)})),
       h("td",{class:"tnm"}, h("div",{class:"tname"}, editable() && !present ? h("input",{"aria-label":"Name",value:pp.name,onfocus:endCoalesce,oninput:e=>commit(()=>{ pp.name = e.target.value.slice(0,60); },{quiet:true,coalesce:"pn:"+pp.id}),onchange:()=>{ endCoalesce(); render(); }})
@@ -14603,7 +14619,7 @@ function renderTeam(){
       h("td",{class:"edit",style:{whiteSpace:"nowrap"}}, h("button",{class:"linkish","data-deact":pp.id,title:"Left the team or away for a long time: keeps their history",onclick:()=>setInactive(pp.id, true)},"Deactivate"), " ",
         h("button",{class:"x","aria-label":`Remove ${pp.name}`,title:"Remove",onclick:()=>removePerson(pp.id)},"×"))));
   });
-  tbl.append(tb); host.append(tbl);
+  tbl.append(tb); host.append(tbl, allBtn(here.length, "team", "people", renderTeam) || "");
   host.append(capRatesEditor(!present && !tooNew(), "t-"));
   host.append(field("t-reserve", "Team reserve for the forecast (%)", h("input",{id:"t-reserve",type:"number",min:"0",max:"90",step:"5",class:"capin",value:(S.meta.forecast || {}).reserve ?? "",placeholder:"0",disabled:present || tooNew(),
     title:"Time kept back for support, meetings and Jira work with no plan estimate. A workstream can set its own.",
@@ -18199,7 +18215,7 @@ function restoreTodayFocus(){
 function renderCeremonies(){
   const host = $("#t-ceremonies"); if (!host) return; host.replaceChildren();
   const list = S.meetings.filter(m=>m.recur && m.recur.freq === "sprint");
-  if (!list.length){ host.append(h("p",{class:"hint"},"No ceremonies yet. Add the Scrum pack, or + Ceremony for a meeting that repeats every sprint.")); return; }
+  if (!list.length){ host.append(h("p",{class:"hint"},"No meetings repeat every sprint yet. Add the Scrum pack, or + Ceremony for a meeting that repeats every sprint.")); return; }
   const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},""), h("th",{},"Ceremony"), h("th",{},"When"), h("th",{},"Time"), h("th",{},"People"), h("th",{},"Changed dates"), h("th",{class:"edit"}))));
   const tb = h("tbody");
   list.forEach(m=>{ const who = attendeesOf(m), ch = (m.skip||[]).length + (m.moves||[]).length;
@@ -18258,16 +18274,17 @@ function renderGroups(){
 function renderMeetings(){
   const host = $("#t-meetings"); host.replaceChildren();
   if (!S.meetings.length){ host.append(h("p",{class:"hint"},"No meetings yet. Add one here, from + Add, or hover the Meetings row in the Days view.")); return; }
-  const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},"Meeting"), h("th",{},"When"), h("th",{},"Time"), h("th",{},"People"), h("th",{},"Next"), h("th",{class:"edit"}))));
+  const tbl = h("table",{class:"meettbl"}, h("thead",{}, h("tr",{}, h("th",{},"Meeting"), h("th",{},"When"), h("th",{},"Time"), h("th",{},"People"), h("th",{},"Next"), h("th",{class:"edit"}))));
   const tb = h("tbody");
-  S.meetings.slice().sort((a,b)=>a.date < b.date ? -1 : 1).forEach(m=>{ const who = attendeesOf(m), nx = occurrences(m, todayDay(), todayDay() + 400)[0];
+  const list = S.meetings.slice().sort((a,b)=>a.date < b.date ? -1 : 1);
+  firstTen(list, "meet").forEach(m=>{ const who = attendeesOf(m), nx = occurrences(m, todayDay(), todayDay() + 400)[0];
     tb.append(h("tr",{},
       h("td",{}, h("button",{class:"linkish",type:"button",onclick:()=>select("meeting", m.id)}, m.title)),
-      h("td",{}, recurText(m)), h("td",{class:"mono"}, meetTimeText(m)),
-      h("td",{}, who.length ? initialsRow(who.slice(0,8)) : "—", who.length > 8 ? ` +${who.length-8}` : ""),
-      h("td",{class:"mono"}, nx != null ? fmtDay(nx) : "—"),
+      h("td",{}, recurText(m)), h("td",{class:"mono mtime"}, meetTimeText(m)),
+      h("td",{class:"mwho"}, who.length ? initialsRow(who.slice(0,8)) : "—", who.length > 8 ? ` +${who.length-8}` : ""),
+      h("td",{class:"mono","data-label":"Next"}, nx != null ? fmtDay(nx) : "—"),
       h("td",{class:"edit"}, h("button",{class:"x","aria-label":`Delete ${m.title}`,onclick:()=>del("meeting", m.id)},"×")))); });
-  tbl.append(tb); host.append(tbl);
+  tbl.append(tb); host.append(tbl, allBtn(list.length, "meet", "meetings", renderMeetings) || "");
 }
 const fmtPts = v => (Math.round(v * 10) / 10).toLocaleString("en-US");
 // Where an initiative's epic stories sit in sprints. The bar follows them (applyJira); stretchFor says if it isn't yet.
@@ -19454,7 +19471,7 @@ function renderPeople2(){
   const out = all.filter(pp=>personOff(pp).has(t)).map(p=>p.name), over = rows.filter(r=>r.over).length;
   const title = !all.length ? "No one's on the team yet" : out.length ? out.length > 2 ? `${out.length} people are away today` : `${out.join(" and ")} ${out.length === 1 ? "is" : "are"} away today` : over ? `${ezN(over, "person", "people")} ${over === 1 ? "has" : "have"} too much` : "Everyone's here today";
   host.replaceChildren(ezPage(ezSlab(title, all.length ? h("p",{class:"sub"}, pointed ? `Points in ${sp.name}, ${ezSpan(isoToDay(sp.start), ezFriday(isoToDay(sp.end)))}` : "Working days here, projects, and time off in the next six weeks") : null), true, present || !all.length ? null : h("div",{class:"homebar"}, homeSwitch()),
-    all.length ? h("div",{id:"ezPeople"}, ...ezRowList("ezPeopleList", rows, r=>r.el)) : h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezTeamGo",onclick:()=>{ UI.planTab = "team"; goWs("plan"); }}, "Add the team")))); }
+    all.length ? h("div",{id:"ezPeople"}, ...ezRowList("ezPeopleList", firstTen(rows, "who"), r=>r.el), allBtn(rows.length, "who", "people", renderPeople2)) : h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezTeamGo",onclick:()=>{ UI.planTab = "team"; goWs("plan"); }}, "Add the team")))); }
 // More: every other page, straight from the side menu, so a page added there can't go missing here.
 const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","tab-standup":"This sprint, or all the work as cards","work-sort":"New in Jira to add, and changes to copy back",
   "tab-timeline":"The whole plan by week or day","delivery-milestones":"What you've promised, and what must be true first","delivery-decisions":"What's still open, and what could go wrong","set-calendar":"Days off, meetings, and what happens every sprint",

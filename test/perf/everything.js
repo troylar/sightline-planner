@@ -27,6 +27,7 @@ function everything(today = TODAY){
     b.tasks.forEach(t => { t.label = thing(); const e = day(t.start) + t.days * DAY; t.status = b.status === "done" ? "done" : e < T ? (r() < 0.93 ? "done" : "inprogress") : day(t.start) > T ? "notstarted" : pick(["inprogress","done","notstarted","blocked"]); if (r() < 0.1) t.tags = ["tag-" + int(1, 40)]; });
     if (r() < 0.4) b.tags = some(Array.from({length:40}, (_, k) => "tag-" + (k + 1)), int(1, 4)); b.added = stamp(int(20, 200)); if (r() < 0.5) b.edited = stamp(int(0, 20)); });
   for (const it of Object.values(status.issues)) it.summary = thing();
+  plan.bars.forEach((b, i) => { if (i % 3) b.effort = {low:1 + i % 4, likely:2 + i % 5, high:4 + i % 7}; });   // person-weeks, for the forecast
   plan.milestones.forEach((m, i) => { m.what = i % 9 ? thing() : thing() + " for every customer in every region, with the partner announcement on the same day"; m.owners = [who()]; });
   while (plan.milestones.length < 90){ const w = Math.min(plan.meta.weeks - 1, nowWk + int(-8, 30)) + 0.4; plan.milestones.push({id:"msx" + plan.milestones.length, date:"", what:thing(), dep:"", status:pick(["commit","stretch","gated"]), lane:pick(plan.lanes).id, at:w, owners:[who()]}); }
 
@@ -55,7 +56,7 @@ function everything(today = TODAY){
   plan.snapshots = Array.from({length:8}, (_, i) => ({id:"snap-" + i, name:"Monthly review " + (i + 1), takenAt:at((8 - i) * 30), by:who(), base:{}, info:info()}));
   plan.reports = Array.from({length:26}, (_, i) => ({id:"rep-" + i, at:at(i * 7 + 1), by:who(), status:pick(["ontrack","ontrack","atrisk"]), title:"Week of " + iso(T - (i * 7 + 1) * DAY), sections:Object.fromEntries(["ontrack","changed","risk","decisions","next"].map(k => [k, Array.from({length:5}, thing).join(". ") + "."]))}));
   const live = Object.keys(status.issues), names = status.sprints.map(s => s.id).slice(0, -1);
-  plan.proposals = Array.from({length:80}, (_, i) => ({id:"prop-" + i, server:"https://jira.example.com", key:pick(loose), field:pick(["points","labels+"]), value:i % 2 ? "customer-promise" : 5, seen:{value:"", at:at(3)}, why:"Agreed in planning", review:{state:i % 3 ? "proposed" : "approved", by:who(), at:at(1)}})).map(p => ({...p, value:p.field === "points" ? 5 : "customer-promise"}));
+  plan.proposals = Array.from({length:80}, (_, i) => ({id:"prop-" + i, server:status.jiraBase, key:pick(loose), field:pick(["points","labels+"]), value:i % 2 ? "customer-promise" : 5, seen:{value:"", at:at(3)}, why:"Agreed in planning", review:{state:i % 3 ? "proposed" : "approved", by:who(), at:at(1)}})).map(p => ({...p, value:p.field === "points" ? 5 : "customer-promise"}));
   plan.planningGuide = [{id:"purpose", text:"Give every customer one place to see their work, by the end of the year."}, ...plan.lanes.map(l => ({id:"lane:" + l.id, text:"Keep " + l.name.toLowerCase() + " simple. Ship small pieces and tell support first."}))];
 
   // what the team's own Jira searches found and nobody has placed yet

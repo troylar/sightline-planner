@@ -1,5 +1,46 @@
 [
 {
+  "version": "1.205.0",
+  "date": "2026-12-25",
+  "headline": "Every task, meetings and the forecast fit a phone",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "On phones",
+      "title": "Nothing is cut off on a phone",
+      "before": "These were wide tables, so the right side ran off the screen.",
+      "now": "Each row is its name, with the dates, people and status under it."
+    },
+    {
+      "kind": "improved",
+      "area": "More long lists",
+      "title": "Ten rows, then Show all",
+      "now": "With more than twenty people, meetings, initiatives or changes you see ten and a Show all button. Printing shows every row."
+    },
+    {
+      "kind": "improved",
+      "area": "Holidays",
+      "title": "What's coming is first",
+      "before": "A long list started with holidays that had already passed.",
+      "now": "With more than twenty holidays you see the next ten. Show all brings back the past ones.",
+      "where": "More, Holidays and meetings, Holidays"
+    },
+    {
+      "kind": "fixed",
+      "area": "Changes to copy into Jira",
+      "title": "Says when changes are for a different Jira",
+      "before": "If changes were written for another Jira, Open said there were none.",
+      "now": "It says how many there are, with a button to see them."
+    },
+    {
+      "kind": "improved",
+      "area": "Forecast and plan size",
+      "title": "No amber or red",
+      "now": "What needs attention is bold and said in words."
+    }
+  ]
+},
+{
   "version": "1.203.0",
   "date": "2026-12-25",
   "headline": "Long lists are ten long until you ask for more",
