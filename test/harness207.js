@@ -77,5 +77,22 @@ const FILE = async (p, plan) => { const t = {v:JSON.stringify(plan)};
     p.ev("goPart('tab-standup'); UI.layer = 'all'; render()"); const su = p.$('[data-long^="su:"]'); ok("L9 the sprint's people: ten, then a button for the rest", !!su && /Show all 3\d people/.test(su.textContent) && n(".sugrid .surow:not(.suhead)") === 10, su?.textContent + " " + n(".sugrid .surow:not(.suhead)"));
     ok("L10 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
+  await sec("M", async()=>{
+    const N = (n, fn) => Array.from({length:n}, (_, i)=>fn(i)), team = N(30, i=>({id:"q" + i, name:"Person " + String(i).padStart(2, "0")}));
+    const p = await open({plan:PLAN({people:team, meta:{title:"Sample", start:day(-7 * 30), weeks:80, sprintWeeks:2, firstSprint:0, planId:"p-207"}, sprints:sprints(N(40, i=>"S" + i)),
+      bars:team.map((x, i)=>({id:"w" + i, lane:"l1", start:31, span:4, label:"Work " + i, owners:[x.id], status:"notstarted", kind:"work", effort:{low:1, likely:2, high:3}})),
+      meetings:N(25, i=>({id:"mt" + i, title:"Meeting " + i, date:day(i), time:"09:30", end:"10:00"})), holidays:N(24, i=>({date:day(-7 * 10 + 7 * i + 2), name:"Holiday " + i})),
+      proposals:N(24, i=>({id:"pr" + i, server:i < 22 ? "https://jira.example.com" : "https://other.example.com", key:"ABC-" + (i + 1), field:"points", from:null, to:5, state:"proposed", why:""}))}), jira:{...JIRA, jiraBase:"https://jira.example.com"}});
+    const n = q => p.$$(q).length, more = k => p.$(`[data-long="${k}"]`);
+    const ten = (id, k, q, all) => { p.ev(`goPart('${id}')`); const a = n(q), b = more(k); b && b.click(); const c = n(q); more(k) && more(k).click(); return a === 10 && !!b && c === all && n(q) === 10 ? "" : `${id}: ${a}, ${c}`; };
+    const bad = [["team", "who", "#ezPeople [data-who]", 30], ["set-team", "team", "#t-team tbody tr", 30], ["set-meetings", "meet", "#t-meetings tbody tr", 25], ["cap-forecast", "fc", "#fcItems tbody tr", 30]].map(x=>ten(...x)).filter(Boolean);
+    ok("M1 people, the team, meetings and the forecast: ten, then everyone, and back", !bad.length, bad.join(" | "));
+    p.ev("goPart('set-days')"); const rows = () => p.$$("#t-holidays tbody tr"), val = r => [...r.querySelectorAll("input")].map(e=>e.value).join(" ") + r.textContent, first = rows()[0];
+    ok("M2 a long list of holidays starts at the next one, and the past ones are a press away", rows().length === 10 && !!first && [...first.querySelectorAll("input[type=date]")].every(e=>e.value >= new Date(now.getTime() - DAY).toISOString().slice(0, 10)) && /past ones too/.test(more("hol")?.textContent || ""), first && val(first));
+    more("hol")?.click(); ok("M3 ...with all of them", rows().length === 24, rows().length);
+    p.ev("goPart('work-proposals')"); ok("M4 changes for a different Jira are counted, never just missing", /^2 more are for a different Jira/.test(p.text("#propOther")) && n("#propList .prow") === 10, p.text("#propOther") + " " + n("#propList .prow"));
+    ok("M5 with none, no stray word is left", (p.ev("S.proposals = S.proposals.slice(0, 3); renderProposals()"), !p.$("#propOther") && !/null/.test(p.text("#proposalsWs"))));
+    ok("M6 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();
