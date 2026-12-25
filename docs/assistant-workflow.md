@@ -694,7 +694,7 @@ Cancel abandons the reply in Sightline. A request already sent to the provider m
 replies cannot replace another conversation, and changes based on an older plan must be requested again. The
 companion does not retry failed API calls automatically.
 
-**Ask your assistant**, the dark bar at the bottom of Coming up, Projects, People and More, sends to this same chat and
+**Ask your assistant**, the dark bar at the bottom of the simple pages (The plan, For you, Share and More among them), sends to this same chat and
 opens it. If you were already writing a message there, the question is added to it instead of sent. With no assistant folder
 connected, its button says **Copy** and copies the question for the assistant you use.
 

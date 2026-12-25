@@ -1641,7 +1641,6 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .tp.carded .ezbody{grid-template-columns:minmax(0,1fr) 400px}
 .tpmain{display:flex;flex-direction:column;gap:14px;min-width:0}
 .tp :is(h2,h3){font-family:inherit;letter-spacing:-.01em}
-.tp .homesw{margin-top:8px;opacity:.95}
 .tpneed{display:flex;flex-direction:column;gap:2px}.tpneed ul,.tpwhy,.tpls,.tpwk ul{list-style:none;margin:0;padding:0}
 .tpneed li button{display:flex;gap:10px;align-items:center;min-height:32px;padding:4px 0;border:0;background:transparent;color:inherit;font-weight:600;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .tpneed li button:hover span,.tpnm:hover .n,.tpnm:hover b,.tpli:hover .n,.tpls button:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -1728,14 +1727,11 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
   .tpcard{width:100vw;height:100dvh;top:0;border:0;z-index:40}.carded .tpkeep{position:fixed;left:0;right:0;z-index:41}
   .tpkeep p{flex-basis:100%}.tpgo{width:100%}.tpgo .ezbtn{flex:1;justify-content:center}
 }
-@media print{.tpctl,.tpkeep,.tp .homesw{display:none!important}.tpticks{position:static}}
+@media print{.tpctl,.tpkeep{display:none!important}.tpticks{position:static}}
 @media (forced-colors:active){.tpbar,.tpc,.tpkeep,.tpsp{border:1px solid CanvasText}.tpbar>i{background:Highlight;forced-color-adjust:none}}
 /* ---- For you: one question at a time ---- */
-.trio{display:flex;gap:2px;flex:none;align-self:center;margin-bottom:12px}
-.ez .trio button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--rad);background:transparent;color:var(--ez-on);font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}
-.ez .trio button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.ez .trio button[aria-current]{background:var(--ez-on);color:var(--ez-tool);font-weight:700;text-decoration:none}
-.trio i{font-style:normal;font-size:15px;font-weight:700;min-width:24px;box-sizing:border-box;text-align:center;padding:0 6px;line-height:24px;border-radius:var(--rad);box-shadow:inset 0 0 0 1px currentColor}
-.fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px 56px;padding-top:22px}.fy .homesw,.sh .homesw{grid-column:1/-1}
+.eznav i{font-style:normal;font-size:15px;font-weight:700;display:inline-block;min-width:24px;box-sizing:border-box;text-align:center;padding:0 6px;margin-left:7px;line-height:22px;border-radius:var(--rad);box-shadow:inset 0 0 0 1px currentColor;text-decoration:none}
+.fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px 56px;padding-top:22px}
 .fymain{display:flex;flex-direction:column;gap:16px;min-width:0;align-items:flex-start}
 .fyq{width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);padding:22px 28px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .fyq p{margin:0;max-width:64ch;font-size:17px;line-height:1.5;overflow-wrap:anywhere}.fyq .muted{font-size:16px}.fyq ul{margin:0;padding-left:20px;line-height:1.5}
@@ -1754,7 +1750,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .fyadd{margin-top:12px}
 @media (prefers-reduced-motion:no-preference){.fyq.fresh{animation:fyin .22s ease-out}@keyframes fyin{from{opacity:.2;transform:translateY(10px)}}}
 @media (max-width:900px){.fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.ez .tpslab{flex-wrap:wrap;gap:0}.tpslab>div{padding-bottom:6px!important}.trio{width:100%;margin-bottom:14px}.ez .trio button{flex:1;justify-content:center;padding:0 8px}.fyq{padding:18px}.fyacts{width:100%}.fyacts .ezbtn{flex:1 1 100%;justify-content:center;text-align:center}.fy .tpseg,.fyform .ezbtn{width:100%;justify-content:center}}
+@media (max-width:760px){.fyq{padding:18px}.fyacts{width:100%}.fyacts .ezbtn{flex:1 1 100%;justify-content:center;text-align:center}.fy .tpseg,.fyform .ezbtn{width:100%;justify-content:center}}
 /* ---- Share: an update written from the plan ---- */
 .shtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;width:100%}
 .shsheet{width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);padding:24px 30px 26px;display:flex;flex-direction:column;gap:14px}
@@ -1768,7 +1764,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .shpick{display:flex;flex-direction:column;gap:8px;align-items:stretch}.ez .shpick input[type=search]{flex:none}.shpicks{list-style:none;margin:0;padding:0}.shpicks label{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--ez-line);cursor:pointer}.shpicks span{flex:1;min-width:0;overflow-wrap:anywhere}.shpicks small{font-size:15px;color:var(--ez-muted);white-space:nowrap}
 .ez .shpicks input{flex:none;width:20px;height:20px;min-height:0;margin:0 0 0 2px;accent-color:var(--ez-ink);padding:0}
 @media (max-width:760px){.shsheet{padding:18px}.shtop .fyacts .ezbtn{flex:1 1 40%}}
-@media print{.shtop,.sh .fyside,.sh .homesw,.trio{display:none!important}.shsheet{border:0;padding:0}}
+@media print{.shtop,.sh .fyside{display:none!important}.shsheet{border:0;padding:0}}
 /* a long list: one line each, 44px */
 .ezlist.compact .ezp{padding:0;min-height:44px;gap:0 18px}
 .ezlist.compact .ezp .n{font-size:16px;display:flex;align-items:baseline;gap:10px;min-width:0}
@@ -2081,7 +2077,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 
 <nav class="sidenav" id="sidenav" aria-label="Main navigation">
   <div class="snbar"><span>All pages</span><button type="button" class="sntoggle" id="navToggle" aria-label="Close the menu" title="Close the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <button type="button" class="snhome" id="navHome" title="Coming up: the next few weeks at a glance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><span>Coming up</span></button>
+  <button type="button" class="snhome" id="navHome" title="The plan: every project in one picture"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><span>Coming up</span></button>
   <div class="snpins" id="snpins" role="group" aria-label="Pinned pages" hidden></div>
   <div class="snpins snstars" id="snstars" role="group" aria-label="Starred" hidden></div>
   <div class="sngroup" data-group="work">
@@ -7004,7 +7000,7 @@ const HELP = [
     h("h3",{},"Two ways to change things"),
     h("ul",{}, h("li",{}, h("b",{},"Quick updates"), " (anyone, any time): mark something in progress, done or blocked, write an update, stick a note on it, or move late work. Each one saves to the file straight away."),
       h("li",{}, h("b",{},"Editing the plan"), " (one person at a time): click ", h("b",{},"Start editing"), ", change dates, add work, rearrange, then ", h("b",{},"Save"), " and ", h("b",{},"Done editing"), ". Quick updates teammates make meanwhile are merged in when you save.")),
-    h("p",{class:"hint"},h("b",{}, "Coming up"), " is what it opens on: sprints, holidays, dates, ceremonies, projects and who's away for the next few weeks, with what's next below. Click anything for its details. ", h("b",{}, "Projects"), " and ", h("b",{}, "People"), " sit beside it, and ", h("b",{}, "More"), " has every other page. The black bar at the bottom of these four sends what you type to your assistant, or copies it when none is connected here. If you also use Dailies or Flightdeck, link them with ", h("b",{}, "Your other tools"), " on More. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
+    h("p",{class:"hint"},h("b",{}, "The plan"), " is what it opens on: every project in one picture, with what needs a look at the top. Click a project for its details, or drag it to try a move. ", h("b",{}, "For you"), " asks what needs an answer, one question at a time. ", h("b",{}, "Share"), " writes the week's update. ", h("b",{}, "More"), " has every other page, with Coming up, Projects and People first. The black bar at the bottom of these pages sends what you type to your assistant, or copies it when none is connected here. If you also use Dailies or Flightdeck, link them with ", h("b",{}, "Your other tools"), " on More. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
   ["daily", "Every day", ()=>[
     h("h3",{},"The Today tab"),
     h("p",{}, "What needs attention, for you (Mine) or the whole team: ", h("b",{},"blocked"), " work (oldest first), ", h("b",{},"stale"), " work (past due, nobody's said anything), ", h("b",{},"late"), " work (past due, but updated), work that ", h("b",{},"should have started"), ", what's ", h("b",{},"due soon"), " and, for the team, captures ", h("b",{},"waiting in triage"), " over 30 days. On the right: today's meetings, decisions due this week, who's out, and what got done."),
@@ -7608,9 +7604,9 @@ const parkedNoteOff = () => { try { const n = (JSON.parse(localStorage.getItem(P
 let navApplying = false, navPending = typeof location !== "undefined" ? parseNav(location.hash) : null;   // the link the page was opened with
 setTimeout(()=>{ navPending = null; }, 8000);      // if its plan never opens, stop holding the address for it
 // Start with (yours, in this browser): the page Sightline opens on when it's opened fresh. A link or a reload still opens
-// where it points; left unset, Sightline opens on Coming up.
-const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["theplan", "The plan"], ["foryou", "For you"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
-const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "upcoming";
+// where it points; left unset, Sightline opens on The plan.
+const START_WITH = [["theplan", "The plan"], ["", "Where I left off"], ["foryou", "For you"], ["upcoming", "Coming up"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
+const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "theplan";
 function applyStartWith(){ const k = startChoice(); if (!k || !START_WITH.some(x=>x[0] === k)) return;
   UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team"; if (k === "timeline") UI.tl = UI.tlPick === "chart" ? "chart" : "projects";
   if (k === "capacity") setTimeout(()=>{ const el = document.querySelector("#suCap"); if (el) el.scrollIntoView({block:"start"}); }, 700); }
@@ -9364,13 +9360,11 @@ function goMainGroup(group){
 }
 const MAIN_NAV = {nav:$("#sidenav"), plan:$("#ws-plan"), assistant:$("#assistantChanges"),
   groups:[...$("#sidenav").querySelectorAll(".sngroup")], pages:[...$("#sidenav").querySelectorAll(".sngroup .snp")], parts:[...$("#sidenav").querySelectorAll(".snp")]};
-// Fifteen pages: the four at the top (Coming up, Projects, People, More) and the eleven in the menu. Some hold more than
+// The four at the top (The plan, For you, Share, More), and fourteen under More: Coming up, Projects and People, and the eleven in the menu. Some hold more than
 // one part, each with its own button on the page: [what presses it, what the button says]. An old link still opens its part.
 const HOMES = [
-  {id:"projects", easy:true, name:"Projects", parts:[["theplan","The plan"],["projects","Short list"],["tab-list","Every task"]]},
+  {id:"projects", easy:true, name:"Projects", parts:[["projects","Short list"],["tab-list","Every task"]]},
   {id:"team", easy:true, name:"People", parts:[["team","Who's doing what"],["cap-load","Load by week"],["cap-forecast","Forecast"]], also:[["set-team","Edit the team"]]},
-  {id:"tab-today", parts:[["foryou","One at a time"],["tab-today","Everything"]]},
-  {id:"delivery-status", parts:[["share","Written for you"],["delivery-status","Write it yourself"]]},
   {id:"tab-standup", parts:[["tab-standup","This sprint"],["work-cards","All work"]]},
   {id:"work-sort", parts:[["work-sort","Both"],["work-add","To add"],["work-proposals","To copy back"]]},
   {id:"delivery-milestones", parts:[["delivery-milestones","Dates"],["delivery-gates","Must be true first"]]},
@@ -19308,12 +19302,12 @@ window.addEventListener("focus", checkSharedWhenReady);
 window.addEventListener("pagehide", flushPersist);
 window.addEventListener("beforeunload", e=>{ flushPersist(); if (!refreshing && file.handle && (file.dirty || file.holdLock)){ e.preventDefault(); e.returnValue = ""; } });
 
-// ================= the simple pages: Coming up, Projects, People, More =================
+// ================= the simple pages: More, and Coming up, Projects and People under it =================
 // Computed from the plan and the last Jira sync, never stored: the next few weeks at a glance, the projects in the order
-// they finish, who has room and who's away, and every other page by name. Sightline opens here (see START_WITH). They only
+// they finish, who has room and who's away, and every other page by name. Sightline opens on The plan (see START_WITH). These only
 // read: a change goes through your assistant, or through the item's full details on the Timeline. What this browser keeps:
 // which rows you turned on or off (UI.upRows).
-const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = [...EASY.map(x=>x[0]), "theplan", "foryou", "share"];      // the three that go together, each a part of an older page (HOMES)
+const EASY = [["theplan","The plan"],["foryou","For you"],["share","Share"],["more","More"]], EASY_MORE = [["upcoming","Coming up","The next few weeks: sprints, dates, holidays and who's away"],["projects","Projects","A short list in the order they finish, or every task as rows"],["team","People","Who's doing what, who has room, and the team itself"]], EASY_WS = [...EASY, ...EASY_MORE].map(x=>x[0]);
 const isEasy = () => EASY_WS.includes(UI.ws);
 const EZ_ROWS = [["sprints","Sprints"],["holidays","Holidays"],["dates","Dates"],["ceremonies","Ceremonies"],["projects","Projects"],["away","Away"]];
 let ezSel = null, ezNeedOpen = false, ezNextAll = false, ezDoneOpen = false, ezRowsOpen = false, ezRowOpen = {}, ezAsk = "", ezAskNote = false;    // this visit only
@@ -19560,9 +19554,9 @@ const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","ta
   "delivery-gates":"What has to be true before work can go on","delivery-risks":"What could go wrong","set-meetings":"Meetings that repeat","set-types":"Sprints, ceremonies and other set times","updates-notes":"What to tell customers","delivery-snapshots":"The plan as it was",
   "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"One question to start, for your assistant","set-jira":"Where Jira's work comes from"};
 function renderMore(){ const go = (id, label, run) => h("button",{type:"button",class:"ezbtn second sm",id,onclick:run}, label);
-  $("#moreWs").replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, `${MAIN_NAV.pages.length} pages. Find knows the old page names too.`)), true,
+  $("#moreWs").replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, `${EASY_MORE.length + MAIN_NAV.pages.length} pages for a closer look. Find knows the old page names too.`)), true,
     h("div",{class:"homebar",id:"ezMoreGo"}, go("ezFind", "Find anything", e=>{ e.stopPropagation(); openFind(); }), go("ezHelp", "Help and shortcuts", ()=>openHelp()), go("ezNews", "What's new", ()=>$("#whatsNew").click())),
-    h("div",{class:"ezcols",id:"ezMore"}, ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))))));  }
+    h("div",{class:"ezcols",id:"ezMore"}, h("section",{}, h("h2",{}, "At a glance"), h("ul",{}, ...EASY_MORE.map(([k, l, say])=>h("li",{}, h("button",{type:"button","data-page":k,onclick:()=>{ goWs(k); window.scrollTo?.(0, 0); }}, h("b",{}, l), h("span",{}, say)))))), ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))))));  }
 // Ask: your assistant answers in the private folder you connected. Not connected, the button copies the question for it.
 const ezAskCopy = () => [`Use the sightline-plan skill. ${ezAsk.trim()}`, "", askFresh(), "Propose the changes for me to review in Sightline. Don't edit the plan file directly."].join("\n");
 async function ezSend(){
@@ -19584,12 +19578,16 @@ function renderEasy(){
   drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
 function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter", "fyIn", "fyAdd", "shIn", "shNote", "shFind"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
-  const attr = inIt && !a.id ? ["data-trio","data-fya","data-fyall","data-fyon","data-fyscope","data-shl","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+  const attr = inIt && !a.id ? ["data-fya","data-fyall","data-fyon","data-fyscope","data-shl","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
-function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() || homeOf(UI.ws) ? homeOf(curPart())?.easy ? homeId(curPart()) : "more" : UI.ws)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+// The page you're on, and how many questions wait on For you. Counting them reads the whole plan, so on other pages it's done once the page is drawn.
+let fyCount = 0, fyCountT = 0;
+function drawFyCount(){ const b = $('#ezNav [data-easy="foryou"]'), n = present ? 0 : fyCount, x = b.querySelector("i"); if ((x ? +x.dataset.n : 0) === n) return; x?.remove(); if (n) b.append(h("i",{"data-n":String(n),"aria-label":`, ${n} waiting`}, n > 99 ? "99+" : String(n))); }
+function drawEzNav(){ $("#ezNav").querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (EASY.some(x=>x[0] === UI.ws) ? UI.ws : "more")) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  clearTimeout(fyCountT); if (UI.ws === "foryou") fyCount = fyQ().length; else fyCountT = setTimeout(()=>{ fyCount = fyQ().length; drawFyCount(); }, 250); drawFyCount(); }
 $("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
 drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KEY) drawOtherTools(); });      // linked in another tab
-$("#navHome").onclick = ()=>goWs("upcoming");
+$("#navHome").onclick = ()=>goWs("theplan");
 window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (["upcoming", "theplan"].includes(UI.ws) || tlSimple()) renderEasyKept(); }, 150); }; })());
 
 // ================= every other page: its answer on top, your pages in a row, then the page =================
@@ -19917,7 +19915,7 @@ function tpTop(ix){      // the headline and the line under it: what the page, a
     if (nx) sub.push(`Next: ${ezCut(nx.name, 50)}, ${nx.s > t + 1 ? fmtDay(nx.s) : lc(ezDate(nx.s))}`);
     if (off.length) sub.push(off.length > 3 ? `${off.length} people are away today` : `${tpAnd(off)} ${off.length === 1 ? "is" : "are"} away today`); }
   return {title, sub:sub.join(". ")}; }
-const tpHead = ix => { const x = tpTop(ix); return trioSlab(x.title, x.sub, "theplan"); };
+const tpHead = ix => { const x = tpTop(ix); return trioSlab(x.title, x.sub); };
 let tpDatesMemo = null;
 function tpDates(a, z){ const m = tpDatesMemo; if (m && m.S === S && m.J === JIRA && m.gen === calGen && m.a === a && m.z === z) return m.D; const D = ezData(a, z, true); tpDatesMemo = {S, J:JIRA, gen:calGen, a, z, D}; return D; }
 // The three most pressing things, and a way to see only those.
@@ -20094,7 +20092,7 @@ function renderThePlan(){
   const B = tpBefore(), C = B && tpChanged(base, B), y = host.querySelector(".tpcard")?.scrollTop || 0, sel = tpSel;
   tpAsTried(ix=>{ const n = tpWanted(ix, B, C).length, open = ix.rows.filter(r=>!r.done).length, card = tpCard(ix), pic = tpBy() === "date" ? tpDateList(ix, B, C) : tpPicture(ix, B, C);
     const bar = B ? h("p",{class:"tpnow",id:"tpSaid",role:"status"}, h("b",{}, `${C.say} since ${B.label}.`), C.later || C.earlier ? " A dashed outline is where it was." : "") : tpOnly || tpFind ? h("p",{class:"tpnow",id:"tpSaid",role:"status"}, h("b",{}, `${n} of ${ezN(open, "project")}`), tpOnly ? " that need a look. " : " match. ", h("button",{type:"button",class:"ezlink",id:"tpShowAll",onclick:()=>{ tpFind = ""; tpShow(""); }}, "Show everything")) : null;
-    host.replaceChildren(h("div",{class:"ez tp" + (card ? " carded" : "")}, tpHead(base), h("div",{class:"ezbody"}, h("div",{class:"tpmain"}, ...nonNull(tpNeeds(ix), tpControls(ix), bar, pic, present ? null : homeSwitch())), card), tpBottom())); });
+    host.replaceChildren(h("div",{class:"ez tp" + (card ? " carded" : "")}, tpHead(base), h("div",{class:"ezbody"}, h("div",{class:"tpmain"}, ...nonNull(tpNeeds(ix), tpControls(ix), bar, pic)), card), tpBottom())); });
   const c = host.querySelector(".tpcard"); if (c && y && sel === tpSel) c.scrollTop = y; }
 $("#theplanWs").addEventListener("pointerdown", tpDown);
 $("#theplanWs").addEventListener("keydown", e=>{ if (e.key !== "Escape" || e.defaultPrevented) return; if (tpTrial){ e.preventDefault(); tpBack(); } else if (tpEdit){ e.preventDefault(); const k = tpEdit; tpEdit = ""; tpRedraw(`[data-tpw="${k}"]`); } else if (tpSel || ezSel){ e.preventDefault(); tpClose(); } });
@@ -20189,7 +20187,7 @@ function fyQueue(){
   return out.map(q=>({...q, a:q.a.filter(x=>x && x[0] && (can || !x[1].save && !x[1].job))})).sort((p, q)=>p.rank - q.rank || p.at - q.at); }
 const topBarOf = b => { const a = ancestorsOf(b); return a.length ? a[a.length - 1] : b; };
 const todayBlocked = who => workItems().filter(it=>isBlocked(it.obj) && it.obj.status !== "done" && !it.b.parked && (!who || itemIsFor(it, who)));
-let fyMemo = null;      // the three pages all say how many there are: asked once per draw
+let fyMemo = null;      // the menu says how many there are too: worked out once per draw
 function fyQ(){ const k = [S, JIRA, JIRA_ISSUES, calGen, amVer, AM && AM.hash, todayScope(), meId(), fyLates, JSON.stringify(UI.fyLater || {}), JSON.stringify(UI.propDone || {}), todayDay(), locked, present]; if (fyMemo && fyMemo.k.every((v, i)=>v === k[i])) return fyMemo.Q; const Q = locked && !file.handle ? [] : fyQueue(); fyMemo = {k, Q}; return Q; }
 
 // ---- answering ----
@@ -20215,10 +20213,7 @@ function fyAlso(q){ const x = q.a.map(a=>a[1]).find(a=>a.tries); if (!x) return 
   fyTry = {k, S, say}; return say; }
 
 // ---- the page ----
-// The three pages that go together, on each of them.
-function trioNav(cur){ if (present) return null; const n = fyQ().length, b = (k, t, x) => h("button",{type:"button","data-trio":k,"aria-current":k === cur ? "page" : null,onclick:()=>{ if (k !== cur){ goWs(k); window.scrollTo?.(0, 0); $(`#ws-${k} [data-trio="${k}"]`)?.focus({preventScroll:true}); } }}, t, x);
-  return h("nav",{class:"trio","aria-label":"The plan, For you and Share"}, b("theplan", "The plan"), b("foryou", "For you", n ? h("i",{"aria-label":`, ${n} waiting`}, n > 99 ? "99+" : String(n)) : null), b("share", "Share")); }
-const trioSlab = (title, sub, cur) => h("header",{class:"ezslab tpslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), sub ? h("p",{class:"sub"}, sub) : null), trioNav(cur));
+const trioSlab = (title, sub) => h("header",{class:"ezslab tpslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), sub ? h("p",{class:"sub"}, sub) : null));
 function fyQuestion(q, left){
   const total = Math.min(fyGoal, fyN + left), also = q.a.some(a=>a[1].tries) ? fyAlso(q) : "", btns = q.a.filter(a=>a[1].later !== true || a[1].copy), main = btns.slice(0, 3), more = [...btns.slice(3), ...q.a.filter(a=>a[1].later === true && !a[1].copy)];
   const act1 = ([label, x, look], i, link) => x.href ? h("a",{class:link ? "ezlink" : "ezbtn" + (i || q.form ? " second" : ""),href:x.href,target:"_blank",rel:"noopener noreferrer"}, label) : h("button",{type:"button",class:link ? "ezlink" : "ezbtn" + (i || q.form || look === "second" ? " second" : ""),"data-fya":String(q.a.findIndex(a=>a[1] === x)),disabled:fyBusy,onclick:e=>fyDo(q, x, e.currentTarget)}, label);
@@ -20246,11 +20241,11 @@ function fySide(){
     mine.length ? h("section",{"aria-labelledby":"fyOnH"}, h("h2",{id:"fyOnH"}, "You're on"), h("ul",{class:"tpls"}, ...cut("on", mine).map(r=>h("li",{}, h("button",{type:"button","data-fyon":r.id,onclick:()=>{ tpSel = r.id; tpEdit = ""; tpOnly = ""; tpSince = ""; goWs("theplan"); $("#tpCardH")?.focus({preventScroll:true}); }}, ezIcon(r.late ? "need" : r.st[0], "var(--ez-bg)"), h("span",{}, r.name), h("small",{}, next(r)))))), all("on", mine)) : null); }
 function renderForYou(){
   const host = $("#foryouWs"), none = ezEmpty(); if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
-  const Q = fyQ(), mine = fyMine(), late = Object.values(UI.fyLater || {}).filter(d=>d === fyTomorrow()).length, q = Q.length && fyN < fyGoal ? fyBack && Q.find(x=>x.id === fyBack) || Q.find(x=>x.id === fyCur) || Q[0] : null; fyCur = q ? q.id : ""; if (fyCur === fyBack) fyBack = "";      // an answer you took back is asked again
+  const Q = fyQ(); fyCount = Q.length; drawFyCount(); const mine = fyMine(), late = Object.values(UI.fyLater || {}).filter(d=>d === fyTomorrow()).length, q = Q.length && fyN < fyGoal ? fyBack && Q.find(x=>x.id === fyBack) || Q.find(x=>x.id === fyCur) || Q[0] : null; fyCur = q ? q.id : ""; if (fyCur === fyBack) fyBack = "";      // an answer you took back is asked again
   const title = Q.length ? `${ezN(Q.length, "thing needs", "things need")} ${mine ? "you" : "an answer"}` : mine ? "Nothing needs you" : "Nothing needs an answer", sub = Q.length < 2 ? "" : Q.length > FY_SIT ? "The most pressing first, one at a time." : "One at a time.";
   const seg = meId() ? h("div",{class:"tpseg",role:"group","aria-label":"Whose questions"}, ...[["me", "Just mine"], ["team", "The whole team"]].map(([k, t])=>h("button",{type:"button","data-fyscope":k,"aria-pressed":String((k === "me") === mine),onclick:()=>fyScope(k)}, t))) : null;
   const said = fySaid ? h("p",{class:"fysaid",role:"status"}, h("b",{}, fySaid.bad || fySaid.say), !fySaid.bad && fySaid.undo != null && (quickUndoable() || past.length > fySaid.undo) ? h("button",{type:"button",class:"ezlink",id:"fyUndo",onclick:fyUndo}, "Put it back") : null) : fyBusy ? h("p",{class:"fysaid",role:"status"}, "Saving\u2026") : null;
-  host.replaceChildren(h("div",{class:"ez tp fy"}, trioSlab(title, sub, "foryou"), h("div",{class:"ezbody"}, h("div",{class:"fymain"}, ...nonNull(seg, said, q ? fyQuestion(q, Q.length) : fyRest(Q, late), late ? h("button",{type:"button",class:"ezlink",id:"fyLaterGo",onclick:()=>{ UI.fyLater = Object.fromEntries(Object.entries(UI.fyLater || {}).filter(([, d])=>d > fyTomorrow())); saveUI(); fyGoal = Math.max(fyGoal, fyN + FY_SIT); fyRedraw(); }}, `Bring back ${late === 1 ? "the one" : `the ${late}`} you put off`) : null)), fySide(), present ? null : homeSwitch()), present ? null : ezAskBar())); fyShown = fyCur; }
+  host.replaceChildren(h("div",{class:"ez tp fy"}, trioSlab(title, sub), h("div",{class:"ezbody"}, h("div",{class:"fymain"}, ...nonNull(seg, said, q ? fyQuestion(q, Q.length) : fyRest(Q, late), present ? null : h("button",{type:"button",class:"ezlink",id:"fyToday",onclick:()=>goPart("tab-today")}, "See everything at once, on Today"), late ? h("button",{type:"button",class:"ezlink",id:"fyLaterGo",onclick:()=>{ UI.fyLater = Object.fromEntries(Object.entries(UI.fyLater || {}).filter(([, d])=>d > fyTomorrow())); saveUI(); fyGoal = Math.max(fyGoal, fyN + FY_SIT); fyRedraw(); }}, `Bring back ${late === 1 ? "the one" : `the ${late}`} you put off`) : null)), fySide()), present ? null : ezAskBar())); fyShown = fyCur; }
 
 // ================= Share: an update written from the plan =================
 // Written when you open it, for your team, for leaders or for customers. Press a line to say it your way, or leave it out.
@@ -20333,10 +20328,10 @@ function renderShare(){
   const sheet = h("article",{class:"shsheet","aria-labelledby":"shH"}, h("h2",{id:"shH",tabindex:"-1"}, d.title), ed ? h("textarea",{id:"shNote",rows:String(Math.min(8, Math.max(1, E.note.split("\n").length))),maxlength:"2000","aria-label":"Start with your own words",placeholder:"Start with your own words, if you like",oninput:e=>{ shPut({note:e.target.value}, true); }}, E.note) : E.note ? h("p",{}, E.note) : null, d.lead ? h("p",{class:"lead"}, d.lead) : null,
     empty ? h("p",{class:"muted"}, "Pick what customers may see, and it shows up here.") : null, ...d.parts.map(p=>h("section",{"data-shp":p.k}, h("h3",{}, p.t), h("ul",{}, ...p.xs.map(x=>shLine(x, ed)), p.more ? h("li",{class:"muted"}, p.more) : null))));
   const pic = rows.length ? h("section",{class:"shpic"}, h("h2",{}, `The next ${rows.length === 1 ? "one" : rows.length} to finish`), h("canvas",{id:"shPic",role:"img","aria-label":rows.map(r=>`${r.name}, ${r.late ? "late, was due" : "ends"} ${fmtDay(r.e)}`).join(". ")}), h("button",{type:"button",class:"ezbtn second",id:"shPicCopy",onclick:shPicCopy}, "Copy the picture")) : null;
-  const side = h("aside",{class:"fyside"}, ...nonNull(cust && ed ? shPicker() : pic, !cust && saved ? h("button",{type:"button",class:"ezlink",id:"shPast",onclick:()=>goPart("delivery-status")}, `See ${ezN(saved, "saved update")}`) : null));
-  host.replaceChildren(h("div",{class:"ez tp sh"}, trioSlab(cust ? "What customers can expect" : "Your weekly update is ready", "Press a line to say it your way, then copy it.", "share"),
+  const side = h("aside",{class:"fyside"}, ...nonNull(cust && ed ? shPicker() : pic, !cust && saved ? h("button",{type:"button",class:"ezlink",id:"shPast",onclick:()=>goPart("delivery-status")}, `See ${ezN(saved, "saved update")}`) : null, !cust && ed ? h("button",{type:"button",class:"ezlink",id:"shOwn",onclick:()=>goPart("delivery-status")}, "Write one from scratch") : null));
+  host.replaceChildren(h("div",{class:"ez tp sh"}, trioSlab(cust ? "What customers can expect" : "Your weekly update is ready", "Press a line to say it your way, then copy it."),
     h("div",{class:"ezbody"}, h("div",{class:"fymain"}, h("div",{class:"shtop"}, seg, h("div",{class:"fyacts"}, h("button",{type:"button",class:"ezbtn",id:"shCopy",disabled:empty,onclick:()=>shCopy()}, "Copy it"), can ? h("button",{type:"button",class:"ezbtn second",id:"shSave",onclick:shSave}, "Save a copy") : null)),
-      ...nonNull(shSaved ? h("p",{class:"fysaid",role:"status"}, h("b",{}, shSaved)) : null, sheet, d.out ? h("button",{type:"button",class:"ezlink",id:"shBack",onclick:()=>{ const E = shEd(); shPut({lines:Object.fromEntries(Object.entries(E.lines).filter(([, v])=>v.text))}); shRedraw("#shH"); }}, `Put back ${d.out === 1 ? "the line" : `the ${d.out} lines`} you left out`) : null, ed && !cust ? h("p",{class:"muted"}, "Your words stay in this browser until Monday. Then it's written fresh from the plan.") : null)), side, present ? null : homeSwitch()), present ? null : ezAskBar()));
+      ...nonNull(shSaved ? h("p",{class:"fysaid",role:"status"}, h("b",{}, shSaved)) : null, sheet, d.out ? h("button",{type:"button",class:"ezlink",id:"shBack",onclick:()=>{ const E = shEd(); shPut({lines:Object.fromEntries(Object.entries(E.lines).filter(([, v])=>v.text))}); shRedraw("#shH"); }}, `Put back ${d.out === 1 ? "the line" : `the ${d.out} lines`} you left out`) : null, ed && !cust ? h("p",{class:"muted"}, "Your words stay in this browser until Monday. Then it's written fresh from the plan.") : null)), side), present ? null : ezAskBar()));
   if (rows.length) shDraw($("#shPic"), rows); }
 
 // ================= startup =================

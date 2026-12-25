@@ -4,36 +4,23 @@ Start with the [launch instructions](../README.md#try-it-with-an-invented-team-p
 plan file from Sightline's **File** menu. The source template is not the runnable release, and a plan link alone does
 not grant access to its file.
 
-## The simple pages
+## Start here
 
-Sightline opens on **Coming up**. It shows the next six weeks in rows: sprints, holidays, dates (releases, milestones and
-gates), ceremonies, projects and who's away. A narrow window shows four weeks, and a phone two. A row with nothing in it
-isn't drawn, and a plan that never named its sprints has no sprint row. **Choose rows** turns rows on and off for you, in
-this browser. A meeting that happens more than about once a week is named under the chart instead of drawn each time.
+Four pages are at the top. The first three cover most days:
 
-A dark bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. Those are listed
-above the chart, the first three at once and the rest a click away, and the line under the headline counts late projects. When more projects
-than fit are going on, the ones that need a look or finish soonest are drawn. A flat right end means the work carries on past these weeks. **Next up** lists what comes next, by date. Click
-anything to see its details, whether it's **From Jira** or **Added here**, and a way to its full page.
+- **The plan** shows every project in one picture. Sightline opens here.
+- **For you** asks what needs an answer, one question at a time. The number beside it says how many are waiting.
+- **Share** writes the week's update for your team, leaders or customers.
+- **More** lists every other page, with **Coming up**, **Projects** and **People** first. Each full page under it has the same top: its answer in a headline, then a row of the pages you keep.
 
-- **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started. Its headline counts only work that has started.
-- **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
-- **More** lists every other page. Each one has the same top: its answer in a headline, then a row of the pages you keep.
-- **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
+**Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
 
-If you also use Dailies or Flightdeck, choose **Your other tools** on **More** and paste each one's address. A small switcher
-then shows in the top corner of every page, with one square per tool. The outlined square is where you are. The links open in
-a new tab and are kept in this browser, never in the plan. Until you link one there is no switcher. Dailies picks a new
-address each time it starts, so start it with `dailies web --port 8765` and link `http://127.0.0.1:8765/now`.
-
-These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
-page. **+ Add** asks for a project's name, dates and owner, or a holiday's name and days, and keeps you on the page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar. To open
-Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices.
-Links still open the page they point to.
+To open Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices. A choice you made
+before stays. Links still open the page they point to.
 
 ## The plan
 
-**Projects**, then **The plan**, shows every project in one picture: a name, a bar and the day it finishes. It opens on the next six
+**The plan** shows every project in one picture: a name, a bar and the day it finishes. It opens on the next six
 weeks with one sentence on how things stand and up to three projects that need a look. The rest is one press away:
 
 - **By project, person or date**, for two weeks, six weeks, three months or a year. With more than 24 projects in view, each
@@ -44,8 +31,6 @@ weeks with one sentence on how things stand and up to three projects that need a
 - **What changed?** shows only what finishes later or earlier than a week ago, and what's new. Saved copies of the plan can be compared too.
 
 By and Next are kept in this browser, never in the plan. The Timeline and the other pages are still there.
-
-The plan, For you and Share go together: a button for each is at the top right of all three.
 
 ## For you
 
@@ -58,7 +43,7 @@ overdue, a project with no one on it, a change your assistant suggests, somethin
 - **Just mine** or **The whole team** says whose questions you see. Your own list and the projects you're on are beside them.
 - Dates and statuses that come from Jira change in Jira, so the button opens it. Sightline can't message anyone; it copies a question you can paste.
 
-The questions are worked out from the plan each time and never saved in it. **Everything** opens Today, with the full lists.
+The questions are worked out from the plan each time and never saved in it. **See everything at once, on Today** opens the full lists.
 
 ## Share
 
@@ -68,14 +53,37 @@ The questions are worked out from the plan each time and never saved in it. **Ev
 - **Copy it** copies the words, **Copy the picture** the next ten projects to finish. **Save a copy** keeps it with the plan's status updates.
 - Customers get only what you pick, by month, with no names, status or exact dates. Your picks and your words for them stay until you change them.
 
-Your words for the team and leaders are kept in this browser until Monday. **Write it yourself** opens Status update.
+Your words for the team and leaders are kept in this browser until Monday. **Write one from scratch** opens Status update.
+
+## Coming up, Projects and People
+
+**Coming up**, under **More**, shows the next six weeks in rows: sprints, holidays, dates (releases, milestones and
+gates), ceremonies, projects and who's away. A narrow window shows four weeks, and a phone two. A row with nothing in it
+isn't drawn, and a plan that never named its sprints has no sprint row. **Choose rows** turns rows on and off for you, in
+this browser. A meeting that happens more than about once a week is named under the chart instead of drawn each time.
+
+A dark bar means the project needs a look: it's stuck, late, at risk, starts too early, or its owner is away when it finishes. Those are listed
+above the chart, the first three at once and the rest a click away, and the line under the headline counts late projects. When more projects
+than fit are going on, the ones that need a look or finish soonest are drawn. A flat right end means the work carries on past these weeks. **Next up** lists what comes next, by date. Click
+anything to see its details, whether it's **From Jira** or **Added here**, and a way to its full page.
+
+- **Projects** lists the plan's top-level initiatives by when they finish, then what's on the roadmap and not started. Its headline counts only work that has started.
+- **People** shows each person's projects and time off, with their points against capacity when the plan has both, or the days they're here when it doesn't.
+
+If you also use Dailies or Flightdeck, choose **Your other tools** on **More** and paste each one's address. A small switcher
+then shows in the top corner of every page, with one square per tool. The outlined square is where you are. The links open in
+a new tab and are kept in this browser, never in the plan. Until you link one there is no switcher. Dailies picks a new
+address each time it starts, so start it with `dailies web --port 8765` and link `http://127.0.0.1:8765/now`.
+
+These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
+page. **+ Add** asks for a project's name, dates and owner, or a holiday's name and days, and keeps you on the page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar.
 
 ## Every other page
 
-Sightline has fifteen pages: **Coming up**, **Projects**, **People** and **More** at the top, and eleven under **More**. A page with
+Under **More** are fourteen pages: **Coming up**, **Projects** and **People**, then eleven more. A page with
 more than one part has a button for each part, so nothing is more than a press away from its page:
 
-- **Projects**: The plan (every project as one picture), Short list, and Every task (the plan's work as rows).
+- **Projects**: Short list, and Every task (the plan's work as rows).
 - **People**: Who's doing what, Load by week (with time off and Jira users), Forecast, and Edit the team (people, groups and skills).
 - **Work**: Today starts with your own list, then shows attention and next actions. Sprint has This sprint (the current sprint by person, workstream or epic) and All work (the plan's Jira work as cards). Jira inbox shows what to add (synced epics and stories that aren't on the plan yet) beside what to copy back (changes someone asked for in Jira), or one of them. **Not now** sets something aside for everyone; **Done** takes a change off your own list until the next sync checks it.
 - **Plan**: Timeline shows planned work. Dates lists the milestones, each with the gates its projects wait for under it; Must be true first lists every gate. Decisions and risks shows both lists side by side, or one of them. Holidays and meetings shows the holidays ahead, the meetings and what happens every sprint side by side, or one of them with everything you can set (Every sprint has the timeboxes, ceremonies and process blocks).

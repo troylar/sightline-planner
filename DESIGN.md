@@ -157,7 +157,8 @@ Every page has the same parts in the same order. Only the work in the middle dif
 | Fonts, sizes, spacing, corners, status shapes and words | The order of the stripe colors |
 
 1. **Top bar.** The tool's mark and name, a menu, then the switcher. The menu has four items at most: the home page
-   first and More last. A Projects page is second and is called Projects. The current page is bold with a 3px underline.
+   first and More last. A Projects page is second and is called Projects. In Sightline the home page is
+   the projects page: its menu is The plan, For you, Share and More. The current page is bold with a 3px underline.
    One or two of the tool's own actions, such as Find or Add, can sit just left of the switcher. Settings, help, refresh
    and what's new go in More.
 2. **Headline.** One plain sentence that says how things stand. Write “14 projects in progress”, not “Projects”. The

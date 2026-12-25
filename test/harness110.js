@@ -24,7 +24,7 @@ async function page(ui){
   const section = async fn=>{try{await fn();}catch(e){ok('section completed',false,e.stack.slice(0,400));}};
   await section(async()=>{
     const {d,ev,w} = await page();
-    ok('fresh browser renders Coming up and its ways to start without a navigation click', ev("UI.ws === 'upcoming'") && !!d.querySelector('#ezLocal'));
+    ok('fresh browser renders The plan and its ways to start without a navigation click', ev("UI.ws === 'theplan'") && !!d.querySelector('#ezLocal'));
     ev("UI.ws='today';render();");
     ok('empty Today invites planning instead of declaring all clear', /No work to assess yet/.test(d.querySelector('#todaySum').textContent) && !/All clear|Nothing needs attention right now/.test(d.querySelector('#today').textContent));
     ok('empty Today offers the existing Roadmap', !!d.querySelector('#tStartRoadmap'));
@@ -34,7 +34,7 @@ async function page(ui){
   });
   await section(async()=>{
     const {ev,d} = await page({ws:'unknown-page'});
-    ok('invalid remembered workspace recovers to a visible Coming up',ev("UI.ws === 'upcoming'") && !!d.querySelector('#ezLocal'));
+    ok('invalid remembered workspace recovers to The plan',ev("UI.ws === 'theplan'") && !!d.querySelector('#ezLocal'));
     ev("S.deliverables=[{id:'dv-linked',name:'Linked outcome',stage:'planned',target:'2027-Q1',jira:['ABC-1']}];UI.ws='today';render();");
     ok('roadmap-only Jira links show unassessed coverage', /Jira data needed/.test(d.querySelector('#todaySum').textContent) && !/All clear/.test(d.querySelector('#today').textContent));
     d.querySelector('#tConnectJira').click();

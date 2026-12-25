@@ -28,7 +28,7 @@ async function open({ui, hash, plan, jira} = {}){
   const w = dom.window, d = w.document, ev = s=>w.eval(s); await wait(250);
   if (plan){ w.__p = JSON.stringify(plan); w.__j = jira ? JSON.stringify(jira) : ""; ev("askWhoOnStart = ()=>{}; S = normalize(JSON.parse(__p), false); if (__j) JIRA = parseJiraStatus(__j); goWs('upcoming'); render();"); }
   const $ = s=>d.querySelector(s), $$ = s=>[...d.querySelectorAll(s)];
-  return {w, d, ev, $, $$, text:s=>($(s) || {}).textContent || "", rows:()=>$$("#ezTl .ezrow[data-row]").map(x=>x.dataset.row).join(" "), go:k=>$(`#ezNav [data-easy="${k}"]`).click(),
+  return {w, d, ev, $, $$, text:s=>($(s) || {}).textContent || "", rows:()=>$$("#ezTl .ezrow[data-row]").map(x=>x.dataset.row).join(" "), go:k=>{ const top = $(`#ezNav [data-easy="${k}"]`); if (top) top.click(); else { $('#ezNav [data-easy="more"]').click(); $(`#ezMore [data-page="${k}"]`).click(); } },
     item:l=>$$("#ezTl .ezit").find(x=>x.querySelector(".lb").textContent === l)};
 }
 (async()=>{
@@ -39,7 +39,7 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("M", async()=>{
     const p = await open({plan:PLAN()}); p.go("more");
     ok("M1 the menu has eleven pages, and four more are at the top", p.$$("#sidenav .sngroup .snp").length === 11 && p.$$("#ezNav [data-easy]").length === 4, p.$$("#sidenav .sngroup .snp").map(x=>x.id).join());
-    ok("M2 More offers the same eleven, each saying what it's for", p.$$("#ezMore [data-page]").length === 11 && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent.length > 10));
+    ok("M2 More offers the same eleven, after Coming up, Projects and People, each saying what it's for", p.$$("#ezMore [data-page]").map(x=>x.dataset.page).slice(0, 3).join() === "upcoming,projects,team" && p.$$("#ezMore [data-page]").length === 14 && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent.length > 10));
     const lost = [], wrong = [];
     for (const [id, home] of Object.entries(old)){ const b = p.$("#" + id); if (!b){ lost.push(id); continue; } b.click(); const cur = p.$$('#sidenav .sngroup [aria-current="page"], #snpins [aria-current="page"]').map(x=>x.id.replace(/^pin-/, "")); if (cur.join() !== home) wrong.push(`${id}: ${cur.join() || "none"}`); }
     ok("M3 every page of the old menu still opens", !lost.length, lost.join()); ok("M4 …and its new page is the one marked as current", !wrong.length, wrong.join(" | "));
@@ -52,8 +52,8 @@ async function open({ui, hash, plan, jira} = {}){
       if (on !== label || n !== 1) bad.push(`${id}/${part}: ${n} switches, on "${on}"`); }
     ok("P1 a page with parts has one switch, with the part you're on pressed", !bad.length, bad.join(" | "));
     p.ev("goPart('projects')"); p.$("#pt-tab-list").click(); ok("P2 pressing a part opens it, and focus stays on the switch", p.ev("UI.ws") === "list" && p.d.activeElement?.id === "pt-tab-list");
-    p.ev("goCap('forecast')"); const fc = p.$("#ws-people").dataset.part; p.$("#pt-cap-load").click(); ok("P3 People splits capacity into load and forecast", fc === "forecast" && p.$("#ws-people").dataset.part === "load" && p.$('#ezNav [aria-current="page"]')?.dataset.easy === "team");
-    p.ev("goPart('tab-timeline')"); ok("P4 a page with one part has no switch", !p.$(".homesw"));
+    p.ev("goCap('forecast')"); const fc = p.$("#ws-people").dataset.part; p.$("#pt-cap-load").click(); ok("P3 People splits capacity into load and forecast", fc === "forecast" && p.$("#ws-people").dataset.part === "load" && p.$('#ezNav [aria-current="page"]')?.dataset.easy === "more");
+    p.ev("goPart('delivery-status')"); ok("P4 a page with one part has no switch", !p.$(".homesw"));
     p.$("#set-tags").click(); ok("P5 a setting is inside Settings, one press from its list", p.$("#set-home").getAttribute("aria-current") === "page" && p.ev("UI.planTab") === "tags");
     ok("P6 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
