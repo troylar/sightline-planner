@@ -1,5 +1,50 @@
 [
 {
+  "version": "1.197.0",
+  "date": "2026-12-24",
+  "headline": "Dates, and decisions and risks, on one page each",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Dates",
+      "title": "The next date, and what must be true first",
+      "before": "Milestones and gates were two lists that didn't mention each other.",
+      "now": "The page opens with the next date in big letters. Under each date is what must be true first: the gates its projects wait for.",
+      "where": "More, then Dates"
+    },
+    {
+      "kind": "improved",
+      "area": "Decisions and risks",
+      "title": "Decisions and risks side by side",
+      "before": "You saw one list or the other.",
+      "now": "The page says how many decisions are still open and how many risks there are to watch, with both lists next to each other. On a phone they stack.",
+      "where": "More, then Decisions and risks"
+    },
+    {
+      "kind": "new",
+      "area": "Decisions and risks",
+      "title": "Decided, in one press",
+      "now": "Each open decision has a Decided button. Undo puts it back.",
+      "where": "More, then Decisions and risks"
+    },
+    {
+      "kind": "improved",
+      "area": "Dates",
+      "title": "Promised, not committed",
+      "before": "A date your team had agreed to said Committed.",
+      "now": "It says Promised. Nothing in your plan changes.",
+      "where": "More, then Dates"
+    },
+    {
+      "kind": "fixed",
+      "area": "Menu",
+      "title": "Closed risks aren't counted as high",
+      "before": "The count beside Decisions and risks included high risks you had closed.",
+      "now": "It counts open ones only."
+    }
+  ]
+},
+{
   "version": "1.196.0",
   "date": "2026-12-24",
   "headline": "Fifteen pages instead of 31",
