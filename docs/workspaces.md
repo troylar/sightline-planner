@@ -30,9 +30,16 @@ A board is a page of pictures. Four are ready to use, and you can make your own:
 - **Change this board** lets you add, remove, resize and move pictures. Drag one, or use its arrow buttons. **Undo changes** goes back
   to how it was when you started.
 - **Share** copies the board as a picture or as words, to paste into an email or chat. **Write the weekly update** opens Share.
+- **Share it with the team**, also under **Share**, puts the board in the plan, so everyone who opens the plan has it. A shared
+  board has a small picture of two people beside its name.
 
-With many teams or projects, a picture shows the ones that need a look first and counts the rest. Up to 40 boards with 30 pictures
-each are kept in this browser, never in the plan, so teammates don't see your boards. The pictures are drawn from the plan each time and change nothing in it.
+Your own boards stay in this browser, so teammates don't see them until you share one. Anyone who can change the plan can change a
+shared board: nothing changes for the others until you press **Finished**. If a teammate changed the same board meanwhile, theirs
+stays shared and yours is kept as a board of your own. **Stop sharing it** makes it only yours again, and
+**Remove it for everyone** can be put back. Copies of Sightline from before 1.210.0 open a plan with a shared board to read, not to change.
+
+With many teams or projects, a picture shows the ones that need a look first and counts the rest. You can have up to 40 boards of your
+own and 40 shared ones, with 30 pictures each. The pictures are drawn from the plan each time and change nothing in it.
 
 ## The plan
 
