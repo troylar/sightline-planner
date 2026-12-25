@@ -1,5 +1,49 @@
 [
 {
+  "version": "1.209.0",
+  "date": "2026-12-25",
+  "headline": "Boards: your plan in pictures, and make your own",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "Pictures that answer the usual questions",
+      "now": "Boards is the first page. Team shows if you're OK, with a ring for each team. My week asks what needs you. Leaders is the short version for a meeting. Time off shows who's away and what finishes then. Press a picture's title to read the same facts in words.",
+      "before": "Sightline opened on The plan, and most pages were lists and sentences.",
+      "where": "Boards, at the top"
+    },
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "Make your own board",
+      "now": "Type what you want to see, like \"Who's away in January, and what finishes then?\", and the pictures that fit are picked for you. Add, remove, resize and drag the thirteen pictures however you like. Your boards are kept in this browser, so teammates don't see them.",
+      "where": "Boards, then New board"
+    },
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "Copy a board as a picture or as words",
+      "now": "Share on a board copies it as one picture or as a short list, ready to paste into an email or chat.",
+      "where": "Boards, then Share"
+    },
+    {
+      "kind": "improved",
+      "area": "The top of every page",
+      "title": "The menu is Boards, The plan, For you and More",
+      "now": "Share moved to the top of More, and every board has a button to it.",
+      "before": "Share was the third page at the top.",
+      "where": "The top of every page"
+    },
+    {
+      "kind": "improved",
+      "area": "Big plans",
+      "title": "Faster with thousands of projects",
+      "now": "The plan, For you and Today no longer slow down as a plan grows. With 4,000 projects, The plan draws more than ten times faster.",
+      "where": "The plan, For you and Today"
+    }
+  ]
+},
+{
   "version": "1.208.0",
   "date": "2026-12-25",
   "headline": "Three pages at the top: The plan, For you and Share",

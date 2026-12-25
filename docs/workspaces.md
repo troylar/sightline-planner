@@ -8,15 +8,31 @@ not grant access to its file.
 
 Four pages are at the top. The first three cover most days:
 
-- **The plan** shows every project in one picture. Sightline opens here.
+- **Boards** answers the usual questions in pictures: are we OK, what's finishing, who's around. Sightline opens here.
+- **The plan** shows every project in one picture you can move things in.
 - **For you** asks what needs an answer, one question at a time. The number beside it says how many are waiting.
-- **Share** writes the week's update for your team, leaders or customers.
-- **More** lists every other page, with **Coming up**, **Projects** and **People** first. Each full page under it has the same top: its answer in a headline, then a row of the pages you keep.
+- **More** lists every other page, with **Share**, **Coming up**, **Projects** and **People** first. Each full page under it has the same top: its answer in a headline, then a row of the pages you keep.
 
 **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
 
 To open Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices. A choice you made
 before stays. Links still open the page they point to.
+
+## Boards
+
+A board is a page of pictures. Four are ready to use, and you can make your own:
+
+- **Team** says if you're OK, with a ring for each team and a mark on it for each project. **My week** asks what needs
+  you, with your list beside it. **Leaders** is the short version for a meeting. **Time off** is who's away and what finishes then.
+- **Press a picture's title** to read the same facts in words. Press one of those to open the project.
+- **+ New board**: type what you want to see, such as “Who's away in January, and what finishes then?”, and the pictures that fit are picked.
+  Or pick them yourself. There are thirteen.
+- **Change this board** lets you add, remove, resize and move pictures. Drag one, or use its arrow buttons. **Undo changes** goes back
+  to how it was when you started.
+- **Share** copies the board as a picture or as words, to paste into an email or chat. **Write the weekly update** opens Share.
+
+With many teams or projects, a picture shows the ones that need a look first and counts the rest. Up to 40 boards with 30 pictures
+each are kept in this browser, never in the plan, so teammates don't see your boards. The pictures are drawn from the plan each time and change nothing in it.
 
 ## The plan
 
@@ -47,7 +63,7 @@ The questions are worked out from the plan each time and never saved in it. **Se
 
 ## Share
 
-**Share** writes this week's update from the plan, for your **team**, for **leaders** (shorter, without who's on what) or for **customers**.
+**Share**, first under **More** and on every board, writes this week's update from the plan, for your **team**, for **leaders** (shorter, without who's on what) or for **customers**.
 
 - Press a line to say it your way, leave it out, or go back to the plan's words. Lines you wrote say when the plan has changed since.
 - **Copy it** copies the words, **Copy the picture** the next ten projects to finish. **Save a copy** keeps it with the plan's status updates.
