@@ -38,6 +38,19 @@ A faster Timeline on big plans.
 - **Big plans open and redraw faster** (Timeline). Weeks lays out only the rows near the screen, and Days draws holidays and sprint lines once instead of once for every row. The scrollbar no longer shifts as you scroll. Printing still has every row. *Where:* More, then Timeline, on a plan with hundreds of projects
 - **Other pages stay quick after you visit the Timeline** (Every page). Leaving the Timeline lets the chart go. Coming back draws it again where you had scrolled to.
 
+## 1.200.0 · Dec 25, 2026
+
+Deliverables you can read on the Timeline.
+
+### Improved
+
+- **A long list of deliverables stays short** (Timeline). With more than 12 rows of deliverables, the Timeline shows the first 10, planned ones before done ones, and Show all opens the rest. It remembers your choice. *Where:* Timeline, beside the Deliverables rows
+
+### Fixed
+
+- **Deliverables keep their names in view** (Timeline). The name stays at the left edge for as long as any of the deliverable is on screen, in Weeks and in Days. *Where:* Timeline, the Deliverables rows
+- **Fit counts deliverables when there are no initiatives yet** (Timeline). Fit covers the deliverables too, and a plan with sprints opens on the sprint you're in. *Where:* Timeline, then Time
+
 ## 1.199.0 · Dec 24, 2026
 
 Holidays, meetings and every sprint on one page.
