@@ -24,7 +24,10 @@ A board is a page of pictures. Four are ready to use, and you can make your own:
 
 - **Team** says if you're OK, with a ring for each team and a mark on it for each project. **My week** asks what needs
   you, with your list beside it. **Leaders** is the short version for a meeting. **Time off** is who's away and what finishes then.
-- **Press a picture's title** to read the same facts in words. Press one of those to open the project.
+- **Press anything in a picture to go in.** A ring opens its team, a project's ring opens the project, and a project shows the work
+  in it, who's on it and what waits for it. A date, a week or a person opens the same way. The picture's title opens everything behind it.
+- **Back**, Esc or your browser's Back button comes out one step. The way you came is at the top, and a link to where you are opens
+  the same place for someone else.
 - **+ New board**: type what you want to see, such as “Who's away in January, and what finishes then?”, and the pictures that fit are picked.
   Or pick them yourself. There are fourteen.
 - **Change this board** lets you add, remove, resize and move pictures. Drag one, or use its arrow buttons. **Undo changes** goes back

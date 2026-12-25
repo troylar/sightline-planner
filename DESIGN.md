@@ -198,7 +198,10 @@ Every page has the same parts in the same order. Only the work in the middle dif
 A picture replaces words. It never sits beside them saying the same thing, and it never makes an answer harder to find.
 
 - **Each picture answers one question** a person would ask out loud, such as “Who's around?”. The question or its short
-  name is the title, and pressing the title shows the same facts in words.
+  name is the title.
+- **Press anything in a picture to go in.** A ring opens its team, a team's ring opens the project, and a project opens the
+  work in it. Each step is a picture too, with Back and the way you came at the top. The title opens everything behind the
+  picture. Never answer a press with a plain list of text, and never stop at a mark that can't be pressed.
 - **The answer is in words inside the picture.** The scene that opens a board has the headline in it. A chart has its
   number on it, and a mark has its word under it. Someone who sees no color and reads one line still gets the answer.
 - **Draw only what the plan says.** Every shape stands for something: a ring is a team, a mark on it is a project, a
@@ -255,6 +258,10 @@ A picture replaces words. It never sits beside them saying the same thing, and i
 - The dark page is dark green. Don't use black or gray.
 - The Needs you bar swaps too, so it is cream in dark mode and still stands out most.
 - Small muted text and thin lines are the first to disappear. Look at those twice.
+- **A menu is a card**: 16px words, rows at least 44px tall, a 2px ink edge and the card radius. Headings are 15px and
+  muted. A row in File and in your own menu has a drawing beside its words.
+- **A window** has the tool's color along its top, a title in the headline font, 24px of room and round buttons. Every
+  menu and window gets this look, not only the newest ones.
 - Dim the page behind a dialog with `rgb(26 46 26 / 60%)`, the Ask bar's color, in both.
 
 ## Status and words

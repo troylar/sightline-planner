@@ -1,5 +1,35 @@
 [
 {
+  "version": "1.212.0",
+  "date": "2026-12-25",
+  "headline": "Press anything in a picture to go in",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Boards",
+      "title": "Go from a team to a project to its work",
+      "now": "Press a ring to open that team, then a project, then a piece of work. Each step is a picture, with Back and the way you came at the top. Dates, weeks and people open the same way.",
+      "before": "Pressing a ring or a picture's title opened a plain list of text.",
+      "where": "Boards, then press anything in a picture"
+    },
+    {
+      "kind": "improved",
+      "area": "The plan",
+      "title": "See the projects behind a date",
+      "now": "Press a date on The plan to see which projects it depends on, or which finish by then. Press one to open it.",
+      "before": "A date only showed when it was and who added it.",
+      "where": "The plan, then a date near the top"
+    },
+    {
+      "kind": "improved",
+      "area": "Everywhere",
+      "title": "Menus and windows match the rest of Sightline",
+      "now": "The File menu, your own menu, Add, Find, Filters, Help, What's new and the other menus and windows have the same look as the pages, with bigger words and rows that are easier to hit. A long menu scrolls and stays on the screen.",
+      "where": "The File menu, and every other menu and window"
+    }
+  ]
+},
+{
   "version": "1.211.0",
   "date": "2026-12-25",
   "headline": "See what's happening now, from Dailies",
