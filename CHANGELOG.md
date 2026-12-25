@@ -10,6 +10,55 @@ Much bigger plans can be edited.
 
 - **A plan can be twice as big** (Saving). Saves stop at 4 MB or 150,000 entries. Plans under the old limit work in every copy as before. Past it, copies from 1.175.5 on open the plan but can't save it, and older ones may not open it, so everyone who edits needs this version or newer. *Where:* More, History says how big your plan is
 
+## 1.203.0 · Dec 25, 2026
+
+Long lists are ten long until you ask for more.
+
+### Improved
+
+- **Starts at today, with whoever has too much first** (Load by week). In a long plan you see twelve weeks from last week on, with Earlier, Now and Later. Two things at once are outlined and three or more are filled in. A big team shows ten people, then Show all. *Where:* People, Load by week
+- **Ten rows, then Show all** (Long lists). With more than twenty rows you see ten and a Show all button. Pick all still picks all of them, and printing shows every row.
+
+### Fixed
+
+- **Big counts have commas** (Every task and Jira inbox). 7103 items is now 7,103 items.
+
+## 1.202.0 · Dec 25, 2026
+
+The work starts near the top of every page.
+
+### Improved
+
+- **Less to scroll past before your work** (Every page). Read-only is on the file button, with Start editing beside it. Save as you go is in the File menu. While you're editing, the strip with Save and Done editing is there as before. *Where:* The top bar
+- **What starts too early is listed where you move it** (Timeline). It's on the Timeline, in one short line with how many more there are. Projects, Today and Coming up still say what's late.
+
+### Fixed
+
+- **Long messages can be read in full** (Top bar). It's a note under the bar that you can close.
+- **Names show in full, and pages stay inside the screen** (Phones). The reason is on its own line under the name.
+
+## 1.201.0 · Dec 25, 2026
+
+A faster Timeline on big plans.
+
+### Improved
+
+- **Big plans open and redraw faster** (Timeline). Weeks lays out only the rows near the screen, and Days draws holidays and sprint lines once instead of once for every row. The scrollbar no longer shifts as you scroll. Printing still has every row. *Where:* More, then Timeline, on a plan with hundreds of projects
+- **Other pages stay quick after you visit the Timeline** (Every page). Leaving the Timeline lets the chart go. Coming back draws it again where you had scrolled to.
+
+## 1.200.0 · Dec 25, 2026
+
+Deliverables you can read on the Timeline.
+
+### Improved
+
+- **A long list of deliverables stays short** (Timeline). With more than 12 rows of deliverables, the Timeline shows the first 10, planned ones before done ones, and Show all opens the rest. It remembers your choice. *Where:* Timeline, beside the Deliverables rows
+
+### Fixed
+
+- **Deliverables keep their names in view** (Timeline). The name stays at the left edge for as long as any of the deliverable is on screen, in Weeks and in Days. *Where:* Timeline, the Deliverables rows
+- **Fit counts deliverables when there are no initiatives yet** (Timeline). Fit covers the deliverables too, and a plan with sprints opens on the sprint you're in. *Where:* Timeline, then Time
+
 ## 1.199.0 · Dec 24, 2026
 
 Holidays, meetings and every sprint on one page.
