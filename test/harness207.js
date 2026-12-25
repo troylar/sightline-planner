@@ -59,5 +59,23 @@ const FILE = async (p, plan) => { const t = {v:JSON.stringify(plan)};
   await sec("N", async()=>{
     const p = await open({plan:PLAN()}); ok("N1 big numbers have a comma", p.ev("ezN(1006, 'thing')") === "1,006 things" && p.ev("ezN(1, 'thing')") === "1 thing");
   });
+  await sec("L", async()=>{
+    const team = Array.from({length:30}, (_, i)=>({id:"q" + i, name:"Person " + String(i).padStart(2, "0"), jira:{key:"u" + i, user:"u" + i, name:"Person " + i}, off:[{from:day(20 + i), to:day(21 + i)}]}));
+    const work = team.flatMap((x, i)=>Array.from({length:i === 29 ? 4 : 1}, (_, k)=>({id:`w${i}-${k}`, lane:"l1", start:26, span:4, label:`Work ${i} ${k}`, owners:[x.id], status:"notstarted", kind:"work"})));
+    const story = i => ({type:"Story", summary:"Story " + i, status:"To Do", category:"new", assignee:"Person " + i % 30, assigneeKey:"u" + i % 30, sprint:"Sprint 42", sprintId:7, sprintState:"active", sprintStart:day(0), sprintEnd:day(13)});
+    const p = await open({plan:PLAN({people:team, bars:work, meta:{title:"Sample", start:day(-7 * 26), weeks:60, sprintWeeks:2, firstSprint:0, planId:"p-207"}, sprints:sprints(Array.from({length:30}, (_, i)=>"S" + i))}),
+      jira:{...JIRA, issues:Object.fromEntries(Array.from({length:40}, (_, i)=>["ABC-" + (i + 1), story(i)]))}}), more = k => p.$(`[data-long="${k}"]`), n = q => p.$$(q).length, first = () => p.text(".lnav b");
+    p.ev("goPart('cap-load')");
+    ok("L1 Load by week starts at last week, not months ago, and shows ten of thirty people", !!more("load") && n(".lgrid .c") === 120 && first().startsWith(p.ev("wkDate(Math.floor(todayWeek()) - 1)")), `${n(".lgrid .c")} ${first()}`);
+    ok("L2 ...whoever has too much comes first", /Person 29/.test(p.text(".lgrid")) && p.text(".lgrid").indexOf("Person 29") < p.text(".lgrid").indexOf("Person 00"));
+    const was = first(); p.$("#loadNext").click(); const later = first(); p.$("#loadNow").click(); ok("L3 Later and Now turn the weeks", later !== was && first() === was, `${was} / ${later}`);
+    more("load").click(); ok("L4 Show all shows everyone, and folds again", n(".lgrid .c") === 360 && more("load").textContent === "Show the first 10" && p.d.activeElement === more("load"), n(".lgrid .c")); more("load").click();
+    ok("L5 time off and Jira's people are ten long too", !!more("off") && !!more("jpeople") && /Show all 30 people in Jira/.test(more("jpeople").textContent));
+    p.w.dispatchEvent(new p.w.Event("beforeprint")); const printed = n(".lgrid .c"); p.w.dispatchEvent(new p.w.Event("afterprint")); ok("L6 on paper everyone is there", printed === 360 && n(".lgrid .c") === 120, printed);
+    p.ev("goPart('work-add')"); ok("L7 stories in a sprint: ten, then all forty, and Pick all still means all", !!more("sprint-loose") && /all 40 stories/.test(more("sprint-loose").textContent) && /Pick all 40/.test(p.d.body.textContent), more("sprint-loose")?.textContent);
+    more("sprint-loose").click(); ok("L8 ...which open in place", /first 10/.test(more("sprint-loose").textContent));
+    p.ev("goPart('tab-standup'); UI.layer = 'all'; render()"); const su = p.$('[data-long^="su:"]'); ok("L9 the sprint's people: ten, then a button for the rest", !!su && /Show all 3\d people/.test(su.textContent) && n(".sugrid .surow:not(.suhead)") === 10, su?.textContent + " " + n(".sugrid .surow:not(.suhead)"));
+    ok("L10 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();
