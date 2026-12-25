@@ -272,6 +272,7 @@ main(){
     "harness208 120 node harness208.js"
     "harness209 120 node harness209.js"
     "harness210 120 node harness210.js"
+    "harness211 120 node harness211.js"
     "compat-old 180 node compat-old-page.js"
     "harness188 60 node harness188.js"
     "harness144 90 node harness144.js"

@@ -1,5 +1,27 @@
 [
 {
+  "version": "1.210.0",
+  "date": "2026-12-25",
+  "headline": "Share a board with your team",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "Share a board with the team",
+      "now": "Press Share on a board, then Share it with the team, and everyone who opens the plan has it. Shared boards have a small picture of two people beside the name. Copies of Sightline older than this one open a plan with a shared board to read, not to change, so update everyone's copy first.",
+      "before": "Boards stayed in the browser they were made in.",
+      "where": "Boards, then Share"
+    },
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "Change a shared board without getting in each other's way",
+      "now": "The team sees your changes once you press Finished. If a teammate changed the same board meanwhile, theirs stays shared and yours is kept just for you. You can stop sharing a board, or remove it for everyone and put it back.",
+      "where": "Boards, then Change this board"
+    }
+  ]
+},
+{
   "version": "1.209.0",
   "date": "2026-12-25",
   "headline": "Boards: your plan in pictures, and make your own",
