@@ -34,7 +34,7 @@ async function open({ui, hash, plan, jira} = {}){
 (async()=>{
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
   const old = {"tab-today":"tab-today","tab-standup":"tab-standup","work-cards":"tab-standup","work-sort":"work-sort","work-add":"work-sort","work-proposals":"work-sort","tab-timeline":"tab-timeline","delivery-milestones":"delivery-milestones",
-    "delivery-gates":"delivery-milestones","delivery-decisions":"delivery-decisions","delivery-risks":"delivery-decisions","delivery-only-decisions":"delivery-decisions","set-calendar":"set-calendar","set-meetings":"set-calendar","set-types":"set-calendar",
+    "delivery-gates":"delivery-milestones","delivery-decisions":"delivery-decisions","delivery-risks":"delivery-decisions","delivery-only-decisions":"delivery-decisions","set-calendar":"set-calendar","set-days":"set-calendar","set-meetings":"set-calendar","set-types":"set-calendar",
     "delivery-status":"delivery-status","tab-roadmap":"tab-roadmap","delivery-activity":"delivery-activity","delivery-changes":"delivery-activity","delivery-snapshots":"delivery-activity","set-details":"set-home","set-tags":"set-home","set-cards":"set-home","set-guide":"set-home","set-jira":"set-home"};
   await sec("M", async()=>{
     const p = await open({plan:PLAN()}); p.go("more");
@@ -122,6 +122,33 @@ async function open({ui, hash, plan, jira} = {}){
     p.$("#histCopies button").click(); ok("H6 Compare opens the comparison", p.ev("UI.planTab") === "snapshots" && /Since "What we promised"/.test(p.text("#snapCmp")));
     p.ev("goPart('delivery-activity')"); p.$("#histList [data-change] button").click(); ok("H7 See opens that change in the full list", p.ev("UI.planTab") === "activity" && !!p.$("#actList details[open]"));
     ok("H8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+  });
+  // Holidays and meetings as one page, and Settings (1.199.0)
+  await sec("C", async()=>{
+    const plan = PLAN({holidays:[{date:day(-7), name:"Gone"}, {date:day(8), name:"Shutdown"}, {date:day(9), name:"Shutdown"}, ...Array.from({length:9}, (_, i)=>({date:day(14 + 7 * i), name:"Day off " + i}))],
+      meetings:[{id:"mt1", title:"Standup", date:day(-14), time:"09:30", end:"09:45", recur:{freq:"daily", weekdays:true, every:1}}, {id:"mt2", title:"Demo day", date:day(11), time:"14:00", end:"15:00"}, {id:"mt3", title:"Long ago", date:day(-10)}, {id:"mt4", title:"Planning", date:day(0), time:"10:00", end:"11:00", recur:{freq:"sprint", anchor:"start", sn:1}}],
+      types:[{id:"t1", name:"Code freeze", shape:"window", days:3, rule:{anchor:"end", n:3}}, {id:"t2", name:"One by one", shape:"moment", days:1}]});
+    const p = await open({plan}), shown = () => p.$$("#ws-plan [data-plan]").filter(x=>!x.hidden).map(x=>x.id).join(), ids = (q, k) => p.$$(q).map(x=>x.dataset[k]).join();
+    p.ev("goPart('set-calendar')");
+    ok("C1 the page opens with the next day off and what's on it", /^Shutdown is /.test(p.text("#pageTop h1")) && /^10 holidays ahead, 1 meeting that repeats and what happens every sprint\.$/.test(p.text("#pageSub")), p.text("#pageTop h1") + p.text("#pageSub"));
+    ok("C2 three lists are on one page", shown() === "sec-cal-off,sec-cal-meet,sec-cal-sprint", shown());
+    ok("C3 a run of days off is one line, past ones are left out, and seven show before you ask", p.$$("#calOff li").length === 7 && /2 working days/.test(p.text("#calOff li")) && !/Gone/.test(p.text("#calOff")) && (p.$('[data-all="calOff"]').click(), p.$$("#calOff li").length === 10), p.text("#calOff li"));
+    ok("C4 meetings by when they're next, without the one that's over", ids("#calMeet [data-meet]", "meet") === "mt1,mt2" && /Every weekday, 9:30 AM to 9:45 AM/.test(p.text("#calMeet")), ids("#calMeet [data-meet]", "meet") + p.text("#calMeet"));
+    ok("C5 what happens every sprint, meetings and set times together, in order", ids("#calSprint [data-each]", "each") === "mt4,t1" && /The first day of every sprint/.test(p.text("#calSprint")), p.text("#calSprint"));
+    p.$('[data-each="t1"] button').click(); ok("C6 Edit opens it", p.ev("sel && sel.type + sel.id") === "typet1" && !p.$("#side").hidden);
+    p.$('#sec-cal-sprint header button').click(); await wait(20); const can = p.$$("#addMenu [data-cal]").map(x=>x.dataset.cal).join(); p.$('#addMenu [data-cal="addCeremony"]').click(); await wait(20);
+    ok("C7 Add offers a meeting, a set time or the usual set", can === "addCeremony,addType,addPack" && p.$$("#calSprint [data-each]").length === 3, can);
+    p.$("#pt-set-days").click(); ok("C8 one part has everything you can set", p.ev("UI.planTab") === "calendar" && !!p.$("#hol-us") && p.$("#planTitle").hidden && /^Shutdown is /.test(p.text("#pageTop h1")));
+    p.ev("present = true; goPart('set-calendar'); render()"); ok("C9 someone only reading has no Add or Edit", !p.$('#ws-plan [data-fk^="add:"]') && !/Edit/.test(p.text("#calMeet")));
+    ok("C10 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
+    const q = await open({plan:PLAN({holidays:[], meetings:[]})}); q.ev("goPart('set-calendar')"); ok("C11 an empty plan says what goes here", q.text("#pageTop h1") === "No holidays ahead" && /No holidays yet/.test(q.text("#sec-cal-off")) && !/null|undefined/.test(q.text("#ws-plan .sections")));
+  });
+  await sec("G", async()=>{
+    const p = await open({plan:PLAN({planningGuide:[{id:"scope", text:"Search only"}]})}), seen = () => p.$$("#planningGuideWs textarea").filter(x=>!x.closest("details:not([open])")).map(x=>x.id).join();
+    p.ev("goWs('settings')"); ok("G1 Settings says How your team plans", /How your team plans/.test(p.text('[data-set="guide"]')) && /Dailies and Flightdeck/.test(p.text('[data-set="tools"]')) && !/Planning guide/.test(p.text("#settingsWs")));
+    p.$('[data-set="guide"]').click(); ok("G2 it starts with one question, and says how many others are answered", seen() === "pg-purpose" && /^6 more questions/.test(p.text("#pgMore summary")) && /1 answered/.test(p.text("#pgMore summary")), seen() + p.text("#pgMore summary"));
+    p.$("#pgMore").open = true; p.ev("renderPlanningGuide()"); ok("G3 opened, the rest stays open", p.$("#pgMore").open && seen().split(",").length === 7 && p.$("#pg-scope").value === "Search only");
+    ok("G4 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

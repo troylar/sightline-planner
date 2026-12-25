@@ -1,5 +1,28 @@
 [
 {
+  "version": "1.199.0",
+  "date": "2026-12-24",
+  "headline": "Holidays, meetings and every sprint on one page",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Holidays and meetings",
+      "title": "The next day off, and everything else that's set",
+      "before": "Holidays, meetings and what happens every sprint were three lists.",
+      "now": "The page opens with the next day off in big letters. The holidays ahead, the meetings and what happens every sprint are side by side, each with Add. Several days off in a row with one name are one line.",
+      "where": "More, then Holidays and meetings"
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "title": "How your team plans starts with one question",
+      "before": "The Planning guide opened with every question at once, and one more for each workstream.",
+      "now": "It asks what your project is trying to achieve. The other questions are one press away, with how many are answered. Nothing you wrote changes.",
+      "where": "Settings, then How your team plans"
+    }
+  ]
+},
+{
   "version": "1.198.0",
   "date": "2026-12-24",
   "headline": "Jira inbox and History, each on one page",

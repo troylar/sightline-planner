@@ -30,7 +30,7 @@ async function page(fileText){
   await sec(async ()=>{ const {ev, d, w} = await page(); await wait(300); ev(`UI.navOpen = {}; UI.navPins = []; UI.navRail = false; UI.ws = "today"; render();`);   // no pins: each page shows in its group (pins: harness164) await wait(10);
     const pagesOf = g => [...d.querySelectorAll(`#snp-${g} .snp`)].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates).join();
     ok("R1 Work holds Today, Sprint and Jira inbox", pagesOf("work") === "today,standup,inbox", pagesOf("work"));
-    ok("R2 Plan holds Timeline, Dates, Decisions and risks, Holidays and meetings", pagesOf("delivery") === "timeline,milestones,decisions,calendar", pagesOf("delivery"));
+    ok("R2 Plan holds Timeline, Dates, Decisions and risks, Holidays and meetings", pagesOf("delivery") === "timeline,milestones,decisions,cal", pagesOf("delivery"));
     ok("R2a Share holds Status update, Roadmap and History", pagesOf("updates") === "report,roadmap,history", pagesOf("updates"));
     ok("R2b Settings is one page", pagesOf("settings") === "settings", pagesOf("settings"));
     const all = [...d.querySelectorAll("#sidenav .snp")].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates);
