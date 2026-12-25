@@ -1680,9 +1680,9 @@ body.newtop .eznav{display:flex;flex-wrap:wrap;gap:0 24px}
 .eznav button{border:0;background:transparent;color:var(--on-brand);font-size:16px;font-weight:500;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;text-decoration-thickness:3px;text-underline-offset:8px}
 .eznav button:hover,.eznav button[aria-current="page"]{text-decoration-line:underline;text-decoration-thickness:3px}
 .eznav button[aria-current="page"]{font-weight:700}
-body.newtop .top .title,body.newtop .top .sep,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .editstrip:not(.mine),body.simple #wsbar{display:none!important}
+body.newtop .top .title,body.newtop .top .sep,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .editstrip:not(.mine),body.paged .editstrip.ro,body.simple #wsbar{display:none!important}   /* read-only is on the file button, and Start editing beside it: a strip saying both again pushed the work down */
 body.simple.presenting #present{display:inline-flex!important}
-body.newtop .top .status{font-size:14px;order:5}
+body.newtop .top .status{font-size:14px;order:5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* a longer one is said in full under the bar */
 body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 /* The switcher: one square per tool in that tool's color, the outlined one is this tool. Hidden until a tool is linked. */
 .othertools{display:flex;gap:6px;margin-left:8px}
@@ -1723,7 +1723,8 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 84%,var(--surface))}
 .btn.primary:active:not(:disabled){background:color-mix(in srgb,var(--ink) 72%,var(--surface))}
 .seg button[aria-pressed="true"]::before,.seg button.on::before{box-shadow:inset 0 0 0 2px var(--ink)}
-.banner.bad :is(a,.linkish),.banner.warn :is(a,.linkish){color:inherit}
+.banner.bad :is(a,.linkish,.hint),.banner.warn :is(a,.linkish,.hint){color:inherit}
+.banner.info{color:var(--ink)}
 .banner.bad .btn,.banner.warn .btn{background:transparent;color:inherit;border-color:currentColor}
 .banner.bad .btn.primary,.banner.warn .btn.primary{background:var(--surface);color:var(--ink)}
 .banner.bad :focus-visible,.banner.warn :focus-visible{outline-color:currentColor}
@@ -1825,9 +1826,9 @@ body,.wsbar{background:var(--surface)}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 h1,h2{font-family:var(--font-head)}
 body.simple.viewonly{padding:0;border-radius:0}
-body.simple #startEdit:not([hidden]){display:inline-flex!important}
-body.simple:has(.editstrip.mine) #startEdit:not([hidden]){display:none!important}
-body.simple .top #startEdit{background:transparent;color:var(--on-brand)}
+body.newtop #startEdit:not([hidden]){display:inline-flex!important}
+body.newtop:has(.editstrip:is(.mine,.other)) #startEdit:not([hidden]){display:none!important}
+body.newtop .top #startEdit{background:transparent;color:var(--on-brand)}
 body.simple .editstrip{margin:0;border:0;border-radius:0;padding:8px clamp(16px,4vw,48px)}
 body.simple .editstrip.mine:not(.soon){background:var(--surface)}
 body.newtop .top .chip{order:4;max-width:min(300px,40vw)}
@@ -1839,6 +1840,7 @@ body.simple #banners:empty{display:none}
 @media (max-width:900px){body.newtop .top .status{display:none}}
 @media (max-width:700px){
   body.newtop .top{position:static}
+  body.paged:not(.presenting) #present{display:none}   /* for a big screen in a meeting; on a phone it pushed your name onto a row of its own */
   body.newtop .top .brand b{display:inline;font-size:21px}
   body.newtop .eznav{order:7;flex:1 1 100%;gap:0 20px}
   .ezrow{grid-template-columns:minmax(0,1fr)}
@@ -1847,6 +1849,7 @@ body.simple #banners:empty{display:none}
   .ezslab{gap:12px}.ez .ezarcs{width:100px;height:50px;margin-right:0}.ezslab>div{padding-bottom:20px}
   .ezp{grid-template-columns:minmax(0,1fr) auto}
   .ez.full .ezarcs{display:none}.ezlist.compact .ezp{padding:7px 0}
+  .ezlist.compact .ezp .n{flex-wrap:wrap;gap:0 10px}.ezlist.compact .ezp .n>b{flex:1 1 100%;white-space:normal}.ezlist.compact .ezp .w{flex:0 1 auto;white-space:normal}   /* the name in full, the reason under it: side by side they cut the name or pushed past the screen */
   .ezp .n{grid-column:1/-1;order:-1}
   .ezp .o{display:none}#ws-plan .sections.two{grid-template-columns:minmax(0,1fr)}
   .planrows .ezp{grid-template-columns:auto minmax(0,1fr) auto}.planrows .ezp .n{grid-column:1/-1;order:-1}.planrows .ezp .go{grid-column:3}.plneed{margin-left:0}.pllist>li{gap:10px 12px}.pllist>li:not(:has(.when)):has(.acts){flex-wrap:wrap}.pllist>li:not(:has(.when)):has(.acts) .g{flex:1 1 100%}.pllist .when{width:76px}
@@ -1908,6 +1911,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
         <button type="button" role="menuitem" id="newShared">Save as a new shared plan…</button>
         <div id="linkedMenu" hidden>
           <label class="mi"><input type="checkbox" id="auto"> Check for teammates' saves every 15 s</label>
+          <label class="mi" title="Edit without taking turns: each change saves on its own, and teammates' changes merge in"><input type="checkbox" id="saygMenu"> Save as you go</label>
           <button type="button" role="menuitem" id="reviewCopy">Review another copy…</button>
           <button type="button" role="menuitem" id="unlink">Stop using the shared file</button>
         </div>
@@ -2498,7 +2502,12 @@ function syncHeaderGeometry(){
     const value = el.offsetHeight + "px"; if (style.getPropertyValue(property) !== value) style.setProperty(property, value);
   }
 }
-function setStatus(t, fromStrip){ const el = $("#status"); const same = el.textContent === t; if (!same){ el.textContent = t; el.title = t; } statusAt = Date.now(); statusFromStrip = !!fromStrip; if (typeof ResizeObserver === "undefined") syncHeaderGeometry();
+// The top bar has room for two lines. Anything longer (why a save was refused, say) is also a note under it, until it's
+// closed or the next thing is said; on a phone the bar shows no status at all, so the note is the only place it's read.
+const STATUS_FITS = 110;
+function sayInFull(t){ if (typeof t === "string" && t.length > STATUS_FITS && !present) setBanner("said", "info", [h("span",{style:{flex:"1 1 260px"}}, t), h("button",{type:"button",class:"btn",id:"saidClose",onclick:()=>clearBanner("said")}, "Close")]);
+  else if (banners.has("said")) clearBanner("said"); }
+function setStatus(t, fromStrip){ const el = $("#status"); const same = el.textContent === t; if (!same){ el.textContent = t; el.title = t; } statusAt = Date.now(); statusFromStrip = !!fromStrip; if (!fromStrip) sayInFull(t); if (typeof ResizeObserver === "undefined") syncHeaderGeometry();
   if (!fromStrip && !same && t && el.animate && !calmMotion()) el.animate([{opacity:.3, transform:"translateY(2px)"}, {opacity:1, transform:"none"}], {duration:160, easing:EASE}); }
 // Motion answers what a person did. Reduced motion turns it off; so does a page nobody can see.
 const EASE = "cubic-bezier(.2,.7,.2,1)";
@@ -5291,7 +5300,7 @@ function updateFileUI(){
   $("#link").hidden = !FS_OK; $("#link").disabled = op.busy;
   $("#newShared").hidden = !FS_OK || !window.showSaveFilePicker; $("#newShared").disabled = op.busy || file.holdLock || locked;
   $("#newShared").title = file.holdLock ? "Click Done editing first" : "Save this plan as a new file (for example in your OneDrive folder) and share it";
-  $("#linked").hidden = !file.handle; $("#linkedMenu").hidden = !file.handle;
+  $("#linked").hidden = !file.handle; $("#linkedMenu").hidden = !file.handle; $("#saygMenu").checked = saygOn(); $("#saygMenu").disabled = file.holdLock;
   const chip = $("#source"), l = lockOf(S);
   let cls, text, tip;
   if (locked && !file.handle){ cls = "bad"; text = "Reconnect the shared file"; tip = "The browser needs your OK to open the shared file again."; }
@@ -5302,7 +5311,7 @@ function updateFileUI(){
     else if (file.holdLock){ cls = file.dirty ? "unsaved" : "saved"; text = `${n} · editing · ${file.dirty ? "unsaved" : "no unsaved edits"}`; }
     else if (l && !l.mine && !l.expired){ cls = "ro"; text = `${n} · ${l.by || "someone"} is editing`; }
     else { cls = "ro"; text = `${n} · read-only`; }
-    tip = `Shared file: ${n}. Click for file options.`;
+    tip = `Shared file: ${n}${S.meta.savedAt ? `, saved ${fmtTime(S.meta.savedAt)}` : ""}${S.meta.revision ? `, revision ${S.meta.revision}` : ""}. Click for file options.`;
   }
   chip.className = "chip " + cls; $("#sourceText").textContent = text; chip.title = tip;
   if (file.handle){
@@ -5442,10 +5451,11 @@ function drawBanners(){
   } else host.replaceChildren(...banners.values());
   if (isEasy()){ host.replaceChildren(...[...banners.entries()].filter(([k])=>!ROUTINE_BANNERS.has(k)).map(([, v])=>v)); return; }       // Coming up says what needs a look in its own words
   host.append(...viewStrips());
-  // Today and the simple Timeline say what is late in their headline. Sprint and Settings are about something else, and Today is one press away.
-  const late = ["today","standup"].includes(UI.ws) || workspaceGroup() === "settings" || tlSimple() ? [] : S.bars.filter(isLate).sort((a, b)=>(!b.parent && lateProject(b)) - (!a.parent && lateProject(a))), dep = [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
+  // The chart is where a late or out-of-order item gets moved, so that's where they're listed. Coming up, Today, Projects and
+  // Every task say what's late in their own words, and on the other pages a list of late work only pushed the page down.
+  const onChart = UI.ws === "timeline" && !tlSimple(), late = !onChart ? [] : S.bars.filter(isLate).sort((a, b)=>(!b.parent && lateProject(b)) - (!a.parent && lateProject(a))), dep = !onChart ? [] : [...depClashes(), ...liveBlocks().filter(i=>blockProblems(i).length).map(i=>({id:i.id, label:i.label, isBlock:true}))], cyc = (()=>{ const c = [...findCycles()], tl = taskLoops(); S.bars.forEach(b=>{ if (!c.includes(b) && (b.tasks||[]).some(t=>tl.has(t.id))) c.push(b); }); return c; })(), dead = canceledDeps();
   const pick = b => h("button",{class:"linkish",onclick:()=>select(b.isBlock ? "block" : b.isTask ? "task" : "bar",b.id)}, (b.label||"Untitled").slice(0,40));
-  const list = (arr) => arr.slice(0,4).flatMap((b,i)=>[i?", ":"", pick(b)]).concat(arr.length>4?["…"]:[]);
+  const list = (arr) => { const n = arr.length > 4 ? 2 : 4; return arr.slice(0,n).flatMap((b,i)=>[i?", ":"", pick(b)]).concat(arr.length > n ? [` and ${(arr.length - n).toLocaleString("en-US")} more`] : []); };
   if (late.length || dep.length || cyc.length || dead.length){
     host.append(h("div",{class:"banner warn",role:"status"},
       late.length ? h("span",{}, h("b",{}, `${lateWords(lateCounts())}${partialView() ? " in the whole plan" : ""}: `), ...list(late)) : null,
@@ -6361,7 +6371,7 @@ function renderJiraWs(){
   if (UI.jiraSort && (JIRA || JIRA_ISSUES)) return renderJiraSort(host);
   renderJiraWs0(host);
   const n = (JIRA || JIRA_ISSUES) ? sortPile().length : 0, off = (JIRA || JIRA_ISSUES) ? notOursHidden() : [];
-  if (n && !present) host.prepend(h("div",{class:"sortcall",id:"sortCall"}, h("b",{}, `${n} Jira issue${n === 1 ? "" : "s"} in a sprint or your searches aren't on the plan.`), " ",
+  if (n && !present) host.prepend(h("div",{class:"sortcall",id:"sortCall"}, h("b",{}, n === 1 ? "1 issue is in a sprint or your searches." : "Sort many at once, into workstreams or projects."), " ",
     h("button",{type:"button",class:"btn primary",id:"sortOpen",onclick:()=>{ UI.jiraSort = true; saveUI(); renderJiraWs(); }}, "Sort them in bulk")));
   if (off.length && !present) host.prepend(h("p",{class:"hint",id:"sortNotOurs"}, `${off.length} Jira issue${off.length === 1 ? " is" : "s are"} marked not ours, so ${off.length === 1 ? "it's" : "they're"} hidden here. `,
     h("button",{type:"button",class:"linkish",id:"sortUnskip",title:off.slice(0, 20).join(", "),onclick:()=>notOursBack(off)}, "Show them again")));
@@ -19092,6 +19102,7 @@ $("#refresh").onclick = ()=>{
 };
 $("#saveFile").onclick = ()=>save();
 $("#startEdit").onclick = ()=>startEditing(false);
+$("#saygMenu").onchange = e=>{ setSayg(e.target.checked); e.target.checked = saygOn(); };
 $("#doneEdit").onclick = ()=>doneEditing();
 $("#unlink").onclick = unlink;
 $("#auto").onchange = e=>setAuto(e.target.checked);
@@ -19217,7 +19228,7 @@ const ezDate = n => { const t = todayDay(); return n === t ? "Today" : n === t +
 const ezLong = n => { const d = dayToDate(n); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`; };
 const ezSpan = (s, e) => e > s ? `${fmtDay(s)} to ${fmtDay(e)}` : fmtDay(s);
 const ezCut = (v, n) => { const t = String(v == null ? "" : v), c = cutText(t, n); return c === t ? t : c.trimEnd() + "\u2026"; };
-const ezN = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+const ezN = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 const ezFriday = n => { while (isWeekend(n)) n--; return n; };
 // Someone's days off as stretches, a weekend or a holiday inside one not breaking it.
 function ezAway(pp, from = -Infinity, to = Infinity){ const hs = HS(), days = [...personOff(pp)].sort((a, b)=>a - b), out = [];

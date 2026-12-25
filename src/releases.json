@@ -1,5 +1,41 @@
 [
 {
+  "version": "1.202.0",
+  "date": "2026-12-25",
+  "headline": "The work starts near the top of every page",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "Less to scroll past before your work",
+      "before": "A read-only strip and a list of late work sat above nearly every page. On a phone they filled the first screen.",
+      "now": "Read-only is on the file button, with Start editing beside it. Save as you go is in the File menu. While you're editing, the strip with Save and Done editing is there as before.",
+      "where": "The top bar"
+    },
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "What starts too early is listed where you move it",
+      "before": "The list of items that start before what they wait for was on almost every page, with up to four names a line.",
+      "now": "It's on the Timeline, in one short line with how many more there are. Projects, Today and Coming up still say what's late."
+    },
+    {
+      "kind": "fixed",
+      "area": "Top bar",
+      "title": "Long messages can be read in full",
+      "before": "A long message, such as why a plan can't be saved, squeezed into five lines of the top bar. On a phone it didn't show at all.",
+      "now": "It's a note under the bar that you can close."
+    },
+    {
+      "kind": "fixed",
+      "area": "Phones",
+      "title": "Names show in full, and pages stay inside the screen",
+      "before": "Must be true first and Decisions scrolled sideways, and project names were cut short to fit the reason beside them.",
+      "now": "The reason is on its own line under the name."
+    }
+  ]
+},
+{
   "version": "1.201.0",
   "date": "2026-12-25",
   "headline": "A faster Timeline on big plans",

@@ -70,7 +70,7 @@ async function open(plan, day = "2026-10-15"){          // a Thursday
   });
   await sec("M", async()=>{
     const p = await open(PLAN({bars:[{id:"a", lane:"l1", start:6, span:5, label:"Search relevance"}, {id:"b", lane:"l1", start:7, span:4, label:"Usage dashboard", dependsOn:["a"]}, {id:"c", lane:"l1", start:11, span:1, label:"Release", dependsOn:["b"]}, {id:"d", lane:"l2", start:0, span:1, label:"Old search"}]}));
-    p.ev("goWs('people')"); const was = p.plan(), hist = p.ev("past.length");
+    p.ev("goWs('timeline')"); const was = p.plan(), hist = p.ev("past.length");
     ok("M1 the bar offers a review", /^Review it$/.test(p.$("#fixDeps").textContent), p.$("#fixDeps").textContent); p.$("#fixDeps").click(); const t = p.$("#dlgMove").textContent;
     ok("M2 it says how many would move, and moves nothing", p.$("#dlgMove h2").textContent === "Move 2 items later?" && p.plan() === was && p.ev("past.length") === hist, p.$("#dlgMove h2").textContent);
     ok("M3 it lists each one with its dates, and leaves out work that stays", /Usage dashboardNov 9, 2026 to Dec 7, 2026/.test(t) && /Release/.test(t) && !/Old search/.test(t), t);
@@ -78,7 +78,7 @@ async function open(plan, day = "2026-10-15"){          // a Thursday
     p.$("#moveNo").click(); ok("M5 Leave them changes nothing", !p.$("#dlgMove") && p.plan() === was);
     p.$("#fixDeps").click(); p.$("#moveYes").click(); ok("M6 yes moves them to where it said", p.ev("dayToIso(wkDay(barById('b').start))") === "2026-12-07" && p.ev("dayToIso(barEndDay(barById('c')))") === "2027-01-08" && p.ev("depClashes().length") === 0 && /^Moved 2 items/.test(p.status()), p.status());
     p.ev("undo()"); ok("M7 one Undo puts them back", p.ev("dayToIso(wkDay(barById('b').start))") === "2026-11-09" && p.ev("S.meta.weeks") === 12);
-    const bars = Array.from({length:60}, (_, i)=>({id:"x" + i, lane:"l1", start:0, span:1, label:"Item " + i, ...(i ? {dependsOn:["x0"]} : {})})), q = await open(PLAN({bars})); q.ev("goWs('people')"); q.$("#fixDeps").click();
+    const bars = Array.from({length:60}, (_, i)=>({id:"x" + i, lane:"l1", start:0, span:1, label:"Item " + i, ...(i ? {dependsOn:["x0"]} : {})})), q = await open(PLAN({bars})); q.ev("goWs('timeline')"); q.$("#fixDeps").click();
     ok("M8 a long list shows eight, then all", q.d.querySelectorAll("#dlgMove li").length === 8 && /Show all 59/.test(q.$("#moveAll").textContent)); q.$("#moveAll").click(); ok("M9 …all of them", q.d.querySelectorAll("#dlgMove li").length === 59);
     ok("M10 no page errors", ![...p.w.errs, ...q.w.errs].length, [...p.w.errs, ...q.w.errs].join(" | "));
   });
