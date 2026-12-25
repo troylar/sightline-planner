@@ -1,4 +1,4 @@
-// The plan-size readout in Manage > Activity: the file's size against the 2 MB a save can write, what takes the room,
+// The plan-size readout in Manage > Activity: the file's size against the 4 MB a save can write, what takes the room,
 // and a warning as it grows. Each check fails on the build before this.
 const {JSDOM} = require("jsdom"); const fs = require("fs"); const path = require("path");
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || path.join(__dirname,"..","dist","sightline.html"),"utf8").replace(/<link[^>]+fonts[^>]+>/,"");
@@ -46,9 +46,9 @@ async function page(opts = {}){
   const sec = async fn => { try { await fn(); } catch(e){ ok("section crashed", false, String(e.message).slice(0,140)); } };
   await sec(async ()=>{ const {d, ev} = await page(); ev(`UI.planTab = "activity"; setWs("plan"); render();`); await wait(10);
     const t = () => d.querySelector("#planSize")?.textContent || "";
-    ok("Z1: Activity says how big the plan file is, of 2 MB", /Plan file: \d+ KB of 2\.0 MB/.test(t()) && /Largest: /.test(t()), t());
+    ok("Z1: Activity says how big the plan file is, of 4 MB", /Plan file: \d+ KB of 4\.0 MB/.test(t()) && /Largest: /.test(t()), t());
     ok("Z2: it matches what a save would write", Math.abs(ev("planSize().total") - Buffer.byteLength(ev(`serialize(S, "plan.json")`), "utf8")) < 64);
-    ev(`S.notes.push({id:"big", text:"x".repeat(1200000), author:"", lane:S.lanes[0].id, date:S.meta.start}); render();`);
-    ok("Z3: past 1 MB it warns, naming what takes the room", d.querySelector("#planSize").classList.contains("warn") && /Getting large/.test(t()) && /Notes 1\.\d MB/.test(t()), t()); });
+    ev(`S.notes.push({id:"big", text:"x".repeat(2400000), author:"", lane:S.lanes[0].id, date:S.meta.start}); render();`);
+    ok("Z3: past 2 MB it warns, says older copies can only read it, naming what takes the room", d.querySelector("#planSize").classList.contains("warn") && /Getting large/.test(t()) && /Notes 2\.\d MB/.test(t()) && !!d.querySelector("#planOld"), t()); });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

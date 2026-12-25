@@ -59,5 +59,21 @@ async function page(fileText){
     ok("T10 and there it starts on its first sprint's first working day", Math.abs(parseFloat(dbar.style.left) - dexp) < 0.01, `${dbar.style.left} vs ${dexp}`);
     ok("T11 with the ship day marked, and clicking opens it", d.querySelectorAll(".dvrow .dvtl-ship").length >= 1 && (dbar.click(), ev("sel && sel.id === 'dv-j'")));
   });
+  await sec(async ()=>{ const {ev, d} = await page(), n = () => d.querySelectorAll(".dvrow [data-dvtl]").length, btn = () => d.querySelector("#dvMore");
+    const put = (k, done = 0) => ev(`S.deliverables = Array.from({length:${k}}, (_, i)=>({id:"dv-" + i, name:"Item " + String(i).padStart(3, "0"), stage:i < ${done} ? "done" : "planned", target:quarterOf(startDay() + 10)})); fitMemo = null; UI.ws = "timeline"; UI.zoom = "weeks"; render();`);
+    put(12); ok("T12 up to twelve rows are all shown, with no button", n() === 12 && !btn(), `${n()} rows`);
+    for (const z of ["weeks", "days"]){
+      put(160, 20); ev(`delete UI.dvAll; UI.zoom = "${z}"; render();`);
+      ok(`T13 ${z}: a long list shows ten rows and says how many there are`, n() === 10 && btn()?.textContent === "Show all 160" && btn().getAttribute("aria-expanded") === "false", `${n()} rows, ${btn()?.textContent}`);
+      ok(`T14 ${z}: planned ones come before done ones`, n() === 10 && !d.querySelector(".dvrow .dvtl.st-done"));
+      ev(`select("deliverable", "dv-150")`); ok(`T15 ${z}: the one you have open is drawn too`, n() === 11 && !!d.querySelector('.dvrow [data-dvtl="dv-150"]'), `${n()} rows`);
+      btn()?.click(); ok(`T16 ${z}: Show all draws every one, and the choice is kept`, n() === 160 && ev("UI.dvAll") === true && btn()?.textContent === "Show fewer", `${n()} rows`);
+      btn()?.click(); ev("sel = null; render();"); ok(`T17 ${z}: Show fewer goes back`, n() === 10, `${n()} rows`); }
+    ok("T18 none of it is saved in the plan", !ev("file.dirty"));
+    ev(`S.bars = []; S.gates = []; S.milestones = S.milestones.slice(0, 1); fitMemo = null;`); put(3);
+    const F = JSON.parse(ev("JSON.stringify(fitSpan())")), q = JSON.parse(ev("JSON.stringify(dvTimeline().items[0])"));
+    ok("T19 with no initiatives, Fit covers the deliverables, not only the one milestone", F.a <= q.s && F.z >= q.e, JSON.stringify([F.a, F.z, q.s, q.e]));
+    ev(`S.bars = parseText(${JSON.stringify(plan)}).bars.slice(0, 1); fitMemo = null;`); const G = JSON.parse(ev("JSON.stringify(fitSpan())"));
+    ok("T20 with an initiative, Fit still follows the initiatives", G.z < q.e, JSON.stringify([G.z, q.e])); });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

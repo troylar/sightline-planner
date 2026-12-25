@@ -1331,7 +1331,7 @@ dialog.capdlg{width:min(560px,92vw)}.capdlg form{display:flex;flex-direction:col
 .dvcard{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--rad);background:var(--surface);padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;margin:0 4px}
 .dvtl{position:absolute;height:20px;display:flex;align-items:center;gap:6px;padding:0 6px;border:1px solid var(--accent);border-left-width:3px;border-radius:var(--rad);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer;box-sizing:border-box}
 .dvtl:hover,.dvtl:focus-visible{background:var(--rule-2)}.dvtl.selected{outline:2px solid var(--accent)}.dvtl.band{border-style:dashed;background:transparent;color:var(--ink-2)}.dvtl.st-done{border-color:var(--ok);opacity:.8}
-.dvtl-prog{color:var(--ink-3);font-variant-numeric:tabular-nums}.dvtl-ship{position:absolute;z-index:1;pointer-events:none;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}.dv-ic{color:var(--accent)}
+.dvtl>.bin{gap:6px}.dvtl-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.dvmore{align-self:flex-start;margin-top:4px}.dvtl-prog{flex:none;color:var(--ink-3);font-variant-numeric:tabular-nums}.dvtl-ship{position:absolute;z-index:1;pointer-events:none;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}.dv-ic{color:var(--accent)}
 .dvrd{display:flex;flex-direction:column;gap:1px;font-size:11px;color:var(--ink-2)}.dvrdl.risk-high{color:var(--bad)}.dvrdl.risk-med{color:var(--warn)}
 .dvcard:hover{border-color:var(--accent)}.dvcard.selected{outline:2px solid var(--accent)}.dvcard.st-done{border-left-color:var(--ok);opacity:.8}.dvcard.st-dropped{border-left-color:var(--ink-3);opacity:.6}.dvcard.past{border-left-color:var(--bad)}
 .dvname{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.dvmeta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--ink-2);align-items:center}
@@ -2276,8 +2276,9 @@ const STORE_LOCAL = "timeline-planner-local";           // plan when no file is 
 const STORE_SEEN = "timeline-planner-seen";             // per plan, this browser only: when you last visited and a daily summary of Jira
 const STORE_DRAFT = "timeline-planner-draft";           // recovery draft of unsaved edits to a linked file
 const LEGACY_KEYS = ["timeline-planner-v2","timeline-planner-v1"];
-const MAX_BYTES = 2 * 1024 * 1024, MAX_READ_BYTES = 5 * 1024 * 1024, MAX_DEPTH = 24, MAX_NODES = 60000, MAX_READ_NODES = 400000;   // write up to 2 MB (what copies before 1.19 can open); read up to 5 MB
-// Values in one plan the same way: write up to 60,000 (what copies before 1.175.5 can open), read up to 400,000, so a later copy can raise the write limit.
+const MAX_BYTES = 4 * 1024 * 1024, MAX_READ_BYTES = 5 * 1024 * 1024, MAX_DEPTH = 24, MAX_NODES = 150000, MAX_READ_NODES = 400000;   // write up to 4 MB and 150,000 values; read up to 5 MB and 400,000, so a later copy can raise the write limit
+// What copies before 1.204.0 write. Past it they open the plan (1.175.5 and later) but refuse to save it; older ones may not open it at all.
+const OLD_MAX_BYTES = 2 * 1024 * 1024, OLD_MAX_NODES = 60000, CONTEXT_BYTES = 2 * 1024 * 1024;   // CONTEXT_BYTES: the assistant's context file (sightline-assistant.py reads as much)
 // Plan format. SCHEMA changes only for a change older copies can't read; new optional parts are named in meta.features,
 // and a copy that finds one it doesn't know opens the plan read-only instead of saving over what it can't see.
 const KNOWN_FEATURES = ["added", "changes", "tags", "jiraRefs", "proposals", "laneDates", "capacity", "cardViews", "viewZoom", "updateEdits", "inactive", "teamCapacity", "deliverables", "approvals", "snapshots", "reports", "followUps", "commitments", "planningGuide", "appVia1", "forecast1", "capacity1", "viewHide1", "stories1", "skills1", "aiHint1", "msStory1", "descriptions1", "laneIds1", "cardLayout1", "hideWhy1", "captures1", "captureAgain1", "rough1", "histFiles1", "priority1", "workOrder1", "guidance1", "evidence1", "itemOutcome1", "ownItems1"];
@@ -2294,7 +2295,7 @@ const DV_CLASSES = ["rock","pebble","sand"], DV_PRIORITY = ["class","why","recon
 const DV_CLASS_NAME = {rock:"Committed", pebble:"Supporting", sand:"If there's room"};
 const DV_CLASS_PICK = {rock:"Committed (rock)", pebble:"Supports a commitment (pebble)", sand:"If there's room (sand)"};
 const DV_CLASS_TIP = {rock:"Committed: what the team has promised. Goes first.", pebble:"Supporting: helps a commitment land.", sand:"If there's room: worth doing when there's space."};
-const validWho = v => !!v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 2 && (v.type === "person" || v.type === "group") && typeof v.id === "string" && /^[A-Za-z0-9._-]{1,60}$/.test(v.id);                      // deliverables per plan, Jira links per deliverable (the 2 MB file limit usually comes first)
+const validWho = v => !!v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 2 && (v.type === "person" || v.type === "group") && typeof v.id === "string" && /^[A-Za-z0-9._-]{1,60}$/.test(v.id);                      // deliverables per plan, Jira links per deliverable (the file size limit usually comes first)
 // Each later time a capture is raised again: who (or unknown), which meeting, when. The first ask stays in askedBy/raised/
 // source, so a copy that predates this still shows who asked first. Records merge by their id (REC_FIELDS).
 const AGAIN_MAX = 50;
@@ -4091,7 +4092,7 @@ function parseText(text){
   return normalize(obj, true);
 }
 // Never write a file this app would refuse to reopen: the read checks bytes (file.size) and then the shape (checkShape),
-// and a plan well under 2 MB can still hold more values than MAX_NODES, the most every copy reads. Returns why it can't be written, or "".
+// and a plan well under MAX_BYTES can still hold more values than MAX_NODES. Returns why it can't be written, or "".
 function overLimit(text, room = 64, was = ""){ const n = new Blob([text]).size, t = text.trim();   // room: entries a save leaves free, so marking the file as being edited still fits
   let obj = null; try { obj = t[0] === "{" ? JSON.parse(t) : jsyaml.load(t, {schema: jsyaml.JSON_SCHEMA}); } catch(e){}
   // was: the file this write replaces. A plan already over a limit may still shrink toward it (deleting a snapshot), never grow.
@@ -4100,10 +4101,10 @@ function overLimit(text, room = 64, was = ""){ const n = new Blob([text]).size, 
     const top = SIZE_PARTS.map(([key, label])=>({label, n:k(obj[key] || [])})).sort((a, b)=>b.n - a.n)[0];
     return top && top.n ? ` Most of it is ${top.label.toLowerCase()}.` : ""; };
   if (n > MAX_BYTES){ if (was && n <= new Blob([was]).size) return "";
-    return `Not saved: the plan would be ${(n/1048576).toFixed(1)} MB, over the 2 MB every copy of Sightline can open.${most()} Delete what's no longer needed, then save.`; }
+    return `Not saved: the plan would be ${(n/1048576).toFixed(1)} MB, over the 4 MB a save can write.${most()} Delete what's no longer needed, then save.`; }
   if (!obj) return "";
   try { checkShape(obj, MAX_NODES - room); } catch(e){ const p = prior(), bare = x => valueCount({...x, changes:null}); if (p && typeof p === "object" && bare(obj) <= bare(p)) return "";   // the Activity record of the delete itself doesn't count against it (pruneChanges caps that log)
-    return `Not saved: the plan would hold more than ${MAX_NODES.toLocaleString("en-US")} entries, more than older copies of Sightline can open.${most()} Delete what's no longer needed, then save.`; }
+    return `Not saved: the plan would hold more than ${MAX_NODES.toLocaleString("en-US")} entries, the most a save can write.${most()} Delete what's no longer needed, then save.`; }
   return ""; }
 function valueCount(v){ let n = 0; (function walk(x){ n++; if (x && typeof x === "object") for (const k of Object.keys(x)) walk(x[k]); })(v); return n; }
 // ================= storage =================
@@ -4166,7 +4167,7 @@ FileStore.subscribe(()=>render());
 // merge by id: the newer edit wins, and a tie is settled the same way on every copy. A removal is kept in the file and
 // hides only versions older than itself, so undo (an edit after the removal) brings an entry back.
 const HIST_FORMAT = 1, HIST_KINDS = ["snapshots", "reports", "updates", "changes"], HIST_DIR = "history", HIST_MAX_PARTS = 100;
-const HIST_PART_BYTES = MAX_BYTES, HIST_PART_NODES = MAX_NODES;          // new entries fill a part up to the plan's write limits; edits may grow it up to what reads accept
+const HIST_PART_BYTES = OLD_MAX_BYTES, HIST_PART_NODES = OLD_MAX_NODES;          // new entries fill a part up to this; edits may grow it up to what reads accept
 const HIST_ID = /^(?!(?:__proto__|constructor|prototype|toString|valueOf|hasOwnProperty|isPrototypeOf|propertyIsEnumerable|toLocaleString)$)[A-Za-z0-9_.:-]{1,80}$/, HIST_Q = /^(\d{4})-Q([1-4])$/;
 const HIST_LABEL = {snapshots:"snapshot", reports:"status update", updates:"item update", changes:"Activity"};
 const histStamp = v => typeof v === "string" && v.length <= 40 && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/.test(v) && !isNaN(Date.parse(v));
@@ -7246,6 +7247,7 @@ function fitSpan0(f = UI.filter){         // the days the shown work covers: its
   S.milestones.forEach(m=>{ if (m.at != null && msVisible(m, f, R)){ const d = atToDay(m.at); add(d, d); } });
   if (!fActive(f)){ gateItems().forEach(g=>{ if (g.day != null) add(g.day, g.day); }); releasesInPlan().forEach(r=>{ const d = isoToDay(r.date); add(d, d); }); }   // gates and releases, when nothing's filtered
   else if (linkedScope(f)) gateItems().forEach(g=>{ if (g.day != null && gateVisible(g, f, R)) add(g.day, g.day); });   // a linked gate is part of what's shown
+  if (!fActive(f) && !hidKind("deliverable") && !S.bars.some(b=>!b.parked)) dvTimeline().items.forEach(x=>add(x.s, x.e));   // no initiatives yet: the deliverables are the work, so one dated milestone doesn't zoom in to its own week
   if (!isFinite(a)) return {a:startDay(), z:planEndDay(), spans, none:true};
   if (R){ a = Math.max(a, R[0]); z = Math.min(z, R[1]); }
   return {a: Math.max(startDay(), mondayOf(a)), z: Math.max(startDay(), Math.min(planEndDay(), z)), spans, a0:a, z0:z};
@@ -11131,7 +11133,19 @@ function dvtlEl(x, style){ const when = x.w.label + (x.band ? " (no Jira sprint 
   return h("button",{type:"button",class:"dvtl st-" + x.d.stage + (x.band ? " band" : "") + (sel && sel.type === "deliverable" && sel.id === x.d.id ? " selected" : ""),"data-dvtl":x.d.id,
     "aria-label":`Deliverable ${x.d.name}, ${when}${x.ship != null ? `, ships ${fmtDay(x.ship)}` : ""}${prog ? ", " + progTitle(P) : ""}${x.d.stage === "done" ? ", done" : ""}.`,
     title:[x.d.name, when, P ? progTitle(P) : "No Jira work linked yet", x.d.stage === "done" ? "Done" : ""].filter(Boolean).join("\n"), style, onclick:()=>select("deliverable", x.d.id)},
-    h("span",{class:"dvtl-name"}, x.d.name), prog ? h("span",{class:"dvtl-prog"}, prog) : null); }
+    h("span",{class:"bin"}, h("span",{class:"dvtl-name"}, x.d.name), prog ? h("span",{class:"dvtl-prog"}, prog) : null)); }
+// The Deliverables rows: more than twelve show the first ten, planned before done, then "Show all 160", so a long list
+// never pushes the workstreams off the page. The choice is remembered, and the one you have open is always drawn.
+const DV_ROWS = 10;
+function dvRows(geo, a, z){
+  const full = packRows(geo, a, z), long = full.count > DV_ROWS + 2, has = x => sel && sel.type === "deliverable" && sel.id === x.id;
+  if (!long || UI.dvAll) return {pk:full, geo, more:long ? dvMoreBtn(geo.length, true) : null};
+  const done = x => x.d.stage === "done", plan = packRows(geo.filter(x=>!done(x)), a, z), dn = packRows(geo.filter(done), a, z), row = x => done(x) ? plan.count + dn.pos.get(x.id) : plan.pos.get(x.id);
+  const on = geo.filter(x=>row(x) < DV_ROWS), open = geo.find(has), pos = new Map(on.map(x=>[x.id, row(x)])); let count = DV_ROWS;
+  if (open && !pos.has(open.id)){ pos.set(open.id, count++); on.push(open); }
+  return {pk:{pos, count}, geo:on, more:dvMoreBtn(geo.length, false)};
+}
+function dvMoreBtn(n, all){ return h("button",{type:"button",class:"linkish dvmore",id:"dvMore","aria-expanded":String(all),onclick:()=>{ UI.dvAll = !all; saveUI(); render(); $("#dvMore")?.focus({preventScroll:true}); }}, all ? "Show fewer" : `Show all ${n.toLocaleString("en-US")}`); }
 function releasesInPlan(){ const a = startDay(), z = planEndDay();
   return (JIRA && JIRA.releases || []).filter(r=>r.date && isoToDay(r.date) >= a && isoToDay(r.date) <= z).sort((x, y)=>x.date < y.date ? -1 : x.date > y.date ? 1 : x.name.localeCompare(y.name)); }
 function releaseIssues(id){ const all = {...(JIRA_ISSUES && JIRA_ISSUES.issues || {}), ...(JIRA && JIRA.issues || {})};
@@ -11241,12 +11255,12 @@ function renderGantt(){
       if (!folded("sec:deliverables")){
         const geo = items.map(x=>{ const at = dayToAt(x.s), to = Math.max(at + 0.3, dayToAt(x.e + 1)), P = dvProgress(x.d), prog = progText(P), text = x.d.name + (prog ? ` · ${prog}` : "");
           return {...x, at, to, P, prog, text, id:x.d.id, z:Math.max(to, at + wk(textW(text) + 30))}; });
-        const pk = packRows(geo, x=>x.at, x=>x.z);
+        const {pk, geo:shown, more} = dvRows(geo, x=>x.at, x=>x.z);
         const track = h("div",{class:"track",style:{height:(10 + Math.max(1, pk.count) * 24) + "px",minHeight:"34px"}});
         track.append(h("div",{class:"grid",style:{backgroundImage:`repeating-linear-gradient(to right, transparent 0, transparent calc(${100/W}% - 1px), var(--rule-2) calc(${100/W}% - 1px), var(--rule-2) ${100/W}%)`}}));
-        geo.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.at / W * 100}%`,minWidth:`${(x.to - x.at) / W * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"})); 
+        shown.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.at / W * 100}%`,minWidth:`${(x.to - x.at) / W * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"})); 
           if (x.ship != null && dayToAt(x.ship) >= 0 && dayToAt(x.ship) <= W) track.append(h("i",{class:"dvtl-ship","aria-hidden":"true",title:`Ships ${fmtDay(x.ship)}`,style:{left:`calc(${dayToAt(x.ship) / W * 100}% - 4px)`,top:(6 + pk.pos.get(x.id) * 24 + 16) + "px"}})); });
-        g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap")), track)); } } }
+        g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap"), more), track)); } } }
   { const ms = meetingsIn("");
     if (ms.length) g.append(secHdr("sec:meetings", "Team meetings", h("i",{class:"mi-cal"}), `${ms.length} not in a workstream`));
     if (ms.length && !folded("sec:meetings")){
@@ -12049,7 +12063,7 @@ function pinBarLabels(g){
     const bin = document.createElement("span"); bin.className = "bin"; bin.append(...kids);
     const l = el.querySelector(":scope > .h.l"); l ? l.after(bin) : el.prepend(bin); });
 }
-// A bar or a milestone, gate or stretch marker whose start is scrolled off to the left keeps its label at the chart's
+// A bar, a deliverable or a milestone, gate or stretch marker whose start is scrolled off to the left keeps its label at the chart's
 // left edge for as long as any of it is on screen, shrinking (with an ellipsis) to the part still showing, so it never
 // covers a neighbor; a marker's label shows ‹ for the marker off to the left. Positions are measured once per draw;
 // a scroll moves only transforms and widths, in one frame. Print shows labels where they start.
@@ -12057,7 +12071,7 @@ let pins = null, pinRaf = 0;
 function pinLabels(){
   const sc = $("#gscroll"), g = $("#gantt"); if (!sc || !g || UI.ws !== "timeline") return;
   if (!pins){ const gr = g.getBoundingClientRect(), at = (el, box) => { const r = el.getBoundingClientRect(); return {el, box, x:r.left - gr.left, w:r.width, mw:el.style.maxWidth, on:false}; };
-    pins = [...g.querySelectorAll(".track > .flag")].map(el=>{ const t = el.querySelector(":scope > .fl-t"); return {...at(el, el), need:t ? el.getBoundingClientRect().width - t.getBoundingClientRect().width + 30 : 28}; }).concat([...g.querySelectorAll(".track > .bar")].map(el=>{ const b = el.querySelector(":scope > .bin"); const av = el.querySelector(":scope > .oav");
+    pins = [...g.querySelectorAll(".track > .flag")].map(el=>{ const t = el.querySelector(":scope > .fl-t"); return {...at(el, el), need:t ? el.getBoundingClientRect().width - t.getBoundingClientRect().width + 30 : 28}; }).concat([...g.querySelectorAll(".track > .bar, .track > .dvtl")].map(el=>{ const b = el.querySelector(":scope > .bin"); const av = el.querySelector(":scope > .oav");
       const r = el.getBoundingClientRect();   // with an avatar, the name stops 4px before it, wherever the bar's padding puts the name
       return b ? {...at(el, b), mw:b.style.maxWidth, bar:true, pad:av ? b.getBoundingClientRect().left - r.left + r.right - av.getBoundingClientRect().left + 4 : 22} : null; }).filter(Boolean)).filter(p=>p.w); }
   const edge = sc.scrollLeft + (parseFloat(g.style.getPropertyValue("--lw")) || 0);
@@ -12269,12 +12283,12 @@ function renderDays(){
         if (!folded("sec:deliverables")){
           const geo = vis.map(x=>{ const a = colOf(x.s), z = Math.max(a, colOf(x.e)), P = dvProgress(x.d), prog = progText(P);
             return {...x, a, z, P, prog, id:x.d.id, zz:Math.max(z + 1, a + Math.ceil((textW(x.d.name + (prog ? " " + prog : "")) + 24) / colW))}; });
-          const pk = packRows(geo, x=>x.a, x=>x.zz);
+          const {pk, geo:shown, more} = dvRows(geo, x=>x.a, x=>x.zz);
           const track = h("div",{class:"track",style:{height:(10 + Math.max(1, pk.count) * 24) + "px",minHeight:"34px",backgroundImage:grid}});
           shadeRow(track);
-          geo.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.a / N * 100}%`,minWidth:`${(x.z - x.a + 1) / N * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"}));
+          shown.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.a / N * 100}%`,minWidth:`${(x.z - x.a + 1) / N * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"}));
             if (x.ship != null && x.ship >= cols[0] && x.ship <= cols[N - 1]) track.append(h("i",{class:"dvtl-ship","aria-hidden":"true",title:`Ships ${fmtDay(x.ship)}`,style:{left:`calc(${(colOf(x.ship) + 0.5) / N * 100}% - 4px)`,top:(6 + pk.pos.get(x.id) * 24 + 16) + "px"}})); });
-          g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel wide"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap")), track)); } } }
+          g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel wide"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap"), more), track)); } } }
   }
   if (!focus) pinTop(g, top0);
   pinnedRows = false;
@@ -13683,7 +13697,7 @@ function renderTags(){
     can ? null : h("p",{class:"hint"}, "Click Start editing to rename, recolor or delete tags.")));
 }
 // More, then History: the change log, newest first, by person. Advice, not an audit.
-// How big the plan file is against what a save can write (2 MB), and what takes the room, so growth is seen early.
+// How big the plan file is against what a save can write (MAX_BYTES), and what takes the room, so growth is seen early.
 const SIZE_PARTS = [["changes","Activity (change log)"],["bars","Initiatives and tasks"],["deliverables","Deliverables"],["snapshots","Snapshots"],["reports","Status updates"],["commitments","Sprint commitments"],["notes","Notes"],["updates","Updates"],["meetings","Meetings"],["proposals","Jira proposals"],["jiraItems","Jira tags"],["people","People"],["own","People's own lists"],["views","Saved views"]];
 function utf8Len(t){ if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(t).length; let n = 0; for (let i = 0; i < t.length; i++){ const c = t.charCodeAt(i); n += c < 0x80 ? 1 : c < 0x800 ? 2 : c >= 0xd800 && c < 0xdc00 ? (i++, 4) : 3; } return n; }
 function planSize(){ const bytes = x => utf8Len(JSON.stringify(x == null ? null : x)), rec = planOfRecord(S);
@@ -13697,7 +13711,8 @@ function planSizeLine(){ const P = planSize(), big = P.pct > 50, full = P.pct > 
     h("div",{class:"qrow"}, h("b",{}, P.byValues ? `Plan file: ${num(P.values)} of ${num(P.maxValues)} entries` : `Plan file: ${kb(P.total)} of ${kb(P.max)}`), h("span",{class:"hint"}, `(${P.pct}%)`), h("i",{class:"psbar","aria-hidden":"true"}, h("b",{style:{width:Math.min(100, P.pct) + "%"}}))),
     P.byValues ? h("p",{class:"hint"}, `${kb(P.total)} of ${kb(P.max)}. A plan can hold up to ${num(P.maxValues)} entries (each name, date and setting is one), and that's the limit this plan is closer to.`) : null,
     h("p",{class:"hint"}, "Largest: " + P.parts.slice(0, 4).map(x=>`${x.label} ${P.byValues ? num(x.v) + " entries" : kb(x.n)}`).join(" · ") + "."),
-    big ? h("p",{class:"hint"}, full ? `Almost full: saves stop at ${P.byValues ? num(P.maxValues) + " entries" : "2 MB"}. Delete old snapshots, park or delete finished work, or trim old notes.` : "Getting large: every save reads and writes the whole file, so saves on a synced drive slow down as it grows.") : null); }
+    big ? h("p",{class:"hint"}, full ? `Almost full: saves stop at ${P.byValues ? num(P.maxValues) + " entries" : "4 MB"}. Delete old snapshots, park or delete finished work, or trim old notes.` : "Getting large: every save reads and writes the whole file, so saves on a synced drive slow down as it grows.") : null,
+    P.total > OLD_MAX_BYTES || P.values > OLD_MAX_NODES ? h("p",{class:"hint",id:"planOld"}, "Bigger than copies of Sightline before 1.204.0 can save. They open it to read, so everyone who edits needs this version or newer.") : null); }
 function renderActivity(){
   const host = $("#activityWs"); if (!host) return;
   const all = histList("changes"), away = histOnlyIds("changes"), who = UI.actBy || "", list = all.filter(c=>!who || c.by === who).slice().sort(histNewestFirst("at"));
@@ -15981,10 +15996,10 @@ function assistantFitView(view){
   const TRIM=[["hints","aiHint",()=>[...view.initiatives.flatMap(b=>[b,...b.tasks]), ...["people","risks","decisions","gates","milestones"].flatMap(k=>view.planning[k]), ...view.deliverables]],
     ["stories","story",()=>[...view.initiatives.flatMap(b=>[b,...b.tasks]), ...view.planning.milestones]], ["descriptions","description",()=>[...view.jira.issues, ...view.planning.gates]]];
   const gaps=view.coverage && view.coverage.context; refresh();
-  for (const [, f, items] of TRIM) for (let big=utf8Len(JSON.stringify(view,null,2))>MAX_BYTES-1024; big; big=utf8Len(JSON.stringify(view,null,2))>MAX_BYTES-1024){
+  for (const [, f, items] of TRIM) for (let big=utf8Len(JSON.stringify(view,null,2))>CONTEXT_BYTES-1024; big; big=utf8Len(JSON.stringify(view,null,2))>CONTEXT_BYTES-1024){
     const its=items().filter(x=>x[f]).sort((a,b)=>b[f].length-a[f].length); if (!its.length) break;
     its.slice(0,Math.ceil(its.length/2)).forEach(x=>{ delete x[f]; x[f+"Omitted"]=true; }); refresh(); }
-  while (utf8Len(JSON.stringify(view,null,2)) > MAX_BYTES-1024){
+  while (utf8Len(JSON.stringify(view,null,2)) > CONTEXT_BYTES-1024){
     const arrays=targets.map(([,get])=>get()).concat(view.initiatives.map(b=>b.tasks));
     let biggest=null,size=0;arrays.forEach(xs=>{if(xs.length){const bytes=utf8Len(JSON.stringify(xs));if(bytes>size){size=bytes;biggest=xs;}}});
     if (!biggest) throw new Error("The assistant context exceeds its output limit.");
@@ -16227,7 +16242,7 @@ function assistantScheduleExport(){
   clearTimeout(assistantExportTimer); if (!AM || !AM.dir || AM.paused || assistantExportUnchanged(AM, assistantExportKey())) return;
   assistantExportTimer = setTimeout(()=>assistantExport(), 200);
 }
-async function assistantWriteOwned(me, name, data, alive, maxBytes = MAX_BYTES){
+async function assistantWriteOwned(me, name, data, alive, maxBytes = CONTEXT_BYTES){
   if (!alive()) return false;
   let hd;
   try { hd = await me.dir.getFileHandle(name); }
@@ -16631,9 +16646,9 @@ async function chatSend(test = false){
     const key = chatSourceKey(), signature = chatCurrentSignature();
     const hd = await connection.dir.getFileHandle(ASSISTANT_FILES.context); if (!alive()) return false;
     const f = await hd.getFile(); if (!alive()) return false;
-    if (f.size > MAX_BYTES) throw new Error("Assistant context exceeds the 2 MB limit.");
+    if (f.size > CONTEXT_BYTES) throw new Error("Assistant context exceeds the 2 MB limit.");
     const contextText = await f.text(); if (!alive()) return false;
-    if (utf8Len(contextText) > MAX_BYTES) throw new Error("Assistant context exceeds the 2 MB limit.");
+    if (utf8Len(contextText) > CONTEXT_BYTES) throw new Error("Assistant context exceeds the 2 MB limit.");
     const context = JSON.parse(contextText);
     if (context.kind !== "sightline-assistant-view" || context.plan?.id !== pid || chatSignature(context) !== signature || !assistantSameKey(key, chatSourceKey())) throw new Error("The plan context changed while preparing this request. Send again.");
     const messages = chatRequestMessages(state.messages, prompt, selection, context);
@@ -18908,7 +18923,7 @@ function loadExternal(text, source){
 }
 $("#fileIn").onchange = e=>{
   const f = e.target.files[0]; if (!f) return;
-  if (f.size > MAX_BYTES){ setStatus("File is larger than 2 MB."); e.target.value = ""; return; }
+  if (f.size > MAX_BYTES){ setStatus("File is larger than 4 MB."); e.target.value = ""; return; }
   const r = new FileReader();
   r.onload = ()=>{ try { loadExternal(String(r.result), f.name); } catch(err){ setStatus("Couldn't open file: " + err.message); } e.target.value = ""; };
   r.readAsText(f);
