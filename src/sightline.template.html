@@ -1317,7 +1317,7 @@ dialog.capdlg{width:min(560px,92vw)}.capdlg form{display:flex;flex-direction:col
 .dvcard{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--rad);background:var(--surface);padding:6px 8px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;margin:0 4px}
 .dvtl{position:absolute;height:20px;display:flex;align-items:center;gap:6px;padding:0 6px;border:1px solid var(--accent);border-left-width:3px;border-radius:var(--rad);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer;box-sizing:border-box}
 .dvtl:hover,.dvtl:focus-visible{background:var(--rule-2)}.dvtl.selected{outline:2px solid var(--accent)}.dvtl.band{border-style:dashed;background:transparent;color:var(--ink-2)}.dvtl.st-done{border-color:var(--ok);opacity:.8}
-.dvtl-prog{color:var(--ink-3);font-variant-numeric:tabular-nums}.dvtl-ship{position:absolute;z-index:1;pointer-events:none;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}.dv-ic{color:var(--accent)}
+.dvtl>.bin{gap:6px}.dvtl-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.dvmore{align-self:flex-start;margin-top:4px}.dvtl-prog{flex:none;color:var(--ink-3);font-variant-numeric:tabular-nums}.dvtl-ship{position:absolute;z-index:1;pointer-events:none;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}.dv-ic{color:var(--accent)}
 .dvrd{display:flex;flex-direction:column;gap:1px;font-size:11px;color:var(--ink-2)}.dvrdl.risk-high{color:var(--bad)}.dvrdl.risk-med{color:var(--warn)}
 .dvcard:hover{border-color:var(--accent)}.dvcard.selected{outline:2px solid var(--accent)}.dvcard.st-done{border-left-color:var(--ok);opacity:.8}.dvcard.st-dropped{border-left-color:var(--ink-3);opacity:.6}.dvcard.past{border-left-color:var(--bad)}
 .dvname{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.dvmeta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--ink-2);align-items:center}
@@ -7215,6 +7215,7 @@ function fitSpan0(f = UI.filter){         // the days the shown work covers: its
   S.milestones.forEach(m=>{ if (m.at != null && msVisible(m, f, R)){ const d = atToDay(m.at); add(d, d); } });
   if (!fActive(f)){ gateItems().forEach(g=>{ if (g.day != null) add(g.day, g.day); }); releasesInPlan().forEach(r=>{ const d = isoToDay(r.date); add(d, d); }); }   // gates and releases, when nothing's filtered
   else if (linkedScope(f)) gateItems().forEach(g=>{ if (g.day != null && gateVisible(g, f, R)) add(g.day, g.day); });   // a linked gate is part of what's shown
+  if (!fActive(f) && !hidKind("deliverable") && !S.bars.some(b=>!b.parked)) dvTimeline().items.forEach(x=>add(x.s, x.e));   // no initiatives yet: the deliverables are the work, so one dated milestone doesn't zoom in to its own week
   if (!isFinite(a)) return {a:startDay(), z:planEndDay(), spans, none:true};
   if (R){ a = Math.max(a, R[0]); z = Math.min(z, R[1]); }
   return {a: Math.max(startDay(), mondayOf(a)), z: Math.max(startDay(), Math.min(planEndDay(), z)), spans, a0:a, z0:z};
@@ -11098,7 +11099,19 @@ function dvtlEl(x, style){ const when = x.w.label + (x.band ? " (no Jira sprint 
   return h("button",{type:"button",class:"dvtl st-" + x.d.stage + (x.band ? " band" : "") + (sel && sel.type === "deliverable" && sel.id === x.d.id ? " selected" : ""),"data-dvtl":x.d.id,
     "aria-label":`Deliverable ${x.d.name}, ${when}${x.ship != null ? `, ships ${fmtDay(x.ship)}` : ""}${prog ? ", " + progTitle(P) : ""}${x.d.stage === "done" ? ", done" : ""}.`,
     title:[x.d.name, when, P ? progTitle(P) : "No Jira work linked yet", x.d.stage === "done" ? "Done" : ""].filter(Boolean).join("\n"), style, onclick:()=>select("deliverable", x.d.id)},
-    h("span",{class:"dvtl-name"}, x.d.name), prog ? h("span",{class:"dvtl-prog"}, prog) : null); }
+    h("span",{class:"bin"}, h("span",{class:"dvtl-name"}, x.d.name), prog ? h("span",{class:"dvtl-prog"}, prog) : null)); }
+// The Deliverables rows: more than twelve show the first ten, planned before done, then "Show all 160", so a long list
+// never pushes the workstreams off the page. The choice is remembered, and the one you have open is always drawn.
+const DV_ROWS = 10;
+function dvRows(geo, a, z){
+  const full = packRows(geo, a, z), long = full.count > DV_ROWS + 2, has = x => sel && sel.type === "deliverable" && sel.id === x.id;
+  if (!long || UI.dvAll) return {pk:full, geo, more:long ? dvMoreBtn(geo.length, true) : null};
+  const done = x => x.d.stage === "done", plan = packRows(geo.filter(x=>!done(x)), a, z), dn = packRows(geo.filter(done), a, z), row = x => done(x) ? plan.count + dn.pos.get(x.id) : plan.pos.get(x.id);
+  const on = geo.filter(x=>row(x) < DV_ROWS), open = geo.find(has), pos = new Map(on.map(x=>[x.id, row(x)])); let count = DV_ROWS;
+  if (open && !pos.has(open.id)){ pos.set(open.id, count++); on.push(open); }
+  return {pk:{pos, count}, geo:on, more:dvMoreBtn(geo.length, false)};
+}
+function dvMoreBtn(n, all){ return h("button",{type:"button",class:"linkish dvmore",id:"dvMore","aria-expanded":String(all),onclick:()=>{ UI.dvAll = !all; saveUI(); render(); $("#dvMore")?.focus({preventScroll:true}); }}, all ? "Show fewer" : `Show all ${n.toLocaleString("en-US")}`); }
 function releasesInPlan(){ const a = startDay(), z = planEndDay();
   return (JIRA && JIRA.releases || []).filter(r=>r.date && isoToDay(r.date) >= a && isoToDay(r.date) <= z).sort((x, y)=>x.date < y.date ? -1 : x.date > y.date ? 1 : x.name.localeCompare(y.name)); }
 function releaseIssues(id){ const all = {...(JIRA_ISSUES && JIRA_ISSUES.issues || {}), ...(JIRA && JIRA.issues || {})};
@@ -11208,12 +11221,12 @@ function renderGantt(){
       if (!folded("sec:deliverables")){
         const geo = items.map(x=>{ const at = dayToAt(x.s), to = Math.max(at + 0.3, dayToAt(x.e + 1)), P = dvProgress(x.d), prog = progText(P), text = x.d.name + (prog ? ` · ${prog}` : "");
           return {...x, at, to, P, prog, text, id:x.d.id, z:Math.max(to, at + wk(textW(text) + 30))}; });
-        const pk = packRows(geo, x=>x.at, x=>x.z);
+        const {pk, geo:shown, more} = dvRows(geo, x=>x.at, x=>x.z);
         const track = h("div",{class:"track",style:{height:(10 + Math.max(1, pk.count) * 24) + "px",minHeight:"34px"}});
         track.append(h("div",{class:"grid",style:{backgroundImage:`repeating-linear-gradient(to right, transparent 0, transparent calc(${100/W}% - 1px), var(--rule-2) calc(${100/W}% - 1px), var(--rule-2) ${100/W}%)`}}));
-        geo.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.at / W * 100}%`,minWidth:`${(x.to - x.at) / W * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"})); 
+        shown.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.at / W * 100}%`,minWidth:`${(x.to - x.at) / W * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"})); 
           if (x.ship != null && dayToAt(x.ship) >= 0 && dayToAt(x.ship) <= W) track.append(h("i",{class:"dvtl-ship","aria-hidden":"true",title:`Ships ${fmtDay(x.ship)}`,style:{left:`calc(${dayToAt(x.ship) / W * 100}% - 4px)`,top:(6 + pk.pos.get(x.id) * 24 + 16) + "px"}})); });
-        g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap")), track)); } } }
+        g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap"), more), track)); } } }
   { const ms = meetingsIn("");
     if (ms.length) g.append(secHdr("sec:meetings", "Team meetings", h("i",{class:"mi-cal"}), `${ms.length} not in a workstream`));
     if (ms.length && !folded("sec:meetings")){
@@ -12016,7 +12029,7 @@ function pinBarLabels(g){
     const bin = document.createElement("span"); bin.className = "bin"; bin.append(...kids);
     const l = el.querySelector(":scope > .h.l"); l ? l.after(bin) : el.prepend(bin); });
 }
-// A bar or a milestone, gate or stretch marker whose start is scrolled off to the left keeps its label at the chart's
+// A bar, a deliverable or a milestone, gate or stretch marker whose start is scrolled off to the left keeps its label at the chart's
 // left edge for as long as any of it is on screen, shrinking (with an ellipsis) to the part still showing, so it never
 // covers a neighbor; a marker's label shows ‹ for the marker off to the left. Positions are measured once per draw;
 // a scroll moves only transforms and widths, in one frame. Print shows labels where they start.
@@ -12024,7 +12037,7 @@ let pins = null, pinRaf = 0;
 function pinLabels(){
   const sc = $("#gscroll"), g = $("#gantt"); if (!sc || !g || UI.ws !== "timeline") return;
   if (!pins){ const gr = g.getBoundingClientRect(), at = (el, box) => { const r = el.getBoundingClientRect(); return {el, box, x:r.left - gr.left, w:r.width, mw:el.style.maxWidth, on:false}; };
-    pins = [...g.querySelectorAll(".track > .flag")].map(el=>{ const t = el.querySelector(":scope > .fl-t"); return {...at(el, el), need:t ? el.getBoundingClientRect().width - t.getBoundingClientRect().width + 30 : 28}; }).concat([...g.querySelectorAll(".track > .bar")].map(el=>{ const b = el.querySelector(":scope > .bin"); const av = el.querySelector(":scope > .oav");
+    pins = [...g.querySelectorAll(".track > .flag")].map(el=>{ const t = el.querySelector(":scope > .fl-t"); return {...at(el, el), need:t ? el.getBoundingClientRect().width - t.getBoundingClientRect().width + 30 : 28}; }).concat([...g.querySelectorAll(".track > .bar, .track > .dvtl")].map(el=>{ const b = el.querySelector(":scope > .bin"); const av = el.querySelector(":scope > .oav");
       const r = el.getBoundingClientRect();   // with an avatar, the name stops 4px before it, wherever the bar's padding puts the name
       return b ? {...at(el, b), mw:b.style.maxWidth, bar:true, pad:av ? b.getBoundingClientRect().left - r.left + r.right - av.getBoundingClientRect().left + 4 : 22} : null; }).filter(Boolean)).filter(p=>p.w); }
   const edge = sc.scrollLeft + (parseFloat(g.style.getPropertyValue("--lw")) || 0);
@@ -12225,12 +12238,12 @@ function renderDays(){
         if (!folded("sec:deliverables")){
           const geo = vis.map(x=>{ const a = colOf(x.s), z = Math.max(a, colOf(x.e)), P = dvProgress(x.d), prog = progText(P);
             return {...x, a, z, P, prog, id:x.d.id, zz:Math.max(z + 1, a + Math.ceil((textW(x.d.name + (prog ? " " + prog : "")) + 24) / colW))}; });
-          const pk = packRows(geo, x=>x.a, x=>x.zz);
+          const {pk, geo:shown, more} = dvRows(geo, x=>x.a, x=>x.zz);
           const track = h("div",{class:"track",style:{height:(10 + Math.max(1, pk.count) * 24) + "px",minHeight:"34px",backgroundImage:grid}});
           shadeRow(track);
-          geo.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.a / N * 100}%`,minWidth:`${(x.z - x.a + 1) / N * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"}));
+          shown.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.a / N * 100}%`,minWidth:`${(x.z - x.a + 1) / N * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"}));
             if (x.ship != null && x.ship >= cols[0] && x.ship <= cols[N - 1]) track.append(h("i",{class:"dvtl-ship","aria-hidden":"true",title:`Ships ${fmtDay(x.ship)}`,style:{left:`calc(${(colOf(x.ship) + 0.5) / N * 100}% - 4px)`,top:(6 + pk.pos.get(x.id) * 24 + 16) + "px"}})); });
-          g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel wide"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap")), track)); } } }
+          g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel wide"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap"), more), track)); } } }
   }
   if (!focus) pinTop(g, top0);
   pinnedRows = false;
