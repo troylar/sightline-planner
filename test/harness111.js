@@ -81,7 +81,7 @@ setTimeout(()=>{console.log(checks.join('\n'));console.log('TIMEOUT');process.ex
     ok('large plan is not silently capped at 800 initiatives or 100 tasks',context.initiatives.length===900&&context.initiatives[0].tasks.length===110);
     ev(`S.decisions=Array.from({length:1500},(_,i)=>({id:'dec-large-'+i,text:'\u6f22'.repeat(800),state:'open',owners:[]}));`);
     context=JSON.parse(ev('JSON.stringify(assistantView())'));
-    ok('oversized context fits the UTF-8 output limit',Buffer.byteLength(JSON.stringify(context,null,2))+1024<=ev('MAX_BYTES'));
+    ok('oversized context fits the UTF-8 output limit',Buffer.byteLength(JSON.stringify(context,null,2))+1024<=ev('CONTEXT_BYTES'));
     ok('byte-budget omissions are explicit',context.coverage.decisions.omitted>0&&context.coverage.decisions.total===1500&&!context.coverage.complete);
     const rawBefore=ev('JSON.stringify(S)');ev('assistantView()');ok('budget fitting never mutates plan arrays',ev('JSON.stringify(S)')===rawBefore);
     ev(`S=normalize(JSON.parse(FIX),false);file.baseText=serialize(planOfRecord(S),'plan.json');stopAuto(); startAuto = ()=>{}; file.handle={name:'plan.json'};file.dirty=true;

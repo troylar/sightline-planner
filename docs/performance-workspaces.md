@@ -70,8 +70,8 @@ Each plan mixes in the hard shapes:
 - notes, decisions and risks.
 
 A plan covers at most 104 weeks, so XL is drawn over two years. XL's Jira file is past the page's read limits (5 MB and
-9,000 issues), so the harness loads it in memory to measure the drawing only. A plan past what a save may write (2 MB or
-60,000 entries) is also opened in memory rather than as a file, since the page would open it read-only. The report says
+9,000 issues), so the harness loads it in memory to measure the drawing only. A plan past what a save may write (4 MB or
+150,000 entries) is also opened in memory rather than as a file, since the page would open it read-only. The report says
 so.
 
 **Years of use.** Add `-1y` or `-2y` to a size (`M-1y`, `L-2y`) for a plan that has been used that long: finished work,

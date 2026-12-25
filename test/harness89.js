@@ -57,7 +57,7 @@ async function page(opts = {}){
   await sec(async ()=>{ const {d, ev} = await page(); ev(setup); ev(`UI.ws = "plan"; UI.planTab = "epics"; UI.jiraSort = false; render();`); await wait(20);
     const F = () => JSON.parse(ev("FILE")), host = () => d.querySelector("#jiraWs");
     const pileKeys = () => [...d.querySelectorAll(".srow")].map(x=>x.dataset.sk).sort();
-    ok("S1 Jira work says how many aren't on the plan, with Sort them in bulk", /6 Jira issues in a sprint or your searches aren't on the plan/.test(d.querySelector("#sortCall")?.textContent || ""), d.querySelector("#sortCall")?.textContent || "none");
+    ok("S1 To add offers Sort them in bulk, and leaves the count to the headline", /Sort many at once/.test(d.querySelector("#sortCall")?.textContent || ""), d.querySelector("#sortCall")?.textContent || "none");
     d.querySelector("#sortOpen").click(); await wait(20);
     ok("S2 the pile has sprint work not on the plan (not what its epic already covers)", JSON.stringify(pileKeys()) === JSON.stringify(["ABC-11","ABC-12","ABC-21","ABC-41","ABC-51","ABC-90"]), JSON.stringify(pileKeys()));
     const gs = [...d.querySelectorAll(".sgroup")].map(g=>g.dataset.sg + ":" + g.querySelectorAll(".srow").length);

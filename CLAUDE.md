@@ -136,7 +136,7 @@ prevention is the only real control.
   set `PLAN_SCHEMA` in `tools/sightline-jira-sync.py` to match (tests check), teach the sync's plan reading the new
   shape, and say in the release note that older copies will open the plan read-only. The first save in the new format
   downloads the old file as a backup. The Jira files carry their own `version`: bump `STATUS_FORMAT` / `ISSUES_FORMAT`
-  in the sync and `JIRA_FORMATS` in the page together. Writes stay under 2 MB (`MAX_BYTES`) and 60,000 entries (`MAX_NODES`); reads accept up to
+  in the sync and `JIRA_FORMATS` in the page together. Writes stay under 4 MB (`MAX_BYTES`) and 150,000 entries (`MAX_NODES`; 2 MB and 60,000 before 1.204.0); reads accept up to
   5 MB and 400,000 entries (`MAX_READ_BYTES`, `MAX_READ_NODES`).
 - **Count epics through `epicCounts(key, offSet)`**, which is cached per draw: never build a stand-in bar to call
   `epicRollup`. Every draw-time cache (stories, counts, the epic list) is dropped by `dropJiraMemos()` in `render` and
@@ -193,7 +193,7 @@ prevention is the only real control.
 
 - Decision and risk text typed in the Decisions and Risks tables, or read from a plan file, has no length cap
   (an assistant's `decision.*` / `risk.*` changes are capped at 4,000 characters; notes at 500), so one long paste
-  can push a plan toward the 2 MB limit. The write-size check refuses it with a clear message.
+  can push a plan toward the 4 MB limit. The write-size check refuses it with a clear message.
 - Closed own items stay in the plan until the history slice moves them out. The write-size check (`MAX_BYTES`) is the
   backstop: a save that would pass it is refused before writing, and Today offers to delete closed items older than 30
   days when the plan nears the limit.
