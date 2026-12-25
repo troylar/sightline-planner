@@ -1,5 +1,27 @@
 [
 {
+  "version": "1.201.0",
+  "date": "2026-12-25",
+  "headline": "A faster Timeline on big plans",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "Big plans open and redraw faster",
+      "before": "With hundreds of projects, every change on the Timeline made the browser lay out the whole chart, even the rows far off screen.",
+      "now": "Weeks lays out only the rows near the screen, and Days draws holidays and sprint lines once instead of once for every row. The scrollbar no longer shifts as you scroll. Printing still has every row.",
+      "where": "More, then Timeline, on a plan with hundreds of projects"
+    },
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "Other pages stay quick after you visit the Timeline",
+      "before": "The chart stayed loaded out of sight, which slowed every page you opened after it.",
+      "now": "Leaving the Timeline lets the chart go. Coming back draws it again where you had scrolled to."
+    }
+  ]
+},
+{
   "version": "1.200.0",
   "date": "2026-12-25",
   "headline": "Deliverables you can read on the Timeline",
