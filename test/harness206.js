@@ -53,7 +53,7 @@ async function open({ui, hash, plan, jira} = {}){
     ok("P1 a page with parts has one switch, with the part you're on pressed", !bad.length, bad.join(" | "));
     p.ev("goPart('projects')"); p.$("#pt-tab-list").click(); ok("P2 pressing a part opens it, and focus stays on the switch", p.ev("UI.ws") === "list" && p.d.activeElement?.id === "pt-tab-list");
     p.ev("goCap('forecast')"); const fc = p.$("#ws-people").dataset.part; p.$("#pt-cap-load").click(); ok("P3 People splits capacity into load and forecast", fc === "forecast" && p.$("#ws-people").dataset.part === "load" && p.$('#ezNav [aria-current="page"]')?.dataset.easy === "team");
-    p.ev("goPart('timeline')"); ok("P4 a page with one part has no switch", !p.$(".homesw"));
+    p.ev("goPart('tab-timeline')"); ok("P4 a page with one part has no switch", !p.$(".homesw"));
     p.$("#set-tags").click(); ok("P5 a setting is inside Settings, one press from its list", p.$("#set-home").getAttribute("aria-current") === "page" && p.ev("UI.planTab") === "tags");
     ok("P6 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
