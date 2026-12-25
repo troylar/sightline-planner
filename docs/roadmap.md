@@ -8,7 +8,7 @@ Function names are given instead of line numbers, because lines move.
 
 ## What the code tells us first
 
-- **The plan file cap is 2 MB** (`MAX_BYTES`, checked in `parseText` and `readFile`). The 5 MB cap is for the Jira
+- **The plan file cap was 2 MB** when this was written (`MAX_BYTES`; 4 MB since 1.204.0). The 5 MB cap is for the Jira
   status file. Everything added to the plan (who added what, tags, the change log) has to fit.
 - **Older copies of the page delete fields they don't know.** `normalize` rebuilds every item from a list of known
   fields, so an older page that saves drops everything new. The foundation release (below) has to come before any new
@@ -35,8 +35,8 @@ Since then (to 1.184.0, from [the release history](../CHANGELOG.md)):
 - **Step 7, proposed changes:** also made by dragging a card to another status or sprint on Cards (1.125.0), and
   listed under **Jira inbox → To copy back**.
 - **Step 9, write-back:** not shipped. The sync has no apply command and only makes GET requests to Jira.
-- **Sizes:** plans have opened up to 5 MB since 1.19.0, while saves stay under 2 MB. Since 1.175.5 a save is also
-  refused past 60,000 entries, and a plan opens up to 400,000. Since 1.178.0 and 1.179.0, older snapshots, status
+- **Sizes:** plans have opened up to 5 MB since 1.19.0, and up to 400,000 entries since 1.175.5. Saves
+  stopped at 2 MB and 60,000 entries until 1.204.0, and stop at 4 MB and 150,000 since. Since 1.178.0 and 1.179.0, older snapshots, status
   updates and item updates move to history files beside the plan, one per calendar quarter.
 
 | Release | What | Needs |
@@ -112,7 +112,7 @@ who added what.
   - A page that finds a feature it doesn't know, or a newer schema, opens the plan read-only, with no quick updates:
     "Saved by a newer Sightline. Update this copy to edit."
   - A save by a page older than 1.19 is detected (it drops `savedWith`), with an offer to put back what it removed.
-- **Size:** the read cap goes to 5 MB; the write cap stays at 2 MB until older copies are gone. Undo history is capped
+- **Size:** the read cap goes to 5 MB; the write cap stayed at 2 MB until 1.204.0, and is 4 MB since. Undo history is capped
   by size (it holds whole-plan snapshots).
 - **Proof:** a pure refactor, so every existing test passes unchanged. New tests cover a file changing mid-save,
   subscribe firing once per change, the merge matching the old one, and the read-only and put-back paths.
@@ -225,7 +225,7 @@ vision.md principle 12. Plan work around a Jira item is never deleted because a 
 | D7 | Hidden counts | An info line under the view bar, not a warning |
 | D8 | Authors who leave the team | Keep their ids; show "Former teammate" |
 | D9 | Change log size | 1,000 entries, 30 days or 256 KB; advice, not an audit |
-| D10 | File size | Read up to 5 MB from 1.19; write up to 2 MB until older copies are gone |
+| D10 | File size | Read up to 5 MB from 1.19; write up to 2 MB, then 4 MB from 1.204.0 |
 | D11 | Who can tag | Anyone, as a quick update; managing tag definitions needs Start editing |
 | D12 | Dependencies on Jira items | Warn only; never reschedule |
 | D13 | Older pages and new features | Open read-only, no quick updates |

@@ -1,5 +1,20 @@
 [
 {
+  "version": "1.204.0",
+  "date": "2026-12-25",
+  "headline": "Much bigger plans can be edited",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Saving",
+      "title": "A plan can be twice as big",
+      "before": "Saves stopped at 2 MB or 60,000 entries. A bigger plan opened, but nobody could edit it.",
+      "now": "Saves stop at 4 MB or 150,000 entries. Plans under the old limit work in every copy as before. Past it, copies from 1.175.5 on open the plan but can't save it, and older ones may not open it, so everyone who edits needs this version or newer.",
+      "where": "More, History says how big your plan is"
+    }
+  ]
+},
+{
   "version": "1.203.0",
   "date": "2026-12-25",
   "headline": "Long lists are ten long until you ask for more",
