@@ -1,5 +1,42 @@
 [
 {
+  "version": "1.207.0",
+  "date": "2026-12-25",
+  "headline": "For you asks one thing at a time, and Share writes the week's update",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "For you",
+      "title": "One question at a time",
+      "now": "For you turns what's late, stuck, undecided or new in Jira into questions with the answers on buttons, the most pressing first. Before a date moves, it says what else would move. It stops after seven and says the rest can wait. Not now puts one off until tomorrow, and Put it back takes your last answer back. See just yours or the whole team's, with your own list beside it.",
+      "before": "Today listed everything at once, and fixing something meant finding it on another page.",
+      "where": "The plan, then For you, or More, then Today"
+    },
+    {
+      "kind": "new",
+      "area": "For you",
+      "title": "Decide in one line",
+      "now": "When a decision is due, type what you decided. It's kept with the question and marked as decided.",
+      "where": "For you"
+    },
+    {
+      "kind": "new",
+      "area": "Share",
+      "title": "The week's update, already written",
+      "now": "Share writes an update from the plan for your team or for leaders: what finished, what needs a look, what changed since last week, what's next and what's still to decide. Press a line to say it your way or leave it out, add your own words at the top, and copy it into an email or chat. A picture of the next ten projects to finish can be copied too.",
+      "before": "Status update started from a draft in five boxes.",
+      "where": "The plan, then Share, or More, then Status update"
+    },
+    {
+      "kind": "new",
+      "area": "Share",
+      "title": "What customers can expect",
+      "now": "For customers, nothing is shared until you pick it. What you pick is listed by month, in your words, with no names, status or exact dates.",
+      "where": "Share, then Customers"
+    }
+  ]
+},
+{
   "version": "1.206.0",
   "date": "2026-12-25",
   "headline": "The plan: every project in one picture you can move",

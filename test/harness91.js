@@ -21,7 +21,7 @@ async function page(ui, hash){
     ok("W1 unset, it opens on Coming up", ev("UI.ws") === "upcoming");
     d.querySelector("#startWith").click(); await wait(10);
     const opts = [...d.querySelectorAll("#dlgStart input[name=startWith]")];
-    ok("W2 File, Start with lists the pages, with Coming up chosen", opts.length === 9 && opts[0].checked && opts[0].value === "upcoming", String(opts.length));
+    ok("W2 File, Start with lists the pages, with Coming up chosen", opts.length === 10 && opts[0].checked && opts[0].value === "upcoming", String(opts.length));
     const road = opts.find(x=>x.value === "roadmap"); road.checked = true; road.dispatchEvent(new d.defaultView.Event("change")); await wait(5);
     ok("W3 picking one keeps it for this browser", JSON.parse(ev("localStorage.getItem('timeline-planner-ui')")).startWith === "roadmap");
   });
