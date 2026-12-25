@@ -1,5 +1,47 @@
 [
 {
+  "version": "1.206.0",
+  "date": "2026-12-25",
+  "headline": "The plan: every project in one picture you can move",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "Every project on one page",
+      "now": "The plan opens with one sentence on how things stand, up to three things that need a look, and the next six weeks. See it by project, by person or by date, for two weeks to a year. With many projects, each workstream is one line that says how many are due when, and opens ten at a time.",
+      "where": "Projects, then The plan"
+    },
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "Try a move before you keep it",
+      "now": "Drag a project, or press the arrow keys on its name. The page shows what else would move and what it would clash with. Nothing changes until you press Keep it, and you can still put it back after that. Jira's own dates stay in Jira.",
+      "where": "Projects, then The plan"
+    },
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "A project is a sentence you can change",
+      "now": "Press a project to read who's on it, when it runs, how it's going and what it waits for. Press any of those words to change it.",
+      "where": "Projects, then The plan"
+    },
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "What changed?",
+      "now": "One press shows only the projects that finish later or earlier than a week ago, or are new, with a dashed outline where each one was.",
+      "where": "Projects, then The plan"
+    },
+    {
+      "kind": "fixed",
+      "area": "Quick updates",
+      "title": "What waits for Jira work moves to the right day",
+      "before": "In a shared plan you hadn't started editing, a change could move the projects that wait for Jira work by the plan's older dates instead of the sprint's.",
+      "now": "They follow the dates Jira shows, the same as while you're editing."
+    }
+  ]
+},
+{
   "version": "1.199.0",
   "date": "2026-12-24",
   "headline": "Holidays, meetings and every sprint on one page",

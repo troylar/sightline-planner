@@ -31,12 +31,26 @@ page. **+ Add** asks for a project's name, dates and owner, or a holiday's name 
 Sightline somewhere else, choose **Start Sightline with** in your menu; **Where I left off** is one of the choices.
 Links still open the page they point to.
 
+## The plan
+
+**Projects**, then **The plan**, shows every project in one picture: a name, a bar and the day it finishes. It opens on the next six
+weeks with one sentence on how things stand and up to three projects that need a look. The rest is one press away:
+
+- **By project, person or date**, for two weeks, six weeks, three months or a year. With more than 24 projects in view, each
+  workstream or person is one line of counts until you open it, then ten projects at a time.
+- **Move a project**: drag its bar (or the end of it), or press the arrow keys on its name: a day, a week with Shift, its end with Alt.
+  The page shows what else would move. **Keep it** changes the plan, **Put it back** doesn't. A project scheduled by Jira moves in Jira.
+- **Press a project** to read it as a sentence. Press a word in it to change who's on it, its dates, its status, what it waits for or its workstream.
+- **What changed?** shows only what finishes later or earlier than a week ago, and what's new. Saved copies of the plan can be compared too.
+
+By and Next are kept in this browser, never in the plan. The Timeline and the other pages are still there.
+
 ## Every other page
 
 Sightline has fifteen pages: **Coming up**, **Projects**, **People** and **More** at the top, and eleven under **More**. A page with
 more than one part has a button for each part, so nothing is more than a press away from its page:
 
-- **Projects**: Short list, and Every task (the plan's work as rows).
+- **Projects**: The plan (every project as one picture), Short list, and Every task (the plan's work as rows).
 - **People**: Who's doing what, Load by week (with time off and Jira users), Forecast, and Edit the team (people, groups and skills).
 - **Work**: Today starts with your own list, then shows attention and next actions. Sprint has This sprint (the current sprint by person, workstream or epic) and All work (the plan's Jira work as cards). Jira inbox shows what to add (synced epics and stories that aren't on the plan yet) beside what to copy back (changes someone asked for in Jira), or one of them. **Not now** sets something aside for everyone; **Done** takes a change off your own list until the next sync checks it.
 - **Plan**: Timeline shows planned work. Dates lists the milestones, each with the gates its projects wait for under it; Must be true first lists every gate. Decisions and risks shows both lists side by side, or one of them. Holidays and meetings shows the holidays ahead, the meetings and what happens every sprint side by side, or one of them with everything you can set (Every sprint has the timeboxes, ceremonies and process blocks).
