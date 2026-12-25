@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-HELPERS = ("sightline-app.py", "sightline-jira-sync.py", "sightline-assistant.py")
+HELPERS = ("sightline-app.py", "sightline-jira-sync.py", "sightline-dailies-sync.py", "sightline-assistant.py")
 
 
 def stage(to: Path) -> str:

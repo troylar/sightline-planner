@@ -131,7 +131,7 @@ permissions for access. The page makes no network requests: its font is embedded
 and item updates older than 30 days move into history files beside the plan, one per quarter, so the plan file stays
 small. Each item's latest update and the newest snapshot and status update stay in the plan file.
 
-[Assistant setup](docs/assistant-workflow.md) · [Jira setup](docs/jira.md) · [Sharing and recovery](docs/onedrive.md).
+[Assistant setup](docs/assistant-workflow.md) · [Jira setup](docs/jira.md) · [Live work from Dailies](docs/dailies.md) · [Sharing and recovery](docs/onedrive.md).
 
 ## Install
 
@@ -147,7 +147,7 @@ invented example plan in **example/**. Open **my-sightline/sightline.html** and 
 **example/plan.json**, or start your own plan. It never replaces a file that's already there; to update, install into
 a new folder and open your plan from the new app. Since 1.184.0 one skill replaces the seven that earlier versions
 installed; remove the older `sightline-` skill folders your assistant reads. `npx @troylar/sightline helpers` prints the folder that holds the
-Python helpers (the Jira sync and the assistant tools), which need Python 3.10 or later.
+Python helpers (the Jira sync, the Dailies helper and the assistant tools), which need Python 3.10 or later.
 
 ## Try it with an invented team plan
 

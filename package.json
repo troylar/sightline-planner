@@ -1,6 +1,6 @@
 {
   "name": "@troylar/sightline",
-  "version": "1.210.0",
+  "version": "1.211.0",
   "description": "Your team's work, in plain sight. One HTML delivery planner, Jira context, and human-reviewed AI planning.",
   "license": "MIT",
   "keywords": [
@@ -20,6 +20,7 @@
     "skills/",
     "dist/sightline-app.py",
     "dist/sightline-assistant.py",
+    "dist/sightline-dailies-sync.py",
     "dist/sightline-jira-sync.py",
     "docs/",
     "README.md",

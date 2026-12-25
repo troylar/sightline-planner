@@ -16,7 +16,7 @@ Open **my-sightline/sightline.html** in Chrome or Edge, then choose **File → O
 | --- | --- |
 | `sightline install [folder]` | Copies the app, the planning skill for your AI assistant, and an invented example plan. |
 | `sightline skills --to <folder>` | Copies only the planning skill. |
-| `sightline helpers` | Prints the folder that holds the Python helpers (the read-only Jira sync and the assistant tools). |
+| `sightline helpers` | Prints the folder that holds the Python helpers (the read-only Jira sync, the Dailies helper and the assistant tools). |
 | `sightline --version` | Shows the version. |
 
 Install never replaces a different file that's already there. To update, upgrade the package, install into a new folder,

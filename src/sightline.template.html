@@ -1746,6 +1746,16 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 }
 @media print{.tpctl,.tpkeep{display:none!important}.tpticks{position:static}}
 @media (forced-colors:active){.tpbar,.tpc,.tpkeep,.tpsp{border:1px solid CanvasText}.tpbar>i{background:Highlight;forced-color-adjust:none}}
+/* ---- what's happening now, from Dailies ---- */
+.danow{flex:none;display:inline-block;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--s2);border:2px solid var(--ez-ink)}
+@media (prefers-reduced-motion:no-preference){.danow{animation:danow 2.4s ease-in-out infinite}@keyframes danow{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--s2) 45%,transparent)}}}
+@media (forced-colors:active){.danow{background:Highlight;forced-color-adjust:none}}
+.dasec{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.dasec>*{max-width:100%}.dals{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0;width:100%}.dals li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start}.dals .ezi{margin-top:2px}.dals :is(b,span){display:block;overflow-wrap:anywhere}.dals span,.dafrom{font-size:15px}.dals span{color:var(--ez-muted)}
+.ez .dafin{display:flex;gap:10px;align-items:center;min-height:44px;border:0;padding:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.ez .dafin:disabled{cursor:default;text-decoration:none}.dadone{margin:0;padding:0 0 0 30px;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}.dadone li{overflow-wrap:anywhere}.dadone a{color:inherit}
+.dapic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 20px}.dapic>div{display:flex;gap:10px;align-items:center;min-width:0}.dapic>div>div:last-child{min-width:0}.dapic b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dapic .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}@media (min-width:1000px){.dapic.six{grid-template-columns:repeat(3,minmax(0,1fr))}}.dafs{display:flex;flex:none;align-items:center;gap:4px}.dafs .ezi{width:28px;height:28px}
+.dagoing{display:flex!important;align-items:center;gap:7px}
+#dlgActivity{font-size:16px;line-height:1.5}#dlgActivity :is(.hint,.btn,code){font-size:15px}#dlgActivity .btn{min-height:44px}#daHow li{margin:8px 0}
+.dappl{list-style:none;margin:12px 0;padding:0}.dappl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:8px 0;border-bottom:1px solid var(--line)}.dappl li>span:nth-child(2){grid-row:2;overflow-wrap:anywhere}.dacmd{display:block;overflow-wrap:anywhere;margin:4px 0 8px}#daHow{margin-top:16px}#daHow summary{cursor:pointer;min-height:32px;font-weight:700}#daHow ol{padding-left:22px}
 /* ---- For you: one question at a time ---- */
 .eznav i{font-style:normal;font-size:15px;font-weight:700;display:inline-block;min-width:24px;box-sizing:border-box;text-align:center;padding:0 6px;margin-left:7px;line-height:22px;border-radius:var(--rad);box-shadow:inset 0 0 0 1px currentColor;text-decoration:none}
 .fy .ezbody,.sh .ezbody{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px 56px;padding-top:22px}
@@ -2507,7 +2517,7 @@ const MAX_BYTES = 4 * 1024 * 1024, MAX_READ_BYTES = 5 * 1024 * 1024, MAX_DEPTH =
 const OLD_MAX_BYTES = 2 * 1024 * 1024, OLD_MAX_NODES = 60000, CONTEXT_BYTES = 2 * 1024 * 1024;   // CONTEXT_BYTES: the assistant's context file (sightline-assistant.py reads as much)
 // Plan format. SCHEMA changes only for a change older copies can't read; new optional parts are named in meta.features,
 // and a copy that finds one it doesn't know opens the plan read-only instead of saving over what it can't see.
-const KNOWN_FEATURES = ["added", "changes", "tags", "jiraRefs", "proposals", "laneDates", "capacity", "cardViews", "viewZoom", "updateEdits", "inactive", "teamCapacity", "deliverables", "approvals", "snapshots", "reports", "followUps", "commitments", "planningGuide", "appVia1", "forecast1", "capacity1", "viewHide1", "stories1", "skills1", "aiHint1", "msStory1", "descriptions1", "laneIds1", "cardLayout1", "hideWhy1", "captures1", "captureAgain1", "rough1", "histFiles1", "priority1", "workOrder1", "guidance1", "evidence1", "itemOutcome1", "ownItems1", "boards1"];
+const KNOWN_FEATURES = ["added", "changes", "tags", "jiraRefs", "proposals", "laneDates", "capacity", "cardViews", "viewZoom", "updateEdits", "inactive", "teamCapacity", "deliverables", "approvals", "snapshots", "reports", "followUps", "commitments", "planningGuide", "appVia1", "forecast1", "capacity1", "viewHide1", "stories1", "skills1", "aiHint1", "msStory1", "descriptions1", "laneIds1", "cardLayout1", "hideWhy1", "captures1", "captureAgain1", "rough1", "histFiles1", "priority1", "workOrder1", "guidance1", "evidence1", "itemOutcome1", "ownItems1", "boards1", "dailies1"];
 // A deliverable's target: a year, a half or a quarter ("2027", "2027-H1", "2027-Q2"), or "later".
 const TARGET_RE = /^(\d{4})(?:-(Q[1-4]|H[12]))?$/;
 const PR_DRAFT_RE = /^\s*[\[(]?\s*(draft|wip)\s*[\])]?\s*[:\-]?\s/i;    // a draft pull request's title: "Draft: …", "[WIP] …"
@@ -2670,6 +2680,7 @@ const featuresIn = plan => { const f = [];
   if ((plan.guidance || []).length || (plan.decisions || []).some(x=>x && (x.guidance || []).length)) f.push("guidance1");
   if ((plan.own || []).length) f.push("ownItems1");
   if ((plan.boards || []).length) f.push("boards1");
+  if ((plan.bars || []).some(b=>b && b.dailies)) f.push("dailies1");
   const ev = x => x && (x.channel || x.impact || x.role || x.origin);
   if ((plan.deliverables || []).some(d=>d && (ev(d) || (d.about || []).length || (d.refs || []).length || (d.raisedAgain || []).some(ev))) || (plan.bars || []).some(b=>b && (b.refs || []).length)) f.push("evidence1");
   { const dv = new Set((plan.deliverables || []).map(d=>d && d.id)); if ([...(plan.decisions || []), ...(plan.risks || [])].some(x=>x && x.item && dv.has(x.item))) f.push("itemOutcome1"); }     // a risk or decision about an outcome or request
@@ -3033,7 +3044,7 @@ function normalize(input, strict){
   uniq = idMaker();
   d.bars = arr("bars").map((b,i)=>({
     id:uniq(b.id,"bar-"+(i+1)), lane:laneIds.has(str(b.lane)) ? str(b.lane) : d.lanes[0].id, start:Math.min(520,Math.max(0,num(b.start,0))), span:Math.min(520,Math.max(.5,num(b.span,1))),
-    label:str(b.label), chartName:str(b.chartName).slice(0,60), kind:KINDS.some(k=>k[0]===b.kind)?b.kind:"work", owners:ownersOf(b), jira:str(b.jira), ...(b.parked === true ? {parked:true} : {}), epics:[...new Set((Array.isArray(b.epics) ? b.epics : []).map(x=>str(x).trim().toUpperCase()).filter(x=>/^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/.test(x)))].slice(0,50),
+    label:str(b.label), chartName:str(b.chartName).slice(0,60), kind:KINDS.some(k=>k[0]===b.kind)?b.kind:"work", owners:ownersOf(b), jira:str(b.jira), ...(b.parked === true ? {parked:true} : {}), ...(typeof b.dailies === "string" && b.dailies.trim() ? {dailies:b.dailies.replace(/\s+/g, " ").trim().slice(0, 120)} : {}), epics:[...new Set((Array.isArray(b.epics) ? b.epics : []).map(x=>str(x).trim().toUpperCase()).filter(x=>/^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/.test(x)))].slice(0,50),
     ...(Array.isArray(b.storiesOff) && b.storiesOff.length ? {storiesOff:[...new Set(b.storiesOff.map(x=>str(x).trim().toUpperCase()).filter(x=>/^[A-Z][A-Z0-9_]{0,19}-[1-9][0-9]{0,8}$/.test(x)))].slice(-2000)} : {}),
     status:STATUSES.some(s=>s[0]===b.status)?b.status:"notstarted", dependsOn:Array.isArray(b.dependsOn)?b.dependsOn.map(str):[],
     datesFrom: b.datesFrom === "tasks" ? "tasks" : "manual", ...storyField(b.story), ...hintField(b.aiHint), tasks: Array.isArray(b.tasks) ? b.tasks.filter(t=>t && typeof t === "object") : [],
@@ -4273,7 +4284,7 @@ function unsavedOps(){
   unsavedMemo = {gen:changeGen, snap:cleanSnap, ops}; return ops;
 }
 const OP_FIELD = {workOrder:"work order", label:"title", chartName:"chart name", start:"dates", span:"dates", days:"dates", date:"date", at:"date", stretchAt:"stretch date", status:"status", owners:"owners", lane:"workstream",
-  dependsOn:"dependencies", waitsFor:"what it waits for", jira:"Jira link", epics:"epics", storiesOff:"stories switched off", parked:"parked", kind:"kind", blocked:"blocked", what:"name", gate:"name", text:"text",
+  dependsOn:"dependencies", waitsFor:"what it waits for", jira:"Jira link", epics:"epics", storiesOff:"stories switched off", parked:"parked", dailies:"its project in Dailies", kind:"kind", blocked:"blocked", what:"name", gate:"name", text:"text",
   name:"name", goal:"goal", weeks:"length", neededBy:"needed by", tasks:"tasks", _parent:"initiative", color:"color", after:"what it follows"};
 const OP_TYPE = {bars:"Initiative", task:"Task", milestones:"Milestone", gates:"Gate", notes:"Note", people:"Person", lanes:"Workstream", sprints:"Sprint", decisions:"Decision", risks:"Risk",
   groups:"Group", meetings:"Meeting", views:"View", types:"Process block type", blocks:"Process block", updates:"Update", holidays:"Holiday", deliverables:"Deliverable", snapshots:"Snapshot", reports:"Status update", commitments:"Sprint commitment", planningGuide:"Project planning guide", guidance:"What matters now", own:"Own item", boards:"Board", meta:"Plan"};
@@ -4802,7 +4813,7 @@ function noteOlderSave(prev, next){
   if (!prev || !next || !prev.meta || !next.meta) return;
   if (!(prev.meta.savedWith && !next.meta.savedWith)) return;
   const lost = featuresIn(prev).filter(f=>!featuresIn(next).includes(f));
-  const NAMES = {added:"who added what", changes:"the activity log", tags:"tags", jiraRefs:"notes and dependencies on Jira items", proposals:"proposed changes", planningGuide:"the project planning guide", guidance1:"what matters now", evidence1:"evidence and links on requests", itemOutcome1:"risks and decisions about outcomes or requests", ownItems1:"people's own lists", boards1:"boards the team shares"}, words = lost.map(f=>NAMES[f] || f);
+  const NAMES = {added:"who added what", changes:"the activity log", tags:"tags", jiraRefs:"notes and dependencies on Jira items", proposals:"proposed changes", planningGuide:"the project planning guide", guidance1:"what matters now", evidence1:"evidence and links on requests", itemOutcome1:"risks and decisions about outcomes or requests", ownItems1:"people's own lists", boards1:"boards the team shares", dailies1:"where projects' work in Dailies comes from"}, words = lost.map(f=>NAMES[f] || f);
   setBanner("older", "warn", [h("b",{}, "Someone saved this plan with an older copy of Sightline."), lost.length ? ` It dropped ${words.length > 1 ? words.slice(0, -1).join(", ") + " and " + words[words.length - 1] : words[0]}. ` : " Older copies drop parts of the plan they don't know. ",
     lost.length ? h("button",{type:"button",class:"btn",id:"putBack",onclick:()=>putBack(prev)},"Put them back") : null, " Ask everyone to use the latest copy."]);
 }
@@ -4818,6 +4829,7 @@ function putBack(prev){
     (prev.jiraItems || []).forEach(o=>{ const x = (s.jiraItems || []).find(y=>y.id === o.id); if (x && (o.tags || []).length && !(x.tags || []).length){ x.tags = clone(o.tags); n++; } });
     (prev.notes || []).filter(o=>String(o.on || "").startsWith("jira:")).forEach(o=>{ const x = s.notes.find(y=>y.id === o.id); if (!x){ s.notes.push(clone(o)); n++; } else if (!String(x.on || "").startsWith("jira:")){ x.on = o.on; n++; } });
     STAMPED.forEach(k=>(s[k] || []).forEach(x=>fix(k, x))); s.bars.forEach(b=>(b.tasks || []).forEach(t=>fix("task", t)));
+    s.bars.forEach(b=>{ const o = src.get("bars:" + b.id); if (o && o.dailies && !b.dailies){ b.dailies = o.dailies; n++; } });
     ["risks","decisions"].forEach(k=>(s[k] || []).forEach(x=>{ const o = (prev[k] || []).find(y=>y.id === x.id);      // what a risk or decision was about, when that's in the plan again
       if (!x.item && o && o.item && (s.bars.some(b=>b.id === o.item) || (s.deliverables || []).some(d=>d.id === o.item))){ x.item = o.item; n++; } }));
     const have = new Set((s.changes || []).map(c=>c.id)), back = (prev.changes || []).filter(c=>!have.has(c.id)); if (back.length){ s.changes = pruneChanges([...(s.changes || []), ...back]); n += back.length; }
@@ -5900,6 +5912,82 @@ async function connectJiraIssues(){
   inp.click();
 }
 async function refreshJiraIssues(){ if (!jiraIssuesHandle) return; try { if ((await jiraIssuesHandle.queryPermission({mode:"read"})) !== "granted") return; } catch(e){ return; } await readJiraIssues(jiraIssuesHandle, true); }
+// ---- What's happening now, from Dailies (vision.md, "Activity: what's happening now") ----
+// Each person's own helper (tools/sightline-dailies-sync.py) writes one small file into a dailies folder beside the plan.
+// The page reads those files, adds them up and shows them next to the projects they're about. They're untrusted input,
+// like Jira's files. Nothing in them is saved in the plan, sets a status or moves a date; the plan only keeps bar.dailies,
+// the Dailies project someone picked when neither a Jira key nor the name matched.
+const DAILIES_HELPER = /*__DAILIES__*/{"version":"dev","name":"sightline-dailies-sync.py","text":""};
+const DA_FORMAT = 1, DA_BYTES = 1024 * 1024, DA_FILES = 200, DA_PROJECTS = 40, DA_FRESH = 15, DA_DROP = 14, DA_STATES = ["stuck", "working", "waiting"], DA_KINDS = {merged:["pull request merged", "pull requests merged"], task:["task finished", "tasks finished"], stage:["step finished", "steps finished"]}, DA_TALLY = {merged:"merged", task:"tasks", stage:"steps"};
+let DA = null, daDir = null, daPlan = null, daFiles = new Map(), daMemo = null, daAsk = false, daWaits = false, daSig = "", daReading = false;
+const daKey = x => lc(String(x || "").replace(/\s+/g, " ").trim().slice(0, 120));      // names arrive cut to 120, so a longer one is compared that far
+function parseActivity(text, now = Date.now()){
+  if (text.length > DA_BYTES) throw new Error("It's larger than 1 MB.");
+  let o; try { o = JSON.parse(text); } catch(e){ throw new Error("It isn't a valid JSON file."); }
+  if (!o || o.kind !== "sightline-dailies" || !Array.isArray(o.projects)) throw new Error("It isn't from the Dailies helper.");
+  if (!Number.isInteger(o.version) || o.version > DA_FORMAT) throw new Error("It's from a newer helper. Get the latest Sightline to read it.");
+  const t = (v, n) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "", num = v => Number.isInteger(v) && v > 0 && v < 1e5 ? v : 0, list = (v, n) => (Array.isArray(v) ? v : []).filter(x=>x && typeof x === "object").slice(0, n);
+  const at = v => { const x = typeof v === "string" ? Date.parse(v) : NaN; return x > 0 && x <= now + 864e5 ? Math.min(x, now) : 0; }, id = t(o.id, 40), when = at(o.at);      // a clock a little ahead reads as now
+  if (!/^[0-9a-z-]{4,40}$/i.test(id) || !when) throw new Error("It doesn't say whose it is or when it was written.");
+  const seen = new Set(), url = v => { const u = t(v, 300); return /^https:\/\/[^\s@\\"'<>?#]+$/.test(u) ? u : ""; };
+  return {id, person:t(o.person, 60) || "Someone", at:when, every:Math.max(2, Math.min(60, num(o.every) || 5)), since:validIso(o.since) ? o.since : "",
+    projects:list(o.projects, DA_PROJECTS).map(p=>{ const f = p.finished && typeof p.finished === "object" ? p.finished : {};
+      return {name:t(p.name, 120), more:num(p.more), finished:{merged:num(f.merged), task:num(f.tasks), stage:num(f.steps)},
+        now:list(p.now, 12).filter(x=>DA_STATES.includes(x.state)).map(x=>({state:x.state, title:t(x.title, 120), text:t(x.text, 160), at:at(x.at), key:t(x.key, 60), who:list(x.who, 4).map(w=>({name:t(w.name, 60), as:t(w.with, 60)})).filter(w=>w.name)})).filter(x=>x.title || x.text),
+        done:list(p.done, 10).filter(x=>Object.hasOwn(DA_KINDS, x.kind)).map(x=>({kind:x.kind, text:t(x.text, 160), at:at(x.at), key:t(x.key, 60), url:url(x.url)})).filter(x=>x.text)}; }).filter(p=>p.name && !seen.has(daKey(p.name)) && seen.add(daKey(p.name)))}; }
+const daFresh = r => Date.now() - r.at <= Math.max(DA_FRESH, r.every * 3) * 60000;
+// Which project each piece of work is about: a Jira key the plan knows, else the Dailies project someone picked, else the
+// same name. Two projects with that name is a guess, so neither gets it until someone picks. Work inside a project counts
+// for the project. What matches nothing is kept too, under its Dailies name.
+function daIndex(){
+  if (!DA) return null; const m = Math.floor(Date.now() / 60000); if (daMemo && daMemo.S === S && daMemo.J === JIRA && daMemo.DA === DA && daMemo.m === m) return daMemo;
+  const reps = DA.filter(r=>Date.now() - r.at < DA_DROP * 864e5), want = new Set(reps.flatMap(r=>r.projects.flatMap(p=>[...p.now, ...p.done].map(x=>x.key.toUpperCase()))).filter(k=>JKEY.test(k))), picked = new Map(), names = new Map(), keys = new Map(), byId = new Map(S.bars.map(b=>[b.id, b]));
+  const top = b => { let n = 0; while (b.parent && byId.has(b.parent) && n++ < 20) b = byId.get(b.parent); return b.id; }, put = (M, n, id) => { const k = daKey(n); if (!k) return; const xs = M.get(k); if (!xs) M.set(k, [id]); else if (!xs.includes(id)) xs.push(id); };
+  for (const b of S.bars){ if (b.parked) continue; const id = top(b); if (b.dailies) put(picked, b.dailies, id); else { put(names, barTitle(b), id); put(names, b.label, id); put(names, b.chartName, id); }
+    if (want.size) for (const k of [b.jira, ...(b.epics || []), ...(b.tasks || []).map(t=>t.jira), ...storiesOf(b).map(s=>s.key)]){ const u = String(k || "").toUpperCase(); if (want.has(u) && !keys.has(u)) keys.set(u, id); } }
+  const by = new Map(), loose = new Map(), since = reps.reduce((x, r)=>r.since > x ? r.since : x, ""), rec = (M, k, n) => { let x = M.get(k); if (!x) M.set(k, x = {id:M === by ? k : "", name:n, now:new Map(), done:new Map(), more:0, extra:{merged:0, task:0, stage:0}, from:new Set(), as:new Set()}); return x; };
+  for (const r of reps){ const fresh = daFresh(r);
+    for (const p of r.projects){ const n = daKey(p.name), ids = picked.get(n) || (names.get(n)?.length === 1 ? names.get(n) : null), home = ids ? ids.map(id=>rec(by, id, "")) : [rec(loose, daKey(p.name), p.name)], to = x => { const id = keys.get(x.key.toUpperCase()); return id ? [rec(by, id, "")] : home; };
+      home.forEach(x=>{ x.from.add(r); x.as.add(p.name); x.more += p.more; });
+      for (const x of p.now) for (const q of to(x)){ q.from.add(r); const k = [x.state, daKey(x.key || x.title), daKey(x.text)].join("|"), had = q.now.get(k); if (had){ x.who.forEach(w=>{ if (!had.who.some(v=>v.name === w.name && v.as === w.as)) had.who.push(w); }); had.fresh = had.fresh || fresh; had.at = Math.max(had.at, x.at); } else q.now.set(k, {...x, who:[...x.who], fresh}); }
+      if (r.since !== since) continue;        // an older report's "since" is another day, so its finished work isn't added in
+      const left = {...p.finished};
+      for (const x of p.done){ left[x.kind] = Math.max(0, left[x.kind] - 1); for (const q of to(x)){ q.from.add(r); const k = x.url || x.kind + "|" + daKey(x.key) + "|" + daKey(x.text); if (!q.done.has(k)) q.done.set(k, x); } }
+      for (const q of home) for (const k in left) q.extra[k] += left[k]; } }
+  const tidy = x => { const now = [...x.now.values()].sort((a, b)=>DA_STATES.indexOf(a.state) - DA_STATES.indexOf(b.state) || b.fresh - a.fresh || b.at - a.at), done = [...x.done.values()].sort((a, b)=>(b.kind === "merged") - (a.kind === "merged") || b.at - a.at), from = [...x.from].sort((a, b)=>b.at - a.at), live = now.filter(y=>y.state === "working" && y.fresh);
+    return {id:x.id, name:x.name, now, done, more:x.more, from, as:[...x.as], fresh:from.some(daFresh), live, stuck:now.filter(y=>y.state === "stuck" && y.fresh).length, people:[...new Set(live.flatMap(y=>y.who.map(w=>w.name)))], tally:Object.keys(DA_KINDS).map(k=>[k, done.filter(y=>y.kind === k).length + x.extra[k]]).filter(y=>y[1])}; };
+  for (const [k, x] of by) by.set(k, tidy(x)); for (const [k, x] of loose) loose.set(k, tidy(x));
+  return daMemo = {S, J:JIRA, DA, m, by, loose:[...loose.values()].sort((a, b)=>a.name.localeCompare(b.name)), reps, since, names:[...new Map(reps.flatMap(r=>r.projects.map(p=>[daKey(p.name), p.name]))).values()].sort((a, b)=>a.localeCompare(b))}; }
+const daOf = id => { if (present) return null; const I = daIndex(); return I && I.by.get(id) || null; };      // presenting shows the plan, not who's on what right now
+// One look at the folder: only files that changed are read again. The folder can be the plan's own or the dailies one in it.
+async function readActivity(dir, inside){
+  let at = null; try { at = await dir.getDirectoryHandle("dailies"); } catch(e){ if (inside) return false; at = dir; }
+  const next = new Map(); let changed = false, n = 0;
+  for await (const [name, hd] of at.entries()){ if (hd.kind !== "file" || !/^[^.].*\.json$/i.test(name) || ++n > DA_FILES) continue; const was = daFiles.get(name);
+    try { const f = await hd.getFile(); if (was && was.m === f.lastModified && was.z === f.size){ next.set(name, was); continue; } changed = true; const e = {m:f.lastModified, z:f.size}; next.set(name, e);
+      try { if (f.size > DA_BYTES) throw new Error("It's larger than 1 MB."); e.r = parseActivity(await f.text()); } catch(x){ e.why = x.message; } }
+    catch(x){ if (was) next.set(name, was); } }      // being replaced right now: keep what was read, and look again in a minute
+  return {next, changed:changed || next.size !== daFiles.size}; }
+function daTake(r){ daFiles = r.next; const by = new Map(); [...r.next.values()].forEach(e=>{ if (e.r && (!by.has(e.r.id) || by.get(e.r.id).at < e.r.at)) by.set(e.r.id, e.r); }); DA = [...by.values()].sort((a, b)=>b.at - a.at); daMemo = null; }
+async function daOk(dir, ask){ try { return (await dir.queryPermission({mode:"read"})) === "granted" || !!ask && (await dir.requestPermission({mode:"read"})) === "granted"; } catch(e){ return false; } }
+// On open, every minute and when you come back: this plan's own folder, or the plan's folder if it's connected for history.
+async function refreshActivity(ask){
+  const pid = S.meta.planId; if (daPlan !== pid){ daPlan = pid; daDir = null; DA = null; daMemo = null; daFiles = new Map(); daAsk = false; daReading = false; const d = await kvGet("dailiesDir:" + pid); if (daPlan !== pid) return; daDir = d === "off" ? false : d && d.getDirectoryHandle ? d : null; }
+  if (daReading) return; const dir = daDir === false ? null : daDir || (hist.state === "ready" && hist.plan === pid ? hist.dir : null); if (!dir){ if (DA){ DA = null; daMemo = null; daDraw(); } return; }
+  daReading = true;
+  try { if (daDir && !(await daOk(dir, ask === true))){ if (!daAsk){ daAsk = true; daDraw(); } return; } daAsk = false; const r = await readActivity(dir, !daDir); if (daPlan !== pid) return;
+    if (r && (r.changed || !DA)) daTake(r); const sig = DA ? DA.map(x=>x.id + daFresh(x)).join() : ""; if (r && r.changed || sig !== daSig || daWaits){ daSig = sig; daDraw(); } else document.querySelectorAll(".daage").forEach(e=>{ const t = ageOf(new Date(+e.dataset.at).toISOString()); if (e.textContent !== t) e.textContent = t; }); }
+  catch(e){} finally { if (daPlan === pid) daReading = false; } }
+// New activity never interrupts: while you're trying a move, editing or in a window, it waits for the next look.
+function daDraw(){ if (!["theplan", "boards", "settings"].includes(UI.ws)) return; if (tpTrial || tpDrag || tpEdit || bdEdit || document.querySelector("dialog[open]")){ daWaits = true; return; } daWaits = false; renderEasyKept(); }
+async function connectActivity(){
+  if (!window.showDirectoryPicker) return "This browser can't open folders. Use Edge or Chrome.";
+  let dir; try { dir = await showDirectoryPicker({mode:"read", id:"sightline-dailies"}); } catch(e){ return ""; }
+  let r = null; try { r = await readActivity(dir); } catch(e){} const good = r && [...r.next.values()].some(e=>e.r), why = r && [...r.next.values()].map(e=>e.why).find(x=>/newer/.test(x || ""));
+  if (!good) return why || `There's nothing from Dailies in ${dir.name} yet. Choose the dailies folder beside your plan, once someone has shared.`;
+  daPlan = S.meta.planId; daDir = dir; daAsk = false; kvSet("dailiesDir:" + daPlan, dir, true); daTake(r); return true; }
+// Off stays off, even where the plan's folder is connected for history and the files could still be read.
+function disconnectActivity(){ daPlan = S.meta.planId; kvSet("dailiesDir:" + daPlan, "off", true); daDir = false; DA = null; daMemo = null; daFiles = new Map(); daAsk = false; }
 // An issue from the latest sync: the status file first, else the search results (both are written by the same run).
 const jiraOf = key => { const k = String(key || "").trim().toUpperCase(); if (!JKEY.test(k)) return null; return (JIRA && JIRA.issues[k]) || (JIRA_ISSUES && JIRA_ISSUES.issues[k]) || null; };
 const JCAT_STATUS = {todo:"notstarted", inprogress:"inprogress", done:"done"}, JCAT_LABEL = {todo:"to do", inprogress:"in progress", done:"done"};
@@ -7047,10 +7135,10 @@ $("#dlgJira").addEventListener("click", e=>{ if (e.target.id === "dlgJira") e.ta
 (async ()=>{ const dir = await kvGet("jiraDir"); if (dir && dir.getFileHandle){ jiraDir = dir; refreshJiraDir(true); } })();
 // Every minute: reread the Jira files, and refresh the sync-health line even when nothing changed (that's how "late" shows up).
 let lastHealth = "";
-setInterval(()=>{ if (document.hidden) return; refreshJira(); refreshJiraIssues(); refreshJiraDir();
+setInterval(()=>{ if (document.hidden) return; refreshJira(); refreshJiraIssues(); refreshJiraDir(); refreshActivity();
   const H = jiraHealth(), k = H ? [H.overdue, H.handOld, H.otherPlan, jiraAge()].join() : "";
   if (k !== lastHealth){ lastHealth = k; document.querySelectorAll(".jhealth").forEach(el=>el.replaceWith(healthLine())); } }, 60*1000);
-document.addEventListener("visibilitychange", ()=>{ if (!document.hidden){ refreshJira(); refreshJiraIssues(); refreshJiraDir(); } });
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden){ refreshJira(); refreshJiraIssues(); refreshJiraDir(); refreshActivity(); } });
 // ================= icons =================
 // One small line-icon set, drawn in the page (no files, no emoji rendering differences). Each follows the text color.
 const ICON_PATHS = {
@@ -7668,7 +7756,7 @@ function dayCols(){
 // ================= rendering =================
 function remember(){ const a = document.activeElement; if (!a || !a.dataset) return null; return a.dataset.key || (a.id && a.closest("#side") ? "#" + a.id : null); }
 function restore(key){ if (!key) return; const el = key[0] === "#" ? document.getElementById(key.slice(1)) : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (el && !el.disabled) el.focus({preventScroll:true}); }
-const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; tpMemo = null; bdMemo = null; fyMemo = null; };   // after any change to the plan, Jira data or the day
+const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; tpMemo = null; bdMemo = null; fyMemo = null; daMemo = null; };   // after any change to the plan, Jira data or the day
 // Selecting an item, or closing its panel, keeps the chart on screen when nothing it shows has changed since it was drawn:
 // the highlight moves to the elements tagged data-sel and the rest of the page draws as usual. Anything else draws in full:
 // another page or zoom, an edit, Jira, a new day or width, a kind of item not listed here, an item that isn't drawn yet, or
@@ -19502,6 +19590,7 @@ let ezSel = null, ezNeedOpen = false, ezNextAll = false, ezDoneOpen = false, ezR
 const EZ_ICON = {
   done:[["circle",{cx:10,cy:10,r:9,fill:"currentColor"}],["path",{d:"M5.8 10.3l2.9 2.9 5.6-6",fill:"none",stroke:"var(--ez-inv)","stroke-width":"2.2"}]],
   working:[["circle",{cx:10,cy:10,r:8,fill:"none",stroke:"currentColor","stroke-width":2}],["path",{d:"M10 2a8 8 0 0 1 0 16z",fill:"currentColor"}]],
+  waiting:[["circle",{cx:10,cy:10,r:8,fill:"none",stroke:"currentColor","stroke-width":2}],["path",{d:"M10 5v5h4",fill:"none",stroke:"currentColor","stroke-width":2}]],
   stuck:[["path",{d:"M10 1.5 19 18H1z",fill:"none",stroke:"currentColor","stroke-width":2}],["path",{d:"M10 7v5M10 14v1.8",stroke:"currentColor","stroke-width":2}]],
   todo:[["circle",{cx:10,cy:10,r:8,fill:"none",stroke:"currentColor","stroke-width":2}]],
   need:[["path",{d:"M10 0 20 10 10 20 0 10z",fill:"currentColor"}],["path",{d:"M10 5v6M10 13v2",stroke:"var(--ez-mark,var(--ez-ink))","stroke-width":"2.2"}]]};
@@ -19759,6 +19848,7 @@ function ezAskBar(){
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
 const EZ_HOSTS = {boards:"#boardsWs", theplan:"#theplanWs", foryou:"#foryouWs", share:"#shareWs", upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
 function renderEasy(){
+  if (daPlan !== S.meta.planId) refreshActivity();      // another plan has its own Dailies folder
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
   if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "boards") renderBoards(); else if (UI.ws === "theplan") renderThePlan(); else if (UI.ws === "foryou") renderForYou(); else if (UI.ws === "share") renderShare(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
@@ -20031,8 +20121,64 @@ function renderSettings(){
   host.replaceChildren(h("div",{class:"ezbody"}, setJiraCard(), h("div",{class:"ezcols",id:"setCols"},
     col("Plan", r("details", "Plan details", `${ezCut(m.title || "No name yet", 40)}, ${ezN(m.weeks, "week")} from ${fmtDay(startDay())}`, page("details")), r("lanes", "Workstreams", lanes.length ? `${lanes.length}: ${few(lanes)}` : "None yet", ()=>openTimeline("chart")), r("tags", "Tags", (S.tags || []).length ? ezN(S.tags.length, "tag") : "None yet", page("tags")),
       r("cards", "Card layout", "What each card shows", page("cardlayout")), r("guide", "How your team plans", (S.planningGuide || []).length ? `${ezN(S.planningGuide.length, "answer")} for your assistant` : "One question to start, for your assistant", page("guide"))),
-    col("Connections", r("assistant", "Your assistant", AM && AM.dir ? "Connected" : "Not connected yet", ()=>openAssistant()), r("tools", "Dailies and Flightdeck", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools())),
+    col("Connections", r("assistant", "Your assistant", AM && AM.dir ? "Connected" : "Not connected yet", ()=>openAssistant()), r("activity", "What's happening, from Dailies", daState(), ()=>openActivity()), r("tools", "Dailies and Flightdeck", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools())),
     col("This browser", r("theme", "Light or dark", {auto:"Follows your computer", light:"Light", dark:"Dark"}[theme] || "", ()=>$("#theme").click()), r("start", "Start on", (START_WITH.find(x=>x[0] === startChoice()) || START_WITH[0])[1], ()=>openStartWith()), r("pages", "Your pages", pins.length ? pins.join(", ") : "None pinned", e=>{ e?.stopPropagation?.(); showNav(true); }))))); }
+
+// ================= What's happening now, next to each project =================
+// From people's Dailies (see parseActivity). A few lines, always with how old they are: what's stuck, who's on what, and
+// what just finished. "Now" is only for a report from the last few minutes; after that it says when it last heard.
+const DA_FEW = 4, DA_WORD = {stuck:"Stuck", working:"Working", waiting:"Waiting"};
+let daAll = "", daFin = "";
+const daAge = at => h("span",{class:"daage","data-at":String(at)}, ageOf(new Date(at).toISOString()));
+const daWho = xs => tpNames([...new Set(xs.map(w=>w.as ? `${w.name} with ${w.as}` : w.name))], 2);
+const daSince = iso => { const d = validIso(iso) ? isoToDay(iso) : null, n = d == null ? 0 : todayDay() - d; return d == null ? "lately" : n <= 0 ? "today" : n === 1 ? "since yesterday" : n < 7 ? `since ${dayToDate(d).toLocaleDateString("en-US", {weekday:"long", timeZone:"UTC"})}` : `since ${fmtDay(d)}`; };
+const daLine = x => x.state === "waiting" && /^waiting\b/i.test(x.text) ? x.text : `${x.state === "working" && !x.fresh ? "Was working" : DA_WORD[x.state]}${x.text ? ": " + x.text : ""}`;
+const daTally = a => tpAnd(a.tally.map(([k, n])=>`${n} ${DA_KINDS[k][n === 1 ? 0 : 1]}`));
+const daOpenUrl = a => { const u = otherTools().dailies; if (!u || !a || !a.as.length) return ""; try { return new URL("/now", u).href + "#" + new URLSearchParams({project:a.as[0]}); } catch(e){ return ""; } };
+const daFrom = a => h("p",{class:"muted dafrom"}, "From Dailies: ", ...a.from.slice(0, 3).flatMap((r, i)=>[i ? ", " : "", r.person + " ", daAge(r.at)]), a.from.length > 3 ? ` and ${a.from.length - 3} more` : "");
+function daDot(a){ return a && a.live.length ? h("i",{class:"danow",title:`Being worked on now${a.people.length ? " by " + tpNames(a.people, 2) : ""}`,"aria-hidden":"true"}) : null; }
+const daSay = a => a && a.live.length ? `. Being worked on now${a.people.length ? " by " + tpNames(a.people, 2) : ""}` : "";
+// On a project's card.
+function daSection(b){
+  const I = present ? null : daIndex(); if (!I) return null; const a = I.by.get(b.id), can = tpCan() && !(tpTrial && tpTrial.plan), pick = t => h("button",{type:"button",class:"ezlink",id:"daPick","aria-expanded":String(tpEdit === "dailies"),onclick:()=>{ tpEdit = tpEdit === "dailies" ? "" : "dailies"; tpRedraw(tpEdit ? "#daProject" : "#daPick"); }}, t);
+  if (!a) return can && (I.loose.length || b.dailies) ? h("section",{class:"dasec",id:"daSec"}, b.dailies ? h("p",{class:"muted"}, `Nothing from ${b.dailies} in Dailies in the last two weeks.`) : null, pick(b.dailies ? "Change where its work comes from" : "Show its work from Dailies")) : null;
+  const all = daAll === b.id, fin = daFin === b.id, few = all ? a.now : a.now.slice(0, DA_FEW), left = a.now.length + a.more - few.length, url = daOpenUrl(a);
+  return h("section",{class:"dasec",id:"daSec"}, h("h3",{}, a.fresh ? a.now.length ? "Right now" : "Nothing going on right now" : ["Last heard ", daAge(a.from[0].at)]),
+    few.length ? h("ul",{class:"dals"}, ...few.map(x=>h("li",{}, ezIcon(x.state), h("div",{}, h("b",{}, x.title || x.text), h("span",{}, [x.title ? daLine(x) : daLine({...x, text:""}), x.who.length ? daWho(x.who) : ""].filter(Boolean).join(". ")))))) : null,
+    a.now.length > DA_FEW ? h("button",{type:"button",class:"ezlink",id:"daMore","aria-expanded":String(all),onclick:()=>{ daAll = all ? "" : b.id; tpRedraw("#daMore"); }}, all ? "Show fewer" : `Show ${left} more`) : left > 0 ? h("p",{class:"muted"}, `and ${left} more in Dailies`) : null, all && left > 0 ? h("p",{class:"muted"}, `and ${left} more in Dailies`) : null,
+    a.tally.length ? h("button",{type:"button",class:"dafin",id:"daFin","aria-expanded":String(fin),disabled:!a.done.length,onclick:()=>{ daFin = fin ? "" : b.id; tpRedraw("#daFin"); }}, ezIcon("done"), h("span",{}, `${daTally(a)} ${daSince(I.since)}`)) : null,
+    fin && a.done.length ? h("ul",{class:"dadone"}, ...a.done.slice(0, 10).map(x=>h("li",{}, x.url ? h("a",{href:x.url,target:"_blank",rel:"noopener noreferrer"}, x.text) : x.text)), a.tally.reduce((n, y)=>n + y[1], 0) > Math.min(10, a.done.length) ? h("li",{class:"muted"}, `and ${a.tally.reduce((n, y)=>n + y[1], 0) - Math.min(10, a.done.length)} more in Dailies`) : null) : null,
+    daFrom(a), url || can && b.dailies ? h("div",{class:"tpgo"}, url ? h("a",{class:"ezlink",id:"daOpen",href:url,target:"_blank",rel:"noopener noreferrer"}, "Open in Dailies") : null, can && b.dailies ? pick("Change where it comes from") : null) : null); }
+function daEditor(b){ const I = daIndex(), used = b.dailies && !I.names.some(n=>daKey(n) === daKey(b.dailies)) ? [b.dailies] : [], opt = n => h("option",{value:n, selected:daKey(n) === daKey(b.dailies)}, n);
+  return h("div",{class:"tpedit",id:"tpEdit"}, h("label",{for:"daProject"}, "Its project in Dailies"), h("select",{id:"daProject",class:"ezbtn",onchange:e=>{ const v = e.target.value; tpEdit = ""; tpSave(`${chartLabel(b)}: its project in Dailies`, s=>{ const x = s.bars.find(y=>y.id === b.id); if (!x || (x.dailies || "") === v) return NOCHANGE; if (v) x.dailies = v; else delete x.dailies; }, "Saved."); }},
+    h("option",{value:""}, "The one with the same name, if there is one"), ...[...used, ...I.names].map(opt)), h("p",{class:"muted"}, "This is saved in the plan, for everyone. What's happening isn't.")); }
+// On a board: up to six projects with someone on them, stuck ones first.
+function daBusy(F){ const I = daIndex(); if (!I) return []; return [...[...I.by.values()].map(a=>({a, r:F.ix.by.get(a.id)})).filter(x=>x.r), ...I.loose.map(a=>({a}))].filter(x=>x.a.live.length || x.a.stuck).map(x=>({...x, name:x.r ? x.r.name : x.a.name})).sort((p, q)=>q.a.stuck - p.a.stuck || q.a.live.length - p.a.live.length || p.name.localeCompare(q.name)); }
+const daFace = n => bdFace(team().find(p=>daKey(p.name) === daKey(n)) || {id:n, name:n});
+function daPic(c, F){
+  const I = daIndex(), xs = daBusy(F), n = c.w > 2 || c.h > 1 ? 6 : c.w > 1 ? 4 : 2; if (!I) return bdNone(daAsk ? "Open Settings to let Sightline read your Dailies folder again." : "Connect Dailies in Settings, and people's work shows here as it happens.");
+  if (!xs.length) return I.reps.some(daFresh) ? bdNone("Nobody has work going on right now.") : I.reps.length ? h("p",{class:"none"}, "Last heard ", daAge(I.reps[0].at), ". Nothing new since.") : bdNone("No one has shared anything from Dailies in two weeks.");
+  return [h("div",{class:"dapic" + (c.w > 2 && Math.min(n, xs.length) > 4 ? " six" : "")}, ...xs.slice(0, n).map(({a, name})=>{ const x = a.now.find(y=>y.fresh && y.state !== "waiting"), who = a.people.length ? a.people : [...new Set(a.now.filter(y=>y.fresh).flatMap(y=>y.who.map(w=>w.name)))];
+      return h("div",{}, h("div",{class:"dafs"}, x.state === "stuck" ? ezIcon("stuck") : null, ...(who.length ? who.slice(0, x.state === "stuck" ? 1 : 2).map(daFace) : x.state === "stuck" ? [] : [ezIcon("working")])), h("div",{}, h("b",{title:name}, name), h("span",{class:"sub"}, x.state === "stuck" ? `Stuck: ${x.text || x.title}` : x.title || x.text))); })),
+    xs.length > n ? h("p",{class:"sub aft"}, `and ${ezN(xs.length - n, "more project")}`) : null]; }
+const daWords = F => daBusy(F).flatMap(({a, r, name})=>a.now.filter(x=>x.fresh && x.state !== "waiting").map(x=>({st:x.state, text:`${name}: ${x.title || x.text}. ${daLine(x)}${x.who.length ? `. ${daWho(x.who)}` : ""}`, ...(r ? {go:()=>bdOpen(r.id)} : {})})));
+// In Settings: what's connected, and how to share your own.
+const daState = () => { const I = daIndex(); return daAsk ? "Needs your OK to read it" : !I ? "Not connected yet" : !I.reps.length ? "Connected, nothing shared lately" : `${ezN(I.reps.length, "person", "people")}, last heard ${ageOf(new Date(I.reps[0].at).toISOString())}`; };
+function openActivity(said = ""){
+  document.getElementById("dlgActivity")?.remove(); const I = daIndex(), py = "python sightline-dailies-sync.py", cmd = t => h("code",{class:"dacmd"}, t), again = async run => { const r = await run(); openActivity(typeof r === "string" ? r : ""); if (UI.ws === "settings") renderEasy(); };
+  const b = (id, t, run, first) => h("button",{type:"button",class:"btn" + (first ? " primary" : ""),id,onclick:run}, t), bad = [...daFiles.entries()].filter(([, e])=>e.why), shut = ()=>{ dlg.close(); };
+  const dlg = h("dialog",{id:"dlgActivity",class:"dlg","aria-labelledby":"dlgActivityH"}, h("h2",{id:"dlgActivityH"}, "What's happening, from Dailies"),
+    h("p",{class:"hint"}, "Who's working on what, what's stuck and what just finished, next to each project. It's only shown here: nothing from Dailies is saved in the plan or changes a date."),
+    I ? h("div",{id:"daPeople"}, I.reps.length ? h("ul",{class:"dappl"}, ...I.reps.slice(0, 8).map(r=>h("li",{}, h("b",{}, r.person), h("span",{}, tpNames(r.projects.map(p=>p.name), 3)), daAge(r.at)))) : h("p",{}, "Connected. No one has shared anything in the last two weeks."), I.reps.length > 8 ? h("p",{class:"hint"}, `and ${ezN(I.reps.length - 8, "more person", "more people")}`) : null,
+        I.loose.length ? h("p",{class:"hint",id:"daLoose"}, `Not next to a project yet: ${tpNames(I.loose.map(x=>x.name), 5)}. Open a project on The plan, then choose Show its work from Dailies.`) : null, bad.length ? h("p",{class:"hint"}, `${ezN(bad.length, "file")} couldn't be read. ${bad[0][0]}: ${bad[0][1].why}`) : null) : null,
+    h("p",{id:"daMsg",class:"hint",role:"alert"}, said),
+    h("div",{class:"row"}, daAsk ? b("daAgain", "Let Sightline read it", ()=>again(async()=>{ await refreshActivity(true); return daAsk ? "The browser didn't allow it. Try again, and choose Allow." : ""; }), true) : !I ? b("daConnect", "Connect the dailies folder", ()=>again(connectActivity), true) : null, I || daDir ? b("daOff", "Disconnect", ()=>again(async()=>{ disconnectActivity(); return ""; })) : null),
+    h("details",{id:"daHow",open:!I && !daAsk}, h("summary",{}, "Share your own work"), h("p",{class:"hint"}, "Each person shares from their own computer and picks the projects. Anyone who can open the plan's folder can read what's shared: titles, one line on what's happening, and who's on it. Code, commits and notes stay in Dailies."),
+      h("ol",{}, h("li",{}, "Get the helper. It needs Python and Dailies on your computer. ", h("button",{type:"button",class:"btn sm",id:"daHelper",disabled:!DAILIES_HELPER.text,onclick:()=>download(DAILIES_HELPER.text, DAILIES_HELPER.name, "text/x-python")}, "Download the helper")),
+        h("li",{}, "See your Dailies projects: ", cmd(`${py} share "path/to/plan.json"`)), h("li",{}, "Add the names you want to share: ", cmd(`${py} share "path/to/plan.json" "Search"`)), h("li",{}, "Keep it fresh: ", cmd(`${py} install`)), h("li",{}, "Stop at any time: ", cmd(`${py} stop "path/to/plan.json"`)))),
+    h("div",{class:"dlg-actions"}, h("button",{type:"button",class:"btn",id:"daClose",onclick:shut}, "Close")));
+  dlg.addEventListener("close", ()=>{ dlg.remove(); document.querySelector('[data-set="activity"]')?.focus({preventScroll:true}); });
+  document.body.append(dlg); dlg.showModal(); (dlg.querySelector(".btn.primary") || dlg.querySelector("#daClose")).focus(); }
 
 // ================= The plan: the whole plan as one picture =================
 // Every project on one page, by workstream, by person or by date. It opens quiet: one sentence, what needs a look, and the
@@ -20145,10 +20291,10 @@ function tpView(){ const k = tpSpanKey(), narrow = tpNarrow(), m = mondayOf(toda
 const tpWhen = (r, V) => r.late ? [h("b",{}, "Late"), h("small",{}, `due ${fmtDay(r.e)}`)] : r.st[0] === "stuck" ? [h("b",{}, "Stuck"), h("small",{}, fmtDay(r.e))] : r.done ? "Done" : fmtDay(r.e);
 const tpPct = b => { const r = rollupOf(b), e = epicRollup(b); return e && e.total ? Math.round(e.done / e.total * 100) : r && r.n ? r.pct : 0; };
 function tpLine(r, V, C){      // one project: its shape and name, its bar, and the day it finishes
-  const w = C.was && C.was.get(r.id), moved = w && !r.done && w.e != null && (w.s !== r.s || w.e !== r.e), a = V.x(r.s), z = V.x(r.e + 1), on = r.s <= V.z && r.e >= V.a, L = jiraLockOf(r.b), lockd = !!(L && L.dates), link = C.links.get(r.id), pct = r.done ? 100 : on ? tpPct(r.b) : 0;
-  const said = `${r.name}. ${r.st[1]}, ${ezSpan(r.s, r.e)}${r.late ? ", late" : ""}${moved ? `. Was ${ezSpan(w.s, w.e)}` : ""}${r.why.length ? ". " + r.why[0].short : ""}`;
+  const w = C.was && C.was.get(r.id), da = r.done ? null : daOf(r.id), moved = w && !r.done && w.e != null && (w.s !== r.s || w.e !== r.e), a = V.x(r.s), z = V.x(r.e + 1), on = r.s <= V.z && r.e >= V.a, L = jiraLockOf(r.b), lockd = !!(L && L.dates), link = C.links.get(r.id), pct = r.done ? 100 : on ? tpPct(r.b) : 0;
+  const said = `${r.name}. ${r.st[1]}, ${ezSpan(r.s, r.e)}${r.late ? ", late" : ""}${moved ? `. Was ${ezSpan(w.s, w.e)}` : ""}${r.why.length ? ". " + r.why[0].short : ""}${daSay(da)}`;
   return h("div",{class:"tprow" + (tpSel === r.id ? " on" : "") + (tpTrial && tpTrial.moved && tpTrial.moved.has(r.id) ? " moving" : ""),"data-tprow":r.id},
-    h("button",{type:"button",class:"tpnm","data-tp":r.id,"aria-label":said,title:r.name,"aria-expanded":String(tpSel === r.id),onclick:()=>tpPick(r.id),onkeydown:e=>tpKey(e, r.id)}, r.late ? ezIcon("need", "var(--ez-bg)") : ezIcon(r.st[0]), C.why && r.why.length && !r.late ? h("span",{class:"n two"}, r.name, h("small",{}, r.why[0].short)) : h("span",{class:"n"}, r.name), link ? h("span",{class:"tplink"}, link) : null),
+    h("button",{type:"button",class:"tpnm","data-tp":r.id,"aria-label":said,title:r.name,"aria-expanded":String(tpSel === r.id),onclick:()=>tpPick(r.id),onkeydown:e=>tpKey(e, r.id)}, r.late ? ezIcon("need", "var(--ez-bg)") : ezIcon(r.st[0]), C.why && r.why.length && !r.late ? h("span",{class:"n two"}, r.name, h("small",{}, r.why[0].short)) : h("span",{class:"n"}, r.name), daDot(da), link ? h("span",{class:"tplink"}, link) : null),
     h("div",{class:"tpt"}, moved && w.s <= V.z && w.e >= V.a ? h("i",{class:"tpwas",title:`Was ${ezSpan(w.s, w.e)}`,style:{left:V.x(w.s) + "%", width:Math.max(.4, V.x(w.e + 1) - V.x(w.s)) + "%"}}) : null,
       r.late && r.e < C.t && C.t >= V.a ? h("i",{class:"tplate",style:{left:V.x(Math.max(V.a, r.e + 1)) + "%", width:Math.max(0, V.x(C.t + .5) - V.x(Math.max(V.a, r.e + 1))) + "%"}}) : null,
       on ? h("div",{class:`tpbar ${r.b.kind === "waiting" ? "wait" : r.st[0]}${r.s < V.a ? " cutl" : ""}${r.e > V.z ? " cutr" : ""}${lockd ? " lockd" : ""}`,"data-tpbar":r.id,title:`${r.name}, ${ezSpan(r.s, r.e)}${lockd ? ". Jira sets its dates." : ""}`,style:{left:a + "%", width:Math.max(.6, z - a) + "%"}},
@@ -20180,9 +20326,9 @@ function tpPicture(ix, B, C){
   const sel = tpSel && ix.by.get(tpSel), links = new Map(); if (sel){ (sel.b.dependsOn || []).forEach(id=>links.set(id, "Goes before")); ix.rows.forEach(r=>{ if ((r.b.dependsOn || []).includes(tpSel)) links.set(r.id, "Waits for it"); }); }
   const X = {t, links, was:tpTrial && tpTrial.base ? tpTrial.base : B ? B.was : null, fresh:B && B.isNew, why:tpOnly === "need"}, back = h("div",{class:"tpback","aria-hidden":"true"}, ...tpTicks(V.k, V.a, V.z, V.narrow).map(k=>h("i",{class:k.week === false ? "day" : null,style:{left:V.x(k.d) + "%"}})),
       ...(V.k === "1y" ? [] : (S.holidays || []).map(x=>tpIso(x.date)).filter(d=>d != null && d >= V.a && d <= V.z && !isWeekend(d)).map(d=>h("i",{class:"hol",style:{left:V.x(d) + "%", width:100 / V.N + "%"}}))), h("i",{class:"now",style:{left:V.x(t + .5) + "%"}}));
-  const body = seen.map(g=>{ const open = g.flat || (g.k in tpGroupOpen ? tpGroupOpen[g.k] : !many), all = !!tpAll[g.k], shown = all ? g.here : g.here.slice(0, TP_ROWS), off = g.pp ? ezAway(g.pp, V.a, V.z) : [], small = person ? `${g.rows.length ? ezN(g.rows.length, "project") : "Nothing yet"}${g.late ? `, ${g.late} late` : ""}` : ezN(g.rows.length, "project") + (g.late ? `, ${g.late} late` : "");
+  const body = seen.map(g=>{ const open = g.flat || (g.k in tpGroupOpen ? tpGroupOpen[g.k] : !many), all = !!tpAll[g.k], shown = all ? g.here : g.here.slice(0, TP_ROWS), off = g.pp ? ezAway(g.pp, V.a, V.z) : [], small = person ? `${g.rows.length ? ezN(g.rows.length, "project") : "Nothing yet"}${g.late ? `, ${g.late} late` : ""}` : ezN(g.rows.length, "project") + (g.late ? `, ${g.late} late` : ""), going = open ? 0 : g.rows.filter(r=>!r.done && daOf(r.id)?.live.length).length;
     return h("div",{class:"tpg" + (open ? " open" : ""),role:"group","aria-label":g.name}, g.flat ? null : h("div",{class:"tpgh"},
-        h("button",{type:"button",class:"tpnm","data-tpg":g.k,"aria-expanded":String(open && g.here.length > 0),disabled:!g.here.length,onclick:()=>{ tpGroupOpen[g.k] = !open; tpRedraw(`[data-tpg="${CSS.escape(g.k)}"]`); }}, h("span",{class:"tw","aria-hidden":"true"}), h("b",{}, g.name), open && !g.late && g.here.length <= TP_ROWS ? null : h("small",{}, small)),
+        h("button",{type:"button",class:"tpnm","data-tpg":g.k,"aria-expanded":String(open && g.here.length > 0),disabled:!g.here.length,onclick:()=>{ tpGroupOpen[g.k] = !open; tpRedraw(`[data-tpg="${CSS.escape(g.k)}"]`); }}, h("span",{class:"tw","aria-hidden":"true"}), h("b",{}, g.name), open && !g.late && g.here.length <= TP_ROWS ? null : h("small",{}, small), going ? h("small",{class:"dagoing"}, h("i",{class:"danow","aria-hidden":"true"}), `${going} now`, h("span",{class:"vh"}, " being worked on")) : null),
         h("div",{class:"tpt"}, ...off.map(r=>h("i",{class:"tpoff",title:`Away ${ezSpan(r.s, r.e)}`,style:{left:V.x(r.s) + "%", width:Math.max(.5, V.x(r.e + 1) - V.x(r.s)) + "%"}})),
           ...(open ? [] : bk.map(([a, z])=>{ const n = person ? g.here.filter(r=>!r.done && r.s <= z && r.e >= a).length : g.here.filter(r=>r.e >= a && r.e <= z).length; return n ? h("span",{class:"tpc",style:{left:V.x(a) + "%", width:V.x(z + 1) - V.x(a) + "%"}}, h("span",{}, h("b",{}, String(n)), person ? " on" : " due")) : null; }).filter(Boolean))),
         h("span",{class:"tpwhen"}, g.pp && off.length && open ? "" : "")),
@@ -20193,7 +20339,7 @@ function tpPicture(ix, B, C){
   if (!rows.length && !(person && !tpFind && !tpOnly)) return h("p",{class:"tpnone",id:"tpNone"}, tpFind ? `No project, person or workstream matches "${ezCut(tpFind, 40)}".` : tpOnly ? "Nothing needs a look." : "No open projects. Use + Add, or ask your assistant.");
   return h("div",{class:"tppic",id:"tpPic"}, back, h("div",{class:"tphd"}, h("div",{class:"tpticks","aria-hidden":"true"}, h("span",{class:"tpnm"}), h("div",{class:"tpt"}, ...tpTicks(V.k, V.a, V.z, V.narrow).filter(k=>V.x(k.d) < 95.5).map(k=>h("span",{class:k.d <= t && t < k.d + (V.k === "2w" && !V.narrow ? 1 : 7) ? "on" : null,style:{left:V.x(k.d) + "%"}}, k.say))), h("span",{class:"tpwhen"}, "Finishes")), tpBand(V, W)),
     ...body, !body.length ? h("p",{class:"tpnone"}, "No project runs in these weeks.") : null, foot.length ? h("div",{class:"tpfoot"}, ...foot) : null,
-    h("div",{class:"tpkey","aria-hidden":"true"}, ...[["working", "Working"], ["todo", "Not started"], ["stuck", "Stuck"], ["need", "Late"]].map(([k, w])=>h("span",{}, ezIcon(k, "var(--ez-bg)"), w)), tpCan() && !V.narrow ? h("span",{class:"tip"}, "Drag a bar to move it. Nothing changes until you keep it.") : null)); }
+    h("div",{class:"tpkey","aria-hidden":"true"}, ...[["working", "Working"], ["todo", "Not started"], ["stuck", "Stuck"], ["need", "Late"]].map(([k, w])=>h("span",{}, ezIcon(k, "var(--ez-bg)"), w)), rows.some(r=>!r.done && daOf(r.id)?.live.length) ? h("span",{}, h("i",{class:"danow"}), "Being worked on now") : null, tpCan() && !V.narrow ? h("span",{class:"tip"}, "Drag a bar to move it. Nothing changes until you keep it.") : null)); }
 
 // ---- by date: week by week, what finishes, starts and happens. A full week shows its dates and finishes first ----
 function tpDateList(ix, B, C){
@@ -20218,7 +20364,7 @@ function tpCard(ix){
   const say = h("p",{class:"tpsay"}, word("who", who.length ? tpNames(who, 2) : "No one"), who.length === 1 || !who.length ? " is on this, from " : " are on this, from ", word("start", fmtDay(r.s)), " to ", word("end", fmtDay(r.e)), ". It's ", word("status", stw), prog ? `, with ${prog}` : "", ". It waits for ", word("after", after.length ? tpNames(after.map(x=>x.name), 2) : "nothing"), ". It belongs to ", word("lane", lane ? lane.name || "Workstream" : "no workstream"), ".");
   const open = (x, note) => h("li",{}, h("button",{type:"button",onclick:()=>tpPick(x.id)}, x.st ? ezIcon(x.st[0]) : null, h("span",{}, x.name), h("small",{}, note || (x.e ? fmtDay(x.e) : "")))), sec = (t, ...k) => h("section",{}, h("h3",{}, t), ...k), u = updatesFor("bar:" + b.id)[0], gates = (b.waitsFor || []).map(gateById).filter(Boolean);
   return h("aside",{class:"tpcard",id:"tpCard","aria-labelledby":"tpCardH"}, h("div",{class:"tpch"}, h("h2",{id:"tpCardH",tabindex:"-1"}, barTitle(b)), h("button",{type:"button",class:"ezlink",id:"tpCardX",onclick:tpClose}, "Close")),
-    say, can && tpEdit ? tpEditor(r, L, after) : null, r.why.length ? h("ul",{class:"tpwhy"}, ...r.why.slice(0, 4).map(w=>h("li",{}, ezIcon("need", "var(--ez-bg)"), h("span",{}, w.text)))) : null,
+    say, can && tpEdit && tpEdit !== "dailies" ? tpEditor(r, L, after) : null, r.why.length ? h("ul",{class:"tpwhy"}, ...r.why.slice(0, 4).map(w=>h("li",{}, ezIcon("need", "var(--ez-bg)"), h("span",{}, w.text)))) : null, daSection(b), can && tpEdit === "dailies" ? daEditor(b) : null,
     gates.length ? sec("Must be true first", h("ul",{class:"tpls"}, ...gates.map(g=>h("li",{}, h("button",{type:"button",onclick:()=>goTo("gate", g.id)}, h("span",{}, g.gate || "Gate"), h("small",{}, validIso(g.date) ? fmtDay(isoToDay(g.date)) : "No date")))))) : null,
     next.length ? sec("Waiting for this", h("ul",{class:"tpls"}, ...next.slice(0, TP_ITEMS).map(x=>open(x, `starts ${fmtDay(x.s)}`))), next.length > TP_ITEMS ? h("p",{class:"muted"}, `and ${next.length - TP_ITEMS} more`) : null) : null,
     (el=>el ? sec("The work in it", el) : null)(tpTrial && tpTrial.plan ? null : tpInside(b)), u ? sec("Last update", h("p",{}, ezCut(u.text || "", 240))) : null,
@@ -20647,11 +20793,12 @@ function bdQuestion(c, F){ const Q = fyQ(), q = Q.find(x=>x.id === fyCur) || Q[0
   return [h("div",{class:"art"}, bdArt(q, F)), h("div",{class:"bdq"}, said, h("div",{class:"bdsuns"}, ...Array.from({length:total}, ()=>bdE("svg", {viewBox:"0 0 26 16", "aria-hidden":"true"}, bdE("path", {d:"M2 14a11 11 0 0 1 22 0z", style:"fill:var(--s2);stroke:var(--ez-ink);stroke-width:2"}))), h("span",{}, Q.length === 1 ? "Just this one" : `${Q.length} to answer`)), h("h2",{class:q.h.length > 90 ? "long" : null,tabindex:"-1","data-bd":"qh"}, q.h), q.t && q.h.length < 90 ? h("p",{class:"sub"}, ezCut(q.t, 140)) : null,
     h("div",{class:"bdans"}, ...(q.form && tpCan() ? [h("button",{type:"button","data-bd":"qform",onclick:()=>{ goWs("foryou"); $("#fyIn")?.focus(); }}, bdIcon("chat"), h("span",{}, "Answer it"))] : []), ...btns.slice(0, q.form ? 2 : 3).map(ans)), h("div",{class:"fymore"}, no ? h("button",{type:"button",class:"ezlink","data-bd":"qno",disabled:fyBusy,onclick:()=>fyDo(q, no[1])}, no[0]) : null, h("button",{type:"button",class:"ezlink","data-bd":"qall",onclick:()=>goWs("foryou")}, "More answers, on For you")))]; }
 
-// ---- the thirteen, in the order they're offered ----
+// ---- the fourteen, in the order they're offered ----
 // t: its title. z: its size, S: the sizes it can be. p: draws it. w: the same facts in words. k: the words that ask for it.
 const BD_P = {
   ok:{t:"Are we OK?", S:["4x2", "2x2"], cls:"scene", p:bdScene, k:/\bok\b|on track|health|overall|\bteams?\b|status|going well|how are we|leader/i, w:F=>[{st:"date", text:tpTop(F.ix).title}, ...F.teams.map(x=>({st:x.late || x.look && !x.stuck ? "need" : x.stuck ? "stuck" : "done", text:`${x.name}: ${ezN(x.rows.length, "project")}, ${lc(bdHot(x))}`, go:()=>bdTeamWords(x), stay:true}))]},
   look:{t:"Things to look at", S:["4x1", "2x1", "1x1"], p:bdLookPic, k:/look at|problem|risk|wrong|\blate\b|attention|stuck|worr|on time|behind|blocked/i, w:F=>[...bdLooks(F).map(r=>({st:r.st[0] === "stuck" ? "stuck" : "need", text:r.why[0].text, go:()=>bdOpen(r.id)})), ...F.live.filter(r=>!r.why.length && !r.who.length && r.b.kind !== "waiting" && r.s <= F.t + 14).map(r=>({st:"todo", text:`${r.name} has no one on it, and ${r.s > F.t ? "starts" : "started"} ${fmtDay(r.s)}`, go:()=>bdOpen(r.id)}))]},
+  now:{t:"Happening now", S:["2x1", "4x1", "1x1", "2x2"], p:daPic, k:/happening|right now|live\b|working on|doing|dailies|activity/i, w:F=>daWords(F)},
   weeks:{t:"Finishing soon", S:["2x1", "4x1", "1x1"], p:bdWeeks, k:/finish|\bdue\b|soon|ship|deliver|\bweek|month|launch|on time|coming up/i, w:F=>F.live.filter(r=>r.late || r.e <= mondayOf(F.t) + 55).sort(tpOrder).map(bdRow)},
   who:{t:"Who's around", S:["2x1", "2x2"], p:bdWhoPic, k:/away|vacation|holiday|time off|around|who.?s (in|here|out|off)|\bpto\b|\bleave\b/i, w:F=>[...bdSayWho(F), ...F.dates.rows.holidays.filter(x=>x.s >= F.t).slice(0, 6).map(x=>({st:"date", text:`${x.name}, ${fmtDay(x.s)}. Everyone is off`}))]},
   date:{t:"Next big date", S:["1x1", "2x1"], p:bdDatePic, k:/launch|release|\bdates?\b|countdown|milestone|\blive\b|event/i, w:F=>bdDates(F).map(x=>({st:"date", text:`${x.name}, ${fmtDay(x.s)}`}))},

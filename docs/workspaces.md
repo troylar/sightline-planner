@@ -26,7 +26,7 @@ A board is a page of pictures. Four are ready to use, and you can make your own:
   you, with your list beside it. **Leaders** is the short version for a meeting. **Time off** is who's away and what finishes then.
 - **Press a picture's title** to read the same facts in words. Press one of those to open the project.
 - **+ New board**: type what you want to see, such as “Who's away in January, and what finishes then?”, and the pictures that fit are picked.
-  Or pick them yourself. There are thirteen.
+  Or pick them yourself. There are fourteen.
 - **Change this board** lets you add, remove, resize and move pictures. Drag one, or use its arrow buttons. **Undo changes** goes back
   to how it was when you started.
 - **Share** copies the board as a picture or as words, to paste into an email or chat. **Write the weekly update** opens Share.
@@ -97,6 +97,7 @@ If you also use Dailies or Flightdeck, choose **Your other tools** on **More** a
 then shows in the top corner of every page, with one square per tool. The outlined square is where you are. The links open in
 a new tab and are kept in this browser, never in the plan. Until you link one there is no switcher. Dailies picks a new
 address each time it starts, so start it with `dailies web --port 8765` and link `http://127.0.0.1:8765/now`.
+Sightline can also show [what people are doing now, from Dailies](dailies.md), next to each project.
 
 These pages read the plan and never change it on their own. To change something, ask, use **+ Add**, or open its full
 page. **+ Add** asks for a project's name, dates and owner, or a holiday's name and days, and keeps you on the page. In a shared plan, click **Start editing** first; Save and Done editing then show under the top bar.

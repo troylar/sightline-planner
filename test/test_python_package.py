@@ -71,9 +71,9 @@ with tempfile.TemporaryDirectory() as t:
        and {f".sightline/skills/{k}": v for k, v in tree(only).items()} == {k: v for k, v in got.items() if k.startswith(".sightline/skills/")})
 
     helpers = Path(run("helpers").stdout.strip())
-    names = ["sightline-app.py", "sightline-assistant.py", "sightline-jira-sync.py"]
-    ok("helpers prints the folder with the three helpers", sorted(p.name for p in helpers.glob("*.py")) == names, helpers)
-    ok("the app and sync helpers are stamped with the release", all(f'\nPAGE_VERSION = "{RELEASE}"\n' in text(helpers / n) for n in (names[0], names[2])))
+    names = ["sightline-app.py", "sightline-assistant.py", "sightline-dailies-sync.py", "sightline-jira-sync.py"]
+    ok("helpers prints the folder with the four helpers", sorted(p.name for p in helpers.glob("*.py")) == names, helpers)
+    ok("the app and both sync helpers are stamped with the release", all(f'\nPAGE_VERSION = "{RELEASE}"\n' in text(helpers / n) for n in (names[0], names[2], names[3])))
     for n in names:
         r = subprocess.run([sys.executable, helpers / n, "--help"], capture_output=True, text=True, env={**env, "PYTHONIOENCODING": "utf-8"})
         ok(f"{n} runs from there", r.returncode == 0, r.stderr[-300:])
