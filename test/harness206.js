@@ -39,7 +39,7 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("M", async()=>{
     const p = await open({plan:PLAN()}); p.go("more");
     ok("M1 the menu has eleven pages, and four more are at the top", p.$$("#sidenav .sngroup .snp").length === 11 && p.$$("#ezNav [data-easy]").length === 4, p.$$("#sidenav .sngroup .snp").map(x=>x.id).join());
-    ok("M2 More offers the same eleven, after Coming up, Projects and People, each saying what it's for", p.$$("#ezMore [data-page]").map(x=>x.dataset.page).slice(0, 3).join() === "upcoming,projects,team" && p.$$("#ezMore [data-page]").length === 14 && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent.length > 10));
+    ok("M2 More offers the same eleven, after Share, Coming up, Projects and People, each saying what it's for", p.$$("#ezMore [data-page]").map(x=>x.dataset.page).slice(0, 4).join() === "share,upcoming,projects,team" && p.$$("#ezMore [data-page]").length === 15 && p.$$("#ezMore [data-page]").every(x=>x.querySelector("span").textContent.length > 10));
     const lost = [], wrong = [];
     for (const [id, home] of Object.entries(old)){ const b = p.$("#" + id); if (!b){ lost.push(id); continue; } b.click(); const cur = p.$$('#sidenav .sngroup [aria-current="page"], #snpins [aria-current="page"]').map(x=>x.id.replace(/^pin-/, "")); if (cur.join() !== home) wrong.push(`${id}: ${cur.join() || "none"}`); }
     ok("M3 every page of the old menu still opens", !lost.length, lost.join()); ok("M4 …and its new page is the one marked as current", !wrong.length, wrong.join(" | "));

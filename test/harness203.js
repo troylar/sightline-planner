@@ -88,7 +88,7 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("S", async()=>{
     const p = await open({plan:PLAN(), jira:JIRA}); p.ev("goWs('today')"); p.$("#pg-settings").click();
     ok("S1 Settings is a page of its own: where the plan is, Jira, then every setting", p.ev("UI.ws") === "settings" && /only in this browser/.test(p.text("#pageTop h1")) && !!p.$("#setSave") && /Jira is connected/.test(p.text("#settingsWs")) && p.$$("#setCols section").length === 3);
-    ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /None yet/.test(p.text("[data-set=tags]")) && /Not connected yet/.test(p.text("[data-set=assistant]")) && /The plan/.test(p.text("[data-set=start]")), p.text("#setCols"));
+    ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /None yet/.test(p.text("[data-set=tags]")) && /Not connected yet/.test(p.text("[data-set=assistant]")) && /Boards/.test(p.text("[data-set=start]")), p.text("#setCols"));
     p.$("[data-set=details]").click(); ok("S3 a setting opens where you change it", p.ev("UI.ws") === "plan" && p.ev("UI.planTab") === "details");
     const n = p.$("#planName"); ok("S4 Plan details has the plan's name", n.value === "Sample"); n.value = "New name"; n.dispatchEvent(new p.w.Event("input", {bubbles:true})); ok("S5 …and typing there renames it", p.ev("S.meta.title") === "New name", p.ev("S.meta.title"));
     p.ev("jiraDir = {name:'jira', queryPermission:async()=>'granted', getFileHandle:async()=>{ throw new Error('gone'); }}; goWs('settings')"); p.$("#setJiraReload").click(); await new Promise(r=>setTimeout(r, 60));

@@ -1,0 +1,37 @@
+// Boards in a real browser: every picture at every size fits its tile and the page, on a phone and a wide screen, light and
+// dark; every word can be read; a board copies as a picture; and it draws quickly with 400 and 4,000 projects. Invented plans.
+const path = require("path");
+let pw; try { pw = require(process.env.PLAYWRIGHT || "playwright"); } catch(e){ console.log("FAIL  Playwright isn't installed. Run npm ci, then npx playwright install chromium (or set PLAYWRIGHT)."); console.log("\n0/1 passed"); process.exit(1); }
+const HTML = process.env.SIGHTLINE_HTML || path.join(__dirname, "..", "dist", "sightline.html");
+const R = []; const ok = (n, c, x = "") => R.push(`${c ? "PASS" : "FAIL"}  ${n}${x ? "  (" + x + ")" : ""}`);
+setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 170000).unref();
+const make = n => ({meta:{title:"Sample", start:"2026-09-21", weeks:40, sprintWeeks:2, planId:"p-t"}, lanes:Array.from({length:n > 50 ? 24 : 4}, (_, i)=>({id:"l" + i, name:["Search and discovery","Billing","Mobile app","Sign-in and accounts"][i % 4] + (i > 3 ? " " + i : "")})),
+  people:Array.from({length:n > 50 ? 60 : 4}, (_, i)=>({id:"p" + i, name:["Avery Stone","Blake Rivera","Casey Nguyen","Morgan Lee"][i % 4] + (i > 3 ? " " + i : ""), off:i % 5 ? [] : [{from:"2026-10-19", to:"2026-10-23"}]})), holidays:[{date:"2026-10-28", name:"Founders Day"}], gates:[], decisions:[], risks:[], sprints:Array.from({length:20}, (_, i)=>({id:"s" + i, name:"Sprint " + (i + 1), weeks:2})),
+  bars:Array.from({length:n}, (_, i)=>({id:"b" + i, lane:"l" + i % (n > 50 ? 24 : 4), start:2 + i % 6, span:3 + i % 5, label:(i % 3 ? "Item " : "Move every customer to the new checkout and payment page ") + i, owners:["p" + i % 4], status:i % 3 ? "inprogress" : "notstarted", dependsOn:i === 7 ? ["b1"] : []})),
+  milestones:Array.from({length:8}, (_, i)=>({id:"m" + i, what:"Everyone can use release number " + i, at:4 + i % 5, lane:"l0", status:"commit", owners:["p2"]}))});
+(async()=>{
+  const b = await pw.chromium.launch(), errs = [];
+  const run = async ([name, w, h, n, theme]) => {
+    const p = await (await b.newContext({viewport:{width:w, height:h}, permissions:["clipboard-read", "clipboard-write"]})).newPage(); p.on("pageerror", e=>errs.push(String(e))); await p.clock.setFixedTime(new Date("2026-10-15T12:00:00"));
+    await p.addInitScript(t=>localStorage.setItem("timeline-planner-theme", t), theme); await p.goto("file://" + HTML); await p.waitForTimeout(400);
+    const plan = make(n); plan.decisions = [{id:"d1", text:"Which provider do we use for every payment page in every country we sell in?", owners:["p0"], decider:"p0", due:"2026-10-14", state:"open", item:"b1"}]; plan.own = Array.from({length:12}, (_, i)=>({id:"o" + i, text:"Something I said I'd do for team number " + i, owner:"p0"}));
+    await p.evaluate(t=>{ askWhoOnStart = ()=>{}; S = normalize(JSON.parse(t), false); resetHistory(); setMe("p0"); UI.todayScope = "team"; goWs("boards"); render(); }, JSON.stringify(plan));
+    const look = id => p.evaluate(id=>{ const out = {over:document.scrollingElement.scrollWidth - innerWidth, tiny:[], off:[], small:[], cut:[]};
+      for (const x of document.querySelectorAll(id + " *")){ if (x.closest(".bdmini,[inert]")) continue; const r = x.getBoundingClientRect(); if (!r.width || !r.height) continue; const c = getComputedStyle(x), nm = (x.id || String(x.className.baseVal ?? x.className)) + " " + (x.textContent || "").slice(0, 20), word = [...x.childNodes].some(k=>k.nodeType === 3 && k.data.trim());
+        if (word && !x.closest("svg") && parseFloat(c.fontSize) < 15 || word && x.matches("svg text") && r.height < 14) out.tiny.push(nm); if (!x.closest("svg") && r.right > innerWidth + 1) out.off.push(nm); if (x.matches("button,textarea,a[href]") && r.height < 24) out.small.push(nm);
+        const t = x.closest(".bdt"); if (word && t && !x.matches(".vh") && !x.closest("svg")){ const q = t.getBoundingClientRect(); if (r.right > q.right + 1 || r.bottom > q.bottom + 1) out.cut.push(nm); } } return out; }, id);
+    const fits = (what, m) => ok(`${name}: ${what} fits, and every word is big enough to read`, m.over <= 0 && !m.off.length && !m.tiny.length && !m.small.length && !m.cut.length, [m.over, "off", m.off[0], "tiny", m.tiny[0], "small", m.small[0], "cut", m.cut[0]].join(" "));
+    for (const id of ["team", "mine", "leaders", "off"]){ await p.evaluate(id=>bdGo(id), id); await p.waitForTimeout(60); fits(`the ${id} board`, await look("#boardsWs")); }
+    await p.evaluate(()=>{ UI.boards = [{id:"every", n:"Everything", t:Object.keys(BD_P).flatMap(k=>BD_P[k].S.map(z=>({k, z})))}]; bdGo("every"); }); await p.waitForTimeout(60); fits("every picture at every size", await look("#boardsWs")); ok(`${name}: they're all there`, await p.locator(".bdt").count() > 25);
+    await p.evaluate(()=>bdStart()); await p.waitForTimeout(60); fits("a board being changed", await look("#boardsWs"));
+    await p.evaluate(()=>{ delete UI.boards; bdGo("team"); }); await p.click("#bdNewGo"); fits("the new board window", await look("#bdNew")); await p.keyboard.press("Escape"); ok(`${name}: Esc closes it and goes back to the button`, await p.evaluate(()=>!document.querySelector("#bdNew") && document.activeElement.id === "bdNewGo"));
+    if (n > 50){ const ms = await p.evaluate(()=>{ let worst = 0; for (const x of ["team", "mine", "leaders", "off"]){ bdGo(x); const xs = []; for (let i = 0; i < 5; i++){ bdMemo = null; tpMemo = null; fyMemo = null; const t = performance.now(); render(); document.body.offsetHeight; xs.push(performance.now() - t); } worst = Math.max(worst, xs.sort((a, b)=>a - b)[2]); } return Math.round(worst); }); ok(`${name}: the slowest board draws quickly`, ms < (n > 1000 ? 1500 : 500), ms + " ms"); }
+    if (w > 1000 && n < 1000){ await p.evaluate(()=>bdGo("leaders")); await p.click("#bdShareGo"); await p.click("#bdPic"); await p.waitForFunction(()=>/Copied the picture|downloads|can't make/.test(document.querySelector("#bdShare").textContent), null, {timeout:15000});
+      const pic = await p.evaluate(async()=>{ try { const x = await navigator.clipboard.read(), m = await createImageBitmap(await x[0].getType("image/png")), c = document.createElement("canvas"); c.width = m.width; c.height = m.height; const g = c.getContext("2d"); g.drawImage(m, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 404) s.add(d[i] + "," + d[i + 1] + "," + d[i + 2]); return {w:m.width, n:s.size}; } catch(e){ return {w:0, n:0, e:String(e)}; } }); ok(`${name}: the board copies as a picture with its colors in it`, pic.w > 1500 && pic.n > 8, JSON.stringify(pic)); }
+    await p.context().close(); };
+  try { await Promise.all([[["phone", 375, 812, 12, "light"], ["phone, 400 projects", 375, 812, 400, "dark"]], [["tablet", 900, 1000, 40, "light"], ["desktop", 1366, 860, 12, "dark"]]].map(async xs=>{ for (const x of xs) await run(x); }));
+    for (const x of [["desktop, 400 projects", 1366, 860, 400, "light"], ["desktop, 4,000 projects", 1366, 860, 4000, "dark"]]) await run(x);      // one at a time, so the times mean something
+    ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));
+  } catch(e){ ok("no crash", false, String(e && e.stack || e).slice(0, 300)); }
+  await b.close(); console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
+})();

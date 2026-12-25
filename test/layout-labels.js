@@ -75,7 +75,7 @@ function setup([FIX, z]){
       const page = await b.newPage({viewport:{width:1440, height:900}}); page.on("pageerror", e=>errs.push(String(e)));
       await page.goto("file://" + HTML); await page.waitForTimeout(300); await page.evaluate(()=>document.fonts.ready.then(()=>1));
       const st = await page.evaluate(()=>({ws:UI.ws, faces:[...document.fonts].filter(f=>/Rethink/.test(f.family) && /^U\+0-/i.test(f.unicodeRange)).map(f=>`${f.style} ${f.status}`)}));
-      ok("F1 on the first page, the font is already loaded, so its labels are measured right the first time", st.ws === "theplan" && st.faces.length === 1 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
+      ok("F1 on the first page, the font is already loaded, so its labels are measured right the first time", st.ws === "boards" && st.faces.length === 1 && st.faces.every(x=>/ loaded$/.test(x)), JSON.stringify(st)); await page.close();
       const late = await b.newPage({viewport:{width:1440, height:900}}); late.on("pageerror", e=>errs.push(String(e)));
       await late.addInitScript(()=>{ const real = document.fonts.load; document.fonts.load = function(...a){ return new Promise(r=>{ (window.__go = window.__go || []).push(()=>real.apply(document.fonts, a).then(r)); }); }; });
       await late.goto("file://" + HTML + "#ws=timeline"); await late.waitForTimeout(300);

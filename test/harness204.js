@@ -58,12 +58,12 @@ async function open(plan, day = "2026-10-15"){          // a Thursday
   });
   await sec("S", async()=>{
     const p = await open(); p.$("#ezLocal").click(); await wait(80); p.$("#ezSetup").click();
-    ok("S1 Set up this plan asks for its name, on the same page", p.ev("UI.ws") === "theplan" && /called/.test(p.$("#dlgSetup h2").textContent) && /Step 1 of 3/.test(p.$("#dlgSetup").textContent));
+    ok("S1 Set up this plan asks for its name, on the same page", p.ev("UI.ws") === "boards" && /called/.test(p.$("#dlgSetup h2").textContent) && /Step 1 of 3/.test(p.$("#dlgSetup").textContent));
     p.$("#su-name").value = "Team plan"; p.$("#su-next").click(); ok("S2 then who is on the team", p.ev("S.meta.title") === "Team plan" && !!p.$("#su-team"));
     p.$("#su-team").value = "Avery Stone\n\nBlake Rivera\navery stone\n"; p.$("#su-next").click(); ok("S3 each name once", p.ev("S.people.map(x=>x.name).join()") === "Avery Stone,Blake Rivera", p.ev("S.people.map(x=>x.name).join()"));
     p.$("#su-back").click(); ok("S4 Back shows who is already here, and going on adds nobody twice", /Already here: Avery Stone, Blake Rivera/.test(p.$("#dlgSetup").textContent)); p.$("#su-next").click();
     p.$("#np-name").value = "Search relevance"; p.$("#su-next").click();
-    ok("S5 then the first project, and the plan is on the page", p.ev("S.bars.length") === 1 && p.ev("S.people.length") === 2 && !p.$("#dlgSetup") && /Search relevance/.test(p.$("#theplanWs").textContent) && p.ev("UI.ws") === "theplan");
+    ok("S5 then the first project, and it opens The plan with the project on it", p.ev("S.bars.length") === 1 && p.ev("S.people.length") === 2 && !p.$("#dlgSetup") && /Search relevance/.test(p.$("#theplanWs").textContent) && p.ev("UI.ws") === "theplan");
     const q = await open(); q.$("#ezLocal").click(); await wait(80); q.$("#ezSetup").click(); q.$("#su-next").click(); q.$("#su-next").click(); q.$("#su-later").click();
     ok("S6 every step can be left for later", !q.$("#dlgSetup") && q.ev("S.bars.length") === 0 && q.ev("S.people.length") === 0 && !!q.$("#ezSetup"));
     ok("S7 no page errors", ![...p.w.errs, ...q.w.errs].length, [...p.w.errs, ...q.w.errs].join(" | "));

@@ -17,7 +17,7 @@ sightline-plan skill. Record which kind of assistant was used in the team's priv
 version, browser and plan size; omit credentials. Measure assistant waiting time separately from time spent
 navigating, reviewing and applying.
 
-- First launch: The plan opens with the welcome choices, without another navigation click. Empty Today explains that there is
+- First launch: Boards opens with the welcome choices, without another navigation click. Empty Today explains that there is
   no work to assess. Jira-linked work without status data offers a connection action.
 - Choose four exact quarters, including a year boundary. Find an outcome outside the range and recover it through
   Long range. Confirm that changing the range did not change the plan file.
