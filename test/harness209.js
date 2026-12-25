@@ -38,7 +38,7 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
   await sec("Q", async()=>{
     const P = LATE(); P.decisions = [DEC]; const p = await open({plan:P}), was = p.ev("JSON.stringify(planOfRecord(S))");
     ok("Q1 the page asks one thing, and it's the most pressing", H(p) === DEC.text && p.$$(".fyq").length === 1 && /To decide since/.test(p.text(".fyk")), H(p));
-    ok("Q2 the headline and the count on every one of the three pages agree", p.text(".tpslab h1") === "2 things need you" && p.text('[data-trio="foryou"] i') === "2", p.text(".tpslab h1"));
+    ok("Q2 the headline and the count on the menu agree", p.text(".tpslab h1") === "2 things need you" && p.text('[data-easy="foryou"] i') === "2", p.text(".tpslab h1"));
     p.$("#fyIn").value = "Use the second one"; p.$("#fyIn").dispatchEvent(new p.w.Event("input")); p.ev("render()"); ok("Q3 what you're typing survives a refresh", p.$("#fyIn").value === "Use the second one");
     p.$(".fyform").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); await wait(80);
     ok("Q4 the answer is kept with the question, as decided", p.ev("S.decisions[0].state") === "decided" && p.ev("S.decisions[0].text") === "Which provider do we use? Decided: Use the second one", p.ev("JSON.stringify(S.decisions[0])"));
@@ -62,7 +62,7 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
     const was = p.ev("JSON.stringify(planOfRecord(S))"); await hit(p, "Not now"); ok("P2 Not now changes nothing in the plan", p.ev("JSON.stringify(planOfRecord(S))") === was && p.text(".tpslab h1") === "Nothing needs you");
     ok("P3 and is easy to take back", p.text("#fyLaterGo") === "Bring back the one you put off"); p.$("#fyLaterGo").click(); ok("P4 it comes back", H(p).startsWith("Search relevance"));
     await hit(p, "Not now"); p.ev("__later(1); dropJiraMemos(); render()"); ok("P5 and by itself tomorrow", H(p).startsWith("Search relevance"), H(p));
-    await hit(p, "The whole team"); ok("P6 the whole team's questions are one press away", +p.text('[data-trio="foryou"] i') > 1);
+    await hit(p, "The whole team"); ok("P6 the whole team's questions are one press away", +p.text('[data-easy="foryou"] i') > 1);
     await hit(p, "Copy a question for Blake Rivera").catch(()=>{}); ok("P7 a question for someone is copied, ready to send", p.w.__clip.length === 1 && /Usage dashboard was due .*When do you think/.test(p.w.__clip[0]), p.w.__clip.join());
   });
   await sec("S", async()=>{
@@ -89,9 +89,9 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
     p.$('[data-fyon="b1"]').click(); ok("O4 a project you're on opens on The plan", p.ev("UI.ws") === "theplan" && p.text("#tpCardH") === "Search relevance");
   });
   await sec("N", async()=>{
-    const p = await open({plan:LATE()}); ok("N1 the three go together, and the top still has four", p.$$("[data-trio]").map(x=>x.textContent.replace(/\d+/, "")).join() === "The plan,For you,Share" && p.$$("#ezNav [data-easy]").length === 4);
-    p.$('[data-trio="share"]').click(); ok("N2 one press apart", p.ev("UI.ws") === "share" && p.$('[data-trio="share"]').getAttribute("aria-current") === "page"); ok("N3 the older pages are still there, one press away", p.$$("#shareWs .homesw button").map(x=>x.textContent).join() === "Written for you,Write it yourself"); p.$$("#shareWs .homesw button")[1].click(); ok("N4 and open", p.ev("UI.ws") === "delivery-status" || p.ev("curPart()") === "delivery-status", p.ev("UI.ws"));
-    ok("N5 For you can be the page you start with", p.ev('START_WITH.some(x=>x[0] === "foryou")')); p.ev("goWs('foryou'); present = true; render()"); ok("N6 while presenting, nothing can be answered", !p.$(".fyform") && !A(p).some(x=>/^Give|done/.test(x)) && !p.$(".trio"), A(p).join());
+    const p = await open({plan:LATE()}); p.ev("goWs('more')"); ok("N1 the count stays in the menu on every page", p.text('[data-easy="foryou"] i') === "1"); p.ev('barById("b1").status = "done"; render()'); await wait(400); ok("N1b and catches up after a change", !p.$('[data-easy="foryou"] i'), p.text('[data-easy="foryou"]')); p.ev('barById("b1").status = "inprogress"; render()');
+    p.$('#ezNav [data-easy="share"]').click(); ok("N2 Share is one press away", p.ev("UI.ws") === "share" && p.$('#ezNav [aria-current="page"]').dataset.easy === "share"); p.$("#shOwn").click(); ok("N3 from Share you can write one from scratch", p.ev("curPart()") === "delivery-status" && p.$('#ezNav [aria-current="page"]').dataset.easy === "more"); p.ev("goWs('foryou')"); p.$("#fyToday").click(); ok("N4 and from For you, see it all at once", p.ev("curPart()") === "tab-today");
+    ok("N5 For you can be the page you start with", p.ev('START_WITH.some(x=>x[0] === "foryou")')); p.ev("goWs('foryou'); present = true; render()"); ok("N6 while presenting, nothing can be answered, or counted", !p.$(".fyform") && !A(p).some(x=>/^Give|done/.test(x)) && !p.$('[data-easy="foryou"] i'), A(p).join());
     ok("N7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   await sec("H", async()=>{

@@ -1,5 +1,28 @@
 [
 {
+  "version": "1.208.0",
+  "date": "2026-12-25",
+  "headline": "Three pages at the top: The plan, For you and Share",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "The top of every page",
+      "title": "The menu is The plan, For you, Share and More",
+      "now": "Three pages cover most days: see the plan, answer what needs you, share how it's going. The number on For you says how many questions are waiting. Every other page is under More, with Coming up, Projects and People first.",
+      "before": "The top had Coming up, Projects and People, and the three new pages sat inside older ones.",
+      "where": "The top of every page"
+    },
+    {
+      "kind": "improved",
+      "area": "Opening Sightline",
+      "title": "It opens on The plan",
+      "now": "If you picked a page to start with, that still wins. Links and saved addresses open what they always did.",
+      "before": "It opened on Coming up.",
+      "where": "Your menu, then Start Sightline with"
+    }
+  ]
+},
+{
   "version": "1.207.0",
   "date": "2026-12-25",
   "headline": "For you asks one thing at a time, and Share writes the week's update",
@@ -10,7 +33,7 @@
       "title": "One question at a time",
       "now": "For you turns what's late, stuck, undecided or new in Jira into questions with the answers on buttons, the most pressing first. Before a date moves, it says what else would move. It stops after seven and says the rest can wait. Not now puts one off until tomorrow, and Put it back takes your last answer back. See just yours or the whole team's, with your own list beside it.",
       "before": "Today listed everything at once, and fixing something meant finding it on another page.",
-      "where": "The plan, then For you, or More, then Today"
+      "where": "For you, at the top"
     },
     {
       "kind": "new",
@@ -25,7 +48,7 @@
       "title": "The week's update, already written",
       "now": "Share writes an update from the plan for your team or for leaders: what finished, what needs a look, what changed since last week, what's next and what's still to decide. Press a line to say it your way or leave it out, add your own words at the top, and copy it into an email or chat. A picture of the next ten projects to finish can be copied too.",
       "before": "Status update started from a draft in five boxes.",
-      "where": "The plan, then Share, or More, then Status update"
+      "where": "Share, at the top"
     },
     {
       "kind": "new",
@@ -46,28 +69,28 @@
       "area": "The plan",
       "title": "Every project on one page",
       "now": "The plan opens with one sentence on how things stand, up to three things that need a look, and the next six weeks. See it by project, by person or by date, for two weeks to a year. With many projects, each workstream is one line that says how many are due when, and opens ten at a time.",
-      "where": "Projects, then The plan"
+      "where": "The plan, at the top"
     },
     {
       "kind": "new",
       "area": "The plan",
       "title": "Try a move before you keep it",
       "now": "Drag a project, or press the arrow keys on its name. The page shows what else would move and what it would clash with. Nothing changes until you press Keep it, and you can still put it back after that. Jira's own dates stay in Jira.",
-      "where": "Projects, then The plan"
+      "where": "The plan, at the top"
     },
     {
       "kind": "new",
       "area": "The plan",
       "title": "A project is a sentence you can change",
       "now": "Press a project to read who's on it, when it runs, how it's going and what it waits for. Press any of those words to change it.",
-      "where": "Projects, then The plan"
+      "where": "The plan, at the top"
     },
     {
       "kind": "new",
       "area": "The plan",
       "title": "What changed?",
       "now": "One press shows only the projects that finish later or earlier than a week ago, or are new, with a dashed outline where each one was.",
-      "where": "Projects, then The plan"
+      "where": "The plan, at the top"
     },
     {
       "kind": "fixed",

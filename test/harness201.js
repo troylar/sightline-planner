@@ -29,18 +29,18 @@ async function open({ui, hash, plan, jira} = {}){
   const w = dom.window, d = w.document, ev = s=>w.eval(s); await wait(250);
   if (plan){ w.__p = JSON.stringify(plan); w.__j = jira ? JSON.stringify(jira) : ""; ev("askWhoOnStart = ()=>{}; S = normalize(JSON.parse(__p), false); if (__j) JIRA = parseJiraStatus(__j); goWs('upcoming'); render();"); }
   const $ = s=>d.querySelector(s), $$ = s=>[...d.querySelectorAll(s)];
-  return {w, d, ev, $, $$, text:s=>($(s) || {}).textContent || "", rows:()=>$$("#ezTl .ezrow[data-row]").map(x=>x.dataset.row).join(" "), go:k=>$(`#ezNav [data-easy="${k}"]`).click(),
+  return {w, d, ev, $, $$, text:s=>($(s) || {}).textContent || "", rows:()=>$$("#ezTl .ezrow[data-row]").map(x=>x.dataset.row).join(" "), go:k=>{ const top = $(`#ezNav [data-easy="${k}"]`); if (top) top.click(); else { $('#ezNav [data-easy="more"]').click(); $(`#ezMore [data-page="${k}"]`).click(); } },
     item:l=>$$("#ezTl .ezit").find(x=>x.querySelector(".lb").textContent === l)};
 }
 (async()=>{
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
   await sec("O", async()=>{
-    const p = await open(); ok("O1 a first open lands on Coming up, with four pages to choose from", p.ev("UI.ws") === "upcoming" && p.d.body.classList.contains("simple") && p.$$("#ezNav button").map(b=>b.textContent).join() === "Coming up,Projects,People,More" && p.$('#ezNav [aria-current="page"]').textContent === "Coming up");
+    const p = await open(); ok("O1 a first open lands on The plan, with four pages to choose from", p.ev("UI.ws") === "theplan" && p.d.body.classList.contains("simple") && p.$$("#ezNav button").map(b=>b.textContent).join() === "The plan,For you,Share,More" && p.$('#ezNav [aria-current="page"]').textContent === "The plan");
     ok("O2 …and offers the same three ways to start as before", !!p.$("#ezOpenPlan") && !!p.$("#ezNewPlan") && !!p.$("#ezLocal"));
-    const q = await open({ui:{ws:"timeline"}}); ok("O3 someone who used the Timeline before opens on Coming up too", q.ev("UI.ws") === "upcoming", q.ev("UI.ws"));
+    const q = await open({ui:{ws:"timeline"}}); ok("O3 someone who used the Timeline before opens on The plan too", q.ev("UI.ws") === "theplan", q.ev("UI.ws"));
     const l = await open({ui:{ws:"timeline", startWith:""}}); ok("O4 …unless they chose where they left off", l.ev("UI.ws") === "timeline", l.ev("UI.ws"));
     const h = await open({hash:"#ws=timeline"}); ok("O5 a link still opens the page it points to, with the full menu", h.ev("UI.ws") === "timeline" && !h.d.body.classList.contains("simple"));
-    h.$("#navHome").click(); ok("O6 Coming up at the top of the full menu goes back", h.ev("UI.ws") === "upcoming");
+    h.$("#navHome").click(); ok("O6 the name at the top goes to The plan", h.ev("UI.ws") === "theplan");
   });
   await sec("C", async()=>{
     const p = await open({plan:PLAN()}), was = p.ev("JSON.stringify(S)");

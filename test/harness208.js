@@ -34,7 +34,7 @@ async function open({ui, hash, plan, jira} = {}){
   const names = p => p.$$("#tpPic .tprow .n").map(x=>x.textContent).join();
   await sec("O", async()=>{
     const p = await open({plan:PLAN()}), was = p.ev("JSON.stringify(planOfRecord(S))");
-    ok("O1 it's a part of Projects, and the top still has four", p.$('#ezNav [aria-current="page"]')?.dataset.easy === "projects" && p.$$("#ezNav [data-easy]").length === 4 && p.$('#theplanWs .homesw [aria-pressed="true"]')?.textContent === "The plan");
+    ok("O1 it's the first of four at the top, with nothing else to choose between", p.$('#ezNav [aria-current="page"]')?.dataset.easy === "theplan" && p.$$("#ezNav [data-easy]").map(b=>b.dataset.easy).join() === "theplan,foryou,share,more" && !p.$("#theplanWs .homesw"));
     ok("O2 it opens on six weeks, by project, with what's open in each workstream", p.$('[data-tpby="team"]').getAttribute("aria-pressed") === "true" && p.$('[data-tpspan="6w"]').getAttribute("aria-pressed") === "true" && names(p) === "Search relevance,Usage dashboard,Refunds", names(p));
     ok("O3 each project says the day it finishes", p.when("b2") === p.ev("fmtDay(barEndDay(barById('b2')))"), p.when("b2"));
     ok("O4 what's left out is counted, one press away", /1 more starts after .*Show 3 months/.test(p.text("#tpLater")) && p.text("#tpDone") === "Show 1 done", p.text(".tpfoot"));

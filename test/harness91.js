@@ -18,10 +18,10 @@ async function page(ui, hash){
 (async()=>{
   const sec = async fn => { try { await fn(); } catch(e){ ok("section crashed", false, String(e.message).slice(0,140)); } };
   await sec(async ()=>{ const {d, ev} = await page({ws:"timeline"});
-    ok("W1 unset, it opens on Coming up", ev("UI.ws") === "upcoming");
+    ok("W1 unset, it opens on The plan", ev("UI.ws") === "theplan");
     d.querySelector("#startWith").click(); await wait(10);
     const opts = [...d.querySelectorAll("#dlgStart input[name=startWith]")];
-    ok("W2 File, Start with lists the pages, with Coming up chosen", opts.length === 10 && opts[0].checked && opts[0].value === "upcoming", String(opts.length));
+    ok("W2 File, Start with lists the pages, with The plan chosen", opts.length === 10 && opts[0].checked && opts[0].value === "theplan", String(opts.length));
     const road = opts.find(x=>x.value === "roadmap"); road.checked = true; road.dispatchEvent(new d.defaultView.Event("change")); await wait(5);
     ok("W3 picking one keeps it for this browser", JSON.parse(ev("localStorage.getItem('timeline-planner-ui')")).startWith === "roadmap");
   });
