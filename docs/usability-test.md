@@ -112,7 +112,7 @@ with a hint is useful evidence, but is not an unassisted success. Stop any attem
 
 - **Done when:** they identify an open decision, its decider and needed-by date. If no decider is recorded, they
   explicitly identify that gap rather than name an owner as the decider.
-- **Where the answer is:** Work → Today, **Decisions due**; or Delivery → Decisions.
+- **Where the answer is:** More → Today, **Decisions due**; or More → Decisions and risks.
 - **Watch for:** whether they distinguish **Decider** from **Owners**, and where they look first.
 
 ### Task 2: one person's sprint work, and what it's for
@@ -182,7 +182,7 @@ these exercises. If synthetic Jira files are used, connect only their matching d
 Use the synthetic demo plan and its matching Jira files for this task.
 
 - **Done when:** the epic's work has one intended placement, without recreating its Jira facts as manual plan tasks.
-- **Where the answer is:** Work → **Sort Jira work** → **Sort them in bulk**. The Settings route also works.
+- **Where the answer is:** More → **Jira inbox** → **Sort them in bulk**. The Settings route also works.
 - **Watch for:** story-by-story duplication, confusion about **Not ours**, and attempts to change Jira-owned fields.
 
 ## Record each session

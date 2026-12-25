@@ -1,5 +1,5 @@
-// The menu: every page has one home under Work, Delivery, Product updates or Settings; it collapses to a rail whose pages
-// fly out, remembered in this browser. Number keys and old links still land in the right place.
+// The menu: every page has one home under Work, Plan, Share or Sightline, or inside the page that
+// holds it (HOMES, harness206). Number keys and old links still land in the right place.
 const {JSDOM} = require("jsdom"); const fs = require("fs"); const path = require("path");
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || path.join(__dirname,"..","dist","sightline.html"),"utf8").replace(/<link[^>]+fonts[^>]+>/,"");
 const plan = fs.readFileSync(path.join(__dirname,"fixtures","sample-plan.json"),"utf8");
@@ -29,19 +29,19 @@ async function page(fileText){
   const sec = async fn => { try { await fn(); } catch(e){ ok("section crashed", false, String(e.message).slice(0,140)); } };
   await sec(async ()=>{ const {ev, d, w} = await page(); await wait(300); ev(`UI.navOpen = {}; UI.navPins = []; UI.navRail = false; UI.ws = "today"; render();`);   // no pins: each page shows in its group (pins: harness164) await wait(10);
     const pagesOf = g => [...d.querySelectorAll(`#snp-${g} .snp`)].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates).join();
-    ok("R1 Work holds Today, Sprint, Sort Jira work, Cards and Jira change proposals", pagesOf("work") === "today,standup,epics,cards,proposals", pagesOf("work"));
-    ok("R2 Delivery holds every delivery page at one level", pagesOf("delivery") === "timeline,list,people,report,milestones,gates,decisions,risks,snapshots,activity", pagesOf("delivery"));
-    ok("R2a Product updates holds Roadmap and the customer release notes", pagesOf("updates") === "roadmap,notes", pagesOf("updates"));
-    ok("R2b Settings holds setup only", pagesOf("settings") === "details,tags,cardlayout,guide,team,calendar,meetings,types,jira", pagesOf("settings"));
+    ok("R1 Work holds Today, Sprint and Jira inbox", pagesOf("work") === "today,standup,epics", pagesOf("work"));
+    ok("R2 Plan holds Timeline, Dates, Decisions and risks, Holidays and meetings", pagesOf("delivery") === "timeline,milestones,decisions,calendar", pagesOf("delivery"));
+    ok("R2a Share holds Status update, Roadmap and History", pagesOf("updates") === "report,roadmap,activity", pagesOf("updates"));
+    ok("R2b Settings is one page", pagesOf("settings") === "settings", pagesOf("settings"));
     const all = [...d.querySelectorAll("#sidenav .snp")].map(b=>b.dataset.ws || b.dataset.section || b.dataset.updates);
     ok("R3 every page has exactly one home in the menu", all.length === new Set(all).size && !d.querySelector(".tabs, #plannav, #primaryNav, #tabMore"), all.join());
-    ok("R3a each page belongs to the group it sits under", [...d.querySelectorAll("#sidenav .snp[data-section], #sidenav .snp[data-ws]")].every(b=>ev(`workspaceGroup(${JSON.stringify(b.dataset.section ? "plan" : b.dataset.ws)}, ${JSON.stringify(b.dataset.section || "")})`) === b.closest(".sngroup").dataset.group));
+    ok("R3a each page belongs to the group it sits under", [...d.querySelectorAll("#sidenav .sngroup .snp")].filter(b=>b.id !== "set-home").every(b=>ev(`workspaceGroup(${JSON.stringify(b.dataset.section ? "plan" : b.dataset.ws)}, ${JSON.stringify(b.dataset.section || "")})`) === b.closest(".sngroup").dataset.group));
     d.querySelector("#work-sort").click(); await wait(10);
-    ok("R4 Sort Jira work opens in Work and stays there", ev("UI.ws") === "plan" && ev("UI.planTab") === "epics" && ev("workspaceGroup()") === "work" && d.querySelector("#work-sort").getAttribute("aria-current") === "page" && d.querySelector('.sngroup[data-group="work"]').classList.contains("here"));
+    ok("R4 Jira inbox opens in Work and stays there", ev("UI.ws") === "plan" && ev("UI.planTab") === "epics" && ev("workspaceGroup()") === "work" && d.querySelector("#work-sort").getAttribute("aria-current") === "page" && d.querySelector('.sngroup[data-group="work"]').classList.contains("here"));
     d.querySelector("#work-proposals").click(); await wait(10);
     ok("R4a Jira change proposals is a Work page", ev("UI.planTab") === "proposals" && ev("workspaceGroup()") === "work");
-    d.querySelector("#set-calendar").click(); await wait(10);
-    ok("R4b a Settings page opens Settings and opens its group", ev("UI.planTab") === "calendar" && ev("workspaceGroup()") === "settings" && d.querySelector("#tab-plan").getAttribute("aria-expanded") === "true" && d.querySelector("#set-calendar").getAttribute("aria-current") === "page");
+    d.querySelector("#set-details").click(); await wait(10);
+    ok("R4b a Settings page opens Settings and opens its group", ev("UI.planTab") === "details" && ev("workspaceGroup()") === "settings" && d.querySelector("#tab-plan").getAttribute("aria-expanded") === "true" && d.querySelector("#set-home").getAttribute("aria-current") === "page");
     d.querySelector("#tab-plan").click(); await wait(5);
     ok("R4c the group you're in stays open when you click its heading", d.querySelector("#tab-plan").getAttribute("aria-expanded") === "true");
     d.querySelector("#nav-updates").click(); await wait(5);
@@ -51,7 +51,7 @@ async function page(fileText){
     d.querySelector("#tab-timeline").click(); await wait(10);
     ok("R5 Timeline is current; only one page is ever current", ev("UI.ws") === "timeline" && d.querySelectorAll('#sidenav [aria-current="page"]').length === 1);
     d.querySelector("#tab-timeline").focus(); d.querySelector("#sidenav").dispatchEvent(new w.KeyboardEvent("keydown", {key:"ArrowDown", bubbles:true}));
-    ok("R5a Down moves to the next page in the menu", d.activeElement === d.querySelector("#tab-list"));
+    ok("R5a Down moves to the next page in the menu", d.activeElement === d.querySelector("#delivery-milestones"));
     d.dispatchEvent(new w.KeyboardEvent("keydown", {key:"4", bubbles:true})); await wait(10);
     ok("R6 4 opens Settings, never a Delivery or Work page", ev("workspaceGroup()") === "settings" && ev("UI.ws") === "plan" && !["epics","proposals","report","milestones"].includes(ev("UI.planTab")), ev("UI.planTab"));
     d.dispatchEvent(new w.KeyboardEvent("keydown", {key:"2", bubbles:true})); await wait(10);
@@ -60,7 +60,7 @@ async function page(fileText){
     slash(); await wait(10);
     ok("R7a backslash opens the menu of every page, on the page you're on", !menu.hidden && d.querySelector("#pgMenu").getAttribute("aria-expanded") === "true" && menu.contains(d.activeElement), d.activeElement.id);
     d.activeElement.dispatchEvent(new w.KeyboardEvent("keydown", {key:"Escape", bubbles:true})); await wait(10);
-    ok("R7b Esc closes it and goes back to Change", menu.hidden && d.activeElement === d.querySelector("#pgMenu"), d.activeElement.id);
+    ok("R7b Esc closes it and goes back to All pages", menu.hidden && d.activeElement === d.querySelector("#pgMenu"), d.activeElement.id);
     d.querySelector("#pgMenu").click(); await wait(10); d.querySelector("#navToggle").click(); await wait(10);
     ok("R7c so does its close button", menu.hidden && d.querySelector("#navToggle").getAttribute("aria-label") === "Close the menu", d.querySelector("#navToggle").getAttribute("aria-label"));
     ev("present = true; render()"); await wait(5);

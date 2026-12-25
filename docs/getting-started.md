@@ -29,7 +29,7 @@ select **examples/northstar/plan.json**. This is synthetic work, safe to explore
 Release downloads aren't published; [check which version each install route gives you](availability.md).
 
 Sightline opens on **Coming up**, the short view of the next few weeks. Every other page is under **More**. Choose **Settings** in the row at the
-top of any of them, or **Change** for the menu of every page, which is what these guides mean by names like **Settings → Jira connection**.
+top of any of them, or **All pages** for the menu of every page, which is what these guides mean by names like **Settings → Jira connection**.
 
 Choose **More → Roadmap**. Select **Four quarters**, starting **Q4 2026**. Find:
 

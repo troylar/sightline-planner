@@ -74,7 +74,7 @@ The next decisions are concrete:
 3. **Choose a tradeoff using complete enough evidence.** Clarify N09, then discuss reducing scope, sequencing work later, or changing the target. Record what remains uncertain.
 
 Ask the assistant to explain alternatives in the conversation. To see what one alternative does to the forecast,
-try it in **What if we take on something new, or move something up?** under the work order in **Delivery → Capacity**,
+try it in **What if we take on something new, or move something up?** under the work order in **People → Forecast**,
 Forecast (since 1.184.0): Sightline works it out on a copy of the plan, says what would finish later or sooner, and
 names any initiative in the work order that has no estimate yet. It doesn't count Jira issues without points, so
 N09 still has to be supplied as evidence. Nothing is saved. A confident answer without the missing inputs

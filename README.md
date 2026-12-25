@@ -127,7 +127,7 @@ changed from supplied evidence. [Run a team planning session](docs/team-planning
 There is no planning server or account to set up. Shared files need coordinated editing and handoffs: locks are
 advisory, author names are not verified identities, and a local save does not prove cloud delivery. Use file-service
 permissions for access. The page makes no network requests: its font is embedded too. Connect the plan's folder
-(**Delivery → Activity**, **Connect the plan's folder…**) and, when you save while editing, snapshots, status updates
+(**More → History**, **Connect the plan's folder…**) and, when you save while editing, snapshots, status updates
 and item updates older than 30 days move into history files beside the plan, one per quarter, so the plan file stays
 small. Each item's latest update and the newest snapshot and status update stay in the plan file.
 

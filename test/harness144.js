@@ -31,8 +31,8 @@ async function open(){
     const fire = (el, type) => { const e = new w.Event(type, {bubbles:true, cancelable:true}); el.dispatchEvent(e); return e; };
     const key = (el, k) => el.dispatchEvent(new w.KeyboardEvent("keydown", {key:k, bubbles:true, cancelable:true}));
     // The page
-    ok("P1 Cards is under Work, next to Sort Jira work", d.querySelector("#snp-work #work-sort").closest(".snrow").nextElementSibling?.querySelector(".snp")?.id === "work-cards" && ev("workspaceGroup('plan', 'cards')") === "work");
-    ok("P1 …and Settings has a Cards page for the layout", !!d.querySelector('#snp-settings [data-section="cardlayout"]') && ev("workspaceGroup('plan', 'cardlayout')") === "settings");
+    ok("P1 Cards is Sprint's second view, All work", ev("homeId('work-cards')") === "tab-standup" && ev("HOMES.find(p=>p.id === 'tab-standup').parts[1].join()") === "work-cards,All work" && ev("workspaceGroup('plan', 'cards')") === "work");
+    ok("P1 …and Settings holds the card layout", ev("homeId('set-cards')") === "set-home" && ev("workspaceGroup('plan', 'cardlayout')") === "settings");
     ok("P2 the board draws with no errors", !!d.querySelector("#cardsWs .cvboard") && !J("errs").length, J("errs").join(" | "));
     // Rows: workstreams in plan order; within one, cards group under their initiative, with "Not on an initiative" last.
     const rows = [...d.querySelectorAll("#cardsWs .cvrow")].map(r=>r.dataset.row);

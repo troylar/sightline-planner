@@ -1,5 +1,68 @@
 [
 {
+  "version": "1.196.0",
+  "date": "2026-12-24",
+  "headline": "Fifteen pages instead of 31",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "More",
+      "title": "A short list of pages",
+      "before": "More had 33 links, and two of them were called Cards.",
+      "now": "More has 11 pages in four groups. Nothing was removed: pages that belong together are now one page, with a button for each part. Old links still work, and Find knows the old names.",
+      "where": "More"
+    },
+    {
+      "kind": "improved",
+      "area": "Projects",
+      "title": "Every task is one press away",
+      "before": "List was a separate page under More.",
+      "now": "Projects has two buttons, Short list and Every task. L still opens every task.",
+      "where": "Projects > Every task"
+    },
+    {
+      "kind": "improved",
+      "area": "People",
+      "title": "Load, forecast and the team in one place",
+      "before": "Capacity was under More and opened on the forecast. Team was in Settings.",
+      "now": "People has Who's doing what, Load by week, Forecast and Edit the team.",
+      "where": "People"
+    },
+    {
+      "kind": "improved",
+      "area": "Sprint",
+      "title": "This sprint, or all the work",
+      "before": "Cards was a page of its own that looked like Sprint.",
+      "now": "Sprint has two buttons, This sprint and All work.",
+      "where": "More > Sprint"
+    },
+    {
+      "kind": "improved",
+      "area": "Jira inbox",
+      "title": "Everything waiting between Jira and the plan",
+      "before": "Sort Jira work and Jira change proposals were two pages.",
+      "now": "Jira inbox has both: what to add to the plan, and what to copy back into Jira.",
+      "where": "More > Jira inbox"
+    },
+    {
+      "kind": "improved",
+      "area": "Plan pages",
+      "title": "Dates, Decisions and risks, Holidays and meetings",
+      "before": "Milestones, Gates, Decisions, Risks, Work calendar, Meetings, and Timeboxes and ceremonies were seven pages.",
+      "now": "They are three, with a button for each part.",
+      "where": "More > Plan"
+    },
+    {
+      "kind": "improved",
+      "area": "History, Roadmap, Settings",
+      "title": "The rest moved in too",
+      "before": "Activity, Snapshots, Customer release notes and five setup pages each had their own link.",
+      "now": "History has Changes and Saved copies. Roadmap has Notes for customers. Plan details, Tags, Card layout, Planning guide and the Jira connection open from Settings.",
+      "where": "More"
+    }
+  ]
+},
+{
   "version": "1.195.0",
   "date": "2026-12-24",
   "headline": "One count of late work, and lists you can read",

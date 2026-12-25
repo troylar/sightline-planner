@@ -42,7 +42,7 @@ Sightline tab writing its outputs. [Connect the folder and complete a session](a
 | A change to the plan, roadmap goals, a work order or what matters now | Small amendments with stable IDs and current values, each waiting for your review |
 | Prep our grooming | A short agenda that starts with decisions, at most five topics |
 | A tracker check or a Jira draft | Whether top work needs an issue, and a draft in the reply. Sightline never creates issues |
-| Sort Jira work | Placements with reasons, and a list of what it couldn't place |
+| Jira inbox | Placements with reasons, and a list of what it couldn't place |
 | Planning guide text | Copy-ready guidance for Settings, Planning guide |
 
 ### Upgrading from the seven skills
