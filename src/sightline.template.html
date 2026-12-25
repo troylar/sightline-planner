@@ -1095,9 +1095,12 @@ fieldset.recur > select{align-self:flex-start}
 .lgrid{display:grid;grid-template-columns:160px repeat(var(--w),1fr);min-width:980px;font-size:12px}
 .lgrid>.lrow{display:grid;grid-column:1/-1;grid-template-columns:subgrid}.lgrid .p{padding:4px 12px 4px 6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lgrid .c{margin:2px;border-radius:var(--rad);text-align:center;line-height:22px;font-family:var(--font-ui);color:var(--ink-3);background:var(--rule-2)}
-.lgrid .c.n1{background:var(--ok-bg);color:var(--ok)}
-.lgrid .c.n2{background:var(--warn-bg);color:var(--warn);font-weight:600}
-.lgrid .c.n3{background:var(--bad-bg);color:var(--bad);font-weight:700}
+.lgrid .c.n1{color:var(--ink)}
+.lgrid .c.n2{color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
+.lgrid .c.n3{background:var(--ink);color:var(--surface);font-weight:700}   /* how full a week is, by shape: never by red or green alone */
+@media (max-width:700px){.lgrid{grid-template-columns:104px repeat(var(--w),1fr)}}
+.lnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 12px}
+.longall{margin-top:10px;min-height:44px}.sugrid>.longall{grid-column:1/-1;justify-self:start}
 .lgrid .c.off{background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px);color:var(--ink-3)}
 .lgrid .p .ini{vertical-align:1px}
 .loadshade{position:absolute;top:0;bottom:0;pointer-events:none;z-index:0}
@@ -6384,6 +6387,13 @@ function notOursHidden(){ const skip = new Set(S.meta.jiraSkip || []), out = [];
 function notOursBack(keys){ const n = keys.length;
   return decideJira(`${n} Jira issue${n === 1 ? "" : "s"} back in Jira inbox`, s=>{ const cur = s.meta.jiraSkip || [], left = cur.filter(k=>!keys.includes(k)); if (left.length === cur.length) return NOCHANGE;
     s.meta.jiraSkip = left; if (!left.length) delete s.meta.jiraSkip; }).then(ok=>{ renderJiraWs(); return ok; }); }
+// A long list shows its first ten, then a button for the rest. What you opened stays open for this visit.
+const LONG = 20, FIRST_TEN = 10, longOpen = new Set(); let longPrint = false;   // on paper there's no button, so everything prints
+window.addEventListener("beforeprint", ()=>{ if (document.querySelector(".longall")){ longPrint = true; render(); } });
+window.addEventListener("afterprint", ()=>{ if (longPrint){ longPrint = false; render(); } });
+const firstTen = (list, key) => list.length > LONG && !longPrint && !longOpen.has(key) ? list.slice(0, FIRST_TEN) : list;
+const allBtn = (n, key, what, redraw) => n <= LONG || longPrint ? null : h("button",{type:"button",class:"ezlink longall","data-long":key,"aria-expanded":String(longOpen.has(key)),onclick:()=>{ if (longOpen.has(key)) longOpen.delete(key); else longOpen.add(key); redraw(); document.querySelector(`[data-long="${CSS.escape(key)}"]`)?.focus({preventScroll:true}); }},
+  longOpen.has(key) ? `Show the first ${FIRST_TEN}` : `Show all ${n.toLocaleString("en-US")} ${what}`);
 function renderJiraWs0(host){
   if (!$("#dlgJira").open) $("#jiraBody").replaceChildren();          // one copy of the setup controls on the page at a time
   if (!JIRA && !JIRA_ISSUES){
@@ -6412,13 +6422,13 @@ function renderJiraWs0(host){
       h("span",{class:"eacts"}, ...(present ? [] : x.state === "unsorted" ? [h("button",{type:"button",class:"btn onbtn","data-on":x.key,onclick:e=>epicOnMenu(x.key, e.currentTarget)},"On…"), h("button",{type:"button",class:"btn","data-park":x.key,onclick:()=>epicPark(x.key).then(()=>renderJiraWs())},"Park")]
         : x.state === "on" ? [h("button",{type:"button",class:"btn",onclick:()=>{ sel = {type:"bar", id:x.bar.id}; goWs("timeline"); select("bar", x.bar.id); }},"Show"), h("button",{type:"button",class:"btn","data-park":x.key,onclick:()=>epicPark(x.key).then(()=>renderJiraWs())},"Park")]
         : [x.bar ? h("button",{type:"button",class:"btn onbtn","data-on":x.key,onclick:()=>epicBackOn(x.key).then(()=>renderJiraWs())},"Back on") : h("button",{type:"button",class:"btn","data-on":x.key,onclick:e=>epicOnMenu(x.key, e.currentTarget)},"On…")]))); };
-  const pickAll = list => { const ks = list.map(x=>x.key), allOn = ks.length && ks.every(k=>jiraPicks.has(k));
+  const pickAll = list => { if (!list.length) return null; const ks = list.map(x=>x.key), allOn = ks.length && ks.every(k=>jiraPicks.has(k));
     return h("label",{class:"jall"}, h("input",{type:"checkbox",checked:allOn,"aria-label":"Pick all shown",onchange:e=>{ ks.forEach(k=>e.target.checked ? jiraPicks.add(k) : jiraPicks.delete(k)); renderJiraWs(); }}), h("span",{}, `Pick all ${ks.length}${q ? " shown" : ""}`)); };
   const isOpen = (cls, dflt) => UI.jiraOpen && cls in UI.jiraOpen ? UI.jiraOpen[cls] : dflt;      // each group remembers being opened or closed
   const group = (title, list, hint, cls, openIt) => h("details",{class:"egroup " + cls, open: isOpen(cls, openIt) || list.some(x=>jiraPicks.has(x.key)),
       ontoggle:e=>{ UI.jiraOpen = {...(UI.jiraOpen || {}), [cls]: e.currentTarget.open}; saveUI(); }}, h("summary",{}, `${title} (${list.length})`, hint ? h("span",{class:"hint"}, " · " + hint) : null),
     list.length && cls !== "on" && !present ? pickAll(list) : null,
-    list.length ? h("div",{class:"elist"}, ...list.slice(0, 500).map(row)) : h("p",{class:"hint"}, q ? "None match the filter." : "None."));
+    list.length ? h("div",{class:"elist"}, ...firstTen(list, "epics:" + cls).slice(0, 500).map(row), allBtn(list.length, "epics:" + cls, "epics", renderJiraWs)) : h("p",{class:"hint"}, q ? "None match the filter." : "None."));
   const laneSel = (id, pre, label) => h("select",{id, class:"espsel","aria-label":label}, h("option",{value:"",selected:!pre}, "Workstream…"), ...lanesByStart().map(l=>h("option",{value:l.id, selected:l.id === pre}, l.name + (l.id === pre ? " (suggested)" : "") + (laneWord(l) ? ` (${laneWord(l)})` : ""))));
   const spRow = x => { const items = SW.byEpic.get(x.key), sug = suggestLane(items), sel0 = laneSel("esp-" + x.key, sug && sug.lane, `Workstream for ${x.key}`);
     const cb = !present && !x.bar ? h("input",{type:"checkbox",class:"epick","aria-label":`Pick ${x.key}`,checked:jiraPicks.has(x.key),onchange:e=>{ e.target.checked ? jiraPicks.add(x.key) : jiraPicks.delete(x.key); jiraFocus = `[data-sprint-epic="${x.key}"] .epick`; renderJiraWs(); }})
@@ -6440,12 +6450,12 @@ function renderJiraWs0(host){
   const spGroup = spEpics.length || spLoose.length ? h("details",{class:"egroup insprint",id:"jiraInSprint",open:isOpen("insprint", true),ontoggle:e=>{ UI.jiraOpen = {...(UI.jiraOpen || {}), insprint: e.currentTarget.open}; saveUI(); }},
       h("summary",{}, `In a sprint, not on the board (${spEpics.length} epic${spEpics.length===1?"":"s"}${spLoose.length ? `, ${spLoose.length} stor${spLoose.length===1?"y":"ies"} with no epic` : ""})`, h("span",{class:"hint"}, " · Jira has their stories in the active or an upcoming sprint; soonest first")),
       spEpics.length && !present ? pickAll(spEpics.filter(x=>!x.bar)) : null,
-      spEpics.length ? h("div",{class:"elist"}, ...spEpics.slice(0, 500).map(spRow)) : null,
-      spEpics.length > 500 ? h("p",{class:"hint"}, `Showing 500 of ${spEpics.length} epics. Filter to find the rest.`) : null,
+      spEpics.length ? h("div",{class:"elist"}, ...firstTen(spEpics, "sprint-epics").slice(0, 500).map(spRow), allBtn(spEpics.length, "sprint-epics", "epics", renderJiraWs)) : null,
+      spEpics.length > 500 && longOpen.has("sprint-epics") ? h("p",{class:"hint"}, `Showing 500 of ${spEpics.length} epics. Filter to find the rest.`) : null,
       spLoose.length ? h("h4",{class:"esub"}, `Stories in a sprint with no epic (${spLoose.length})`) : null,
       spLoose.length && !present ? storyBatch(spLoose, SR.loose) : null,
-      spLoose.length ? h("div",{class:"elist"}, ...spLoose.slice(0, 300).map(looseRow)) : null,
-      spLoose.length > 300 ? h("p",{class:"hint"}, `Showing 300 of ${spLoose.length} stories. Filter to find the rest.`) : null) : null;
+      spLoose.length ? h("div",{class:"elist"}, ...firstTen(spLoose, "sprint-loose").slice(0, 300).map(looseRow), allBtn(spLoose.length, "sprint-loose", "stories", renderJiraWs)) : null,
+      spLoose.length > 300 && longOpen.has("sprint-loose") ? h("p",{class:"hint"}, `Showing 300 of ${spLoose.length} stories. Filter to find the rest.`) : null) : null;
   jiraPicks = new Set([...jiraPicks].filter(k=>all.some(x=>x.key === k && x.state !== "on")));
   const picked = [...jiraPicks], pickSug = suggestLane(picked.flatMap(k=>SW.byEpic.get(k) || [])), pre = pickSug ? pickSug.lane : UI.jiraWs;
   const wsSel = h("select",{id:"jiraBatchWs","aria-label":"Workstream"}, ...lanesByStart().map(l=>h("option",{value:l.id, selected:l.id === pre}, l.name + (pickSug && l.id === pickSug.lane ? " (suggested)" : "") + (laneWord(l) ? ` (${laneWord(l)})` : ""))), h("option",{value:"__new"},"+ New workstream…"));
@@ -9388,8 +9398,8 @@ function renderWs(){
   if (ws === "plan" && UI.planTab === "proposals") renderProposals();
   if (ws === "plan" && UI.planTab === "cards") renderCardsWs();
   if (ws === "plan" && UI.planTab === "cardlayout") renderCardLayout();
-  { const L = inboxItems(), n = L.length, sp = L.filter(x=>x.at < Infinity).length, b = $("#jiraBadge"), words = `${n} to add${sp ? `, ${sp} in a sprint` : ""}`;      // the same count as the page
-    b.hidden = !n; b.replaceChildren(...(n ? [String(n), h("span",{class:"vh"}, words)] : [])); b.classList.toggle("hot", !!sp); b.title = n ? words : ""; }
+  { const L = inboxItems(), n = L.length, sp = L.filter(x=>x.at < Infinity).length, b = $("#jiraBadge"), words = `${n.toLocaleString("en-US")} to add${sp ? `, ${sp.toLocaleString("en-US")} in a sprint` : ""}`;      // the same count as the page
+    b.hidden = !n; b.replaceChildren(...(n ? [n.toLocaleString("en-US"), h("span",{class:"vh"}, words)] : [])); b.classList.toggle("hot", !!sp); b.title = n ? words : ""; }
   { const rm = rowsMode(); $("#rLanes").setAttribute("aria-pressed", String(rm === "lanes")); $("#rPeople").setAttribute("aria-pressed", String(rm === "people")); $("#rEpics").setAttribute("aria-pressed", String(rm === "epics")); $("#rEpics").hidden = !hasJiraTree(); }
   $("#layerSeg").hidden = (ws !== "timeline" && ws !== "standup" && ws !== "list") || (!hasJiraWork() && !(S.changes || []).length && !mineOnly());
   $("#lyAll").setAttribute("aria-pressed", String(layerOf() === "all")); $("#lyJira").setAttribute("aria-pressed", String(jiraOnly())); $("#lyMine").setAttribute("aria-pressed", String(mineOnly()));
@@ -12100,33 +12110,44 @@ function spillLabels(){
     t.track.append(sp); el.classList.add("spilled");
   });
 }
+let loadStep = 0;                      // how many screens earlier or later than now the load grid is, for this visit
 function renderLoad(){
   const host = $("#load"); host.replaceChildren();
   const days = UI.zoom === "days", hs = HS();
-  const cols = days ? dayCols() : Array.from({length:S.meta.weeks},(_,w)=>w);
+  // From last week on, twelve weeks (or twenty days, or five of either on a phone) at a time: a long plan squeezed every week into a sliver, starting months ago.
+  const every = days ? dayCols() : Array.from({length:S.meta.weeks},(_,w)=>w), size = innerWidth <= 700 ? 5 : days ? 20 : 12, roomy = every.length <= size + 4, last = Math.max(0, every.length - size);
+  const near = Math.min(last, Math.max(0, days ? every.findIndex(d=>d >= mondayOf(todayDay())) : Math.floor(todayWeek()) - 1)), from = Math.min(last, Math.max(0, near + loadStep * size));
+  const cols = roomy ? every : every.slice(from, from + size);
   const N = cols.length, map = new Map();
-  const add = (p, i, what) => { if (!map.has(p)) map.set(p, Array.from({length:N},()=>[])); map.get(p)[i].push(what); };
+  const add = (p, i, what) => map.get(p)[i].push(what);
   const LR = fRangeDays(), tf = tasksFiltered();
   const bars = S.bars.filter(b=>b.kind!=="waiting" && (!UI.focus || !days || b.id === UI.focus) && barVisible(b, UI.filter, LR));
   bars.forEach(b=>{
     const items = hasTasks(b) ? b.tasks.filter(t=>t.status!=="done" && (!tf || taskVisible(t, UI.filter, LR))).map(t=>({who:own(t), sp:taskSpan(t,hs), what:`${barTitle(b)} › ${t.label}`}))
                               : hasKids(b) ? [] : [{who:peopleOf(b), sp:{s:wkDay(b.start), e:barEndDay(b)}, what:barTitle(b)}];
     items.forEach(it=>it.who.filter(p=>peopleMatch([p]) && !personById(p)?.external).forEach(p=>{
+      if (!map.has(p)) map.set(p, cols.map(()=>[]));          // free in these weeks is worth seeing too
       if (days) cols.forEach((d,i)=>{ if (d >= it.sp.s && d <= it.sp.e && isWork(d,hs)) add(p,i,it.what); });
-      else cols.forEach(w=>{ const ws = wkDay(w), we = ws + 4; if (it.sp.s <= we && it.sp.e >= ws) add(p,w,it.what); });
+      else cols.forEach((w,i)=>{ const ws = wkDay(w), we = ws + 4; if (it.sp.s <= we && it.sp.e >= ws) add(p,i,it.what); });
     }));
   });
-  $("#loadHint").textContent = days ? "Open tasks per person per working day. Amber = 2, red = 3+." : "Active items per person per week (open tasks where an initiative has them). Amber = 2, red = 3+.";
+  $("#loadHint").textContent = days ? "Open tasks per person per working day. Two are outlined, three or more filled in." : "Open items per person per week. Two at once are outlined, three or more filled in, sooner in a short week. 1·4d is one item in a four-day week.";
+  if (!roomy){ const turn = (id, label, d, off) => h("button",{type:"button",class:"btn",id,disabled:off,onclick:()=>{ loadStep = d ? loadStep + d : 0; renderLoad(); const b = $("#" + id); (b && !b.disabled ? b : $("#loadNow"))?.focus({preventScroll:true}); }}, label);
+    host.append(h("div",{class:"lnav",role:"group","aria-label":"Which weeks"}, turn("loadPrev", "‹ Earlier", -1, from <= 0), turn("loadNow", "Now", 0, loadStep === 0), turn("loadNext", "Later ›", 1, from >= last),
+      h("b",{}, `${days ? fmtDay(cols[0]) : wkDate(cols[0])} to ${days ? fmtDay(cols[N - 1]) : fmtDay(wkDay(cols[N - 1]) + 4)}`))); }
   if (!map.size){ host.append(h("p",{class:"hint"},"Add owners to items or tasks to see load.")); return; }
   const hsL = HS();
-  const grid = h("div",{class:"lgrid",style:{"--w":N, minWidth: days ? (160 + N*30)+"px" : ""}});
+  const grid = h("div",{class:"lgrid",style:{"--w":N, minWidth: innerWidth <= 700 && !roomy ? "0" : days ? (160 + N*30)+"px" : N <= 16 ? "0" : ""}});
   grid.append(h("div",{}));
   { const NS = nowSprint(), td = todayDay(), tw = Math.floor(todayWeek()), inNow = c => !days && NS && NS.now && c >= NS.w0 && c < NS.w0 + NS.weeks;
     cols.forEach(c=>{ const tod = days ? c === td : c === tw;
       grid.append(h("div",{class:"hd" + (inNow(c) ? " now" : "") + (tod ? " tod" : ""),title:[tod ? (days ? "Today" : "This week") : "", inNow(c) ? "The sprint we're in" : ""].filter(Boolean).join(", ") || null},
         days ? `${"MTWTF"[dow(c)-1]}${dayToDate(c).getUTCDate()}` : wkDate(c), tod && !days ? h("b",{class:"nowtag"}, " now") : null)); }); }
   const order = new Map(S.people.map((pp,i)=>[pp.id,i]));
-  [...map.entries()].sort((x,y)=>(order.get(x[0]) ?? 1e9) - (order.get(y[0]) ?? 1e9)).forEach(([pid,arr])=>{
+  // With many people, whoever has the most weeks with too much comes first.
+  const heavy = new Map([...map].map(([pid, arr])=>{ const pp = personById(pid); return [pid, map.size <= LONG ? 0 : arr.reduce((t, x, i)=>t + ((days ? x.length >= 3 : loadClass(x.length, availDays(pp, wkDay(cols[i]))) === "n3") ? 1 : 0), 0)]; }));
+  const people = [...map.entries()].sort((x,y)=>heavy.get(y[0]) - heavy.get(x[0]) || (order.get(x[0]) ?? 1e9) - (order.get(y[0]) ?? 1e9));
+  firstTen(people, "load").forEach(([pid,arr])=>{
     const pp = personById(pid), name = pp ? pp.name + (pp.inactive ? " (inactive)" : "") : "Unknown", off = pp ? personOff(pp) : new Set();
     const row = h("div",{class:"lrow","data-pid":pid,"aria-label":name,onkeydown:e=>{ if (e.key === "Enter" && e.target === e.currentTarget && pp){ e.preventDefault(); select("person", pid); } }},
       h("div",{class:"p",title:name}, pp ? h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials) : null, " ", name));
@@ -12142,7 +12163,7 @@ function renderLoad(){
       }
     });
   });
-  host.append(grid);
+  host.append(grid, allBtn(people.length, "load", "people, most overloaded first", renderLoad) || "");
 }
 
 // ================= day view =================
@@ -17727,12 +17748,13 @@ function drawStandup(host){
         fActive(UI.filter) ? h("button",{type:"button",class:"linkish",id:"suClear",onclick:()=>{ UI.filter = normFilter({}); saveUI(); render(); }},"Clear filters") : null) : null),
     order.length ? h("div",{class:"sugrid",role:"table","aria-label":`This sprint by ${C.rows === "lane" ? "workstream" : C.rows === "epic" ? "epic" : "person"}`},
       h("div",{class:"surow suhead",role:"row"}, h("div",{role:"columnheader"}, C.rows === "lane" ? "Workstream" : C.rows === "epic" ? "Epic" : "Person"), ...COLS.map(([st, t])=>h("div",{role:"columnheader","aria-label":`${t}, ${its(counts(st))}`}, t, h("span",{class:"cnt"}, String(counts(st)))))),
-      ...order.map(id=>{ const mine = rows.get(id), pp = id ? personById(id) : null, busy = mine.filter(x=>x.state === "inprogress").length;
+      ...firstTen(order, "su:" + C.rows).map(id=>{ const mine = rows.get(id), pp = id ? personById(id) : null, busy = mine.filter(x=>x.state === "inprogress").length;
         return h("div",{class:"surow",role:"row","data-person":id || "none"},
           rowHead(id) || h("div",{class:"suwho",role:"rowheader"}, pp ? h("i",{class:"ini",style:{background:pp.color || "#888", color:iniFg(pp.color)}}, pp.initials || "?") : null, h("b",{}, pp ? pp.name : id ? personOrFormer(id) : "Unassigned"), pp && pp.inactive ? h("span",{class:"tag warn",title:"Inactive: reassign their open work"}, "inactive") : null,
             h("small",{}, busy ? `${its(busy)} in progress` : "nothing in progress")),
           ...COLS.map(([st, label])=>h("div",{class:"sucol",role:"cell","data-label":label}, ...(xs => { const k = `${id || "none"}|${st}`, open = suMore.has(k), long = xs.length > SU_MOST;
-              return [...(long && !open ? xs.slice(0, SU_FIRST) : xs).map(card), long ? h("button",{type:"button",class:"linkish sumore",id:"suMore-" + hashText(k),"aria-expanded":String(open),onclick:()=>{ if (open) suMore.delete(k); else suMore.add(k); renderStandup(); }}, open ? "Show fewer" : `Show ${xs.length - SU_FIRST} more`) : null]; })(mine.filter(x=>x.state === st))))); }))
+              return [...(long && !open ? xs.slice(0, SU_FIRST) : xs).map(card), long ? h("button",{type:"button",class:"linkish sumore",id:"suMore-" + hashText(k),"aria-expanded":String(open),onclick:()=>{ if (open) suMore.delete(k); else suMore.add(k); renderStandup(); }}, open ? "Show fewer" : `Show ${xs.length - SU_FIRST} more`) : null]; })(mine.filter(x=>x.state === st))))); }),
+      allBtn(order.length, "su:" + C.rows, C.rows === "lane" ? "workstreams" : C.rows === "epic" ? "epics" : "people", renderStandup))
       : h("p",{class:"hint"}, hidden ? "Nothing in this sprint matches your view. The note above says what's hidden." : "Nothing is scheduled in this sprint yet."));
 }
 // "Since yesterday" on Today: the plan's own changes come from the Activity log; Jira's come from comparing this sync
@@ -18351,7 +18373,7 @@ function jiraPersonField(pp){
 // People → Jira users: everyone assigned in the Jira files, linked or not.
 function renderJiraPeople(){
   const host = $("#jiraPeople"), sec = $("#sec-jirapeople"); if (!host) return;
-  const users = jiraUsers(); sec.hidden = !users.length; if (!users.length){ host.replaceChildren(); return; }
+  const users = jiraUsers().slice().sort((a, b)=>!!personByJiraKey(a.key) - !!personByJiraKey(b.key)); sec.hidden = !users.length; if (!users.length){ host.replaceChildren(); return; }
   const can = canLinkJira(), unlinked = users.filter(u=>!personByJiraKey(u.key));
   $("#jiraPeopleHint").textContent = unlinked.length ? `${unlinked.length} of ${users.length} not linked to anyone on the team. Linking sets owners when you add issues from Jira, and shows Jira work under Mine.` : `All ${users.length} are linked.`;
   const sugg = can ? users.filter(u=>!personByJiraKey(u.key)).map(u=>{ const f = team().filter(p=>!p.jira).map(p=>({p, s:nameScore(p.name, u.name || u.user)})).sort((a,b)=>b.s - a.s)[0]; return f && f.s >= 60 ? [f.p.id, u] : null; }).filter(Boolean)
@@ -18359,13 +18381,13 @@ function renderJiraPeople(){
   host.replaceChildren(sugg.length > 1 ? h("p",{class:"qrow"}, h("button",{type:"button",class:"btn",id:"jpLinkAll",onclick:e=>{ busy(e.currentTarget, "Linking…"); linkJiraMany(sugg); }}, `Link all ${sugg.length} suggested`),
       h("span",{class:"hint"}, sugg.map(([pid, u])=>`${personById(pid).name} → ${jiraLabel(u)}`).slice(0, 4).join(" · ") + (sugg.length > 4 ? " …" : ""))) : "",
     h("table",{class:"jptable"}, h("thead",{}, h("tr",{}, h("th",{},"In Jira"), h("th",{},"Issues"), h("th",{},"On the team"))),
-    h("tbody",{}, ...users.map(u=>{ const pp = personByJiraKey(u.key);
+    h("tbody",{}, ...firstTen(users, "jpeople").map(u=>{ const pp = personByJiraKey(u.key);
       if (pp) return h("tr",{}, h("td",{}, jiraLabel(u)), h("td",{class:"num"}, String(u.count)), h("td",{}, h("button",{type:"button",class:"linkish",onclick:()=>select("person", pp.id)}, pp.name)));
       const free = team().filter(p=>!p.jira).map(p=>({p, s:nameScore(p.name, u.name || u.user)})).sort((a,b)=>b.s - a.s), best = free[0] && free[0].s >= 60 ? free[0].p.id : "";
       const pick = lazySelect({"aria-label":`Team member for ${jiraLabel(u)}`,"data-jkey":u.key}, h("option",{value:"",selected:!best},"Link to…"), free.map(({p,s})=>h("option",{value:p.id,selected:p.id===best}, p.name + (s >= 60 ? " · suggested" : ""))));
       return h("tr",{class:"unlinked"}, h("td",{}, jiraLabel(u)), h("td",{class:"num"}, String(u.count)),
         h("td",{}, can ? h("div",{class:"qrow"}, pick, h("button",{type:"button",class:"btn","data-jlink":u.key,onclick:e=>{ if (!pick.value){ setStatus("Pick who that is first."); return; } busy(e.currentTarget, "Linking…"); linkJira(pick.value, u); }},"Link"),
-          best ? null : h("button",{type:"button",class:"btn","data-jadd":u.key,title:"No one on the team looks like them, so add them as a new person",onclick:e=>{ busy(e.currentTarget, "Adding…"); addJiraPerson(u).then(id=>{ if (id) setStatus(`Added ${u.name || u.user} to the team.`); }); }},"Add to team")) : h("span",{class:"hint"},"Not linked"))); }))));
+          best ? null : h("button",{type:"button",class:"btn","data-jadd":u.key,title:"No one on the team looks like them, so add them as a new person",onclick:e=>{ busy(e.currentTarget, "Adding…"); addJiraPerson(u).then(id=>{ if (id) setStatus(`Added ${u.name || u.user} to the team.`); }); }},"Add to team")) : h("span",{class:"hint"},"Not linked"))); }))), allBtn(users.length, "jpeople", "people in Jira", renderJiraPeople) || "");
 }
 function renderOffTracker(){
   const host = $("#offTracker"); if (!host) return; host.replaceChildren();
@@ -18385,13 +18407,13 @@ function renderOffTracker(){
   if (!rows.length){ host.append(h("p",{class:"hint"}, showPast ? "No time off recorded." : "No upcoming time off.")); return; }
   const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},"Person"), h("th",{},"Dates"), h("th",{},"Working days"), h("th",{},"Note"), h("th",{class:"edit"}))));
   const tb = h("tbody"), hs = HS();
-  rows.forEach(x=>tb.append(h("tr",{class: x.z < t0 ? "past" : x.a <= t0 ? "now" : ""},
+  firstTen(rows, "off").forEach(x=>tb.append(h("tr",{class: x.z < t0 ? "past" : x.a <= t0 ? "now" : ""},
     h("td",{}, h("button",{class:"linkish",type:"button",onclick:()=>select("person", x.pp.id)}, h("i",{class:"ini",style:{background:x.pp.color, color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name)),
     h("td",{class:"mono"}, `${fmtDay(x.a)}${x.z !== x.a ? " – " + fmtDay(x.z) : ""}`),
     h("td",{class:"mono"}, String(workBetween(x.a, x.z, hs))),
     h("td",{}, x.o.note || ""),
     h("td",{class:"edit"}, h("button",{class:"x","aria-label":"Remove time off",onclick:()=>commit(()=>{ x.pp.off.splice(x.pp.off.indexOf(x.o), 1); })},"×")))));
-  tbl.append(tb); host.append(tbl);
+  tbl.append(tb); host.append(tbl, allBtn(rows.length, "off", "time-off entries", renderOffTracker) || "");
 }
 // Unapplied guide fields are private session drafts, separate from the plan and assistant exports.
 const planningGuideDrafts = new Map();
@@ -18705,7 +18727,7 @@ function renderList(){
   const layout = listLayout(), m = listModel(), groups = listGroups(m, layout), keyOf = r => `list:${r.type}:${r.id}`;
   const shown = new Set(m.rows.filter(r=>!r.header).map(r=>r.type + ":" + r.id)), cur = sel && ["bar", "task", "story"].includes(sel.type) ? sel : null;
   const selHidden = cur && !m.rows.some(r=>r.type === cur.type && r.id === cur.id);
-  const items = shown.size, sum = [`${items} item${items === 1 ? "" : "s"}`];
+  const items = shown.size, sum = [`${items.toLocaleString("en-US")} item${items === 1 ? "" : "s"}`];
   if (m.hidden.work) sum.push(`${m.hidden.work} hidden by filters` + (m.hidden.headers ? ` (and ${m.hidden.headers} initiative${m.hidden.headers === 1 ? "" : "s"} with nothing shown)` : ""));
   if (m.off.length) sum.push(`${m.off.length} not on the timeline (parked, switched off or undated), listed at the end`);
   // A lot of work: what's done waits behind a button, groups are closed except the first, and an open group draws 50 rows
@@ -18749,7 +18771,7 @@ function renderList(){
     h("div",{class:"listbar"},
       h("div",{class:"seg",role:"group","aria-label":"List layout"}, ...LIST_LAYOUTS.map(([k, label, tip])=>h("button",{type:"button",title:tip || null,class:"btn" + (k === layout ? " on" : ""),"aria-pressed":String(k === layout),"data-layout":k,onclick:()=>setListLayout(k)}, label))),
       h("span",{class:"hint",id:"listSummary"}, sum.join(". ") + "."),
-      big && doneN ? h("button",{type:"button",class:"btn",id:"listDone","aria-pressed":String(!hideDone),onclick:()=>{ listDoneOn = hideDone; redo("#listDone"); }}, hideDone ? `Show ${doneN} done` : "Hide what's done") : null,
+      big && doneN ? h("button",{type:"button",class:"btn",id:"listDone","aria-pressed":String(!hideDone),onclick:()=>{ listDoneOn = hideDone; redo("#listDone"); }}, hideDone ? `Show ${doneN.toLocaleString("en-US")} done` : "Hide what's done") : null,
       big && view.length > 1 ? h("button",{type:"button",class:"btn",id:"listOpenAll",onclick:()=>{ const all = view.every(v=>v.open); view.forEach(v=>{ listOpen[v.k] = !all; }); redo("#listOpenAll"); }}, view.every(v=>v.open) ? "Close all groups" : "Open all groups") : null,
       h("button",{type:"button",class:"btn" + (listColsOpen ? " on" : ""),id:"listColsToggle","aria-expanded":String(listColsOpen),"aria-controls":"listColsBox",onclick:()=>{ listColsOpen = !listColsOpen; renderList(); const f = $("#listColsToggle"); if (f) f.focus(); }}, "Columns"),
       h("button",{type:"button",class:"btn",id:"listCopy",onclick:()=>listCopy(md())}, "Copy as table"),

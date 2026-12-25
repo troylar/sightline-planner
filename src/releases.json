@@ -1,5 +1,33 @@
 [
 {
+  "version": "1.203.0",
+  "date": "2026-12-25",
+  "headline": "Long lists are ten long until you ask for more",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Load by week",
+      "title": "Starts at today, with whoever has too much first",
+      "before": "It started at the beginning of the plan, squeezed every week onto one screen, and used amber and red.",
+      "now": "In a long plan you see twelve weeks from last week on, with Earlier, Now and Later. Two things at once are outlined and three or more are filled in. A big team shows ten people, then Show all.",
+      "where": "People, Load by week"
+    },
+    {
+      "kind": "improved",
+      "area": "Long lists",
+      "title": "Ten rows, then Show all",
+      "before": "Sprint, the Jira inbox, time off and Jira users drew every row, which could be dozens of screens on a phone.",
+      "now": "With more than twenty rows you see ten and a Show all button. Pick all still picks all of them, and printing shows every row."
+    },
+    {
+      "kind": "fixed",
+      "area": "Every task and Jira inbox",
+      "title": "Big counts have commas",
+      "now": "7103 items is now 7,103 items."
+    }
+  ]
+},
+{
   "version": "1.202.0",
   "date": "2026-12-25",
   "headline": "The work starts near the top of every page",
