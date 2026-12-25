@@ -399,7 +399,9 @@ button.flag{border:0;background:transparent;font-family:inherit;cursor:pointer;c
 .gantt.days .glabel{position:sticky;left:0;z-index:4;background:var(--surface)}
 /* Days draws every row; the browser lays out and paints only the ones near the screen. They stay in the page, so find and screen readers see them all, and printing draws them all. */
 .gantt.days>.lane{content-visibility:auto;contain-intrinsic-size:auto 64px;position:relative;z-index:2}   /* its paint containment makes each row a layer, so lift it above the Today line (z 1), as Weeks' names already are */
+.gantt.many:not(.days)>.lane:not(.shelfrow){content-visibility:auto;contain-intrinsic-size:auto 64px;position:relative;z-index:2}   /* Weeks on a big plan, the same way; a shelf row sizes itself, so it is always laid out */
 @media print{.gantt.days>.lane{content-visibility:visible}}
+@media print{.gantt.many:not(.days)>.lane:not(.shelfrow){content-visibility:visible}}
 .lane.gaterow{background:color-mix(in srgb,var(--warn) 5%,transparent)}
 .lane.markrow .track{min-height:30px}
 #t-holidays tr.flash td{background:var(--warn-bg);transition:background .3s}
@@ -1155,6 +1157,7 @@ td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearan
 .gday.mon{border-left-color:var(--rule)}
 .gday.hol{background:repeating-linear-gradient(135deg,var(--rule-2) 0 4px,transparent 4px 8px)}
 .gday.tod b{color:var(--today);font-weight:700}
+.gshades{position:absolute;left:var(--lw);right:0;bottom:0;pointer-events:none}   /* behind the rows, like .nowband */
 .colshade{position:absolute;top:0;bottom:0;pointer-events:none}
 .colshade.hol{background:repeating-linear-gradient(135deg,var(--rule-2) 0 4px,transparent 4px 8px)}
 .colshade.tod{background:color-mix(in srgb,var(--today) 8%,transparent)}
@@ -7400,6 +7403,12 @@ const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; st
 // a shelf tile whose shelf is open only because its tile was selected.
 const KEEP_SEL = ["bar", "task", "story", "ms"];
 let chartAt = null, chartSel = null, chartW = 0;   // what the chart on screen was drawn from, the selection it shows, its width
+// Leaving the Timeline empties the chart: it's drawn again when you come back, and a big plan's thousands of hidden bars
+// made every other page slower to open. Where you had scrolled to is kept for the way back.
+let chartLeft = null;
+function leaveChart(chart){ const g = $("#gantt"), sc = $("#gscroll"); if (chart || !g || !g.firstChild) return;
+  chartLeft = sc ? {x:sc.scrollLeft, y:sc.scrollTop, z:chartZoom.z, n:chartZoom.n} : null; pins = null; g.replaceChildren(); }
+let chartZoom = {z:"", n:0};           // the zoom the chart on screen was drawn at
 const chartState = () => ({ui:JSON.stringify(UI), S, JIRA, past:past.length, future:future.length, today:todayDay(), ed:editable(), present, locked,
   vw:window.innerWidth, g:$("#gantt")?.firstChild || null});      // no layout reads: this runs after every draw
 const selEls = s => s ? [...$("#gantt").querySelectorAll(`[data-sel="${CSS.escape(s.type + ":" + s.id)}"]`)] : [];
@@ -7426,6 +7435,7 @@ function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = 
   applyJira(S);                      // Jira's dates and status win on every draw (after undo, a merge, or a new sync)
   loadPreset();
   const key = remember(), chart = chartShown();
+  leaveChart(chart);
   revealWs();                       // show the chart before measuring it when returning from another workspace
   $("#title").value = S.meta.title; if (document.activeElement !== $("#planName")) $("#planName").value = S.meta.title || ""; $("#planName").disabled = !editable() || present;
   document.title = S.meta.title ? `${S.meta.title} · Sightline` : "Sightline";
@@ -7435,7 +7445,7 @@ function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = 
   if (chart){
     // a redraw keeps where you'd scrolled to: the chart empties while it's drawn, and the browser moves a short page to the top
     if (kept) reselect(); else {
-      const gsc = $("#gscroll"), keep = gsc ? {x:gsc.scrollLeft, y:gsc.scrollTop, z:UI.zoom, n:zoomN()} : null, pageY = window.scrollY;
+      const gsc = $("#gscroll"), keep = chartLeft || (gsc ? {x:gsc.scrollLeft, y:gsc.scrollTop, z:UI.zoom, n:zoomN()} : null), pageY = window.scrollY; chartLeft = null;
       UI.zoom === "days" ? (renderDays(), fadeDayLanes()) : renderGantt();
       if (keep && keep.z === UI.zoom && keep.n === zoomN()){ if (keep.x) gsc.scrollLeft = keep.x; if (gsc.scrollTop !== keep.y) gsc.scrollTop = keep.y; }
       if (window.scrollY !== pageY) window.scrollTo(window.scrollX, pageY); }
@@ -7452,6 +7462,7 @@ function render(keepChart){ if (typeof AM !== "undefined" && AM) AM.drawLater = 
   applyReadonly(); if (chart) decorateLinks(); dimUnlinked(); restore(key);
   syncNav();
   assistantScheduleExport();
+  if (chart) chartZoom = {z:UI.zoom, n:zoomN()};
   chartAt = chart ? chartState() : null; chartSel = sel && {type:sel.type, id:sel.id};
 }
 // The parked note can be turned off per plan, until the number parked changes (so a newly parked one is still said).
@@ -11127,8 +11138,8 @@ function laneScrollCheck(){ clearTimeout(laneScrollT); laneScrollT = setTimeout(
 // When a change lands (apply, undo, a sync), the bars it moved glide from where they were and glow once, so you see what
 // changed. Only a few moved items glide: when most of the chart moves, the view changed (zoom, filters), not the plan.
 // A dragged bar is already where it lands, so dropping it never glides. Positions are read before and after the draw.
-const GLIDE_MAX = 40; let glideLast = 0;
-function glideSnap(g){ if (!g.firstChild || calmMotion()) return null; const o = g.getBoundingClientRect(), m = new Map();
+const GLIDE_MAX = 40, MANY_EL = 5000; let glideLast = 0;      // a chart with more elements than this skips the glide: measuring every bar twice costs more than it is worth
+function glideSnap(g){ if (!g.firstChild || g.classList.contains("many") || calmMotion()) return null; const o = g.getBoundingClientRect(), m = new Map();
   g.querySelectorAll(".bar[data-key],.tbar[data-key]").forEach(el=>{ const r = el.getBoundingClientRect(); if (r.width) m.set(el.dataset.key, {x:r.left - o.left, y:r.top - o.top, w:r.width}); });
   return {w:o.width, m}; }
 function glide(g, was){ glideLast = 0; if (!was || calmMotion()) return; const o = g.getBoundingClientRect(); if (Math.abs(o.width - was.w) > 1) return;
@@ -11142,6 +11153,8 @@ function glide(g, was){ glideLast = 0; if (!was || calmMotion()) return; const o
     el.animate([{boxShadow:`0 0 0 3px ${glow}`}, {boxShadow:"0 0 0 0 transparent"}], {duration:1100, delay:180, easing:"ease-out"}); });
   glideLast = moved.length; }
 let WPX = 40;                                                    // pixels per week on the Weeks chart as last drawn
+// A row that isn't laid out yet still takes its real height, so the scrollbar is right and nothing jumps as you scroll.
+const keepHeights = g => g.querySelectorAll(":scope > .lane:not(.shelfrow) > .track").forEach(tr=>{ if (tr.style.height) tr.parentElement.style.containIntrinsicSize = "auto " + tr.style.height; });
 function renderGantt(){
   shelfPeople.clear();
   const W = S.meta.weeks, g = $("#gantt"), gw = chartW = $("#gscroll")?.clientWidth || 1100;   // measure before emptying the chart
@@ -11395,6 +11408,8 @@ function renderGantt(){
   { const top = g.querySelector(".ghead").offsetHeight + "px";
     if (NS && NS.now) g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${NS.w0/W})`, width:`calc((100% - var(--lw)) * ${NS.weeks/W})`, top}}));
     if (frac >= 0 && frac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${frac})`, top}})); }
+  { const many = g.getElementsByTagName("*").length > MANY_EL; g.classList.toggle("many", many);      // rows off screen aren't laid out; their height is known, so the scrollbar is right
+    if (many) keepHeights(g); }
   stickLanes(g);
   pinBarLabels(g); pins = null; watchPins(); requestAnimationFrame(pinLabels);
   glide(g, was);
@@ -12149,7 +12164,7 @@ function renderDays(){
   const seriesRow = (m, where) => {        // one thin row: the meeting's name once, a dot on each day it happens
     const occ = occurrences(m, cols[0], cols[N-1]); if (!occ.length) return;
     const track = h("div",{class:"track serrow",style:{height:"24px",backgroundImage:grid}});
-    shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
+    shadeRow(track);
     track.append(h("div",{class:"serline",style:{left:`${(colOf(occ[0]) + .5)/N*100}%`,width:`${(colOf(occ[occ.length-1]) - colOf(occ[0]))/N*100}%`}}));
     occ.forEach(dd=>{ const t = occTime(m, dd), moved = (m.moves||[]).some(x=>x.to === dayToIso(dd));
       track.append(h("button",{type:"button",class:"meetdot" + (occSelected(m, dd) ? " selected" : "") + (moved ? " moved" : ""),"data-peek-type":"meeting","data-peek-id":m.id,
@@ -12163,6 +12178,11 @@ function renderDays(){
     const z = win ? colOf(inst.e) + 1 : a + Math.max(1, Math.ceil((textW(inst.label) + 40)/colW)); const p = pos(inst.s, inst.e); return {a, z, left:p.left, width: win ? p.width : null}; };
   const shades = [];
   cols.forEach((d,i)=>{ if (hs.has(d)) shades.push(["hol",i]); else if (d === today) shades.push(["tod",i]); });
+  // Holidays, today's column and sprint starts are drawn once behind every row (the .gshades layer at the end). Only the
+  // rows pinned under the dates draw their own: they're opaque, so the layer can't show through them.
+  let pinnedRows = !focus;
+  const shadeEls = lines => [...shades.map(([k,i])=>h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})), ...(lines ? sprintStarts.map(i=>h("div",{class:"sprintline",style:{left:`${i/N*100}%`}})) : [])];
+  const shadeRow = (track, lines) => { if (pinnedRows) track.append(...shadeEls(lines)); };
   const grid = `repeating-linear-gradient(to right, transparent 0, transparent calc(${100/N}% - 1px), var(--rule-2) calc(${100/N}% - 1px), var(--rule-2) ${100/N}%)`;
   const markerRow = (labelCell, items, onRow, addKey, always) => {      // items: {key, day, text, cls, color, title, click}
     items.forEach(x=>{ x.day = nearWeekday(x.day); });
@@ -12173,8 +12193,7 @@ function renderDays(){
     const [ak, aid] = (addKey||"").split(":");
     const track = h("div",{class:"track",style:{height:(10 + Math.max(1,mp.count)*22)+"px",minHeight:"30px",backgroundImage:grid},"data-add":addKey||null,
       ondblclick: addKey ? e=>{ if (e.target.closest(".flag,.insbtn")) return; ak === "gates" ? createAt("gate", null, dayFromEvent(e)) : ak === "meetings" ? createAt("meeting", aid || null, dayFromEvent(e)) : ak === "note" ? createAt("note", aid, dayFromEvent(e)) : createAt("milestone", aid, dayFromEvent(e)); } : null});
-    shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
-    sprintStarts.forEach(i=>track.append(h("div",{class:"sprintline",style:{left:`${i/N*100}%`}})));
+    shadeRow(track, true);
     vis1.forEach(x=>track.append(h("button",{class:"flag " + x.cls + (x.clip ? " clip" : ""),type:"button",title:x.clip ? x.title : null,"aria-label":x.title.replace(/\n/g,". "),"data-sel":x.sel || null,"data-peek-type":x.peek?.[0] || null,"data-peek-id":x.peek?.[1] || null,style:{left:`calc(${(colOf(x.day)+0.5)/N*100}% + 5px)`,top:(5+mp.pos.get(x.key)*22)+"px",maxWidth:x.clip ? `calc(${(N - colOf(x.day) - 0.5)/N*100}% - 7px)` : null,"--c":x.color,color:/stretch|gate|meet/.test(x.cls)?"":labelOn(x.color)},onpointerdown:x.drop ? e=>markerDrag(e, x.drop, x.quick) : null,onclick:e=>{ if (dragJustEnded) return; x.click(e); }}, h("span",{class:"fl-t"}, x.text), x.peek && x.peek[0] !== "note" && !/stretch/.test(x.cls) ? noteBadge(({ms:"ms",gate:"gate",meeting:"meeting"})[x.peek[0]] + ":" + x.peek[1]) : null)));
     g.append(h("div",{class:"lane markrow" + (onRow ? " "+onRow : "")}, labelCell, track));
     return true;
@@ -12208,12 +12227,14 @@ function renderDays(){
             return {...x, a, z, P, prog, id:x.d.id, zz:Math.max(z + 1, a + Math.ceil((textW(x.d.name + (prog ? " " + prog : "")) + 24) / colW))}; });
           const pk = packRows(geo, x=>x.a, x=>x.zz);
           const track = h("div",{class:"track",style:{height:(10 + Math.max(1, pk.count) * 24) + "px",minHeight:"34px",backgroundImage:grid}});
-          shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
+          shadeRow(track);
           geo.forEach(x=>{ track.append(dvtlEl(x, {left:`${x.a / N * 100}%`,minWidth:`${(x.z - x.a + 1) / N * 100}%`,top:(6 + pk.pos.get(x.id) * 24) + "px"}));
             if (x.ship != null && x.ship >= cols[0] && x.ship <= cols[N - 1]) track.append(h("i",{class:"dvtl-ship","aria-hidden":"true",title:`Ships ${fmtDay(x.ship)}`,style:{left:`calc(${(colOf(x.ship) + 0.5) / N * 100}% - 4px)`,top:(6 + pk.pos.get(x.id) * 24 + 16) + "px"}})); });
           g.append(h("div",{class:"lane dvrow"}, h("div",{class:"glabel wide"}, h("b",{}, "Deliverables"), h("span",{}, "from the Roadmap")), track)); } } }
   }
   if (!focus) pinTop(g, top0);
+  pinnedRows = false;
+  if (!focus) [...g.children].slice(top0).forEach(el=>{ if (!el.classList.contains("pinned")) el.querySelectorAll(".colshade,.sprintline").forEach(x=>x.remove()); });   // not pinned after all: the layer shows through
   const lanes = focus ? S.lanes.filter(l=>l.id===focus.lane) : S.lanes;
   let shownAnyD = false;
   if (UI.rows === "people" && !focus){
@@ -12231,8 +12252,7 @@ function renderDays(){
       const track = h("div",{class:"track",style:{height:(8 + rowsN*28 + 4 + pkN.count*24)+"px",backgroundImage:grid},"data-person":id ?? "none"});
       pnD.forEach(x=>track.append(noteEl(x.n, {left:`calc(${colOf(x.day)/N*100}% + 2px)`, top:(6 + rowsN*28 + pkN.pos.get(x.id)*24) + "px"})));
       pmD.forEach(x=>track.append(meetChip(x.m, x.day, {left:`calc(${colOf(x.day)/N*100}% + 2px)`, top:(6 + rowsN*28 + pkN.pos.get(x.id)*24) + "px"})));
-      shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
-      sprintStarts.forEach(i=>track.append(h("div",{class:"sprintline",style:{left:`${i/N*100}%`}})));
+      shadeRow(track, true);
       if (pp){ const o = personOff(pp); cols.forEach((dd,i)=>{ if (o.has(dd)) track.append(h("div",{class:"colshade off",title:"Time off",style:{left:`${i/N*100}%`,width:`${100/N}%`}})); }); }
       items.forEach(it=>track.append(dayItemEl(it, Object.assign(pos(Math.max(it.s, cols[0]), Math.min(it.e, cols[N-1])), {top:(6 + pk.pos.get(it.key)*28)+"px"}), id, true)));
       if (!items.length && all.length) track.append(h("div",{class:"offwin r"}, "nothing in this range"));
@@ -12246,8 +12266,7 @@ function renderDays(){
       const items = itemsAll.filter(inView), top0 = sumOf ? 18 : 0;
       const pk = packRows(items.map(it=>({id:it.key, a:colOf(Math.max(it.s, cols[0])), z:colOf(Math.min(it.e, cols[N-1])) + 1})), x=>x.a, x=>x.z), rowsN = items.length ? pk.count : 0;
       const track = h("div",{class:"track eptrack",style:{height:Math.max(sumOf && !itemsAll.length ? 30 : 36, 8 + top0 + rowsN*28)+"px",backgroundImage:grid},"data-epic":key || "none"});
-      shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
-      sprintStarts.forEach(i=>track.append(h("div",{class:"sprintline",style:{left:`${i/N*100}%`}})));
+      shadeRow(track, true);
       if (sumOf && sumOf.all.length && sumOf.e >= cols[0] && sumOf.s <= cols[N-1]){ const P = pos(Math.max(sumOf.s, cols[0]), Math.min(sumOf.e, cols[N-1]));
         track.append(h("div",{class:"epsum" + (sumOf.all.some(it=>!itemDone(it) && itemLate(it)) ? " late" : ""),title:`${key}: ${fmtDay(sumOf.s)} → ${fmtDay(sumOf.e)}\n${count(sumOf.all)}, everything under it`,style:{left:P.left,width:P.width}})); }
       items.forEach(it=>track.append(dayItemEl(it, Object.assign(pos(Math.max(it.s, cols[0]), Math.min(it.e, cols[N-1])), {top:(6 + top0 + pk.pos.get(it.key)*28)+"px"}), "", false)));
@@ -12319,8 +12338,7 @@ function renderDays(){
       const tp = packRows([...spans.map(x=>({id:x.t.id, ...labelRun(x)})), ...sspans.map(x=>({id:x.id, ...labelRun(x)}))], x=>x.a, x=>x.z);
       const rows = collapsed || (nk && !vt.length && !vs.length) ? 0 : Math.max(1, tp.count);
       const track = h("div",{class:"track",style:{height:(compact ? 26 : 24 + rows*28 + 4)+"px",minHeight:compact?"26px":null,backgroundImage:grid},"data-bar":b.id, "data-add":"task:"+b.id, ondblclick:e=>addTaskAt(e,b.id), title: compact && editable() ? "Double-click to add a task" : null});
-      shades.forEach(([k,i])=>track.append(h("div",{class:"colshade "+k,style:{left:`${i/N*100}%`,width:`${100/N}%`}})));
-      sprintStarts.forEach(i=>track.append(h("div",{class:"sprintline",style:{left:`${i/N*100}%`}})));
+      shadeRow(track, true);
       const bs = wkDay(b.start), be = barEndDay(b);
       if (vis(bs, be)){
         const ib = h("div",{class:"ibar" + (nk ? " summary" : "") + " " + sideOf(b, "bar"),"data-peek-type":"bar","data-peek-id":b.id,style:Object.assign(pos(bs, be), barPaint(b,lane,fg), {opacity:nk ? 1 : hasTasks(b) || vs.length ? .55 : .9})});
@@ -12380,9 +12398,11 @@ function renderDays(){
     });
   });
   if (fActive() && !shownAnyD && S.bars.length) g.append(filteredEmpty());
+  keepHeights(g);
   addColGrip(g);
   if (!S.bars.length) g.append(h("div",{class:"empty"}, "No initiatives yet. Switch to Weeks and double-click a workstream to add one."));
   { const top = g.querySelector(".ghead").offsetHeight + "px";
+    g.prepend(h("div",{class:"gshades","aria-hidden":"true",style:{top}}, ...shadeEls(true)));
     if (NS && NS.now && NS.z >= cols[0] && NS.a <= cols[N-1]){ const a = colOf(Math.max(NS.a, cols[0])), z = colOf(Math.min(NS.z, cols[N-1]));
       g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${a/N})`, width:`calc((100% - var(--lw)) * ${(z - a + 1)/N})`, top}})); }
     if (tfrac >= 0 && tfrac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${tfrac})`, top}})); }
@@ -12543,8 +12563,9 @@ function moveGate(id, day){
     setStatus(`${g.gate || "Gate"} moved to ${fmtDay(day)}.`);
 }
 function markJiraLocks(){             // Jira-scheduled bars lose their resize handles and say why on hover; abandoned work is struck through
+  const tasks = new Map(), bars = new Map(S.bars.map(b=>[b.id, b])); S.bars.forEach(b=>(b.tasks || []).forEach(t=>tasks.set(t.id, t)));
   document.querySelectorAll('#gantt [data-key^="bar:"], #gantt [data-key^="task:"], #gantt [data-key^="dbar:"]').forEach(el=>{
-    const [t, id] = el.dataset.key.split(":"), o = t === "task" ? taskById(id)?.t : barById(id);
+    const [t, id] = el.dataset.key.split(":"), o = (t === "task" ? tasks : bars).get(id);
     if (o && o.abandoned){ el.classList.add("abandoned"); el.title = (el.title ? el.title + " " : "") + "Abandoned in Jira."; }
     if (!JIRA) return;
     const L = jiraLockOf(o);
