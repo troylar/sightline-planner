@@ -79,6 +79,178 @@
   ]
 },
 {
+  "version": "1.205.0",
+  "date": "2026-12-25",
+  "headline": "Every task, meetings and the forecast fit a phone",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "On phones",
+      "title": "Nothing is cut off on a phone",
+      "before": "These were wide tables, so the right side ran off the screen.",
+      "now": "Each row is its name, with the dates, people and status under it."
+    },
+    {
+      "kind": "improved",
+      "area": "More long lists",
+      "title": "Ten rows, then Show all",
+      "now": "With more than twenty people, meetings, initiatives or changes you see ten and a Show all button. Printing shows every row."
+    },
+    {
+      "kind": "improved",
+      "area": "Holidays",
+      "title": "What's coming is first",
+      "before": "A long list started with holidays that had already passed.",
+      "now": "With more than twenty holidays you see the next ten. Show all brings back the past ones.",
+      "where": "More, Holidays and meetings, Holidays"
+    },
+    {
+      "kind": "fixed",
+      "area": "Changes to copy into Jira",
+      "title": "Says when changes are for a different Jira",
+      "before": "If changes were written for another Jira, Open said there were none.",
+      "now": "It says how many there are, with a button to see them."
+    },
+    {
+      "kind": "improved",
+      "area": "Forecast and plan size",
+      "title": "No amber or red",
+      "now": "What needs attention is bold and said in words."
+    }
+  ]
+},
+{
+  "version": "1.204.0",
+  "date": "2026-12-25",
+  "headline": "Much bigger plans can be edited",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Saving",
+      "title": "A plan can be twice as big",
+      "before": "Saves stopped at 2 MB or 60,000 entries. A bigger plan opened, but nobody could edit it.",
+      "now": "Saves stop at 4 MB or 150,000 entries. Plans under the old limit work in every copy as before. Past it, copies from 1.175.5 on open the plan but can't save it, and older ones may not open it, so everyone who edits needs this version or newer.",
+      "where": "More, History says how big your plan is"
+    }
+  ]
+},
+{
+  "version": "1.203.0",
+  "date": "2026-12-25",
+  "headline": "Long lists are ten long until you ask for more",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Load by week",
+      "title": "Starts at today, with whoever has too much first",
+      "before": "It started at the beginning of the plan, squeezed every week onto one screen, and used amber and red.",
+      "now": "In a long plan you see twelve weeks from last week on, with Earlier, Now and Later. Two things at once are outlined and three or more are filled in. A big team shows ten people, then Show all.",
+      "where": "People, Load by week"
+    },
+    {
+      "kind": "improved",
+      "area": "Long lists",
+      "title": "Ten rows, then Show all",
+      "before": "Sprint, the Jira inbox, time off and Jira users drew every row, which could be dozens of screens on a phone.",
+      "now": "With more than twenty rows you see ten and a Show all button. Pick all still picks all of them, and printing shows every row."
+    },
+    {
+      "kind": "fixed",
+      "area": "Every task and Jira inbox",
+      "title": "Big counts have commas",
+      "now": "7103 items is now 7,103 items."
+    }
+  ]
+},
+{
+  "version": "1.202.0",
+  "date": "2026-12-25",
+  "headline": "The work starts near the top of every page",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "Less to scroll past before your work",
+      "before": "A read-only strip and a list of late work sat above nearly every page. On a phone they filled the first screen.",
+      "now": "Read-only is on the file button, with Start editing beside it. Save as you go is in the File menu. While you're editing, the strip with Save and Done editing is there as before.",
+      "where": "The top bar"
+    },
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "What starts too early is listed where you move it",
+      "before": "The list of items that start before what they wait for was on almost every page, with up to four names a line.",
+      "now": "It's on the Timeline, in one short line with how many more there are. Projects, Today and Coming up still say what's late."
+    },
+    {
+      "kind": "fixed",
+      "area": "Top bar",
+      "title": "Long messages can be read in full",
+      "before": "A long message, such as why a plan can't be saved, squeezed into five lines of the top bar. On a phone it didn't show at all.",
+      "now": "It's a note under the bar that you can close."
+    },
+    {
+      "kind": "fixed",
+      "area": "Phones",
+      "title": "Names show in full, and pages stay inside the screen",
+      "before": "Must be true first and Decisions scrolled sideways, and project names were cut short to fit the reason beside them.",
+      "now": "The reason is on its own line under the name."
+    }
+  ]
+},
+{
+  "version": "1.201.0",
+  "date": "2026-12-25",
+  "headline": "A faster Timeline on big plans",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "Big plans open and redraw faster",
+      "before": "With hundreds of projects, every change on the Timeline made the browser lay out the whole chart, even the rows far off screen.",
+      "now": "Weeks lays out only the rows near the screen, and Days draws holidays and sprint lines once instead of once for every row. The scrollbar no longer shifts as you scroll. Printing still has every row.",
+      "where": "More, then Timeline, on a plan with hundreds of projects"
+    },
+    {
+      "kind": "improved",
+      "area": "Every page",
+      "title": "Other pages stay quick after you visit the Timeline",
+      "before": "The chart stayed loaded out of sight, which slowed every page you opened after it.",
+      "now": "Leaving the Timeline lets the chart go. Coming back draws it again where you had scrolled to."
+    }
+  ]
+},
+{
+  "version": "1.200.0",
+  "date": "2026-12-25",
+  "headline": "Deliverables you can read on the Timeline",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Deliverables keep their names in view",
+      "before": "A deliverable that started before the dates on screen was an empty box, so several of them looked like a page of dashed lines.",
+      "now": "The name stays at the left edge for as long as any of the deliverable is on screen, in Weeks and in Days.",
+      "where": "Timeline, the Deliverables rows"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Fit counts deliverables when there are no initiatives yet",
+      "before": "A plan with deliverables and one dated milestone opened zoomed in to that milestone's week, even one long past.",
+      "now": "Fit covers the deliverables too, and a plan with sprints opens on the sprint you're in.",
+      "where": "Timeline, then Time"
+    },
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "A long list of deliverables stays short",
+      "now": "With more than 12 rows of deliverables, the Timeline shows the first 10, planned ones before done ones, and Show all opens the rest. It remembers your choice.",
+      "where": "Timeline, beside the Deliverables rows"
+    }
+  ]
+},
+{
   "version": "1.199.0",
   "date": "2026-12-24",
   "headline": "Holidays, meetings and every sprint on one page",

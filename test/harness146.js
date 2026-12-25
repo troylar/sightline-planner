@@ -80,7 +80,22 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     ok("D1 Days rows draw only near the screen, and print in full", /\.gantt\.days>\.lane\{content-visibility:auto;contain-intrinsic-size:auto \d+px[;}]/.test(css) && /@media print\{\.gantt\.days>\.lane\{content-visibility:visible\}\}/.test(css));
     // the selector right before each block that holds content-visibility:auto (a split, not a regex: one regex over the whole stylesheet took seconds)
     const lazy = css.split("}").filter(r => r.includes("content-visibility:auto")).map(r => { const pre = r.slice(0, r.lastIndexOf("{", r.indexOf("content-visibility:auto"))); return pre.slice(Math.max(pre.lastIndexOf("{"), pre.lastIndexOf("\n")) + 1).trim(); }), printed = [...css.matchAll(/@media print\{([^{]+)\{content-visibility:visible\}\}/g)].map(m => m[1].trim());
-    ok("D2 whatever draws only near the screen prints in full, and Weeks isn't among them", lazy.length >= 1 && lazy.every(x => printed.includes(x)) && !lazy.some(x => /:not\(\.days\)|\.gantt>|\.gantt \.lane/.test(x)), JSON.stringify({lazy, printed}));
+    ok("D2 whatever draws only near the screen prints in full, and Weeks is among them only on a big plan", lazy.length >= 1 && lazy.every(x => printed.includes(x)) && !lazy.some(x => /:not\(\.days\)|\.gantt>|\.gantt \.lane/.test(x) && !x.startsWith(".gantt.many:not(.days)>.lane")), JSON.stringify({lazy, printed}));
+    // A big plan: Weeks draws only near the screen, holidays and sprint lines are drawn once in Days, and other pages don't carry the hidden chart.
+    ev(`sel = null; UI.focus = null; UI.zoom = 'weeks'; UI.zoomN = 0; UI.zoomSp = null; UI.rows = 'lanes'; render()`);
+    ok("B1 a small plan's Weeks chart is laid out whole", !d.querySelector("#gantt").classList.contains("many") && !d.querySelector("#gantt > .lane[style*='contain-intrinsic']"));
+    ev(`UI.zoom = 'days'; render()`);
+    { const g = d.querySelector("#gantt"), rows = [...g.querySelectorAll(":scope > .lane[data-orow]")], starts = d.querySelectorAll("#gantt > .gshades > .sprintline").length;
+      ok("B2 Days draws the holidays, today and sprint starts once, not once per row", rows.length > 1 && starts > 0 && d.querySelectorAll("#gantt > .gshades > .colshade").length > 0 && !rows.some(r => r.querySelector(".sprintline, .colshade")), JSON.stringify({rows:rows.length, starts}));
+      ok("B3 ...and rows pinned under the dates, which are opaque, still show their own", [...g.querySelectorAll(":scope > .pinned .track")].every(t => t.closest(".blkrow, .meetrow.series") || t.querySelector(".colshade"))); }
+    const bars0 = d.querySelectorAll("#gantt .lane").length;
+    ev(`goWs('more')`); const left = d.querySelectorAll("#gantt *").length;
+    ev(`goWs('timeline')`); const back = d.querySelectorAll("#gantt .lane").length;
+    ok("B4 leaving the Timeline lets go of the chart, and coming back draws it again", left === 0 && bars0 > 0 && back === bars0, JSON.stringify({left, bars0, back}));
+    ev(`UI.zoom = 'weeks'; render(); { const g = $('#gscroll'); g.scrollLeft = 120; g.scrollTop = 40; } goWs('more'); $('#gscroll').scrollLeft = 0; $('#gscroll').scrollTop = 0; goWs('timeline')`);
+    ok("B5 ...where you had scrolled to", ev("$('#gscroll').scrollLeft") === 120 && ev("$('#gscroll').scrollTop") === 40, ev("$('#gscroll').scrollLeft + ',' + $('#gscroll').scrollTop"));
+    ev(`{ const b0 = S.bars.find(b => !b.parked); S.bars.push(...Array.from({length:1500}, (_, i) => ({...clone(b0), id:'big' + i, label:'Big ' + i, tasks:[], jira:'', epics:[], start:i % 20}))); render(); }`);
+    ok("B6 a big plan's Weeks chart lays out only the rows near the screen, each with its real height kept", d.querySelector("#gantt").classList.contains("many") && [...d.querySelectorAll("#gantt > .lane:not(.shelfrow) > .track")].filter(t => t.style.height).every(t => String(t.parentElement.style.containIntrinsicSize) === "auto " + t.style.height), JSON.stringify({n:d.querySelectorAll("#gantt *").length, many:d.querySelector("#gantt").className, h:[...d.querySelectorAll("#gantt > .lane:not(.shelfrow) > .track")].slice(0, 3).map(t => [t.style.height, t.parentElement.style.containIntrinsicSize])}));
     ok("Z no page errors", !w.errs.length, w.errs.join(" | "));
   } catch(e){ if (e !== "done") ok("harness ran without throwing", false, e.stack); }
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);

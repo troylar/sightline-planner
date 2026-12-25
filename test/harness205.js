@@ -29,7 +29,7 @@ async function open(plan, day = "2026-10-15"){          // a Thursday
     p.ev("goWs('projects')"); const t = p.text("#projectsWs .ezslab .sub");
     ok("L2 Projects says the same", t.includes(want), t); ok("L3 …and the same number that need a look, however far off they start", need === 4 && t.includes("4 projects need a look"), need + " / " + t);
     p.ev("UI.todayScope = 'team'; goWs('today')"); ok("L4 Today says the same, and that stuck work can be late too", p.text("#pageTop").includes(want) && /1 blocked \(1 late too\)/.test(p.text("#pageTop")), p.text("#pageTop").slice(0, 200));
-    p.ev("goWs('list')"); ok("L5 the bar on the other pages says the same", p.text("#banners .warn b").startsWith(want), p.text("#banners .warn b"));
+    p.ev("goWs('timeline'); UI.tl = 'chart'; render()"); ok("L5 the bar on the Timeline says the same", p.text("#banners .warn b").startsWith(want), p.text("#banners .warn b"));
     p.ev("UI.tlView = ''; goWs('timeline')"); ok("L6 the Timeline counts them the same", /2 projects are late/.test(p.text("#pageTop")) && /2 tasks late/.test(p.text("#pageTop")) || p.text("#banners .warn b").startsWith(want), p.text("#pageTop").slice(0, 200));
     ok("L7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
