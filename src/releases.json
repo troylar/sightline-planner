@@ -58,6 +58,36 @@
   ]
 },
 {
+  "version": "1.200.0",
+  "date": "2026-12-25",
+  "headline": "Deliverables you can read on the Timeline",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Deliverables keep their names in view",
+      "before": "A deliverable that started before the dates on screen was an empty box, so several of them looked like a page of dashed lines.",
+      "now": "The name stays at the left edge for as long as any of the deliverable is on screen, in Weeks and in Days.",
+      "where": "Timeline, the Deliverables rows"
+    },
+    {
+      "kind": "fixed",
+      "area": "Timeline",
+      "title": "Fit counts deliverables when there are no initiatives yet",
+      "before": "A plan with deliverables and one dated milestone opened zoomed in to that milestone's week, even one long past.",
+      "now": "Fit covers the deliverables too, and a plan with sprints opens on the sprint you're in.",
+      "where": "Timeline, then Time"
+    },
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "A long list of deliverables stays short",
+      "now": "With more than 12 rows of deliverables, the Timeline shows the first 10, planned ones before done ones, and Show all opens the rest. It remembers your choice.",
+      "where": "Timeline, beside the Deliverables rows"
+    }
+  ]
+},
+{
   "version": "1.199.0",
   "date": "2026-12-24",
   "headline": "Holidays, meetings and every sprint on one page",
