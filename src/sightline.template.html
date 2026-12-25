@@ -1649,6 +1649,104 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ez .ezbtn.onslab{background:var(--ez-on);color:var(--ez-tool)}
 #setCols{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 @media (max-width:860px){.eztl.tl .ezrow{grid-template-columns:minmax(0,1fr)}.eztl.tl .weeks>.nm{display:none}.tlin>li{grid-template-columns:minmax(0,1fr) auto}.tlin .g{grid-column:1/-1;order:-1}}
+/* ---- The plan: every project as one picture. Quieter than the other pages: thin lines, small corners, the headline font only
+   for the page's title, and nothing under 15px. ---- */
+.tp{--tpn:clamp(210px,21vw,300px);--tpd:112px;--tph:40px;font-size:16px}
+.ez .tpslab{padding:6px var(--ez-gut) 12px}.tpslab::after{height:12px}.tpslab>div{padding:4px 0 16px}
+.tpslab h1,.tpslab h1.long{font-size:clamp(25px,2.2vw,31px);line-height:1.15;max-width:none}.tpslab .sub{margin-top:4px;max-width:none}
+.tp .ezbody{padding:18px var(--ez-gut) 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px;align-items:start;flex:1}
+.tp.carded .ezbody{grid-template-columns:minmax(0,1fr) 400px}
+.tpmain{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tp :is(h2,h3){font-family:inherit;letter-spacing:-.01em}
+.tp .homesw{margin-top:8px;opacity:.95}
+.tpneed{display:flex;flex-direction:column;gap:2px}.tpneed ul,.tpwhy,.tpls,.tpwk ul{list-style:none;margin:0;padding:0}
+.tpneed li button{display:flex;gap:10px;align-items:center;min-height:32px;padding:4px 0;border:0;background:transparent;color:inherit;font-weight:600;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.tpneed li button:hover span,.tpnm:hover .n,.tpnm:hover b,.tpli:hover .n,.tpls button:hover span{text-decoration:underline;text-underline-offset:3px}
+.tpneedmore{display:flex;gap:4px 24px;flex-wrap:wrap}
+.tpctl{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.tpseg{display:flex;align-items:center}.tpseg>span{color:var(--ez-muted);margin-right:10px}
+.tp .tpseg button{min-height:44px;padding:0 14px;border:1px solid var(--ez-ink);border-left-width:0;background:transparent;color:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tp .tpseg button:first-of-type{border-left-width:1px;border-radius:var(--rad) 0 0 var(--rad)}.tp .tpseg button:last-of-type{border-radius:0 var(--rad) var(--rad) 0}
+.tp .tpseg button[aria-pressed="true"]{background:var(--ez-ink);color:var(--ez-inv);font-weight:700}
+.tp .tpseg button:focus-visible{position:relative;z-index:1}
+.tpside{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-left:auto}.tpside .ezlink{min-height:44px}
+.tp :is(#tpFind,.tpedit input,.tpedit select.ezbtn){min-height:44px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);color:var(--ez-ink);padding:0 12px;font:inherit;box-shadow:none}
+#tpFind{width:200px}.tp #tpSince{border-radius:var(--rad);box-shadow:inset 0 0 0 1px var(--ez-ink)}
+.tpnow{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;min-height:32px}
+/* the picture: a name, a line of time, the day it finishes */
+.tppic{position:relative;isolation:isolate}
+.tpback{position:absolute;top:0;bottom:0;left:var(--tpn);right:var(--tpd);z-index:-1;pointer-events:none;overflow:hidden}
+.tpback i{position:absolute;top:32px;bottom:44px;border-left:1px solid var(--ez-line)}.tpback i.day{opacity:.5}
+.tpback i.hol{border:0;background:repeating-linear-gradient(135deg,var(--ez-line) 0 2px,transparent 2px 7px)}
+.tpback i.now{border-left:2px solid var(--ez-ink)}
+.tphd{display:contents}
+.tpticks,.tpband,.tprow,.tpgh{display:grid;grid-template-columns:var(--tpn) minmax(0,1fr) var(--tpd);align-items:center}
+.tpticks{height:32px;font-size:15px;position:sticky;top:var(--toph,64px);z-index:6;background:var(--ez-bg);border-bottom:1px solid var(--ez-ink)}.tpticks .tpt{height:32px}.tpticks .tpt span{position:absolute;top:6px;padding-left:5px;white-space:nowrap}.tpticks .on{font-weight:800}
+.tpt{position:relative;height:100%;min-width:0}
+.tpband{padding:6px 0;background:var(--ez-bg);border-bottom:1px solid var(--ez-line)}.tpband>.tpnm{font-weight:700;align-self:start;padding-top:5px}
+.tp .tpsp{position:absolute;top:0;height:26px;border:0;border-left:3px solid var(--ez-bg);background:var(--ez-soft);color:inherit;font-size:15px;font-weight:600;padding:0 6px;overflow:hidden;white-space:nowrap;cursor:pointer;text-align:left}
+.tp .tpdt{position:absolute;height:26px;display:flex;align-items:center;gap:7px;border:0;background:var(--ez-bg);color:inherit;padding:0;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}.tpdt.flip{flex-direction:row-reverse}.tpdt span{overflow:hidden;text-overflow:ellipsis}
+.tpdt:hover span,.tpsp:hover{text-decoration:underline;text-underline-offset:3px}
+.tp i.dia,.tp i.ring{flex:none;width:10px;height:10px;box-sizing:border-box}.tp i.dia{background:var(--ez-ink);transform:rotate(45deg);margin:0 1px}.tp i.ring{border:2px solid var(--ez-ink);border-radius:50%}
+.tpband .tpmoredates{align-self:end;justify-self:end;font-size:15px;text-align:right}
+.tpgh{min-height:46px}.tpg+.tpg{border-top:1px solid var(--ez-line)}.tpg.open{padding-bottom:6px}
+.tp .tpnm{display:flex;align-items:center;gap:9px;min-width:0;min-height:var(--tph);padding:4px 14px 4px 0;border:0;background:transparent;color:inherit;text-align:left;font-size:16px;font-weight:500}
+.tp button.tpnm{cursor:pointer;width:100%}.tp button.tpnm:disabled{cursor:default;color:inherit}
+.tpnm .n{overflow:hidden;min-width:0;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.tpnm .n.two{-webkit-line-clamp:3}.n.two small{display:block;font-size:15px;color:var(--ez-muted);font-weight:500}.tprow.on .n{font-weight:800}
+.tpgh .tpnm{flex-wrap:wrap;gap:0 9px}.tpgh .tpnm b{font-weight:700;overflow-wrap:anywhere;min-width:0}.tpgh .tpnm small{font-size:15px;color:var(--ez-muted);flex:1 0 100%;padding-left:19px;line-height:1.2}
+.tpgh .tw{width:7px;height:7px;border:solid var(--ez-ink);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 2px 0 2px;flex:none}.tpg.open .tw{transform:rotate(45deg) translate(-2px,-2px)}.tpnm:disabled .tw{visibility:hidden}
+.tpg.open .tprow .tpnm{padding-left:19px}
+.tprow{min-height:var(--tph)}.tprow:hover,.tprow.on{background:var(--hov)}
+.tpc{position:absolute;top:0;bottom:0;display:flex;align-items:center;gap:4px;padding-left:3px;font-size:15px;color:var(--ez-muted);white-space:nowrap;overflow:hidden}.tpc>span{background:var(--ez-bg);padding:0 5px 0 4px}.tpc b{color:var(--ez-ink);font-weight:800}
+.tpbar{position:absolute;top:calc(50% - 9px);height:18px;box-sizing:border-box;border-radius:var(--rad);background:var(--ez-soft);box-shadow:inset 0 0 0 1px var(--block-edge),inset 0 0 0 1px var(--ez-tool);cursor:grab;touch-action:pan-y;min-width:6px}
+.tpbar>i{position:absolute;inset:0 auto 0 0;background:var(--ez-tool);border-radius:inherit;box-shadow:inset 0 0 0 1px var(--block-edge)}
+.tpbar.todo{background:var(--ez-bg)}.tpbar.wait{background:transparent;box-shadow:none;border:1px dashed var(--ez-ink)}.tpbar.stuck{background:repeating-linear-gradient(135deg,var(--ez-ink) 0 2px,var(--ez-bg) 2px 8px);box-shadow:inset 0 0 0 1px var(--ez-ink)}.tpbar.done{background:var(--ez-line);box-shadow:none}.tpbar.done>i{background:var(--ez-muted);box-shadow:none}
+.tpbar.cutl{border-top-left-radius:0;border-bottom-left-radius:0}.tpbar.cutr{border-top-right-radius:0;border-bottom-right-radius:0}.tpbar.lockd{cursor:default}
+.tpbar::before{content:"";position:absolute;inset:-9px 0}       /* easier to grab than it looks */
+.tpgrip{position:absolute;top:-5px;bottom:-5px;right:-7px;width:16px;cursor:ew-resize;touch-action:pan-y}.tpgrip::after{content:"";position:absolute;right:9px;top:9px;bottom:9px;width:2px;background:var(--ez-ink);opacity:0}.tprow:hover .tpgrip::after{opacity:1}
+.tpbar.drag{cursor:grabbing;z-index:4;outline:2px solid var(--ez-ink);outline-offset:1px}.moving .tpbar{outline:2px solid var(--ez-ink);outline-offset:1px}
+.tptip{position:absolute;left:0;bottom:calc(100% + 6px);background:var(--ez-ink);color:var(--ez-inv);border-radius:var(--rad);padding:3px 9px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+.tpwas{position:absolute;top:calc(50% - 13px);height:26px;box-sizing:border-box;border:1.5px dashed var(--ez-ink);border-radius:var(--rad);pointer-events:none}
+.tplate{position:absolute;top:calc(50% - 1px);height:0;border-top:2px dotted var(--ez-ink);pointer-events:none}
+.tpoff{position:absolute;top:8px;bottom:8px;background:repeating-linear-gradient(135deg,var(--ez-muted) 0 1px,transparent 1px 6px);box-shadow:inset 0 0 0 1px var(--ez-muted);border-radius:var(--rad)}
+.tpwhen{padding-left:10px;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.tpticks .tpwhen{white-space:nowrap}.tpwhen small{display:block;font-size:15px;color:var(--ez-muted)}
+.tplink{flex:none;font-size:15px;font-weight:700;padding:0 7px;border-radius:var(--rad);box-shadow:inset 0 0 0 1px var(--ez-ink)}
+.tpmore{margin-left:19px;min-height:var(--tph)}
+.tpfoot{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--ez-line);padding:6px 0;background:var(--ez-bg)}
+.tpkey{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;min-height:44px;font-size:15px;color:var(--ez-muted);background:var(--ez-bg)}.tpkey span{display:inline-flex;gap:7px;align-items:center}.tpkey .ezi{width:16px;height:16px}.tpkey .tip{margin-left:auto}
+.tpnone{padding:24px 0;font-size:17px}
+/* by date */
+.tpweeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 40px;align-items:start}.tpweeks>#tpWeeks{grid-column:1/-1;justify-self:start}
+.tpwk h2{font-size:18px;margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--ez-ink);display:flex;gap:10px;align-items:baseline}.tpwk h2 small{font-size:15px;font-weight:500;color:var(--ez-muted)}.tpwk>p{padding:9px 0}
+.tp .tpli{display:grid;grid-template-columns:62px 20px minmax(0,1fr);gap:8px;align-items:start;width:100%;min-height:40px;padding:8px 0;border:0;border-bottom:1px solid var(--ez-line);background:transparent;color:inherit;text-align:left;cursor:pointer}.tpli .d{font-weight:600;white-space:nowrap}.tpli>i{margin-top:6px!important;justify-self:center}.tpli .n{overflow-wrap:anywhere}
+/* one project */
+.tpcard{position:sticky;top:calc(var(--toph,64px) + 12px);max-height:calc(100vh - var(--toph,64px) - 96px);overflow:auto;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);padding:18px 20px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.tpcard.other{padding:0}.tpcard.other .ezitem{border:0;padding:18px 20px}.tp .tpcard h2{margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere;outline:none;font-weight:800}.tpcard h3{margin:0 0 4px;font-size:16px;font-weight:700}
+.tpch{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.tpch .ezlink{min-height:28px;padding:0}
+.tpsay{font-size:17px;line-height:1.75}.tpsay .muted{font-size:15px}
+.tp .tpw{display:inline;border:0;background:transparent;color:inherit;padding:2px 1px;font-weight:700;font-size:inherit;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;overflow-wrap:anywhere}.tpw:hover,.tpw[aria-expanded="true"]{text-decoration-style:solid}
+.tpedit{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--rad);background:var(--hov)}.tpedit label{font-weight:700}.tpedit input{width:100%}.tprow2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tprow2 .g{flex:1;min-width:0;overflow-wrap:anywhere}.tprow2 label{flex:1 0 100%}.tprow2 input{flex:1 1 150px}
+.tp .tpcard .ezbtn{border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none;min-height:44px}.tp .tpcard .ezbtn.second{box-shadow:inset 0 0 0 1px var(--ez-ink)}
+.tpedit .opick{min-height:44px;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg)}.tpedit .opick input{border:0;min-height:32px;width:auto;flex:1 1 90px;font-size:16px}.tpedit :is(.ochip,.oopt){font-size:15px}.tpedit .oopt{min-height:44px}
+.tpopts button,.tpls button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--ez-line);background:transparent;color:inherit;text-align:left;cursor:pointer;padding:4px 0}.tpls button span{flex:1;min-width:0;overflow-wrap:anywhere}.tpls small{font-size:15px;color:var(--ez-muted)}
+.tpwhy{display:flex;flex-direction:column;gap:6px}.tpwhy li{display:flex;gap:10px;align-items:flex-start}.tpwhy .ezi{margin-top:2px}
+.tpcard .tlin{margin-top:4px}.tpcard .tlin>li{grid-template-columns:minmax(0,1fr) auto;min-height:44px}.tpcard .tlin .ezst{font-weight:500;font-size:15px}.tpcard .tlin .g{grid-column:1/-1;order:-1}.tpcard .tlin .g .muted{font-size:15px}
+.tpedit .ini{display:none}      /* the name is right beside it */
+/* the bar at the bottom: keep it, or put it back */
+.tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:#1a2e1a;color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
+.tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:#1a2e1a;border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);box-shadow:inset 0 0 0 1px var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
+@media (max-width:1100px){.tp.carded .ezbody{grid-template-columns:minmax(0,1fr)}.tpcard{position:fixed;top:auto;right:0;bottom:0;left:auto;width:min(460px,100vw);height:calc(100vh - var(--toph,64px));max-height:none;z-index:21;border-radius:0;border-width:0 0 0 1px}.carded .tpkeep{z-index:22}.tp.carded:has(.tpkeep) .tpcard{padding-bottom:120px}}
+@media (max-width:760px){
+  .tpback{left:0;right:0}.tpback i{opacity:.7}.tpticks{position:static}
+  .tpticks,.tpband{grid-template-columns:minmax(0,1fr)}.tpticks>.tpnm,.tpticks>.tpwhen{display:none!important}
+  .tprow,.tpgh{grid-template-columns:minmax(0,1fr) auto;padding:4px 0}.tprow .tpt,.tpgh .tpt{grid-column:1/-1;grid-row:2;height:26px}.tpg.open .tpgh .tpt:empty{display:none}.tpgh .tpt{height:28px}.tpg.open .tprow .tpnm{padding-left:0}.tpmore{margin-left:0}
+  .tprow{border-top:1px solid var(--ez-line)}.tprow .tpnm{min-height:36px}.tprow:not(.on),.tpgh{background:linear-gradient(var(--ez-bg),var(--ez-bg)) 0 0/100% 40px no-repeat}.tpg.open .tpgh{background:var(--ez-bg)}
+  .tpseg{flex:1 1 100%}.tpseg>span{display:none}.tp .tpseg button{flex:1;padding:0 6px}.tpside{margin:0;width:100%;justify-content:space-between}#tpFind{flex:1 1 140px;width:auto}
+  .tpcard{width:100vw;height:100dvh;top:0;border:0;z-index:40}.carded .tpkeep{position:fixed;left:0;right:0;z-index:41}
+  .tpkeep p{flex-basis:100%}.tpgo{width:100%}.tpgo .ezbtn{flex:1;justify-content:center}
+}
+@media print{.tpctl,.tpkeep,.tp .homesw{display:none!important}.tpticks{position:static}}
+@media (forced-colors:active){.tpbar,.tpc,.tpkeep,.tpsp{border:1px solid CanvasText}.tpbar>i{background:Highlight;forced-color-adjust:none}}
 /* a long list: one line each, 44px */
 .ezlist.compact .ezp{padding:0;min-height:44px;gap:0 18px}
 .ezlist.compact .ezp .n{font-size:16px;display:flex;align-items:baseline;gap:10px;min-width:0}
@@ -2098,6 +2196,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 
 </div>
 <div id="ws-upcoming" role="region" aria-label="Coming up" hidden><div id="upcomingWs"></div></div>
+<div id="ws-theplan" role="region" aria-label="The plan" hidden><div id="theplanWs"></div></div>
 <div id="ws-projects" role="region" aria-label="Projects" hidden><div id="projectsWs"></div></div>
 <div id="ws-team" role="region" aria-label="People" hidden><div id="teamWs"></div></div>
 <div id="ws-more" role="region" aria-label="More" hidden><div id="moreWs"></div></div>
@@ -3927,7 +4026,7 @@ function commit(mutator, opts={}){
   if (mutator(S) === NOCHANGE){ if (pushed){ histPop(); coalesceKey = null; } return false; }
 
   if (opts.text){ if (pushed) try { stampAuthors(JSON.parse(past[past.length-1]), S, mutator.via); } catch(e){} markDirty(); if (!opts.norender) opts.deferDerived ? scheduleDerived() : renderDerived(); return true; }   // a title: no dates or links change, so skip the scheduling
-  if (pushed) try { const prev = JSON.parse(past[past.length-1]); stampAuthors(prev, S, mutator.via); stampStatuses(prev, S); histNoteGone(prev, S); } catch(e){} rollup(S); const rs = reschedule(); syncWeeks(S); fitHorizonTasks(S); if (rs.moved || opts.grow) growToFit(); clampToRange(S);
+  if (pushed) try { const prev = JSON.parse(past[past.length-1]); stampAuthors(prev, S, mutator.via); stampStatuses(prev, S); histNoteGone(prev, S); } catch(e){} rollup(S); const rs = quickMode ? rescheduleShown() : reschedule(); syncWeeks(S); fitHorizonTasks(S); if (rs.moved || opts.grow) growToFit(); clampToRange(S);
   if (pushed && !key){ const bad = (()=>{ try { return blackoutHit(JSON.parse(past[past.length-1]), S); } catch(e){ return null; } })();   // the finished change, after automatic moves
     if (bad){ S = JSON.parse(histPop()); coalesceKey = null; dropJiraMemos(); setStatus(bad); if (!opts.norender) render(); return false; } }
   markDirty();
@@ -3936,6 +4035,9 @@ function commit(mutator, opts={}){
   if (!opts.quiet) render(); else if (opts.deferDerived) scheduleDerived(); else renderDerived();
   return true;
 }
+// A quick update works on the file's own copy, which has no Jira dates in it. What waits for Jira work follows the dates Jira
+// shows, as on the page; Jira's values come off again before the save.
+function rescheduleShown(){ if (!JIRA) return reschedule(); dropJiraMemos(); applyJira(S); const rs = reschedule(); if (unoverlay(S)) rollup(S); jiraShadow.clear(); dropJiraMemos(); return rs; }
 function endCoalesce(){ coalesceKey = null; }
 // Quick updates save straight to the shared file, so the editing history can't undo them. Each one remembers what it
 // changed (its ops), and Undo writes the reverse as another quick update: only those keys go back, so a teammate's
@@ -7215,7 +7317,7 @@ function openEpicLink(){
 // ================= zoom (per-browser view settings, not saved in the file) =================
 const UI = {ws:"timeline", zoom:"weeks", focus:null, collapsed:{}};
 try { Object.assign(UI, JSON.parse(localStorage.getItem("timeline-planner-ui") || "{}")); } catch(e){}
-if (!["today","timeline","list","people","plan","standup","roadmap","settings","upcoming","projects","team","more"].includes(UI.ws)) UI.ws = "timeline";
+if (!["today","timeline","list","people","plan","standup","roadmap","settings","upcoming","projects","team","more","theplan"].includes(UI.ws)) UI.ws = "timeline";
 UI.rmHorizon = UI.rmHorizon === "long" ? "long" : "four";
 UI.filter = normFilter(UI.filter); UI.pinTop = UI.pinTop === true; UI.timeOpen = UI.timeOpen === true; UI.charKeys = UI.charKeys !== false; UI.hiddenOpen = UI.hiddenOpen === true; UI.labelW = normLW(UI.labelW); UI.notes = ["all","mine","others","none"].includes(UI.notes) ? UI.notes : "all"; UI.rows = ["people","epics"].includes(UI.rows) ? UI.rows : "lanes"; if (!UI.epicOpen || typeof UI.epicOpen !== "object") UI.epicOpen = {};
 UI.view = UI.view && typeof UI.view === "object" && ["team","personal"].includes(UI.view.src) ? {src:UI.view.src, id:str(UI.view.id)} : null;
@@ -7429,7 +7531,7 @@ function dayCols(){
 // ================= rendering =================
 function remember(){ const a = document.activeElement; if (!a || !a.dataset) return null; return a.dataset.key || (a.id && a.closest("#side") ? "#" + a.id : null); }
 function restore(key){ if (!key) return; const el = key[0] === "#" ? document.getElementById(key.slice(1)) : document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (el && !el.disabled) el.focus({preventScroll:true}); }
-const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; };   // after any change to the plan, Jira data or the day
+const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; storyMemo = null; countMemo = new Map(); epicListMemo = null; layerMemo = null; hideMemo = null; kindsMemo = null; tagMemo = null; seenMemo = null; onlyMemo = null; hereMemo = null; linkedMemo = null; tpMemo = null; };   // after any change to the plan, Jira data or the day
 // Selecting an item, or closing its panel, keeps the chart on screen when nothing it shows has changed since it was drawn:
 // the highlight moves to the elements tagged data-sel and the rest of the page draws as usual. Anything else draws in full:
 // another page or zoom, an edit, Jira, a new day or width, a kind of item not listed here, an item that isn't drawn yet, or
@@ -7510,7 +7612,7 @@ let navApplying = false, navPending = typeof location !== "undefined" ? parseNav
 setTimeout(()=>{ navPending = null; }, 8000);      // if its plan never opens, stop holding the address for it
 // Start with (yours, in this browser): the page Sightline opens on when it's opened fresh. A link or a reload still opens
 // where it points; left unset, Sightline opens on Coming up.
-const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
+const START_WITH = [["upcoming", "Coming up"], ["", "Where I left off"], ["today", "Today"], ["mine", "My work (Today, just mine)"], ["theplan", "The plan"], ["timeline", "Timeline"], ["standup", "Sprint"], ["capacity", "Team capacity (on Sprint)"], ["roadmap", "Roadmap"]];
 const startChoice = () => typeof UI.startWith === "string" ? UI.startWith : "upcoming";
 function applyStartWith(){ const k = startChoice(); if (!k || !START_WITH.some(x=>x[0] === k)) return;
   UI.ws = k === "mine" ? "today" : k === "capacity" ? "standup" : k; if (k === "mine") UI.todayScope = "me"; if (k === "today") UI.todayScope = "team"; if (k === "timeline") UI.tl = UI.tlPick === "chart" ? "chart" : "projects";
@@ -8715,6 +8817,7 @@ function focusSel(key){
 const undoable = redo => quickUndoable() ? quickStack(redo ? quickUndone : quickDone).length > 0 : editable() && (redo ? future : past).length > 0;
 const COMMANDS = [
   {id:"go-upcoming", label:"Go to Coming up", also:"home start overview next weeks holidays sprints ceremonies releases away", run:()=>goWs("upcoming")},
+  {id:"go-theplan", label:"Go to The plan", also:"picture projects people dates move drag what changed", run:()=>goWs("theplan")},
   {id:"go-projects", label:"Go to Projects", also:"initiatives finish status owners", run:()=>goWs("projects")},
   {id:"go-team", label:"Go to People", also:"team who away capacity time off holiday vacation", run:()=>goWs("team")},
   {id:"go-more", label:"Go to More: every other page", also:"menu settings all pages", run:()=>goWs("more")},
@@ -9266,7 +9369,7 @@ const MAIN_NAV = {nav:$("#sidenav"), plan:$("#ws-plan"), assistant:$("#assistant
 // Fifteen pages: the four at the top (Coming up, Projects, People, More) and the eleven in the menu. Some hold more than
 // one part, each with its own button on the page: [what presses it, what the button says]. An old link still opens its part.
 const HOMES = [
-  {id:"projects", easy:true, name:"Projects", parts:[["projects","Short list"],["tab-list","Every task"]]},
+  {id:"projects", easy:true, name:"Projects", parts:[["theplan","The plan"],["projects","Short list"],["tab-list","Every task"]]},
   {id:"team", easy:true, name:"People", parts:[["team","Who's doing what"],["cap-load","Load by week"],["cap-forecast","Forecast"]], also:[["set-team","Edit the team"]]},
   {id:"tab-standup", parts:[["tab-standup","This sprint"],["work-cards","All work"]]},
   {id:"work-sort", parts:[["work-sort","Both"],["work-add","To add"],["work-proposals","To copy back"]]},
@@ -9281,7 +9384,7 @@ const homeId = id => { const p = homeOf(id); return p ? p.id : id; };
 // Capacity's two halves are parts of People. Jumps to one of them say which; the 3 key opens the one you last had.
 let capPart = "load";
 const goCap = part => { capPart = part; goWs("people"); };
-function goPart(id){ if (id === "projects" || id === "team") goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else $("#" + id).click(); }
+function goPart(id){ if (["theplan", "projects", "team"].includes(id)) goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else $("#" + id).click(); }
 const curPart = () => UI.ws === "people" ? "cap-" + capPart : isEasy() ? UI.ws : MAIN_NAV.parts.find(pageOn)?.id || "";
 function homeSwitch(){ const cur = curPart(), p = homeOf(cur); if (!p || !p.parts.length) return null;
   const b = (id, label, cls) => h("button",{type:"button",class:"ezbtn sm" + cls,id:"pt-" + id,"aria-pressed":String(id === cur),onclick:()=>{ goPart(id); $("#pt-" + id)?.focus({preventScroll:true}); }}, label);
@@ -9364,7 +9467,7 @@ function renderMainNav(){
     const fresh = !$("#meBtn .wn-dot").hidden, name = (me ? label : "Choose yourself") + ". Text size, theme, what's new and help" + (fresh ? ". Something new to see" : "");
     mb.setAttribute("aria-label", name); mb.title = (me ? label : "Choose who you are") + ", text size, theme, what's new and help"; }
 }
-const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more"];   // the order is the number keys 1-6
+const WS_LIST = ["today","timeline","people","plan","standup","roadmap","settings","list","upcoming","projects","team","more","theplan"];   // the order is the number keys 1-6
 function setWs(ws){ if (!WS_LIST.includes(ws)) return; if (ws === "timeline") UI.tl = "chart"; UI.ws = ws; navShown = false; saveUI(); render(); }
 const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira setup lives in Settings, then Jira connection
 // The Timeline has two views: your projects in a few lines each, and the full chart, where things are moved. Opening the
@@ -9804,10 +9907,13 @@ function act(id, args, plan = S){ const r = runAction(plan, id, args);
   if (!r.ok){ setStatus(r.reason); return NOCHANGE; } return r.nochange ? NOCHANGE : (r.value === undefined ? true : r.value); }
 function applyAction(plan, id, args, ctx = {}){
   const A = planActions[id]; if (A && A.preview){ const r = applyAction(plan, A.preview, args, ctx); return {...r, preview:true, plan}; }   // the same check and effects, nothing kept
+  return tryPlan(plan, p=>runAction(p, id, args, ctx), A, args); }
+// The plan after a change, worked out on a copy as commit would: what else moves, and nothing kept.
+function tryPlan(plan, run, A = {}, args){
   const was = S, before = clone(plan); S = clone(plan);
   try {
     dropJiraMemos();
-    const r = runAction(S, id, args, ctx); if (!r.ok || r.nochange) return {...r, moves:[], plan};
+    const r = run(S); if (!r.ok || r.nochange) return {...r, moves:[], plan};
     stampAuthors(before, S); stampStatuses(before, S); rollup(S); const rs = reschedule(); syncWeeks(S); fitHorizonTasks(S); if (rs.moved) growToFit(); clampToRange(S);
     const bad = blackoutHit(before, S); if (bad) return {ok:false, code:"blocked", reason:bad, plan};
     const after = S, moves = planMoves(before, after), warnings = A.warn ? A.warn(after, args) : [];
@@ -19249,7 +19355,7 @@ window.addEventListener("beforeunload", e=>{ flushPersist(); if (!refreshing && 
 // they finish, who has room and who's away, and every other page by name. Sightline opens here (see START_WITH). They only
 // read: a change goes through your assistant, or through the item's full details on the Timeline. What this browser keeps:
 // which rows you turned on or off (UI.upRows).
-const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = EASY.map(x=>x[0]);
+const EASY = [["upcoming","Coming up"],["projects","Projects"],["team","People"],["more","More"]], EASY_WS = [...EASY.map(x=>x[0]), "theplan"];      // The plan opens from Projects
 const isEasy = () => EASY_WS.includes(UI.ws);
 const EZ_ROWS = [["sprints","Sprints"],["holidays","Holidays"],["dates","Dates"],["ceremonies","Ceremonies"],["projects","Projects"],["away","Away"]];
 let ezSel = null, ezNeedOpen = false, ezNextAll = false, ezDoneOpen = false, ezRowsOpen = false, ezRowOpen = {}, ezAsk = "", ezAskNote = false;    // this visit only
@@ -19306,7 +19412,7 @@ function ezNeeds(){          // every open project with a reason, as Projects co
   return out.sort((a, b)=>a.rank - b.rank || a.end - b.end); }
 const ezRelName = r => /release/i.test(r.name) ? r.name : `Release ${r.name}`;
 // What's on in [a, z], row by row. src says where each one comes from.
-function ezData(a, z){
+function ezData(a, z, light){      // light: without the projects, for a page that has its own
   const D = {a, z, rows:{sprints:[], holidays:[], dates:[], ceremonies:[], projects:[], away:[]}, daily:[]}, R = D.rows, inW = (s, e = s) => e >= a && s <= z, t = todayDay();
   const js = (JIRA && JIRA.sprints || []).filter(x=>x.start && x.end && !(x.state === "future" && isoToDay(x.end) < t));
   if (js.length) js.forEach(x=>{ const s = isoToDay(x.start), e = ezFriday(isoToDay(x.end)); if (inW(s, e)) R.sprints.push({kind:"sprint", id:"j" + x.id, name:x.name, s, e, src:"jira", goal:x.goal || ""}); });
@@ -19319,7 +19425,7 @@ function ezData(a, z){
   S.meetings.forEach(m=>{ const at = occurrences(m, a, z); if (!at.length) return;
     if (at.length > (z - a + 1) / 7 * 1.5){ D.daily.push(m); return; }         // more often than weekly: named under the chart, not drawn day after day
     at.forEach(s=>R.ceremonies.push({kind:"meeting", id:m.id, name:m.title || "Meeting", s, e:s, src:"plan", time:m.time || ""})); });
-  ezProjects().forEach(b=>{ const s = ezStart(b), e = ezEnd(b); if (effStatus(b) !== "done" && inW(s, e)) R.projects.push({kind:"bar", id:b.id, name:chartLabel(b), s, e, src:sideOf(b, "bar"), b, look:ezWhy(b)[0] || null}); });
+  if (!light) ezProjects().forEach(b=>{ const s = ezStart(b), e = ezEnd(b); if (effStatus(b) !== "done" && inW(s, e)) R.projects.push({kind:"bar", id:b.id, name:chartLabel(b), s, e, src:sideOf(b, "bar"), b, look:ezWhy(b)[0] || null}); });
   team().forEach(pp=>ezAway(pp, a, z).forEach(r=>R.away.push({kind:"away", id:pp.id + "@" + r.s, name:pp.name, s:r.s, e:r.e, src:"plan", pp})));
   Object.values(R).forEach(xs=>xs.sort((x, y)=>x.s - y.s || y.e - x.e || String(x.name).localeCompare(String(y.name))));
   return D; }
@@ -19449,6 +19555,7 @@ function renderUpcoming(){
     h("div",{class:"ezrow weeks","aria-hidden":"true"}, h("span",{class:"nm"}), h("div",{class:"t"}, ...Array.from({length:n}, (_, i)=>h("span",{class:i ? null : "on",style:{left:i / n * 100 + "%"}}, i ? fmtDay(a + i*7) : "This week")))),
     ...rows, h("div",{class:"ezfoot"}, D.daily.length ? h("span",{id:"ezDaily"}, `Not drawn, because ${D.daily.length === 1 ? "it happens" : "they happen"} so often: ${D.daily.map(m=>m.title || "Meeting").join(", ")}`) : null,
       has.length > 1 && !present ? h("button",{type:"button",class:"ezlink",id:"ezRowsBtn","aria-expanded":String(ezRowsOpen),"aria-controls":"ezRows",onclick:()=>{ ezRowsOpen = !ezRowsOpen; ezRedraw("#ezRowsBtn"); }}, ezRowsOpen ? "Done choosing rows" : "Choose rows") : null,
+      has.length && !present && ezProjects().length ? h("button",{type:"button",class:"ezlink",id:"ezToPlan",onclick:()=>goWs("theplan")}, "See every project on The plan") : null,
       has.length > 1 && !present && ezRowsOpen ? h("fieldset",{id:"ezRows","aria-label":"Rows to show"}, ...has.map(([k, l])=>h("label",{}, h("input",{type:"checkbox","data-rowon":k,checked:ezRowOn(k),onchange:e=>{ UI.upRows = {...(UI.upRows || {}), [k]:e.target.checked}; saveUI(); ezRedraw(`[data-rowon="${k}"]`); }}), l))) : null));
   host.replaceChildren(ezPage(ezSlab(ezHeadline(D6), late ? h("p",{class:"sub"}, late) : null), true, ezNeedBar(), has.length ? tl : null, ezItem(), ezNextList(D6))); }
 function ezProjectRow(b){ const key = ezKey({kind:"bar", id:b.id, s:ezStart(b)}), on = !!ezSel && ezSel.x.kind === "bar" && ezSel.x.id === b.id, why = ezWhy(b)[0];
@@ -19510,22 +19617,22 @@ function ezAskBar(){
   return h("section",{class:"ezask","aria-label":"Ask your assistant"}, h("form",{id:"ezAskForm",onsubmit:e=>{ e.preventDefault(); ezSend(); }}, h("label",{for:"ezAskIn"}, "Ask your assistant"),
       h("input",{id:"ezAskIn",type:"text",maxlength:"4000",autocomplete:"off",placeholder:"We're closed New Year's Day",value:ezAsk,oninput:e=>{ ezAsk = e.target.value; }}), h("button",{type:"submit",class:"ezbtn",id:"ezAskGo"}, AM && AM.dir ? "Send" : "Copy")),
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
-const EZ_HOSTS = {upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
+const EZ_HOSTS = {theplan:"#theplanWs", upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
 function renderEasy(){
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
-  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
+  if (UI.ws === "upcoming") renderUpcoming(); else if (UI.ws === "theplan") renderThePlan(); else if (UI.ws === "projects") renderProjects(); else if (UI.ws === "team") renderPeople2(); else if (UI.ws === "more") renderMore(); else if (UI.ws === "settings") renderSettings();
   else if (UI.ws === "timeline"){ if (tlSimple()) renderTlSimple(); else $("#tlEasy").replaceChildren(); }
   drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
-function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && a.id === "ezAskIn" ? [a.selectionStart, a.selectionEnd] : null;
-  const attr = inIt && !a.id ? ["data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
+  const attr = inIt && !a.id ? ["data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
-function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() ? homeOf(curPart())?.easy ? homeId(curPart()) : "more" : UI.ws)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+function drawEzNav(){ const nav = $("#ezNav"); nav.querySelectorAll("button").forEach(b=>{ if (b.dataset.easy === (isPaged() ? homeOf(curPart())?.easy ? homeId(curPart()) : "more" : homeId(UI.ws))) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
 $("#ezNav").replaceChildren(...EASY.map(([k, l])=>h("button",{type:"button","data-easy":k,onclick:()=>{ ezSel = null; ezAskNote = false; goWs(k); window.scrollTo?.(0, 0); }}, l)));
 drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KEY) drawOtherTools(); });      // linked in another tab
 $("#navHome").onclick = ()=>goWs("upcoming");
-window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming" || tlSimple()) renderEasyKept(); }, 150); }; })());
+window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (UI.ws === "upcoming" || UI.ws === "theplan" || tlSimple()) renderEasyKept(); }, 150); }; })());
 
 // ================= every other page: its answer on top, your pages in a row, then the page =================
 // Same top as the simple pages. The row holds the pages you pinned (up to five), Settings, and the page you're on when it
@@ -19782,6 +19889,256 @@ function renderSettings(){
       r("cards", "Card layout", "What each card shows", page("cardlayout")), r("guide", "How your team plans", (S.planningGuide || []).length ? `${ezN(S.planningGuide.length, "answer")} for your assistant` : "One question to start, for your assistant", page("guide"))),
     col("Connections", r("assistant", "Your assistant", AM && AM.dir ? "Connected" : "Not connected yet", ()=>openAssistant()), r("tools", "Dailies and Flightdeck", linked.length ? linked.join(" and ") : "None linked", ()=>openOtherTools())),
     col("This browser", r("theme", "Light or dark", {auto:"Follows your computer", light:"Light", dark:"Dark"}[theme] || "", ()=>$("#theme").click()), r("start", "Start on", (START_WITH.find(x=>x[0] === startChoice()) || START_WITH[0])[1], ()=>openStartWith()), r("pages", "Your pages", pins.length ? pins.join(", ") : "None pinned", e=>{ e?.stopPropagation?.(); showNav(true); }))))); }
+
+// ================= The plan: the whole plan as one picture =================
+// Every project on one page, by workstream, by person or by date. It opens quiet: one sentence, what needs a look, and the
+// next six weeks; the rest is one press away, and with many projects a group is one line of counts until you open it. A
+// move is tried on a copy first (tpTrial), so you see what else moves before you keep it. Nothing here is stored but how
+// this browser likes to see it (UI.tpBy, UI.tpSpan): dates, status and people are the plan's, or Jira's.
+const TP_BY = [["team", "Project"], ["person", "Person"], ["date", "Date"]];
+const TP_SPAN = {"2w":["2 weeks", 0, 13], "6w":["6 weeks", -7, 41], "3m":["3 months", -14, 90], "1y":["1 year", -42, 363]};      // days from this Monday
+const TP_OPEN = 24, TP_ROWS = 10, TP_WEEKS = 7, TP_ITEMS = 6;      // more rows than TP_OPEN: groups start as one line each; then ten at a time
+let tpMemo = null, tpSel = "", tpEdit = "", tpOnly = "", tpFind = "", tpSince = "", tpTrial = null, tpKept = null, tpBusy = false, tpDrag = null, tpGroupOpen = {}, tpAll = {}, tpDoneOn = false, tpWeeksAll = false;      // this visit only
+const tpBy = () => TP_BY.some(x=>x[0] === UI.tpBy) ? UI.tpBy : "team", tpSpanKey = () => TP_SPAN[UI.tpSpan] ? UI.tpSpan : "6w";
+const tpNarrow = () => innerWidth <= 760, tpCan = () => !present && !locked && !tooNew();
+const tpIso = v => validIso(v) ? isoToDay(v) : null, tpAnd = xs => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+const tpNames = (xs, most = 2) => xs.length > most + 1 ? `${xs.slice(0, most).join(", ")} and ${xs.length - most} more` : tpAnd(xs);
+
+// Every project's facts, read once per draw (dropJiraMemos lets go of them): the page asks for them many times.
+function tpRow(b){ const st = ezStatus(b), done = st[0] === "done", s = nextWork(wkDay(b.start), new Set()), late = !done && lateProject(b);
+  return {b, id:b.id, name:chartLabel(b), s, e:Math.max(s, barEndDay(b)), st, done, late, why:done ? [] : ezWhy(b), who:effOwnerIds(b), lane:b.lane}; }
+function tpIndex(){ const t = todayDay(); if (tpMemo && tpMemo.S === S && tpMemo.J === JIRA && tpMemo.t === t) return tpMemo;
+  const rows = ezProjects().map(tpRow); return tpMemo = {S, J:JIRA, t, rows, by:new Map(rows.map(r=>[r.id, r]))}; }
+// Run fn with the plan as it would be, when a move is being tried. The helpers read S, so it points at the copy meanwhile.
+function tpAsTried(fn){ if (!tpTrial || !tpTrial.plan) return fn(tpIndex()); const was = S, base = tpIndex(); S = tpTrial.plan; dropJiraMemos();
+  try { tpMemo = tpTrial.ix && tpTrial.ix.J === JIRA ? tpTrial.ix : null; const ix = tpIndex(); tpTrial.ix = ix; return fn(ix, base); } finally { S = was; dropJiraMemos(); tpMemo = base; } }
+
+// ---- trying a change ----
+// what: the words for Activity. run: the change, as commit takes it; it runs on a copy here, and on the plan if you keep it.
+function tpTry(id, what, run, quiet){
+  const base = tpIndex(), st = $("#status"); st.textContent = "";      // a refusal says why in the status line: it's said beside the picture instead
+  const r = tryPlan(S, p=>{ const v = run(p); return v === NOCHANGE ? {ok:false, reason:st.textContent} : {ok:true}; }); st.textContent = "";
+  if (!r.ok){ tpKept = null; tpTrial = r.reason ? {id, bad:r.reason} : null; return null; }
+  tpKept = null; tpTrial = {id, what, run, plan:r.plan, moves:r.moves, gen:calGen, ix:null};
+  if (quiet) return tpTrial;
+  tpAsTried(ix=>{ const top = x => { let b = S.bars.find(y=>y.id === x); for (let k = 0; b && b.parent && k < 50; k++) b = S.bars.find(y=>y.id === b.parent) || b; return b ? b.id : x; };
+    const moved = new Set(r.moves.filter(m=>m.type === "initiative").map(m=>top(m.id))), me = ix.by.get(id), was = base.by.get(id), others = [...moved].filter(x=>x !== id && ix.by.has(x)).map(x=>ix.by.get(x)), ms = r.moves.filter(m=>m.type === "milestone");
+    const by = n => { const d = Math.abs(n), w = d % 7 ? 0 : d / 7; return n ? `, ${w ? w === 1 ? "a week" : `${w} weeks` : d === 1 ? "a day" : `${d} days`} ${n > 0 ? "later" : "sooner"}` : ""; };
+    const seen = x => new Set((base.by.get(x)?.why || []).map(w=>w.short)), fresh = [me, ...others].filter(Boolean).flatMap(x=>x.why.filter(w=>!seen(x.id).has(w.short)));
+    tpTrial.moved = moved; tpTrial.others = others.length;
+    tpTrial.say = me && was && (me.s !== was.s || me.e !== was.e) ? me.s === was.s ? `${me.name} would finish ${fmtDay(me.e)}${by(me.e - was.e)}.` : `${me.name} would run ${ezSpan(me.s, me.e)}${by(me.s - was.s)}.` : others.length || ms.length ? "" : "Nothing else moves.";
+    tpTrial.also = [others.length ? `This also moves ${tpNames(others.map(x=>x.name))}.` : "", ms.length ? `${ms.length === 1 ? ms[0].label + " moves too" : `${ms.length} dates move too`}.` : ""].filter(Boolean).join(" ");
+    tpTrial.warn = fresh.length ? fresh[0].text + (fresh.length > 1 ? `, and ${ezN(fresh.length - 1, "more thing")} to look at` : "") + "." : ""; });
+  return tpTrial; }
+// Move a project to start on a day, or end on one. What's inside goes with it; Jira's own dates never move.
+function tpMove(id, mode, day, quiet){
+  const x = tpIndex().by.get(id); if (!x) return null; const L = jiraLockOf(x.b), hs = HS();
+  if (L && L.dates){ tpTrial = {id, bad:jiraDatesMsg(L), url:jiraUrl(L.key)}; tpKept = null; return null; }
+  if (derived(x.b)){ if (mode === "e"){ tpTrial = {id, bad:"Its end comes from the work inside it. Change that work's dates instead."}; tpKept = null; return null; }
+    const by = Math.max(day, startDay()) - x.s; return by ? tpTry(id, `${x.name} moved`, ()=>{ const b = barById(id); if (!b) return NOCHANGE; shiftBar(b, by); }, quiet) : (tpTrial = null); }
+  if (mode === "e"){ const span = Math.max(.5, workBetween(x.s, Math.max(x.s, day), hs) / 5); return day === x.e ? (tpTrial = null) : tpTry(id, `${x.name}: new end`, s=>act("initiative.move", {id, span}, s), quiet); }
+  const start = Math.max(0, (nextWork(day, new Set()) - startDay()) / 7); return day === x.s ? (tpTrial = null) : tpTry(id, `${x.name} moved`, s=>act("initiative.move", {id, start}, s), quiet); }
+const tpAsk = then => file.handle && !editable() ? whoAmI(null, then) : then();      // a change that saves straight to the shared file is signed
+function tpSave(what, run, said){ return new Promise(res=>tpAsk(()=>{ tpBusy = true; const was = tpTrial; tpTrial = null;
+  Promise.resolve(quickSave(what, run)).then(ok=>ok, e=>{ console.error(e); return false; }).then(ok=>{ tpBusy = false;
+    if (ok) tpKept = {say:file.handle && !file.dirty ? `${said} Everyone sees it now.` : said}; else tpTrial = was && was.run ? {...was, gen:-1} : {bad:$("#status").textContent || "That couldn't be saved. Try again."};
+    if (UI.ws === "theplan"){ renderEasy(); (ok ? $("#tpUndo") : $("#tpKeep") || $("#tpOk"))?.focus({preventScroll:true}); } res(ok); }); })); }
+const tpKeep = () => { const t = tpTrial; return t && t.run && !tpBusy ? tpSave(t.what, t.run, "Kept.") : Promise.resolve(false); };
+function tpBack(){ const id = tpTrial && tpTrial.id; tpTrial = null; tpRedraw(id ? `[data-tp="${CSS.escape(id)}"]` : null); }
+function tpUndo(){ tpKept = null; undo(); if (UI.ws === "theplan") renderEasy(); }
+function tpRedraw(focus){ renderEasy(); if (focus){ const el = document.querySelector("#theplanWs " + focus); el?.focus({preventScroll:true}); } }
+
+// ---- what the top says ----
+function tpHead(ix){
+  const t = ix.t, open = ix.rows.filter(r=>!r.done), late = open.filter(r=>r.late), stuck = open.filter(r=>!r.late && r.st[0] === "stuck"), hot = [...late, ...stuck], sub = [];
+  const look = open.filter(r=>r.why.length), rest = n => n > 0 && look.length < 2 ? ". Everything else is on track" : "";
+  const title = !ix.rows.length ? "No projects yet" : !open.length ? "Every project is done" : late.length === 1 && !stuck.length ? `${ezCut(late[0].name, 60)} was due ${fmtDay(late[0].e)}${rest(open.length - 1)}`
+    : stuck.length === 1 && !late.length ? `${ezCut(stuck[0].name, 60)} is stuck${rest(open.length - 1)}` : hot.length ? [late.length ? `${ezN(late.length, "project is", "projects are")} late` : "", stuck.length ? `${late.length ? stuck.length : ezN(stuck.length, "project")} ${stuck.length === 1 ? "is" : "are"} stuck` : ""].filter(Boolean).join(" and ") : look.length ? `${ezN(look.length, "project needs", "projects need")} a look` : "Everything is on track";
+  if (ix.rows.length){ const D = tpDates(t, t + 90), sp = D.rows.sprints.find(x=>x.s <= t && x.e >= t), nx = D.rows.dates.find(x=>x.s >= t && !x.out), off = team().filter(p=>personOff(p).has(t)).map(p=>p.name), hs = HS();
+    if (sp && (sp.src === "jira" || ezSprintsUsed())) sub.push(`${sp.name}, day ${Math.max(1, workBetween(sp.s, t, hs))} of ${Math.max(1, workBetween(sp.s, sp.e, hs))}`);
+    if (nx) sub.push(`Next: ${ezCut(nx.name, 50)}, ${nx.s > t + 1 ? fmtDay(nx.s) : lc(ezDate(nx.s))}`);
+    if (off.length) sub.push(off.length > 3 ? `${off.length} people are away today` : `${tpAnd(off)} ${off.length === 1 ? "is" : "are"} away today`); }
+  return h("header",{class:"ezslab tpslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), sub.length ? h("p",{class:"sub"}, sub.join(". ")) : null)); }
+let tpDatesMemo = null;
+function tpDates(a, z){ const m = tpDatesMemo; if (m && m.S === S && m.J === JIRA && m.gen === calGen && m.a === a && m.z === z) return m.D; const D = ezData(a, z, true); tpDatesMemo = {S, J:JIRA, gen:calGen, a, z, D}; return D; }
+// The three most pressing things, and a way to see only those.
+function tpNeeds(ix){
+  if (tpOnly || tpFind || tpSince) return null; const xs = ix.rows.filter(r=>r.why.length).sort(tpPress), n = assistantStatus().pending; if (!xs.length && !(n && !present)) return null;
+  return h("section",{class:"tpneed","aria-label":"Needs a look"}, h("ul",{}, ...xs.slice(0, 3).map(r=>h("li",{}, h("button",{type:"button","data-tpneed":r.id,onclick:()=>tpPick(r.id)}, ezIcon("need", "var(--ez-bg)"), h("span",{}, ezCut(r.why[0].text, 110)))))),
+    h("div",{class:"tpneedmore"}, xs.length > 3 ? h("button",{type:"button",class:"ezlink",id:"tpNeed",onclick:()=>tpShow("need")}, `Show all ${xs.length} that need a look`) : null,
+      n && !present ? h("button",{type:"button",class:"ezlink",id:"tpSuggest",onclick:()=>openAssistant()}, `See ${ezN(n, "suggested change")}`) : null)); }
+function tpShow(only){ tpOnly = only; tpSince = ""; tpAll = {}; tpGroupOpen = {}; tpRedraw(only ? "#tpShowAll" : "#tpFind, #theplanWs [data-tpby]"); }
+
+// ---- what changed ----
+// Where each project's dates were a week ago (worked back through the plan's change records) or in a saved copy.
+let tpUnsavedMemo = null;      // your edits since the last save, which the plan's records don't have yet
+function tpUnsaved(){ if (!file.handle || !file.dirty || !file.baseText) return []; const m = tpUnsavedMemo; if (m && m.S === S && m.gen === calGen && m.text === file.baseText) return m.recs;
+  let recs = []; try { recs = [{at:new Date().toISOString(), ops:diffPlans(parseText(file.baseText), planOfRecord(S)).filter(o=>o.type === "bars")}]; } catch(e){} tpUnsavedMemo = {S, gen:calGen, text:file.baseText, recs}; return recs; }
+function tpBefore(){ if (!tpSince) return null; const was = new Map(), gone = [];
+  if (tpSince !== "week"){ const sn = (S.snapshots || []).find(x=>x.id === tpSince); if (!sn){ tpSince = ""; return null; } const B = sn.info && sn.info.b || {};
+    Object.entries(B).forEach(([id, [name, s, e, st, , parked]])=>{ if (parked) return; const b = barById(id); if (!b) gone.push(name); else was.set(id, {s:tpIso(s), e:tpIso(e), done:st === "done"}); });
+    return {was, gone, label:sn.name, isNew:id=>!B[id]}; }
+  const from = Date.now() - 7 * 864e5, M = new Map(), add = new Set();
+  [...(S.changes || []), ...tpUnsaved()].filter(c=>Date.parse(c.at) >= from).sort((a, b)=>Date.parse(a.at) - Date.parse(b.at)).forEach(c=>(c.ops || []).forEach(o=>{ if (o.type !== "bars") return;
+    if (o.op === "add" && !M.has(o.id)) add.add(o.id); else if (o.op === "del"){ if (!add.has(o.id) && o.prev && !o.prev.parent) gone.push(o.prev.label || "A project"); add.delete(o.id); }
+    else if (o.op === "set" && ["start", "span", "status"].includes(o.field) && !add.has(o.id)){ const m = M.get(o.id) || {}; if (!(o.field in m)) m[o.field] = o.prev; M.set(o.id, m); } }));
+  M.forEach((m, id)=>{ const b = barById(id); if (!b) return; const x = {...b, ...("start" in m ? {start:m.start} : {}), ...("span" in m ? {span:m.span} : {})}, s = nextWork(wkDay(x.start), new Set()); was.set(id, {s, e:Math.max(s, barEndDay(x)), done:(m.status || b.status) === "done"}); });
+  return {was, gone, label:"a week ago", isNew:id=>add.has(id)}; }
+function tpChanged(ix, B){ const out = {ids:new Set(), later:0, earlier:0, fresh:0, done:0, gone:B.gone.length}; ix.rows.forEach(r=>{ const w = B.was.get(r.id);
+    if (B.isNew(r.id)){ out.fresh++; out.ids.add(r.id); } else if (w && r.done && !w.done){ out.done++; out.ids.add(r.id); } else if (w && !r.done && w.e != null && w.e !== r.e){ out[r.e > w.e ? "later" : "earlier"]++; out.ids.add(r.id); } else if (w && !r.done && w.s != null && w.s !== r.s) out.ids.add(r.id); });
+  const say = [out.later ? `${out.later} finish${out.later === 1 ? "es" : ""} later` : "", out.earlier ? `${out.earlier} finish${out.earlier === 1 ? "es" : ""} earlier` : "", out.fresh ? `${out.fresh} new` : "", out.done ? `${out.done} done` : "", out.gone ? `${out.gone} removed` : ""].filter(Boolean);
+  out.say = say.length ? say.join(", ") : out.ids.size ? `${ezN(out.ids.size, "project")} start${out.ids.size === 1 ? "s" : ""} on a different day` : "Nothing has changed"; return out; }
+
+// ---- the picture ----
+function tpTicks(k, a, z, narrow){ const out = [];
+  if (k === "1y"){ for (let d = a; d <= z; d++) if (dayToDate(d).getUTCDate() === 1) out.push(d); return out.filter((d, i)=>!narrow || i % 3 === 0).map(d=>({d, say:MON[dayToDate(d).getUTCMonth()]})); }
+  if (k === "2w" && !narrow){ for (let d = a; d <= z; d++) if (!isWeekend(d)) out.push({d, say:`${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow(d)]} ${dayToDate(d).getUTCDate()}`, week:dow(d) === 1}); return out; }
+  const step = k === "3m" ? narrow ? 28 : 14 : k === "6w" && narrow ? 14 : 7; for (let d = a; d <= z; d += step) out.push({d, say:fmtDay(d), week:true}); return out; }
+function tpBuckets(k, a, z, narrow){ const out = []; if (k === "1y"){ let d = a; while (d <= z){ let e = d; while (e < z && dayToDate(e + 1).getUTCDate() !== 1) e++; out.push([d, e]); d = e + 1; } return narrow ? out.reduce((A, x, i)=>{ if (i % 3) A.at(-1)[1] = x[1]; else A.push([...x]); return A; }, []) : out; }
+  const step = k === "3m" || narrow ? 14 : 7; for (let d = a; d <= z; d += step) out.push([d, Math.min(z, d + step - 1)]); return out; }
+function tpView(){ const k = tpSpanKey(), narrow = tpNarrow(), m = mondayOf(todayDay()), [, lo, hi] = TP_SPAN[k], a = m + (narrow ? Math.max(lo, k === "1y" ? -14 : 0) : lo), z = m + hi, N = z - a + 1; return {k, a, z, N, narrow, x:d=>Math.max(0, Math.min(100, (d - a) / N * 100))}; }
+const tpWhen = (r, V) => r.late ? [h("b",{}, "Late"), h("small",{}, `due ${fmtDay(r.e)}`)] : r.st[0] === "stuck" ? [h("b",{}, "Stuck"), h("small",{}, fmtDay(r.e))] : r.done ? "Done" : fmtDay(r.e);
+const tpPct = b => { const r = rollupOf(b), e = epicRollup(b); return e && e.total ? Math.round(e.done / e.total * 100) : r && r.n ? r.pct : 0; };
+function tpLine(r, V, C){      // one project: its shape and name, its bar, and the day it finishes
+  const w = C.was && C.was.get(r.id), moved = w && !r.done && w.e != null && (w.s !== r.s || w.e !== r.e), a = V.x(r.s), z = V.x(r.e + 1), on = r.s <= V.z && r.e >= V.a, L = jiraLockOf(r.b), lockd = !!(L && L.dates), link = C.links.get(r.id), pct = r.done ? 100 : on ? tpPct(r.b) : 0;
+  const said = `${r.name}. ${r.st[1]}, ${ezSpan(r.s, r.e)}${r.late ? ", late" : ""}${moved ? `. Was ${ezSpan(w.s, w.e)}` : ""}${r.why.length ? ". " + r.why[0].short : ""}`;
+  return h("div",{class:"tprow" + (tpSel === r.id ? " on" : "") + (tpTrial && tpTrial.moved && tpTrial.moved.has(r.id) ? " moving" : ""),"data-tprow":r.id},
+    h("button",{type:"button",class:"tpnm","data-tp":r.id,"aria-label":said,title:r.name,"aria-expanded":String(tpSel === r.id),onclick:()=>tpPick(r.id),onkeydown:e=>tpKey(e, r.id)}, r.late ? ezIcon("need", "var(--ez-bg)") : ezIcon(r.st[0]), C.why && r.why.length && !r.late ? h("span",{class:"n two"}, r.name, h("small",{}, r.why[0].short)) : h("span",{class:"n"}, r.name), link ? h("span",{class:"tplink"}, link) : null),
+    h("div",{class:"tpt"}, moved && w.s <= V.z && w.e >= V.a ? h("i",{class:"tpwas",title:`Was ${ezSpan(w.s, w.e)}`,style:{left:V.x(w.s) + "%", width:Math.max(.4, V.x(w.e + 1) - V.x(w.s)) + "%"}}) : null,
+      r.late && r.e < C.t && C.t >= V.a ? h("i",{class:"tplate",style:{left:V.x(Math.max(V.a, r.e + 1)) + "%", width:Math.max(0, V.x(C.t + .5) - V.x(Math.max(V.a, r.e + 1))) + "%"}}) : null,
+      on ? h("div",{class:`tpbar ${r.b.kind === "waiting" ? "wait" : r.st[0]}${r.s < V.a ? " cutl" : ""}${r.e > V.z ? " cutr" : ""}${lockd ? " lockd" : ""}`,"data-tpbar":r.id,title:`${r.name}, ${ezSpan(r.s, r.e)}${lockd ? ". Jira sets its dates." : ""}`,style:{left:a + "%", width:Math.max(.6, z - a) + "%"}},
+        pct ? h("i",{style:{width:pct + "%"}}) : null, tpCan() && !lockd && r.e <= V.z && !derived(r.b) ? h("span",{class:"tpgrip","aria-hidden":"true"}) : null) : null),
+    h("span",{class:"tpwhen","aria-hidden":"true"}, moved && w.e !== r.e ? [h("b",{}, fmtDay(r.e)), h("small",{}, `was ${fmtDay(w.e)}`)] : C.fresh && C.fresh(r.id) ? [h("b",{}, fmtDay(r.e)), h("small",{}, "new")] : tpWhen(r, V))); }
+// The dates everyone shares: sprints, then releases, milestones, gates and days off.
+function tpBand(V, W){
+  const D = tpDates(V.a, V.z), sp = V.k === "1y" || V.narrow && V.k === "3m" ? [] : D.rows.sprints.filter(x=>x.src === "jira" || ezSprintsUsed()), xs = [...D.rows.dates, ...(V.k === "1y" ? [] : D.rows.holidays)].sort((p, q)=>p.s - q.s), at = ezPlace(xs, D, W), show = at.filter(p=>p.line < 2), more = at.length - show.length, lines = Math.max(0, ...show.map(p=>p.line + 1));
+  if (!sp.length && !xs.length) return null;
+  return h("div",{class:"tpband"}, h("span",{class:"tpnm"}, "Everyone"), h("div",{class:"tpt",style:{height:(sp.length ? 30 : 4) + lines * 28 + "px"}},
+      ...sp.map(x=>{ const l = V.x(x.s), w = V.x(x.e + 1) - l, wide = w / 100 * W; return h("button",{type:"button",class:"tpsp",title:`${x.name}, ${ezSpan(x.s, x.e)}`,"aria-label":`${x.name}, ${ezSpan(x.s, x.e)}`,style:{left:l + "%", width:w + "%"},onclick:()=>tpPickX(x)}, wide >= ezLabelW(x.name) + 12 ? x.name : wide >= 34 ? (/\d+$/.exec(x.name) || [""])[0] : ""); }),
+      ...show.map(p=>h("button",{type:"button",class:"tpdt" + (p.flip ? " flip" : ""),"data-ez":ezKey(p.x),"aria-label":`${p.x.name}, ${fmtDay(p.x.s)}`,title:`${p.x.name}, ${fmtDay(p.x.s)}`,style:{left:p.l / W * 100 + "%", top:(sp.length ? 30 : 4) + p.line * 28 + "px", maxWidth:Math.max(40, p.room) + "px"},onclick:()=>tpPickX(p.x)}, h("i",{class:p.x.kind === "holiday" ? "ring" : "dia"}), h("span",{}, p.x.name)))),
+    more ? h("button",{type:"button",class:"ezlink tpmoredates",id:"tpMoreDates",onclick:()=>tpSetBy("date")}, `${more} more`) : h("span",{})); }
+// Which rows are asked for: all open projects, only what needs a look, only what changed, or what Find matches.
+function tpWanted(ix, B, C){ const q = lc(tpFind), lane = new Map(S.lanes.map(l=>[l.id, l.name || ""]));
+  return ix.rows.filter(r=>B ? C.ids.has(r.id) : (tpDoneOn || !r.done) && (tpOnly !== "need" || r.why.length)).filter(r=>!q || lc(r.name).includes(q) || lc(lane.get(r.lane)).includes(q) || r.who.some(id=>lc(personName(id)).includes(q)) || lc(r.b.jira).includes(q)); }
+const tpPress = (p, q) => p.why[0].rank - q.why[0].rank || p.e - q.e;
+const tpOrder = (p, q) => q.late - p.late || p.done - q.done || p.e - q.e || p.s - q.s;
+function tpGroups(rows){
+  if (tpOnly === "need") return rows.length ? [{k:"need", name:"Most pressing first", flat:true, rows:[...rows].sort(tpPress)}] : [];
+  if (tpBy() === "team") return S.lanes.map(l=>({k:"l-" + l.id, name:l.name || "Workstream", rows:rows.filter(r=>r.lane === l.id)})).filter(g=>g.rows.length);
+  const T = team(), me = meId(), on = new Map(T.map(p=>[p.id, []])), none = []; rows.forEach(r=>{ let n = 0; r.who.forEach(id=>{ if (on.has(id)){ on.get(id).push(r); n++; } }); if (!n) none.push(r); });
+  const q = tpFind || tpOnly || tpSince, gs = T.map(pp=>({k:"p-" + pp.id, name:pp.name, pp, me:pp.id === me, rows:on.get(pp.id)})).filter(g=>g.rows.length || !q).sort((p, q)=>q.me - p.me);
+  return none.length ? [...gs, {k:"p-", name:"No owner yet", rows:none}] : gs; }
+function tpPicture(ix, B, C){
+  const V = tpView(), t = ix.t, rows = tpWanted(ix, B, C), host = $("#ws-theplan").clientWidth || 1200, W = Math.max(220, V.narrow ? host - 32 : host - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (tpSel || ezSel ? innerWidth > 1100 ? 432 : 0 : 0) - 384), person = tpBy() === "person";
+  const near = r => !!B || r.done || tpOnly === "need" || r.s <= V.z && (r.e >= V.a || r.late) || !!(tpTrial && tpTrial.moved && tpTrial.moved.has(r.id)), gs = tpGroups(rows).map(g=>({...g, here:g.flat ? g.rows : g.rows.filter(near).sort(tpOrder), later:g.rows.filter(r=>r.s > V.z && !near(r)).length, late:g.rows.filter(r=>r.late).length})).filter(g=>g.pp || g.here.length), many = gs.reduce((n, g)=>n + g.here.length, 0) > TP_OPEN, crowd = gs.length > TP_ROWS;
+  if (crowd) gs.sort((p, q)=>!!q.me - !!p.me || q.late - p.late || q.here.length - p.here.length); const seen = crowd && !tpAll.groups ? gs.slice(0, TP_ROWS) : gs, later = gs.reduce((n, g)=>n + g.later, 0), bk = tpBuckets(V.k, V.a, V.z, V.narrow);
+  const sel = tpSel && ix.by.get(tpSel), links = new Map(); if (sel){ (sel.b.dependsOn || []).forEach(id=>links.set(id, "Goes before")); ix.rows.forEach(r=>{ if ((r.b.dependsOn || []).includes(tpSel)) links.set(r.id, "Waits for it"); }); }
+  const X = {t, links, was:tpTrial && tpTrial.base ? tpTrial.base : B ? B.was : null, fresh:B && B.isNew, why:tpOnly === "need"}, back = h("div",{class:"tpback","aria-hidden":"true"}, ...tpTicks(V.k, V.a, V.z, V.narrow).map(k=>h("i",{class:k.week === false ? "day" : null,style:{left:V.x(k.d) + "%"}})),
+      ...(V.k === "1y" ? [] : (S.holidays || []).map(x=>tpIso(x.date)).filter(d=>d != null && d >= V.a && d <= V.z && !isWeekend(d)).map(d=>h("i",{class:"hol",style:{left:V.x(d) + "%", width:100 / V.N + "%"}}))), h("i",{class:"now",style:{left:V.x(t + .5) + "%"}}));
+  const body = seen.map(g=>{ const open = g.flat || (g.k in tpGroupOpen ? tpGroupOpen[g.k] : !many), all = !!tpAll[g.k], shown = all ? g.here : g.here.slice(0, TP_ROWS), off = g.pp ? ezAway(g.pp, V.a, V.z) : [], small = person ? `${g.rows.length ? ezN(g.rows.length, "project") : "Nothing yet"}${g.late ? `, ${g.late} late` : ""}` : ezN(g.rows.length, "project") + (g.late ? `, ${g.late} late` : "");
+    return h("div",{class:"tpg" + (open ? " open" : ""),role:"group","aria-label":g.name}, g.flat ? null : h("div",{class:"tpgh"},
+        h("button",{type:"button",class:"tpnm","data-tpg":g.k,"aria-expanded":String(open && g.here.length > 0),disabled:!g.here.length,onclick:()=>{ tpGroupOpen[g.k] = !open; tpRedraw(`[data-tpg="${CSS.escape(g.k)}"]`); }}, h("span",{class:"tw","aria-hidden":"true"}), h("b",{}, g.name), open && !g.late && g.here.length <= TP_ROWS ? null : h("small",{}, small)),
+        h("div",{class:"tpt"}, ...off.map(r=>h("i",{class:"tpoff",title:`Away ${ezSpan(r.s, r.e)}`,style:{left:V.x(r.s) + "%", width:Math.max(.5, V.x(r.e + 1) - V.x(r.s)) + "%"}})),
+          ...(open ? [] : bk.map(([a, z])=>{ const n = person ? g.here.filter(r=>!r.done && r.s <= z && r.e >= a).length : g.here.filter(r=>r.e >= a && r.e <= z).length; return n ? h("span",{class:"tpc",style:{left:V.x(a) + "%", width:V.x(z + 1) - V.x(a) + "%"}}, h("span",{}, h("b",{}, String(n)), person ? " on" : " due")) : null; }).filter(Boolean))),
+        h("span",{class:"tpwhen"}, g.pp && off.length && open ? "" : "")),
+      ...(open ? shown.map(r=>tpLine(r, V, X)) : []), open && g.here.length > TP_ROWS ? h("button",{type:"button",class:"ezlink tpmore","data-tpall":g.k,"aria-expanded":String(all),onclick:()=>{ tpAll[g.k] = !all; tpRedraw(`[data-tpall="${CSS.escape(g.k)}"]`); }}, all ? `Show the first ${TP_ROWS}` : g.flat ? `Show all ${g.here.length}` : `Show all ${g.here.length} in ${g.name}`) : null); });
+  const next = {"2w":"6w", "6w":"3m", "3m":"1y"}[V.k], foot = [crowd ? h("button",{type:"button",class:"ezlink",id:"tpGroups","aria-expanded":String(!!tpAll.groups),onclick:()=>{ tpAll.groups = !tpAll.groups; tpRedraw("#tpGroups"); }}, tpAll.groups ? `Show the first ${TP_ROWS}` : `Show all ${gs.length} ${person ? "people" : "workstreams"}`) : null,
+    later && next && !person ? h("button",{type:"button",class:"ezlink",id:"tpLater",onclick:()=>tpSetSpan(next)}, `${ezN(later, "more starts", "more start")} after ${fmtDay(ezFriday(V.z))}. Show ${TP_SPAN[next][0]}`) : null, !B && !tpOnly && ix.rows.some(r=>r.done) ? h("button",{type:"button",class:"ezlink",id:"tpDone","aria-pressed":String(tpDoneOn),onclick:()=>{ tpDoneOn = !tpDoneOn; tpRedraw("#tpDone"); }}, tpDoneOn ? "Hide what's done" : `Show ${ix.rows.filter(r=>r.done).length} done`) : null].filter(Boolean);
+  if (B && !rows.length) return null;
+  if (!rows.length && !(person && !tpFind && !tpOnly)) return h("p",{class:"tpnone",id:"tpNone"}, tpFind ? `No project, person or workstream matches "${ezCut(tpFind, 40)}".` : tpOnly ? "Nothing needs a look." : "No open projects. Use + Add, or ask your assistant.");
+  return h("div",{class:"tppic",id:"tpPic"}, back, h("div",{class:"tphd"}, h("div",{class:"tpticks","aria-hidden":"true"}, h("span",{class:"tpnm"}), h("div",{class:"tpt"}, ...tpTicks(V.k, V.a, V.z, V.narrow).filter(k=>V.x(k.d) < 95.5).map(k=>h("span",{class:k.d <= t && t < k.d + (V.k === "2w" && !V.narrow ? 1 : 7) ? "on" : null,style:{left:V.x(k.d) + "%"}}, k.say))), h("span",{class:"tpwhen"}, "Finishes")), tpBand(V, W)),
+    ...body, !body.length ? h("p",{class:"tpnone"}, "No project runs in these weeks.") : null, foot.length ? h("div",{class:"tpfoot"}, ...foot) : null,
+    h("div",{class:"tpkey","aria-hidden":"true"}, ...[["working", "Working"], ["todo", "Not started"], ["stuck", "Stuck"], ["need", "Late"]].map(([k, w])=>h("span",{}, ezIcon(k, "var(--ez-bg)"), w)), tpCan() && !V.narrow ? h("span",{class:"tip"}, "Drag a bar to move it. Nothing changes until you keep it.") : null)); }
+
+// ---- by date: week by week, what finishes, starts and happens. A full week shows its dates and finishes first ----
+function tpDateList(ix, B, C){
+  const t = ix.t, m = mondayOf(t), n = tpWeeksAll ? 26 : TP_WEEKS, z = m + n * 7 - 1, D = tpDates(m, z), rows = tpWanted(ix, B, C), q = lc(tpFind), xs = [], put = (d, rank, o) => { if (d >= m && d <= z) xs.push({d, rank, ...o}); }, hit = s => !q || lc(s).includes(q);
+  rows.forEach(r=>{ if (r.done) return; if (r.e >= m) put(r.e, 1, {icon:r.st[0], name:r.name, say:"finishes", bold:true, run:()=>tpPick(r.id), key:"e" + r.id}); if (r.s >= t) put(r.s, 3, {icon:r.st[0], name:r.name, say:"starts", run:()=>tpPick(r.id), key:"s" + r.id}); });
+  if (!tpOnly && !B){ [...D.rows.dates, ...D.rows.holidays].filter(x=>hit(x.name)).forEach(x=>put(x.s, 0, {mark:x.kind === "holiday" ? "ring" : "dia", name:x.name, say:x.kind === "holiday" ? "day off" : x.kind === "release" ? "release" : x.kind === "gate" ? "must be true" : "", bold:true, run:()=>tpPickX(x), key:ezKey(x)}));
+    D.rows.away.filter(x=>hit(x.name)).forEach(x=>put(Math.max(x.s, m), 4, {mark:"ring", name:x.name, say:x.e > x.s ? `away until ${fmtDay(x.e)}` : "away", run:()=>tpPickX(x), key:ezKey(x)})); }
+  const late = rows.filter(r=>r.late).sort((p, q)=>p.e - q.e), item = x => h("li",{}, h("button",{type:"button",class:"tpli","data-tpd":x.key,onclick:x.run}, h("span",{class:"d"}, x.when || `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow(x.d)]} ${dayToDate(x.d).getUTCDate()}`), x.icon ? ezIcon(x.icon, "var(--ez-bg)") : h("i",{class:x.mark}), h("span",{class:"n"}, h(x.bold ? "b" : "span",{}, x.name), h("span",{class:"muted"}, " " + x.say))));
+  const block = (k, title, list, on) => { const all = !!tpAll[k], top = new Set([...list].sort((p, q)=>p.rank - q.rank || p.d - q.d).slice(0, TP_ITEMS)); return h("section",{class:"tpwk" + (on ? " on" : ""),"aria-label":title}, h("h2",{}, title, list.length ? h("small",{}, String(list.length)) : null), list.length ? h("ul",{}, ...(all || list.length <= TP_ITEMS ? list : list.filter(x=>top.has(x))).map(item)) : h("p",{class:"muted"}, "Nothing planned."), list.length > TP_ITEMS ? h("button",{type:"button",class:"ezlink","data-tpall":k,"aria-expanded":String(all),onclick:()=>{ tpAll[k] = !all; tpRedraw(`[data-tpall="${k}"]`); }}, all ? `Show ${TP_ITEMS}` : `Show all ${list.length}`) : null); };
+  const wks = Array.from({length:n}, (_, i)=>m + i * 7).map((a, i)=>block("w" + i, i === 0 ? "This week" : i === 1 ? "Next week" : `Week of ${fmtDay(a)}`, xs.filter(x=>x.d >= a && x.d < a + 7).sort((p, q)=>p.d - q.d || p.rank - q.rank), i === 0)).filter((el, i)=>i < 2 || !q && !tpOnly && !B || el.querySelector("ul"));
+  return h("div",{class:"tpweeks",id:"tpPic"}, late.length ? block("late", "Late", late.map((r, i)=>({d:i, rank:0, when:fmtDay(r.e), icon:"need", name:r.name, say:"was due", bold:true, run:()=>tpPick(r.id), key:"e" + r.id}))) : null, ...wks, h("button",{type:"button",class:"ezlink",id:"tpWeeks",onclick:()=>{ tpWeeksAll = !tpWeeksAll; tpRedraw("#tpWeeks"); }}, tpWeeksAll ? `Show ${TP_WEEKS} weeks` : "Show half a year")); }
+
+// ---- one project, in a sentence whose words you can change ----
+function tpPick(id){ const same = tpSel === id; ezSel = null; tpEdit = ""; tpKept = null; if (same){ tpClose(); return; } tpSel = id; tpRedraw(); $("#tpCardH")?.focus({preventScroll:true}); }
+function tpPickX(x){ const k = ezKey(x), same = ezSel && ezSel.key === k; tpSel = ""; tpEdit = ""; ezSel = same ? null : {key:k, x}; tpRedraw(); if (!same) $("#ezItemH")?.focus({preventScroll:true}); }
+function tpClose(){ const id = tpSel, k = ezSel && ezSel.key; tpSel = ""; tpEdit = ""; ezSel = null; tpRedraw(id ? `[data-tp="${CSS.escape(id)}"]` : k ? `[data-ez="${CSS.escape(k)}"]` : null); }
+function tpCard(ix){
+  if (ezSel){ const el = ezItem("div"); return el ? h("aside",{class:"tpcard other","aria-labelledby":"ezItemH"}, el) : null; }
+  const r = tpSel && ix.by.get(tpSel); if (!r){ tpSel = ""; return null; } const b = r.b, can = tpCan(), L = jiraLockOf(b), after = (b.dependsOn || []).map(id=>ix.by.get(id) || (x=>x && {id:x.id, name:chartLabel(x)})(barById(id))).filter(Boolean), next = ix.rows.filter(x=>(x.b.dependsOn || []).includes(r.id)), lane = S.lanes.find(l=>l.id === b.lane);
+  const word = (k, text) => can ? h("button",{type:"button",class:"tpw","data-tpw":k,"aria-expanded":String(tpEdit === k),onclick:()=>{ tpEdit = tpEdit === k ? "" : k; tpRedraw(`[data-tpw="${k}"]`); }}, text) : h("b",{}, text);
+  const who = r.who.map(personById).filter(Boolean).map(p=>p.name), prog = ezProgress(b), stw = isBlocked(b) ? "stuck" : {done:"done", atrisk:"at risk", notstarted:"not started", inprogress:"under way"}[effStatus(b)] || r.st[1].toLowerCase();
+  const say = h("p",{class:"tpsay"}, word("who", who.length ? tpNames(who, 2) : "No one"), who.length === 1 || !who.length ? " is on this, from " : " are on this, from ", word("start", fmtDay(r.s)), " to ", word("end", fmtDay(r.e)), ". It's ", word("status", stw), prog ? `, with ${prog}` : "", ". It waits for ", word("after", after.length ? tpNames(after.map(x=>x.name), 2) : "nothing"), ". It belongs to ", word("lane", lane ? lane.name || "Workstream" : "no workstream"), ".");
+  const open = (x, note) => h("li",{}, h("button",{type:"button",onclick:()=>tpPick(x.id)}, x.st ? ezIcon(x.st[0]) : null, h("span",{}, x.name), h("small",{}, note || (x.e ? fmtDay(x.e) : "")))), sec = (t, ...k) => h("section",{}, h("h3",{}, t), ...k), u = updatesFor("bar:" + b.id)[0], gates = (b.waitsFor || []).map(gateById).filter(Boolean);
+  return h("aside",{class:"tpcard",id:"tpCard","aria-labelledby":"tpCardH"}, h("div",{class:"tpch"}, h("h2",{id:"tpCardH",tabindex:"-1"}, barTitle(b)), h("button",{type:"button",class:"ezlink",id:"tpCardX",onclick:tpClose}, "Close")),
+    say, can && tpEdit ? tpEditor(r, L, after) : null, r.why.length ? h("ul",{class:"tpwhy"}, ...r.why.slice(0, 4).map(w=>h("li",{}, ezIcon("need", "var(--ez-bg)"), h("span",{}, w.text)))) : null,
+    gates.length ? sec("Must be true first", h("ul",{class:"tpls"}, ...gates.map(g=>h("li",{}, h("button",{type:"button",onclick:()=>goTo("gate", g.id)}, h("span",{}, g.gate || "Gate"), h("small",{}, validIso(g.date) ? fmtDay(isoToDay(g.date)) : "No date")))))) : null,
+    next.length ? sec("Waiting for this", h("ul",{class:"tpls"}, ...next.slice(0, TP_ITEMS).map(x=>open(x, `starts ${fmtDay(x.s)}`))), next.length > TP_ITEMS ? h("p",{class:"muted"}, `and ${next.length - TP_ITEMS} more`) : null) : null,
+    (el=>el ? sec("The work in it", el) : null)(tpTrial && tpTrial.plan ? null : tpInside(b)), u ? sec("Last update", h("p",{}, ezCut(u.text || "", 240))) : null,
+    h("p",{class:"muted"}, ezSource(sideOf(b, "bar"))), h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn second sm",id:"tpFull",onclick:()=>goTo("bar", b.id)}, "Everything about it"), jiraUrl(b.jira) ? h("a",{class:"ezbtn second sm",href:jiraUrl(b.jira),target:"_blank",rel:"noopener noreferrer"}, "Open in Jira") : null)); }
+// A long list of work says how much there is, then what's stuck and under way; the rest is one press away, forty at a time.
+function tpInside(b){ const el = tlInside(b); if (!el) return null; const p = ezProgress(b); if (p) el.prepend(h("p",{class:"muted"}, p.charAt(0).toUpperCase() + p.slice(1))); return el; }
+function tpEditor(r, L, after){
+  const b = r.b, id = b.id, box = (...k) => h("div",{class:"tpedit",id:"tpEdit"}, ...nonNull(...k)), note = t => box(h("p",{}, t)), go = d => h("button",{type:"button",class:"ezbtn second sm","data-tpby7":String(d),onclick:()=>{ const m = tpEdit === "end" ? "e" : "s", at = tpAsTried(ix=>ix.by.get(id)); tpMove(id, m, (m === "e" ? at.e : at.s) + d); tpRedraw(`[data-tpby7="${d}"]`); }}, `A week ${d > 0 ? "later" : "earlier"}`);
+  if (tpEdit === "start" || tpEdit === "end"){ const e = tpEdit === "end"; if (L && L.dates) return note(jiraDatesMsg(L)); if (derived(b) && e) return note("Its end comes from the work inside it. Change that work's dates instead.");
+    return box(h("label",{for:"tpDay"}, e ? "Finishes on" : "Starts on"), h("input",{type:"date",id:"tpDay",value:dayToIso(e ? r.e : r.s),onchange:ev=>{ const d = tpIso(ev.target.value); if (d == null) return; tpMove(id, e ? "e" : "s", ezFriday(d)); tpRedraw("#tpDay"); }}), h("div",{class:"tprow2"}, go(-7), go(7))); }
+  if (tpEdit === "status"){ if (rolls(b)) return note(hasKids(b) ? "Its status comes from what's inside it." : "Its status comes from its tasks."); if (L && L.status) return note(jiraStatusMsg(L)); const now = isBlocked(b) ? "blocked" : b.status;
+    const set = v => tpSave(`${r.name}: ${v === "blocked" ? "stuck" : optWord(v).toLowerCase()}`, s=>{ const x = s.bars.find(y=>y.id === id); if (!x) return NOCHANGE; if (isBlocked(x)) delete x.blocked; else if (x.status === v) return NOCHANGE; return act("initiative.setStatus", {id, status:v}, s) === NOCHANGE && x.status !== v ? NOCHANGE : undefined; }, "Saved.");
+    const why = () => { const t = $("#tpStuck").value.trim(); if (!t){ $("#tpStuck").focus(); return; } tpSave(`${r.name}: stuck`, s=>{ const x = s.bars.find(y=>y.id === id); if (!x) return NOCHANGE; x.blocked = {reason:t.slice(0, 300), waitingOn:"", since:new Date().toISOString()}; }, "Saved."); };
+    return box(h("div",{class:"tprow2",role:"group","aria-label":"Status"}, ...[["notstarted", "Not started"], ["inprogress", "Under way"], ["atrisk", "At risk"], ["done", "Done"]].map(([v, t])=>h("button",{type:"button",class:"ezbtn sm" + (v === now ? "" : " second"),"data-tpst":v,"aria-pressed":String(v === now),onclick:()=>v === now ? null : set(v)}, t))),
+      h("form",{class:"tprow2",onsubmit:e=>{ e.preventDefault(); why(); }}, h("label",{for:"tpStuck"}, now === "blocked" ? "Stuck because" : "Or it's stuck because"), h("input",{type:"text",id:"tpStuck",maxlength:"300",value:now === "blocked" ? b.blocked.reason : ""}), h("button",{type:"submit",class:"ezbtn second sm"}, "Save"))); }
+  if (tpEdit === "who") return box(h("label",{for:"tpWho"}, rolls(b) && (rollupOf(b) || {owners:[]}).owners.length ? "Who leads it. The people doing its tasks are set on the tasks." : "Who's on it"), ownerPicker("tpWho", ()=>own(b), null, {outside:true, save:(next, np)=>tpSave(`${r.name}: people`, s=>{ if (np) s.people.push(mkPerson(np.id, np.name, s.people.length, np.ext)); const x = act("initiative.set", {id, field:"owners", value:next}, s); return x === NOCHANGE && !np ? NOCHANGE : undefined; }, "Saved.")}));
+  if (tpEdit === "lane") return box(h("label",{for:"tpLane"}, "Workstream"), h("select",{id:"tpLane",class:"ezbtn",onchange:e=>tpSave(`${r.name}: workstream`, s=>act("initiative.setLane", {id, lane:e.target.value}, s), "Saved.")}, ...S.lanes.map(l=>h("option",{value:l.id, selected:l.id === b.lane}, l.name || "Workstream"))));
+  const list = h("div",{class:"tpopts",id:"tpOpts"}), fill = v => { const q = lc(v), xs = q ? tpIndex().rows.filter(x=>x.id !== id && !(b.dependsOn || []).includes(x.id) && lc(x.name).includes(q)).slice(0, 6) : []; list.replaceChildren(...xs.map(x=>h("button",{type:"button",onclick:()=>{ tpTry(id, `${r.name} waits for ${x.name}`, s=>act("link.add", {id, after:x.id}, s)); tpRedraw('[data-tpw="after"]'); }}, x.name)), ...(q && !xs.length ? [h("p",{class:"muted"}, "No project matches.")] : [])); };
+  return box(...after.map(x=>h("div",{class:"tprow2"}, h("span",{class:"g"}, x.name), h("button",{type:"button",class:"ezlink","aria-label":`Stop waiting for ${x.name}`,onclick:()=>tpSave(`${r.name} no longer waits for ${x.name}`, s=>act("link.remove", {id, after:x.id}, s), "Saved.")}, "Stop waiting"))), h("label",{for:"tpAfter"}, "Start it after"), h("input",{type:"text",id:"tpAfter",autocomplete:"off",placeholder:"Type a project's name",oninput:e=>fill(e.target.value)}), list); }
+
+// ---- moving a bar ----
+// The bar follows the pointer; when you let go, the change is tried and the page shows what else moves. Esc puts it back.
+function tpDown(e){
+  const el = e.target.closest?.("[data-tpbar]"); if (!el || e.button !== 0 || !tpCan() || tpBusy) return; const id = el.dataset.tpbar, V = tpView(), at = tpAsTried(ix=>ix.by.get(id)), w = el.parentElement.getBoundingClientRect().width || 1; if (!at) return;
+  const mode = e.target.closest(".tpgrip") ? "e" : "s", L = jiraLockOf(at.b), D = tpDrag = {id, mode, el, x0:e.clientX, y0:e.clientY, day:w / V.N, at, V, by:0, lockd:!!(L && L.dates), tip:null};
+  const move = ev => { const dx = ev.clientX - D.x0; if (!D.on && Math.abs(dx) < 4) return; if (!D.on){ D.on = true; el.classList.add("drag"); if (!D.lockd){ D.tip = h("span",{class:"tptip"}); el.append(D.tip); } } if (D.lockd) return; ev.preventDefault();
+      const by = Math.round(dx / D.day); if (by === D.by) return; D.by = by; const s = mode === "s" ? nextWork(Math.max(startDay(), at.s + by), new Set()) : at.s, end = mode === "e" ? Math.max(at.s, ezFriday(at.e + by)) : s + (at.e - at.s); D.to = mode === "s" ? s : end;
+      el.style.left = V.x(s) + "%"; el.style.width = Math.max(.6, V.x(end + 1) - V.x(s)) + "%"; D.tip.textContent = mode === "s" ? `Starts ${fmtDay(s)}` : `Finishes ${fmtDay(end)}`; };
+  const stop = () => { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", cancel); document.removeEventListener("keydown", esc, true); tpDrag = null; };
+  const up = () => { stop(); if (!D.on){ tpPick(id); return; } dragJustEnded = true; setTimeout(()=>{ dragJustEnded = false; }, 0); if (D.lockd || D.to != null && D.by) tpMove(id, mode, D.lockd ? 0 : D.to); tpRedraw(tpTrial ? tpTrial.plan ? "#tpKeep" : "#tpOk" : null); };
+  const cancel = () => { stop(); tpRedraw(); }, esc = ev => { if (ev.key === "Escape"){ ev.preventDefault(); ev.stopPropagation(); cancel(); } };
+  document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", cancel); document.addEventListener("keydown", esc, true); }
+// Keys on a project's name: left and right move it a day, with Shift a week; with Alt they move its end.
+function tpKey(e, id){ if (e.key === "Escape" && (tpTrial || tpSel)){ e.preventDefault(); tpTrial ? tpBack() : tpClose(); return; } if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.ctrlKey || e.metaKey || !tpCan() || tpBusy) return; e.preventDefault();
+  const dir = e.key === "ArrowRight" ? 1 : -1, m = e.altKey ? "e" : "s", at = tpAsTried(ix=>ix.by.get(id)); if (!at) return; let d = (m === "e" ? at.e : at.s) + dir * (e.shiftKey ? 7 : 1); while (isWeekend(d)) d += dir;
+  tpMove(id, m, Math.max(d, m === "e" ? at.s : startDay())); tpRedraw(`[data-tp="${CSS.escape(id)}"]`); }
+
+// ---- the page ----
+function tpSetBy(k){ UI.tpBy = k; tpAll = {}; tpGroupOpen = {}; saveUI(); tpRedraw(`[data-tpby="${k}"]`); }
+function tpSetSpan(k){ UI.tpSpan = k; saveUI(); tpRedraw(`[data-tpspan="${k}"]`); }
+function tpControls(ix){
+  const seg = (label, attr, list, val, set) => h("div",{class:"tpseg",role:"group","aria-label":label}, h("span",{"aria-hidden":"true"}, label), ...list.map(([k, t])=>h("button",{type:"button",["data-" + attr]:k,"aria-pressed":String(k === val),onclick:()=>set(k)}, t))), by = tpBy(), snaps = S.snapshots || [];
+  return h("div",{class:"tpctl"}, seg("By", "tpby", TP_BY, by, tpSetBy), by === "date" ? null : seg("Next", "tpspan", Object.entries(TP_SPAN).map(([k, v])=>[k, v[0]]), tpSpanKey(), tpSetSpan),
+    h("div",{class:"tpside"}, ix.rows.length > 12 || tpFind ? h("input",{type:"search",id:"tpFind","aria-label":"Find a project, person or workstream",placeholder:"Find a project",autocomplete:"off",value:tpFind,oninput:e=>{ tpFind = e.target.value; const at = e.target.selectionStart; tpRedraw("#tpFind"); try { $("#tpFind").setSelectionRange(at, at); } catch(x){} }}) : null,
+      tpSince && snaps.length ? h("select",{class:"ezbtn sm",id:"tpSince","aria-label":"Compare with",onchange:e=>{ tpSince = e.target.value; tpRedraw("#tpSince"); }}, h("option",{value:"week",selected:tpSince === "week"}, "Since a week ago"), ...snaps.map(x=>h("option",{value:x.id,selected:x.id === tpSince}, `Since ${ezCut(x.name, 40)}`))) : null,
+      h("button",{type:"button",class:"ezlink",id:"tpWhat","aria-pressed":String(!!tpSince),onclick:()=>{ tpSince = tpSince ? "" : "week"; tpOnly = ""; tpAll = {}; tpGroupOpen = {}; tpRedraw("#tpWhat"); }}, tpSince ? "Back to the plan" : "What changed?"))); }
+function tpBottom(){
+  if (tpBusy) return h("section",{class:"tpkeep",role:"status"}, h("p",{}, "Saving\u2026"));
+  const t = tpTrial, b = (id, label, run, second) => h("button",{type:"button",class:"ezbtn" + (second ? " second" : ""),id,onclick:run}, label);
+  if (t && t.bad) return h("section",{class:"tpkeep",role:"status"}, h("p",{}, t.bad), h("div",{class:"tpgo"}, t.url ? h("a",{class:"ezbtn second",href:t.url,target:"_blank",rel:"noopener noreferrer"}, "Open in Jira") : null, b("tpOk", "OK", tpBack)));
+  if (t) return h("section",{class:"tpkeep",role:"status","aria-label":"Trying a change"}, h("p",{}, t.say ? h("b",{}, t.say + " ") : null, [t.also, t.warn].filter(Boolean).join(" ")), h("div",{class:"tpgo"}, b("tpKeep", "Keep it", tpKeep), b("tpBack", "Put it back", tpBack, true)));
+  if (tpKept) return h("section",{class:"tpkeep",role:"status"}, h("p",{}, h("b",{}, tpKept.say)), h("div",{class:"tpgo"}, b("tpUndo", "Put it back", tpUndo, true), b("tpFine", "OK", ()=>{ tpKept = null; tpRedraw(tpSel ? `[data-tp="${CSS.escape(tpSel)}"]` : null); }, true)));
+  return present ? null : ezAskBar(); }
+function renderThePlan(){
+  const host = $("#theplanWs"), none = ezEmpty(); if (tpDrag) return;
+  if (none){ host.replaceChildren(ezPage(ezSlab(none[0]), !locked && (!!file.handle || UI.noWelcome === true), none[1])); return; }
+  if (tpTrial && tpTrial.run && tpTrial.gen !== calGen){ const t = tpTrial; tpTrial = null; tpTry(t.id, t.what, t.run); }      // the plan changed underneath: try it again on what's there now
+  const base = tpIndex(), was = tpTrial && tpTrial.plan ? new Map(base.rows.map(r=>[r.id, {s:r.s, e:r.e, done:r.done}])) : null; if (tpTrial) tpTrial.base = was;
+  const B = tpBefore(), C = B && tpChanged(base, B), y = host.querySelector(".tpcard")?.scrollTop || 0, sel = tpSel;
+  tpAsTried(ix=>{ const n = tpWanted(ix, B, C).length, open = ix.rows.filter(r=>!r.done).length, card = tpCard(ix), pic = tpBy() === "date" ? tpDateList(ix, B, C) : tpPicture(ix, B, C);
+    const bar = B ? h("p",{class:"tpnow",id:"tpSaid",role:"status"}, h("b",{}, `${C.say} since ${B.label}.`), C.later || C.earlier ? " A dashed outline is where it was." : "") : tpOnly || tpFind ? h("p",{class:"tpnow",id:"tpSaid",role:"status"}, h("b",{}, `${n} of ${ezN(open, "project")}`), tpOnly ? " that need a look. " : " match. ", h("button",{type:"button",class:"ezlink",id:"tpShowAll",onclick:()=>{ tpFind = ""; tpShow(""); }}, "Show everything")) : null;
+    host.replaceChildren(h("div",{class:"ez tp" + (card ? " carded" : "")}, tpHead(base), h("div",{class:"ezbody"}, h("div",{class:"tpmain"}, ...nonNull(tpNeeds(ix), tpControls(ix), bar, pic, present ? null : homeSwitch())), card), tpBottom())); });
+  const c = host.querySelector(".tpcard"); if (c && y && sel === tpSel) c.scrollTop = y; }
+$("#theplanWs").addEventListener("pointerdown", tpDown);
+$("#theplanWs").addEventListener("keydown", e=>{ if (e.key !== "Escape" || e.defaultPrevented) return; if (tpTrial){ e.preventDefault(); tpBack(); } else if (tpEdit){ e.preventDefault(); const k = tpEdit; tpEdit = ""; tpRedraw(`[data-tpw="${k}"]`); } else if (tpSel || ezSel){ e.preventDefault(); tpClose(); } });
 
 // ================= startup =================
 function loadLocal(){
