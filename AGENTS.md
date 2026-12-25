@@ -161,7 +161,7 @@ SIGHTLINE_HTML=/path/to/old.html node test/harnessN.js
   require a deliberate choice plus normal Save before replacing shared contents.
   Previewing a copy must not change either file. See `docs/onedrive.md` for limits.
 - Check serialized UTF-8 byte size and entry count before every plan write. Current
-  constants allow 2 MiB and 60,000 entries per write (`MAX_BYTES`, `MAX_NODES`) and
+  constants allow 4 MiB and 150,000 entries per write (`MAX_BYTES`, `MAX_NODES`) and
   5 MiB and 400,000 entries per read (`MAX_READ_BYTES`, `MAX_READ_NODES`); do not
   confuse character length with bytes.
 - History files live in `history/<planId>/` beside the plan, one per calendar quarter

@@ -274,8 +274,8 @@ const until = async (f, ms = 5000) => { const t = Date.now(); while (Date.now() 
     ok("W1 a 1000-item list of typical length saves", !!okTyp && typ.n === 1000 && typ.writes > 0 && typ.bytes < J("MAX_BYTES"), JSON.stringify(typ));
     putFile(`Array.from({length:300}, (_, i)=>({id:"tb-" + i, text:"中".repeat(500), owner:"${me}", closed:{as:"notdoing", by:"${me}", at:"2026-10-02T09:00:00.000Z", why:"中".repeat(200)}}))`); await wait(30);
     await until(()=>!J("op.busy")); X(`setStatus("")`); const before = X("HD.text");
-    const okBig = await w.eval(`quickSave("grew the list", s=>{ for (let i = 0; i < 650; i++) s.own.push({id:"tg-" + i, text:"中".repeat(500), owner:"${me}", closed:{as:"notdoing", by:"${me}", at:"2026-10-02T09:00:00.000Z", why:"中".repeat(200)}}); })`); await wait(50);
-    ok("W2 a list that pushes the plan past 2 MB is refused with the size message, and nothing is written", !okBig && X("HD.text") === before && J("HD.writes") === 0 && /Not saved: the plan would be [\d.]+ MB, over the 2 MB/.test(d.getElementById("status").textContent) && /people's own lists/i.test(d.getElementById("status").textContent), d.getElementById("status").textContent);
+    const okBig = await w.eval(`quickSave("grew the list", s=>{ for (let i = 0; i < 1900; i++) s.own.push({id:"tg-" + i, text:"中".repeat(500), owner:"${me}", closed:{as:"notdoing", by:"${me}", at:"2026-10-02T09:00:00.000Z", why:"中".repeat(200)}}); })`); await wait(50);
+    ok("W2 a list that pushes the plan past 4 MB is refused with the size message, and nothing is written", !okBig && X("HD.text") === before && J("HD.writes") === 0 && /Not saved: the plan would be [\d.]+ MB, over the 4 MB/.test(d.getElementById("status").textContent) && /people's own lists/i.test(d.getElementById("status").textContent), d.getElementById("status").textContent);
 
     // ---- every closed item is reachable; old ones can be deleted in one step
     const old = (i, days) => `{id:"te-${i}", text:"Closed long ago ${i}", owner:"${me}", closed:{as:"done", by:"${me}", at:new Date(Date.now() - ${days} * 864e5).toISOString()}}`;

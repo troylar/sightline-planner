@@ -28,7 +28,16 @@ const make = big => { const k = big ? 10 : 1, rep = (n, fn) => Array.from({lengt
         ok(`${name}: an open ${tab} line and its fields fit`, o.over <= 0 && !cut && await p.locator(".planedit:visible").count() === 1, `${o.over}px, ${cut} cut`);
       }
       await p.evaluate(()=>{ sel = null; goWs("list"); render(); }); await p.clock.runFor(200); const l = await at();
-      ok(`${name}: the List stays inside the window`, l.over <= 0, l.over + "px"); if (big) ok(`${name}: 400 items take a few screens`, l.screens <= 6, l.screens.toFixed(1));
+      ok(`${name}: the List stays inside the window`, l.over <= 0, l.over + "px"); if (big) ok(`${name}: 400 items take a few screens`, l.screens <= (w < 700 ? 12 : 6), l.screens.toFixed(1));
+      if (w < 700){
+        const cut = sel => p.evaluate(q=>{ const t = document.querySelector(q); if (!t) return q + " isn't there"; const c = [...t.querySelectorAll("tbody :is(td,th)")].filter(e=>e.getClientRects().length); let box = t.parentElement;
+          return (c.length ? "" : "no cells") + c.filter(e=>e.getBoundingClientRect().right > innerWidth + 1).length + " cut, " + (box.scrollWidth - box.clientWidth) + " sideways, " + Math.min(...c.map(e=>parseFloat(getComputedStyle(e).fontSize))) + "px"; }, sel);
+        const good = s => /^0 cut, (0|-\d+) sideways, (1[4-9]|2\d)px$/.test(s);
+        await p.evaluate(()=>{ S.meetings = Array.from({length:6}, (_, i)=>({id:"mt" + i, title:"Meeting about something " + i, date:"2026-10-20", time:"09:30", end:"10:00", attendees:["p0", "p1", "p2"], recur:{freq:"weekly", every:1}})); S.bars.forEach(x=>{ x.effort = {low:1, likely:2, high:4}; }); S.lanes.forEach((l, i)=>{ l.members = ["p" + i % 4]; }); S = normalize(S, false); goWs("list"); render(); }); await p.clock.runFor(200);
+        const a = await cut("#listTable"); ok(`${name}: every column of Every task can be read without going sideways`, good(a), a);
+        await p.evaluate(()=>goPart("set-meetings")); await p.clock.runFor(200); const c = await cut("#t-meetings table"); ok(`${name}: ...and Meetings`, good(c), c);
+        await p.evaluate(()=>goPart("cap-forecast")); await p.clock.runFor(200); const f = await cut("#fcItems"), g = await cut("#fcLoad"); ok(`${name}: ...and the Forecast's two tables`, good(f) && good(g), f + " | " + g);
+      }
     }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));
   } catch(e){ ok("no crash", false, String(e && e.stack || e).slice(0, 300)); }

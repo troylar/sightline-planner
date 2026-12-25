@@ -52,6 +52,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q)=>q - p); r
       const tok = (re) => [...html.matchAll(re)].map(m=>m[1]);
       const today = tok(/--today:(#[0-9a-f]{6})/gi), surf = tok(/--surface:(#[0-9a-f]{3,6})[;\s]/gi).map(x=>x.length === 4 ? "#" + x.slice(1).split("").map(c=>c + c).join("") : x);
       ok("M9 the line and the tab meet contrast in both themes (3:1 line on the chart, 4.5:1 tab text)", today.length === 3 && today.every((t, i)=>ratio(t, surf[i]) >= 4.5), today.map((t, i)=>ratio(t, surf[i]).toFixed(2)).join(" "));
+      ev("goWs('timeline')"); await wait(10);      // the chart is only on the page while the Timeline is
       ok("M10 a sprint's name keeps the space before its number (the part that's split off to stay visible)", /\.spn-a\{[^}]*white-space:pre\}/.test(html) && sprintCell(d, "Sprint 42").querySelector(".spn-a").textContent === "Sprint ");
       ok("M9 …and the tab's text is the surface color on the today color", /\.todaylab\{[^}]*background:var\(--today\);color:var\(--surface\)/.test(html) && !/\.todaylab\{[^}]*font:/.test(html));
       ok("Z no page errors (mid-sprint)", !P.w.errs.length, P.w.errs.join(" | ")); }

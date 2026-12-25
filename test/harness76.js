@@ -44,7 +44,7 @@ async function page(fileText){
     ok("S5 the retry still draws once and notifies once", ev("__r") === 1 && ev("__n.length") === 1, `draws ${ev("__r")}, notices ${ev("__n.length")}`);
   });
   await sec(async ()=>{ const {ev} = await page(); await wait(500); spy(ev);
-    const r = await ev("quickSave('too big', s=>{ s.notes.push({id:'n3', lane:s.lanes[0].id, date:s.meta.start, text:'x'.repeat(2200000), author:''}); })"); await wait(40);
+    const r = await ev("quickSave('too big', s=>{ s.notes.push({id:'n3', lane:s.lanes[0].id, date:s.meta.start, text:'x'.repeat(4300000), author:''}); })"); await wait(40);
     ok("S6 a refused update notifies nobody", r === false && ev("__n.length") === 0, `saved ${r}, notices ${ev("__n.length")}`);
     ok("S7 and puts the file's version back on screen once", ev("__r") === 1 && !ev("S.notes.some(n=>n.id === 'n3')"), `draws ${ev("__r")}, n3 ${ev("S.notes.some(n=>n.id === 'n3')")}, status ${ev("document.querySelector('#status')?.textContent")}`);
   });

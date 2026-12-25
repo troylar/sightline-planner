@@ -18,7 +18,7 @@ const dom = new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:
 const w=dom.window, d=w.document, ev=s=>w.eval(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const safe = (f, dflt) => { try { return f(); } catch(e){ return dflt; } };
 const status = () => d.querySelector("#status").textContent;
-const BIG = 2300000;                                   // characters; the app's read limit is 2 MB (2,097,152 bytes)
+const BIG = 4400000;                                   // characters; a save writes up to 4 MB (4,194,304 bytes)
 setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.length); process.exit(1); }, 40000).unref?.();
 (async()=>{
   await wait(150); ev("askWhoOnStart = ()=>{}"); w.__h = handle; w.FIX = plan;
@@ -28,14 +28,14 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   // ---- F1b: a quick update never grows the file past the limit ----
   let text0, writes0;
   await sec("F1b", async ()=>{
-  ev(`(()=>{ const p = parseText(FIX); p.decisions.push({id:"near", text:"x".repeat(2060000), state:"open", owners:[]}); p.meta.lock = null;
+  ev(`(()=>{ const p = parseText(FIX); p.decisions.push({id:"near", text:"x".repeat(4157152), state:"open", owners:[]}); p.meta.lock = null;
     __h._text = serialize(p, __h.name); })()`);
   await ev("adopt(__h, true)"); await wait(20);           // a fresh link, so F1a's result can't leak into this check
   ok("setup: near-limit file is readable and not locked", ev("file.holdLock") === false && ev("editable()") === false, String(handle._text.length));
   text0 = handle._text; writes0 = handle.writes;
   await ev(`quickSave("grow", s=>{ s.decisions.find(x=>x.id==="near").text += "y".repeat(30000); })`);
-  ok("F1b: a quick update that would pass 2 MB is refused and the file is untouched", handle._text === text0 && handle.writes === writes0, `writes ${handle.writes - writes0}`);
-  ok("F1b: and says why", /Not saved/.test(status()) && /2 MB/.test(status()), status());
+  ok("F1b: a quick update that would pass 4 MB is refused and the file is untouched", handle._text === text0 && handle.writes === writes0, `writes ${handle.writes - writes0}`);
+  ok("F1b: and says why", /Not saved/.test(status()) && /4 MB/.test(status()), status());
   });
 
   // ---- F1: never write a file the app would refuse to reopen ----
@@ -45,8 +45,8 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   const text0 = handle._text, writes0 = handle.writes;
   ev(`S.decisions.push({id:"big", text:"x".repeat(${BIG}), state:"open", owners:[]}); file.dirty = true;`);
   await ev("save()");
-  ok("F1a: Save refuses a plan over 2 MB and leaves the file alone", handle._text === text0 && handle.writes === writes0, `writes ${handle.writes - writes0}, size ${handle._text.length}`);
-  ok("F1a: and says why", /2 MB/.test(status()) && /Not saved/.test(status()), status());
+  ok("F1a: Save refuses a plan over 4 MB and leaves the file alone", handle._text === text0 && handle.writes === writes0, `writes ${handle.writes - writes0}, size ${handle._text.length}`);
+  ok("F1a: and says why", /4 MB/.test(status()) && /Not saved/.test(status()), status());
   ok("F1a: the file still opens", safe(()=>{ ev(`parseText(${JSON.stringify(handle._text)})`); return true; }, false));
   ev(`S.decisions = S.decisions.filter(x=>x.id !== "big"); S.decisions.push({id:"small", text:"A normal decision", state:"open", owners:[]})`); await ev("save()");
   ok("F1a: a normal save still works", handle.writes === writes0 + 1 && ev("file.handle === __h"), status());
@@ -73,8 +73,8 @@ setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT after " + R.len
   await sec("F1c", async ()=>{
   ev(`file.handle = null; file.holdLock = false; file.dirty = false; S = parseText(FIX); S.decisions.push({id:"big2", text:"x".repeat(${BIG}), state:"open", owners:[]});`);
   await ev("newSharedPlan()");
-  ok("F1c: a new shared plan over 2 MB is not written", fresh.writes === 0, `writes ${fresh.writes}`);
-  ok("F1c: and says why", /Not saved/.test(status()) && /2 MB/.test(status()), status());
+  ok("F1c: a new shared plan over 4 MB is not written", fresh.writes === 0, `writes ${fresh.writes}`);
+  ok("F1c: and says why", /Not saved/.test(status()) && /4 MB/.test(status()), status());
   });
 
   // ---- F3: a revert saved on top of my quick update is a decision, not a lost write ----

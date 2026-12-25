@@ -42,6 +42,17 @@ async function load(html){
       await X(`jiraSeen = {}; readJiraDir(DIR)`); await wait(30);
       ok(`C3 ${name} reads the new sync's status file`, X("JIRA && JIRA.issues['ABC-1'] && JIRA.issues['ABC-1'].summary") === "Wire the export", X("document.getElementById('status').textContent"));
       ok(`C4 ${name} reads its search results`, X("JIRA_ISSUES && JIRA_ISSUES.keys.join()") === "ABC-2", X("document.getElementById('status').textContent"));
+      // Plan sizes: one just under the old write limit works in both; one past it opens in both, and the old page refuses to touch it.
+      const plan = n => { const p = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "sample-plan.json"), "utf8")); p.meta.lock = null;
+        p.notes = Array.from({length:n}, (_, i)=>({id:"v" + i, lane:p.lanes[0].id, date:p.meta.start, text:"A note about item " + i, author:"", color:"yellow", tags:["a", "b", "c"]})); return JSON.stringify(p, null, 2) + "\n"; };
+      const edit = async (text, label) => { const h = {name:"plan.json", t:text, writes:0, async getFile(){ const t = h.t; return {size:Buffer.byteLength(t), lastModified:1, text:async()=>t}; }, async createWritable(){ let b = ""; return {write:async x=>{ b += x; }, close:async()=>{ h.t = b; h.writes++; }}; },
+          async queryPermission(){ return "granted"; }, async requestPermission(){ return "granted"; }, async isSameEntry(){ return false; }}; w.HD = h;
+        await X("adopt(HD, true)"); await wait(50); const notes = X("S.notes.length"); await X("startEditing(false)"); await wait(50); const on = X("editable()");
+        if (on === true){ X(`commit(s=>{ s.bars[0].label = ${JSON.stringify(label)}; })`); await X("save()"); await wait(50); } return {notes, on, writes:h.writes, same:h.t === text, saved:h.t.includes(label), said:X("document.getElementById('status').textContent")}; };
+      const near = plan(5100), past = plan(9000), a = await edit(near, "Edited near"), old = name === "1.187.1", brief = x => JSON.stringify({...x, said:x.said.slice(0, 160)});
+      ok(`C6 ${name} opens, edits and saves a plan near the old limit`, a.notes === 5100 && a.on === true && a.saved, brief(a));
+      await X("doneEditing()"); await wait(50); const b = await edit(past, "Edited past");
+      ok(`C7 ${name} opens a plan past the old limit` + (old ? ", refuses to edit it, says why, and leaves the file alone" : " and edits it"), b.notes === 9000 && (old ? b.on === false && b.writes === 0 && b.same && /Couldn't start editing/.test(b.said) : b.on === true && b.saved), brief(b));
       ok(`C5 ${name}: no script errors`, !w.errs.length, w.errs.join(" | "));
       w.close();
     }
