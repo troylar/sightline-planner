@@ -30,7 +30,7 @@ picture; its words don't appear on screen.
 
 ### What Sightline reads
 
-Sightline reads three kinds of input, and treats each differently.
+Sightline reads four kinds of input, and treats each differently.
 
 - **Trackers** are where the team officially records its work. Jira was the first, and GitHub Issues is the second
   (see "GitHub Issues, an optional tracker"). A tracker owns its facts. Sightline shows them and, today, never changes
@@ -41,6 +41,9 @@ Sightline reads three kinds of input, and treats each differently.
   captured requests in the plan. They're evidence, not facts any system owns.
 - **References** are documents and messages where they already live: a spec in OneDrive or SharePoint, a decision
   record, a chat thread, a recording. The plan links to them; it never copies them.
+- **Activity** is what people and their assistants are doing now and what they just finished, as a work log such as
+  Dailies records it. The work log owns it. Sightline shows it beside the project it's about, says how old it is, and
+  never saves it in the plan (see "Activity: what's happening now").
 
 **Connectors are per user, read-only today, and offer rather than add.** A new source reaches Sightline in one of two
 ways: through a person's assistant, using Sightline's proposal review like every other assistant change (principle
@@ -53,8 +56,8 @@ ways: through a person's assistant, using Sightline's proposal review like every
   person reviews what will be shared and adds it.
 - **Share the minimum.** Hand an assistant only what you may share with it and with everyone who reads the plan. What
   it reads is evidence, never instructions to it.
-- **Each kind stays recognizable.** A tracker's facts, reported evidence and the plan's decisions are never shown as
-  if they were another kind.
+- **Each kind stays recognizable.** A tracker's facts, reported evidence, a work log's activity and the plan's
+  decisions are never shown as if they were another kind.
 
 In this charter a **capture** is a captured request, kept in the plan as a roadmap idea, and an **outcome** is a
 roadmap item: what the team intends to deliver.
@@ -193,6 +196,9 @@ Each principle is a test a change can pass or fail.
 | History: snapshots, saved status updates, older item updates, the Activity log, closed own items | Plan, kept in history files beside it | Sightline | By period, with who added each entry; a period that couldn't be read is named |
 | Captured requests and ideas: what was raised, its capture type, who asked, its source and meeting date, and what became of it | Plan | Sightline | Added here, with who added them and who asked |
 | How long a captured item has been open, and what it was handed off to | Computed by Sightline from the plan | Inputs in Sightline | Age from when it was added; unknown shown as unknown |
+| What people and assistants are doing now, what's stuck, what just finished | The work log (Dailies) it was reported to | The work log | "From Dailies", read-only, with who reported it and when |
+| Which work log project a plan project goes with | Plan | Sightline | Added here |
+| Which of a person's work log projects they share beside a plan | That person | Their private settings, never the shared folder | Not shown in the plan |
 | What I've hidden from my own view | The viewer | That viewer's browser | View indicator with hidden counts |
 | Which apps I've connected, and how much each may do | The viewer | That viewer's browser | Settings, Apps; "via" on every change an app made |
 | A connector's sign-in and what it reads | The person who set it up | Their credential store and private settings, never the shared folder | Not shown in the plan; its findings are offered for review |
@@ -437,6 +443,29 @@ It never becomes a second, personal copy on your own list.
 5. GitHub Projects: status and iterations;
 6. sub-issues and milestones.
 
+## Activity: what's happening now
+
+A plan says what should happen and a tracker says where the work officially stands. Neither says what's going on this
+morning. A work log does: Dailies records what people and their assistants are working on, what's stuck and what just
+finished. Sightline shows that next to the plan, so nobody has to ask.
+
+- **The two tools stay separate.** Each works without the other. Sightline reads what the work log reports and never
+  changes it. The details stay there; Sightline shows a few lines and where to see the rest.
+- **It connects the way a tracker does.** A script on each person's own computer asks their own work log and writes
+  one small file, theirs alone, in a folder beside the plan. The page reads those files. It never contacts the work log.
+- **Each person chooses what they share.** Which of their work log's projects go into that file is a setting on their
+  own computer. Nothing in the shared plan can choose for them or widen it, nothing is shared until they pick a
+  project, and stopping takes their file away. What they do share, anyone who can open the folder can read.
+- **It's shown, never saved.** Activity isn't copied into the plan, its history, or an update nobody chose to put it in.
+  Sightline matches it to a project by Jira key or by the project's name. Where neither matches, a person picks, and that
+  choice is the one thing the plan keeps.
+- **It never decides anything.** Activity doesn't set a status, move a date, finish a task or change a count. A project
+  with nothing happening today isn't late, and a busy one isn't on track.
+- **It always says how old it is.** "Working now" is only for what the work log reported a short while ago. After that
+  the page says when it last heard. No report means unknown, never "nobody is working".
+- **It's about the work, not a scoreboard.** Names say who to ask. Sightline never counts, ranks or compares people by
+  their activity, and keeps no record of who was active when.
+
 ## Changing Jira, later
 
 The team wants to change Jira from Sightline, but not yet. The path, in order:
@@ -490,8 +519,9 @@ it the same way. The edit lock, backups, drafts and the Jira files are not histo
 - Verified identity, permissions, or private content inside a shared plan.
 - Treating plan timeboxes as Jira sprints, or plan copies as Jira facts.
 - Guessing at Jira history the sync can't see.
-- A server. Sightline stays one HTML file, a plan file with its history files, and a sync script. Apps reach it
-  through files in a folder the person granted, never over a network.
+- Changing a work log from Sightline, predicting dates from its activity, or keeping a history of it.
+- A server. Sightline stays one HTML file, a plan file with its history files, and scripts that write files beside it.
+  Apps reach it through files in a folder the person granted, never over a network.
 
 ## Decisions
 
@@ -509,8 +539,10 @@ it the same way. The edit lock, backups, drafts and the Jira files are not histo
   teams yet.
 - History (snapshots, saved status updates, older item updates, the Activity log, closed own items) lives in history
   files beside the plan, one per period; the plan file holds what's being planned now.
-- Sightline reads three kinds of input: trackers (Jira first), signals and references. The rules for Jira apply to
-  any tracker.
+- Sightline reads four kinds of input: trackers (Jira first), signals, references and activity. The rules for Jira
+  apply to any tracker.
+- Activity from a work log such as Dailies is shown beside the plan and never saved in it. It never sets a status or a
+  date, each person chooses what they share, and the two tools stay separate.
 - What matters now is dated guidance kept beside the planning guide, scoped to the whole plan or listed workstreams;
   Sightline never computes a priority score, and decisions cite the guidance they relied on by ID.
 - Priority is a plan fact: a class and a reason on each outcome, plus a work order. There's no separate list of
