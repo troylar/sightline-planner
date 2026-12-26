@@ -11,7 +11,7 @@ stay separate: each works without the other, and Sightline never changes anythin
 - **On a project**, up to four things: what's stuck first, then who's on what, then what's waiting. **Show more** has the
   rest. Under it, what finished since the last working day, with links to merged pull requests.
 - **On a board**, a picture called **Happening now**. Add it with **Change this board**, or type "what's happening right
-  now" for a new board. Press its title to read all of it in words.
+  now" for a new board. Press its title to see all of it, or a project to go in.
 
 Every report says how old it is. The dot and **Right now** are only for a report from the last 15 minutes or so. After that
 the project says **Last heard** and when. After two weeks an old report isn't shown. No report means nobody shared
