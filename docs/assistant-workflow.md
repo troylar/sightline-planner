@@ -597,7 +597,7 @@ Issues the assistant can't justify placing go in its own report, with the questi
 
 Expand **Use individual files instead** for **Export for your assistant** and **Connect that file**. These still work when you already have an amendments JSON file or prefer manual context exports. Browsers without folder access show this alternative expanded. A browser without file access can export context, but connecting changes requires Edge or Chrome. Automatic shared-plan refresh uses **File → Check for teammates' saves every 15 s**. Folder integration does not replace existing merge, conflict, backup, undo or Jira proposal controls.
 
-Check a batch offline before handing it over, with the `sightline-app.py` published beside the page (`PUBLISH_TO` copies it, with `sightline-jira-sync.py` and a `.sha256` for each):
+Check a batch offline before handing it over, with the `sightline-app.py` published beside the page (`PUBLISH_TO` copies it, with the Jira and Dailies helpers and a `.sha256` for each):
 
 ```sh
 python sightline-app.py --version          # must print the appVersion in sightline-assistant-view.json

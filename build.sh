@@ -122,6 +122,16 @@ if sum(x["bytes"] for x in tools) > 512 * 1024: fail("the assistant tools must f
 tool_data = json.dumps({"version":rel[0]["version"], "files":tools}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 assert t.count('/*__TOOLS__*/{"version":"dev","files":[]}') == 1, "tools placeholder not found"
 t = t.replace('/*__TOOLS__*/{"version":"dev","files":[]}', tool_data)
+# The Dailies helper, stamped the same way, so Settings can hand each person the copy that matches this page.
+raw = pathlib.Path("tools", "sightline-dailies-sync.py").read_bytes()
+if raw.count(b"\nPAGE_VERSION = None\n") != 1: fail("sightline-dailies-sync.py: PAGE_VERSION = None must occur once")
+if len(raw) > 64 * 1024: fail("sightline-dailies-sync.py must fit within 64 KiB to embed")
+raw = raw.replace(b"\nPAGE_VERSION = None\n", f'\nPAGE_VERSION = "{rel[0]["version"]}"\n'.encode(), 1)
+pathlib.Path("dist", "sightline-dailies-sync.py").write_bytes(raw)
+helper_data = json.dumps({"version":rel[0]["version"], "name":"sightline-dailies-sync.py", "text":raw.decode("utf-8")}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+helper_hole = '/*__DAILIES__*/{"version":"dev","name":"sightline-dailies-sync.py","text":""}'
+assert t.count(helper_hole) == 1, "Dailies helper placeholder not found"
+t = t.replace(helper_hole, helper_data)
 # The version stamp near the top of the page, which the Jira sync reads to tell an open page a newer copy is there.
 assert t.count('<meta name="sightline-version" content="dev">') == 1, "version meta placeholder not found in template"
 t = t.replace('<meta name="sightline-version" content="dev">', f'<meta name="sightline-version" content="{rel[0]["version"] if rel else "0.0.0"}">')
@@ -173,17 +183,17 @@ node --check dist/app.js
 # The assistant scripts, stamped with the page version they match, so a copy on another machine refuses a page it
 # doesn't know instead of checking against old actions.
 VER=$(python3 -c 'import json; print(json.load(open("src/releases.json"))[0]["version"])')
-for t in sightline-app.py sightline-jira-sync.py; do
+for t in sightline-app.py sightline-jira-sync.py sightline-dailies-sync.py; do
   grep -q "^PAGE_VERSION = \"$VER\"$" "dist/$t" || { echo "build: couldn't stamp $t with $VER" >&2; exit 1; }
   python3 -c "import ast, sys; ast.parse(open(sys.argv[1], encoding=\"utf-8\").read())" "dist/$t"
 done
-cp tools/sightline-assistant.py dist/      # beside the stamped two, so the package's helper folder has all three
-echo "built dist/sightline.html (+ sightline-app.py, sightline-jira-sync.py for $VER)"
+cp tools/sightline-assistant.py dist/      # beside the stamped two, so the package's helper folder has every helper
+echo "built dist/sightline.html (+ sightline-app.py, sightline-jira-sync.py, sightline-dailies-sync.py for $VER)"
 if [ -n "${PUBLISH_TO:-}" ]; then
   dest=$(dirname "$PUBLISH_TO")
   cp dist/sightline.html "$PUBLISH_TO"
-  cp dist/sightline-app.py dist/sightline-jira-sync.py "$dest/"
+  cp dist/sightline-app.py dist/sightline-jira-sync.py dist/sightline-dailies-sync.py "$dest/"
   # A checksum beside each copy: on another machine, `sha256sum -c <file>.sha256` says whether the copy is intact.
-  (cd "$dest" && for f in "$(basename "$PUBLISH_TO")" sightline-app.py sightline-jira-sync.py; do shasum -a 256 "$f" > "$f.sha256"; done)
-  echo "published -> $PUBLISH_TO, $dest/sightline-app.py, $dest/sightline-jira-sync.py (each + .sha256)"
+  (cd "$dest" && for f in "$(basename "$PUBLISH_TO")" sightline-app.py sightline-jira-sync.py sightline-dailies-sync.py; do shasum -a 256 "$f" > "$f.sha256"; done)
+  echo "published -> $PUBLISH_TO, $dest/sightline-app.py, $dest/sightline-jira-sync.py, $dest/sightline-dailies-sync.py (each + .sha256)"
 fi

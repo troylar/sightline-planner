@@ -28,6 +28,7 @@ examples, phones, and what changes with ten times more on the page. `tools/desig
 | `test/fixtures/sample-plan.json` | Synthetic plan the tests load. |
 | `python/` | The Python package: the npm CLI's twin for people without Node. `tools/build-python-package.py` builds it. |
 | `tools/sightline-jira-sync.py` | Optional read-only Jira Data Center sync (stdlib only). |
+| `tools/sightline-dailies-sync.py` | Optional helper each person runs to share what's happening in their Dailies beside a plan (stdlib only). |
 
 ## Commands
 
@@ -142,6 +143,9 @@ prevention is the only real control.
   `epicRollup`. Every draw-time cache (stories, counts, the epic list) is dropped by `dropJiraMemos()` in `render` and
   `commit`, and checks which `JIRA` object it was built from. Add new caches there. Stale future sprints are decided
   only by `staleSprint(j)`.
+- **Activity from Dailies is drawn, never stored.** Each person's helper writes `dailies/<id>.json`; `parseActivity` checks it as
+  untrusted input and `daIndex` matches it to projects (a cache, dropped with the others). Only `bar.dailies`, a project someone picked, is saved.
+  It never sets a status, date or count, and is always shown with its age. Raise `FORMAT` in the helper and `DA_FORMAT` in the page together.
 - **Stories are drawn, never stored.** An epic's stories come from `JIRA.rollups[k].children` at draw time
   (`storyIndex`/`storiesOf`, rebuilt on each render and commit). Only `bar.storiesOff` (a set) is saved. Never push
   stories into `S` or `b.tasks`: that would put them in history, the diff and the shared file, and flip `hasTasks`.

@@ -77,10 +77,10 @@ with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as pub:
     shutil.copy(ROOT / "build.sh", t / "build.sh"); shutil.copy(ROOT / "LICENSE", t / "LICENSE")
     r = subprocess.run(["bash", str(t / "build.sh")], capture_output=True, text=True, env={**__import__("os").environ, "PUBLISH_TO": str(pub / "plan.html")})
     ver = GOOD[0]["version"]
-    ok("dist carries both scripts, stamped with the page version", r.returncode == 0 and all(f'PAGE_VERSION = "{ver}"' in (t / "dist" / n).read_text() for n in ("sightline-app.py", "sightline-jira-sync.py")), (r.stdout + r.stderr)[-300:])
-    ok("the source copies stay unstamped", all("\nPAGE_VERSION = None\n" in (ROOT / "tools" / n).read_text() for n in ("sightline-app.py", "sightline-jira-sync.py")))
-    names = ["plan.html", "sightline-app.py", "sightline-jira-sync.py"]
-    ok("PUBLISH_TO copies the page and both scripts, each with a .sha256", all((pub / n).is_file() and (pub / (n + ".sha256")).is_file() for n in names), str(sorted(x.name for x in pub.iterdir())))
+    ok("dist carries every script, stamped with the page version", r.returncode == 0 and all(f'PAGE_VERSION = "{ver}"' in (t / "dist" / n).read_text(encoding="utf-8") for n in ("sightline-app.py", "sightline-jira-sync.py", "sightline-dailies-sync.py")), (r.stdout + r.stderr)[-300:])
+    ok("the source copies stay unstamped", all("\nPAGE_VERSION = None\n" in (ROOT / "tools" / n).read_text(encoding="utf-8") for n in ("sightline-app.py", "sightline-jira-sync.py", "sightline-dailies-sync.py")))
+    names = ["plan.html", "sightline-app.py", "sightline-jira-sync.py", "sightline-dailies-sync.py"]
+    ok("PUBLISH_TO copies the page and every script, each with a .sha256", all((pub / n).is_file() and (pub / (n + ".sha256")).is_file() for n in names), str(sorted(x.name for x in pub.iterdir())))
     ok("each checksum matches its copy", all((pub / (n + ".sha256")).read_text().split()[0] == hashlib.sha256((pub / n).read_bytes()).hexdigest() for n in names if (pub / n).is_file()))
     v = subprocess.run([sys.executable, str(pub / "sightline-app.py"), "--version"], capture_output=True, text=True)
     ok("the published sightline-app.py says which page it matches", v.stdout.strip() == f"sightline-app.py for Sightline {ver}", v.stdout + v.stderr)
@@ -91,6 +91,8 @@ with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as pub:
        and all(f["text"].encode("utf-8") == (t / "dist" / f["name"]).read_bytes() for f in tb["files"]))
     ok("and the published copies, whose checksums match the embedded ones", all(f["text"].encode("utf-8") == (pub / f["name"]).read_bytes()
        and (pub / (f["name"] + ".sha256")).read_text().split()[0] == f["sha256"] == hashlib.sha256(f["text"].encode("utf-8")).hexdigest() for f in tb["files"]))
+    dh = json.loads(tpage.split("const DAILIES_HELPER = ", 1)[1].split(";\n", 1)[0])
+    ok("the page hands out the Dailies helper it was built with", dh["version"] == ver and dh["name"] == "sightline-dailies-sync.py" and dh["text"].encode("utf-8") == (t / "dist" / dh["name"]).read_bytes() == (pub / dh["name"]).read_bytes())
 import io, zipfile, base64, hashlib
 bundle = json.loads(page.split("const BUNDLED_SKILLS = ", 1)[1].split(";\n", 1)[0])
 ok("the HTML carries versioned planning skills", bundle["version"] == GOOD[0]["version"] and len(bundle["files"]) == len(list((ROOT / "skills").glob("*/SKILL.md"))))

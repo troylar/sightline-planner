@@ -1,5 +1,41 @@
 [
 {
+  "version": "1.211.0",
+  "date": "2026-12-25",
+  "headline": "See what's happening now, from Dailies",
+  "changes": [
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "Who's on what right now, next to each project",
+      "now": "If your team uses Dailies, a project someone's working on has a gold dot on The plan. Open it to see what's stuck, who's on what and what just finished, a few lines at a time. It always says how old it is. It never sets a status or moves a date, and it isn't saved in the plan.",
+      "before": "To know what was going on today, you had to ask, or open another tool.",
+      "where": "The plan, then a project"
+    },
+    {
+      "kind": "new",
+      "area": "Boards",
+      "title": "A picture of what's happening now",
+      "now": "Add Happening now to any board to see the projects with someone on them, stuck ones first.",
+      "where": "Boards, then Change this board"
+    },
+    {
+      "kind": "new",
+      "area": "Settings",
+      "title": "Share your own work from Dailies",
+      "now": "Each person picks which of their Dailies projects to share, on their own computer, with a small helper you download from Settings. Anyone who can open the plan's folder can read what's shared. Stop at any time and your file goes away.",
+      "where": "More, then Settings, then What's happening, from Dailies"
+    },
+    {
+      "kind": "new",
+      "area": "The plan",
+      "title": "Pick a project's work when the names don't match",
+      "now": "Work goes next to a project by its Jira key or its name. When neither matches, choose Show its work from Dailies on the project. That choice is saved in the plan, and copies of Sightline older than this one then open the plan to read, not to change, so update everyone's copy first.",
+      "where": "The plan, then a project"
+    }
+  ]
+},
+{
   "version": "1.210.0",
   "date": "2026-12-25",
   "headline": "Share a board with your team",
