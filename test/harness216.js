@@ -82,6 +82,10 @@ async function open({ui, phone, ws = "boards"} = {}){
     ok("H5 and on after a change", !p.$("#ph-undo").disabled); await p.click("#ph-undo");
     ok("H6 and it undoes it", p.ev("S.bars[0].label") === "New checkout", p.ev("S.bars[0].label"));
     ok("H7 the save state has short words for a phone", /^(Saved|Not saved|Not shared|Editing|Read only|Working…|Reconnect file)$/.test(p.text("#sourceShort")), p.text("#sourceShort"));
+  });
+
+  await sec("S save", async()=>{
+    const p = await open({phone:true, ws:"more"});
     p.ev("checkWritable(null)"); await wait(60);
     ok("H8 a save that didn't happen is said on the page, not only in the hidden status line", p.$$("#banners .banner.bad").some(b=>/Not saved/.test(b.textContent)), p.text("#banners"));
   });
