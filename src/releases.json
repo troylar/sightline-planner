@@ -1,5 +1,51 @@
 [
 {
+  "version": "1.214.0",
+  "date": "2026-12-26",
+  "headline": "For you and Share, easier to take in",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "For you",
+      "title": "See why a question matters",
+      "now": "Each question has a small picture of time: the project, what waits for it, and today. Under it are up to three big answers, with the date or the person on them.",
+      "before": "A question was a paragraph to read, then a row of small buttons.",
+      "where": "For you"
+    },
+    {
+      "kind": "improved",
+      "area": "For you",
+      "title": "What's left, by kind",
+      "now": "When more than three questions are left, you see how many are decisions, late projects and so on. Press one to answer only those.",
+      "before": "A row of dots only said how many were left at this sitting.",
+      "where": "For you, under the question"
+    },
+    {
+      "kind": "improved",
+      "area": "Share",
+      "title": "The update starts short, and you choose the rest",
+      "now": "It starts with what's done, what's late or needs a look, and what changed. What's in it lists the other parts to tick, with how much is in each, and remembers your choice. Names are in bold, on the page and when you paste.",
+      "before": "Every part was in the update, whether anyone needed it or not.",
+      "where": "More, then Share"
+    },
+    {
+      "kind": "improved",
+      "area": "Share",
+      "title": "Pick what customers see by month",
+      "now": "What you can pick is grouped by done, late and the month it's due, and the update they get is laid out the same way.",
+      "where": "More, then Share, then Customers"
+    },
+    {
+      "kind": "fixed",
+      "area": "For you",
+      "title": "Decisions are asked in the right order",
+      "now": "A decision that work is waiting for now comes first. One for a project that's finished comes last and says the project is already done.",
+      "before": "Decisions went by due date only, and a finished project could be said to wait for the answer.",
+      "where": "For you"
+    }
+  ]
+},
+{
   "version": "1.213.0",
   "date": "2026-12-26",
   "headline": "The plan in pictures",
