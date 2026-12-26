@@ -44,7 +44,7 @@ async function page(fileText){
     [...sum().querySelectorAll("button")].find(b=>/deliverables? this quarter/.test(b.textContent)).click(); await wait(10);
     ok("T5 this quarter's deliverables open the Roadmap", ev("UI.ws") === "roadmap");
     ev(`UI.ws = "today"; S.bars.forEach(b=>{ delete b.blocked; }); S.decisions = []; render();`); await wait(10);
-    ok("T6 the heading stays sensible with or without items (the fixture always has some that should have started)", /^(\d+ things? needs? (you|someone)|Nothing needs you) today$/.test(d.querySelector("#pageTop h1").textContent));
+    ok("T6 the heading stays sensible with or without items (the fixture always has some that should have started)", /^(\d+ things?( of yours)? (is|are)|Nothing is) late, stuck or due today$/.test(d.querySelector("#pageTop h1").textContent));
   });
   console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
 })();

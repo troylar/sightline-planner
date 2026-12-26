@@ -101,15 +101,19 @@ button:disabled{cursor:default}
 @media (prefers-reduced-motion:no-preference){.pfold[open]>.pfb{animation:pf-in 140ms var(--ease)}@keyframes pf-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
 @media (max-width:700px){.assistant-status{max-width:150px}}
 .grp{display:contents}
-.btn{border:1px solid var(--edge);background:var(--surface);border-radius:var(--rad);box-shadow:var(--lift);padding:5px 10px;font-size:13px;display:inline-flex;align-items:center;gap:5px}
-.btn:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-color:color-mix(in srgb,var(--ink) 22%,var(--edge))}
-.btn:active:not(:disabled){background:color-mix(in srgb,var(--ink) 9%,var(--surface));box-shadow:none;transform:translateY(1px)}
-.btn.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:none}
-.btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,#000);border-color:transparent}
-.btn.primary:active:not(:disabled){background:color-mix(in srgb,var(--accent) 78%,#000)}
-.btn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.btn.on:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 86%,var(--surface));border-color:transparent}
-.btn:disabled{opacity:.4;box-shadow:none}
+/* One button family on every page: a pill, solid or a 2px outline, at least 44px to press. Colors come from where it sits. */
+.btn,.seg button,.tpseg button,.qchip,.tchip,.rn-chip,.qst,.qopen,.fyans,.sdbtn{min-height:44px;min-width:44px;box-sizing:border-box;border:2px solid var(--ink);border-radius:var(--rad-ctl);cursor:pointer}
+.btn{background:transparent;padding:4px 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn:active:not(:disabled){background:color-mix(in srgb,var(--ink) 14%,transparent);transform:translateY(1px)}
+.btn.primary,.btn.on{background:var(--ink);color:var(--surface)}
+.btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 84%,var(--surface));border-color:transparent}
+.btn.on:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 84%,var(--surface));border-color:transparent}
+.btn.primary:active:not(:disabled),.btn.on:active:not(:disabled){background:color-mix(in srgb,var(--ink) 72%,var(--surface))}
+.btn:disabled{opacity:.4}
+/* One round close button for every window and panel; a row's own remove button is the same shape. */
+.winx,.x{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;background:transparent;color:var(--ink);line-height:1;cursor:pointer}
+.winx{font-family:var(--font-ui);font-size:26px;font-weight:400;line-height:1;color:inherit}
 .sep{width:1px;height:22px;background:var(--rule)}
 .status{font-size:12px;color:var(--ink-3)}
 #status{flex:1 1 180px;min-width:0;white-space:normal;overflow-wrap:anywhere}
@@ -128,7 +132,7 @@ button:disabled{cursor:default}
 .menuwrap{position:relative}
 .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:260px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);box-shadow:var(--drawer-shadow);padding:6px;display:flex;flex-direction:column}
 .menu[hidden]{display:none}
-.menu button,.menu .mi{border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:var(--rad);font-size:13px;display:flex;align-items:center;gap:8px;cursor:pointer;width:100%}
+.menu button:not(:where(.winx)),.menu .mi{border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:var(--rad);font-size:13px;display:flex;align-items:center;gap:8px;cursor:pointer;width:100%}
 .menu button:hover:not(:disabled),.menu .mi:hover,.menu button:focus-visible,.menu .mi:focus-visible{background:var(--hov)}
 .menu button:active:not(:disabled),.menu .mi:active{background:var(--prs)}
 .menu button:focus-visible,.menu .mi:focus-visible{outline-offset:-2px}
@@ -242,15 +246,15 @@ body.hasSel:has(#side.floating) #banners>*{margin-right:min(calc(min(380px,100vw
 .showchip:hover{border-color:var(--ink-3);background:var(--hov)}
 .showchip:hover .sx{background:var(--rule);color:var(--ink)}
 .banner b{font-weight:600}
-.linkish{border:0;background:transparent;color:var(--accent);text-decoration:underline;padding:0;font-size:13px;text-align:left}
+.linkish{border:0;background:transparent;color:var(--accent);text-decoration:underline;min-height:44px;padding:12px 0;margin:-12px 0;box-sizing:border-box;font-size:13px;text-align:left}
+.lwaits .linkish,.rmideas li .linkish{margin:0}
+#side .linkish{min-height:0;padding:0;margin:0}
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;align-items:start}
 body:not(.hasSel) #side{display:none}
 @media (min-width:1400px){body.hasSel .layout{grid-template-columns:minmax(0,1fr) 330px}}
 @media (max-width:1399px){body.hasSel #side{position:fixed;top:calc(var(--toph,60px) + var(--wsh,46px) + 10px);right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));max-height:none;z-index:40;box-shadow:var(--drawer-shadow)}}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sidehead .x{border:0;background:transparent;font-size:18px;line-height:1;padding:2px 6px;border-radius:var(--rad);color:var(--ink-3)}
-.sidehead .x:hover{background:var(--paper);color:var(--ink)}
 .viewonly{font-size:12.5px;padding:7px 9px;border-radius:var(--rad);background:var(--paper);color:var(--ink-2)}
 .panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--rad);box-shadow:var(--shadow)}
 .side{position:sticky;top:calc(var(--toph,60px) + var(--wsh,46px) + 10px);padding:14px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - var(--toph,60px) - var(--wsh,46px) - 20px);overflow:auto;box-sizing:border-box;overscroll-behavior:contain}
@@ -550,10 +554,13 @@ body.presenting #filterBtn,body.presenting #viewSave{display:none!important}
 .lane.holder .dlabel .nm{font-weight:700}
 .nestbtns{display:flex;flex-wrap:wrap;gap:6px}
 .nestbtns .btn{font-size:12px;padding:4px 8px}
-.findpop{width:min(520px,calc(100vw - 32px));padding:8px;display:flex;flex-direction:column}
-.findpop[hidden]{display:none}
+dialog.findpop{position:fixed;inset:10vh 0 auto;margin:0 auto;width:min(640px,calc(100vw - 24px));max-width:none;max-height:80dvh;box-sizing:border-box;padding:0;overflow:hidden;border:0;border-top:10px solid var(--brand);border-radius:var(--rad-card);background:var(--surface);color:var(--ink)}
+dialog.findpop::backdrop{background:rgb(26 46 26 / 60%)}
+.findin{display:flex;flex-direction:column;gap:8px;max-height:calc(80dvh - 10px);box-sizing:border-box;padding:24px}
+.findhd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.findhd h2{margin:0;font-family:var(--font-head);font-size:28px;font-weight:800;line-height:1.1}
 .findpop input{width:100%;box-sizing:border-box;border:1px solid var(--rule);border-radius:var(--rad);padding:7px 9px;font-size:14px;background:var(--paper);color:var(--ink)}
-#findList{max-height:min(60vh,420px);overflow:auto;margin-top:6px;display:flex;flex-direction:column}
+#findList{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
 .fhit{display:grid;grid-template-columns:18px 1fr;column-gap:8px;align-items:baseline;text-align:left;border:0;background:transparent;color:var(--ink);padding:6px 8px;border-radius:var(--rad);cursor:pointer;font:inherit}
 .fhit .fi{grid-row:span 2;color:var(--ink-3);text-align:center}
 .fhit .ft{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -568,7 +575,7 @@ body.presenting #filterBtn,body.presenting #viewSave{display:none!important}
 .jlink{display:inline-block;margin-top:3px;font-size:12px;color:var(--accent)}
 .quick{display:flex;flex-direction:column;gap:8px;border:1px solid var(--rule);border-radius:var(--rad);padding:9px 10px;background:var(--paper)}
 .qrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--ink-2)}
-.qst{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);border-radius:var(--rad);padding:4px 9px;font-size:12.5px;cursor:pointer}
+.qst{background:var(--surface);color:var(--ink-2);padding:4px 9px;font-size:12.5px;cursor:pointer}
 .qst.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .qlate .qrow .btn,.qblocked .btn{font-size:12px;padding:3px 8px}
 .qreason{margin:3px 0 6px;font-size:12.5px}
@@ -583,7 +590,7 @@ body.presenting #filterBtn,body.presenting #viewSave{display:none!important}
 .uadd .btn{align-self:flex-start}
 .field.quiet{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
 .quick.quiet{padding:5px 6px 5px 10px}
-.qopen{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;color:var(--ink-2);font:inherit;font-size:12.5px;padding:3px 8px;border-radius:var(--rad);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.qopen{display:inline-flex;align-items:center;gap:6px;background:none;color:var(--ink-2);font:inherit;font-size:12.5px;padding:3px 14px;transition:background-color .15s,color .15s,border-color .15s}
 .qopen:hover{background:var(--hov);color:var(--ink);border-color:var(--rule)}
 .qplus{font-weight:700;color:var(--accent);line-height:1}
 .ulog{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
@@ -678,7 +685,7 @@ button.ownchip,a.ownchip{cursor:pointer}.ownchip .ic{width:11px;height:11px;vert
 .empty.setup{max-width:560px;margin:24px auto;padding:18px 20px;border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface);text-align:left}.empty.setup h3{margin:0 0 4px}.empty.setup .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .ssteps{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}.sstep{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center}.sstep .sdot{width:18px;height:18px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font-size:11px;color:#fff}.sstep.done .sdot{background:var(--ok);border-color:var(--ok)}.sstep.done b{color:var(--ink-2)}
 .tsum{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:14px 24px;padding:12px 16px;margin:10px 0 14px;border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface)}@media (max-width:900px){.tsum{grid-template-columns:1fr}}
-.tsum h3{margin:0 0 6px;font-size:14px}.tchips{display:flex;flex-wrap:wrap;gap:6px}.tchip{border:1px solid var(--rule);border-radius:var(--rad);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 10px;cursor:pointer}.tchip b{font-variant-numeric:tabular-nums}.tchip.bad{border-color:var(--bad);color:var(--bad)}.tchip.warn{border-color:var(--warn);color:var(--warn)}.tchip:hover{background:var(--rule-2)}
+.tsum h3{margin:0 0 6px;font-size:14px}.tchips{display:flex;flex-wrap:wrap;gap:6px}.tchip{background:transparent;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 10px;cursor:pointer}.tchip b{font-variant-numeric:tabular-nums}.tchip.bad{border-color:var(--bad);color:var(--bad)}.tchip.warn{border-color:var(--warn);color:var(--warn)}.tchip:hover{background:var(--rule-2)}
 .tsum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:13px}.tsum-risk{color:var(--bad)}.tsum-acts{display:flex;gap:6px;flex-wrap:wrap}
 .snapcmp{margin-top:16px}.snapcmp h3{margin:0 0 4px}.snapgrp h4{margin:12px 0 4px;font-size:13px}.snapgrp ul{margin:0;padding-left:18px}.snapgrp li{margin:2px 0}#snapTable td.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#snapAdd{margin:8px 0 12px;gap:8px}
 .tsec header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:6px}
@@ -736,7 +743,7 @@ textarea.celltext{field-sizing:content;min-height:0;width:100%;resize:none;font:
 .rn-tools{display:flex;flex-direction:column;gap:8px;padding:12px 12px 6px}
 .rn-tools input,.rn-tools select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface);color:var(--ink)}
 .rn-kinds{display:flex;gap:6px;flex-wrap:wrap}
-.rn-chip{font:inherit;font-size:12px;padding:3px 11px;border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.rn-chip{font:inherit;font-size:12px;padding:3px 14px;background:var(--surface);color:var(--ink-2);cursor:pointer}
 .rn-chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .rn-list{list-style:none;margin:0;padding:0 8px 12px;overflow:auto;flex:1;min-height:0}
 .rn-month{font-size:11px;font-weight:700;color:var(--ink-3);padding:12px 8px 4px}
@@ -1158,14 +1165,13 @@ td input,td select{width:100%;border:1px solid transparent;background:transparen
 td input.num{width:64px;min-width:0}
 td input:hover:not(:disabled),td input:focus,td select:hover:not(:disabled),td select:focus{border-color:var(--rule);background:var(--paper)}
 td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearance:none;appearance:none}
-.x{border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;padding:4px 6px;border-radius:var(--rad)}
+.x{font-size:18px}
 .x:hover:not(:disabled){color:var(--bad);background:var(--bad-bg)}
 
-.seg{display:inline-flex;gap:2px;padding:2px;background:var(--track);border-radius:var(--rad)}
-.seg button{position:relative;isolation:isolate;border:0;background:transparent;color:var(--ink-2);border-radius:var(--rad);padding:4px 10px;font-size:13px;font-weight:500;box-shadow:none}
-.seg button:hover:not(:disabled):not([aria-pressed="true"]):not(.on){background:var(--hov);color:var(--ink)}
-.seg button[aria-pressed="true"],.seg button.on{background:transparent;color:var(--ink);font-weight:600}
-.seg button[aria-pressed="true"]::before,.seg button.on::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:left center;border-radius:var(--rad);background:var(--surface);box-shadow:var(--lift),0 0 0 1px var(--edge)}
+.seg{display:inline-flex;gap:6px}
+.seg button{background:transparent;color:var(--ink);padding:4px 14px;font-size:13px;font-weight:700}
+.seg button:hover:not(:disabled):not([aria-pressed="true"]):not(.on){background:var(--hov)}
+.seg button[aria-pressed="true"],.seg button.on{background:var(--ink);color:var(--surface)}
 .gday{border-left:1px solid var(--rule-2);text-align:center;font-size:10px;color:var(--ink-3);padding:0 0 4px;font-family:var(--font-ui);line-height:1.25}
 .gday b{display:block;font-size:11px;color:var(--ink-2);font-weight:500}
 .gday.mon{border-left-color:var(--rule)}
@@ -1203,7 +1209,7 @@ td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearan
 .sidehead{position:relative}.sidecopy{margin-left:auto;margin-right:4px;flex:none}   /* the menu hangs from the header's right edge, inside the panel (which scrolls, and would clip it) */.sidecopy .sidelink{margin:0;display:inline-flex;align-items:center;gap:3px}.sidecopy .caret{font-size:10px}
 .sidecopy + .sidestar{margin-left:0}.copymenu{min-width:250px;max-width:100%;top:calc(100% + 4px)}.copymenu kbd{margin-left:auto}
 .suprs tr.prstale td:nth-child(5){color:var(--warn);font-weight:600}.suprs tr.prdraft{opacity:.7}.suprs header .seg button{font-size:12px;padding:2px 10px}.prlist{margin:0;padding-left:16px}
-.cardsbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 12px}.qchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.qchip{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);border-radius:var(--rad);padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.qchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.cardsbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 12px}.qchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.qchip{background:var(--surface);color:var(--ink-2);padding:3px 14px;font:inherit;font-size:12px;cursor:pointer}.qchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .cfields{position:relative;font-size:12.5px}.cfields>summary{cursor:pointer;color:var(--ink-2)}.cfields[open]{display:flex;flex-direction:column;gap:4px;padding:6px 10px;border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface)}.cviews{display:flex;gap:6px;align-items:center}
 .sufields{font-size:11.5px;color:var(--ink-3)}.sufields.stale{color:var(--warn)}
 /* Cards: a sprint header, then widgets, then the board */
@@ -1228,8 +1234,7 @@ td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearan
 .sidenav{position:fixed;left:0;top:0;bottom:0;width:min(var(--navw),calc(100vw - 40px));z-index:50;box-shadow:var(--drawer-shadow);box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px 8px 20px;background:var(--surface);border-right:1px solid var(--rule);overflow-y:auto;overscroll-behavior:contain}
 .sidenav[hidden]{display:none}
 .snbar{display:flex;justify-content:flex-end;padding:2px 0 8px}
-.sntoggle{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:var(--rad);background:transparent;color:var(--ink-3);cursor:pointer}
-.sntoggle:hover{background:var(--hov);color:var(--ink)}.sntoggle svg,.sni{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sntoggle svg,.sni{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sngroup{display:flex;flex-direction:column}
 .snh{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:6px 8px;border:0;border-radius:var(--rad);background:transparent;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);text-align:left;cursor:pointer}
 .snh::after{content:"";margin-left:auto;width:6px;height:6px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(-45deg);transition:transform var(--state) var(--ease)}
@@ -1261,6 +1266,7 @@ td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-appearan
 .fhead{font-size:11.5px;font-weight:600;color:var(--ink-3);padding:6px 8px 2px}.fhit.fstar .fi{color:var(--warn)}.fhit.fstar.gone .ft{color:var(--ink-3)}
 @media (prefers-reduced-motion:no-preference){.sidestar.fresh svg{animation:star-pop .5s var(--ease)}@keyframes star-pop{0%{transform:scale(.6) rotate(-20deg)}55%{transform:scale(1.35) rotate(8deg)}100%{transform:none}}}
 .snrow:has(.snpinx)>.snp{padding-right:30px}
+@media (pointer:coarse),(max-width:700px){.snh,.snk,.snhome{min-height:44px}.snpinx{width:44px;height:44px;right:0}.snrow:has(.snpinx)>.snp{padding-right:48px}}
 .sngroup:not(.open)>.snh .sndot:not([hidden]){display:block;margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .sngroup:not(.open)>.snh:has(.sndot:not([hidden]))::after{margin-left:8px}
 @media (prefers-reduced-motion:no-preference){.sngroup.open>.snpages{animation:sn-in 140ms var(--ease)}.snk.fresh{animation:sn-pin .6s var(--ease)}
@@ -1462,7 +1468,7 @@ body.readonly .bar,body.readonly .flag{cursor:default}
 dialog{border:1px solid var(--rule);border-radius:var(--rad);background:var(--surface);color:var(--ink);padding:16px;width:min(720px,92vw);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,14,20,.45)}
 dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12px;border:1px solid var(--rule);border-radius:var(--rad);padding:8px;background:var(--paper)}
-.dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.winx.dlgx{position:absolute;top:12px;right:12px}
 .err{color:var(--bad);font-size:12.5px}
 
 /* Interaction: one system for every control. Hover says it's live, press answers at once, selected differs from hover,
@@ -1501,8 +1507,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
   :is(button,.linkish,summary,[role=tab]):active{transform:none!important}
 }
 @media (forced-colors:active){
-  .seg button[aria-pressed="true"]::before,.seg button.on::before{background:Highlight;box-shadow:none}
-  .seg button[aria-pressed="true"],.seg button.on{color:HighlightText;forced-color-adjust:none}
+  .seg button[aria-pressed="true"],.seg button.on{background:Highlight;color:HighlightText;forced-color-adjust:none}
   :is(input,select,textarea):focus-visible{outline:2px solid Highlight;outline-offset:1px}
   .snp[aria-current="page"]{outline:2px solid Highlight}
 }
@@ -1532,9 +1537,9 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezbody h2{font-size:20px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
 .ezbody p{margin:0}
 .ez .muted{color:var(--ez-muted)}
-:is(.ez,.pl) .ezbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
-:is(.ez,.pl) .ezbtn.second{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
-.ezlink{font:inherit;border:0;background:transparent;padding:4px 0;min-height:32px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
+:is(.ez,.pl) .ezbtn{min-height:44px;min-width:44px;box-sizing:border-box;padding:0 20px;border:2px solid transparent;border-radius:var(--rad-ctl);background:var(--ez-ink);color:var(--ez-inv);font-weight:700;cursor:pointer}
+:is(.ez,.pl) .ezbtn.second{background:transparent;color:var(--ez-ink);border-color:var(--ez-ink)}
+.ezlink{font:inherit;border:0;background:transparent;padding:4px 0;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;text-align:left}
 .ez .ezacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 /* six weeks at a glance */
 .eztl{margin-top:-6px}
@@ -1564,7 +1569,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezit.pt .lb{background:var(--ez-bg)}
 .ezit .mk.ring{border:2px solid var(--ez-ink);border-radius:50%}
 .ezit .mk.dia{background:var(--ez-ink);transform:rotate(45deg)}
-.ezrow .ezmore{position:absolute;left:0;color:var(--ez-ink);font-size:15px;min-height:32px;padding:0}
+.ezrow .ezmore{position:absolute;left:0;color:var(--ez-ink);font-size:15px;min-height:44px;padding:0}
 .ezfoot{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:1px solid var(--ez-line);padding-top:6px;font-size:14px}
 .ezfoot fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .ezfoot label{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
@@ -1633,7 +1638,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezcols ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ez-line)}
 .ezcols li button{width:100%;border:0;border-bottom:1px solid var(--ez-line);background:transparent;color:inherit;text-align:left;padding:11px 0;cursor:pointer;display:block}
 .ezcols li b{display:block;font-weight:700}
-.ezcols li span{color:var(--ez-muted);font-size:14px}
+.ezcols li span{color:var(--ez-muted);font-size:14px}.ezcols li em{display:block;font-style:normal;font-size:14px;font-weight:700}
 .ezcols li button:hover b{text-decoration:underline;text-underline-offset:3px}
 /* the Timeline's simple view, and Settings */
 .pgbody{min-height:0!important}.pgbody[hidden]{display:none}.pgbody>.ezbody{padding-top:12px}
@@ -1667,9 +1672,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .tpneedmore{display:flex;gap:4px 24px;flex-wrap:wrap}
 .tpctl{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
 .tpseg{display:flex;align-items:center}.tpseg>span{color:var(--ez-muted);margin-right:10px}
-.tp .tpseg button{min-height:44px;padding:0 14px;border:1px solid var(--ez-ink);border-left-width:0;background:transparent;color:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
-.tp .tpseg button:first-of-type{border-left-width:1px;border-radius:var(--rad) 0 0 var(--rad)}.tp .tpseg button:last-of-type{border-radius:0 var(--rad) var(--rad) 0}
-.tp .tpseg button[aria-pressed="true"]{background:var(--ez-ink);color:var(--ez-inv);font-weight:700}
+.tpseg{gap:6px}.tp .tpseg button{padding:0 14px;border-color:var(--ez-ink);background:transparent;color:inherit;font-size:15px;font-weight:700;white-space:nowrap}
+.tp .tpseg button[aria-pressed="true"]{background:var(--ez-ink);color:var(--ez-inv)}
 .tp .tpseg button:focus-visible{position:relative;z-index:1}
 .tpside{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-left:auto}@media (min-width:1101px){.carded .tpside{margin-left:0}}.tpside .ezlink{min-height:44px}
 .tp :is(#tpFind,.tpedit input,.tpedit select.ezbtn){min-height:44px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);color:var(--ez-ink);padding:0 12px;font:inherit;box-shadow:none}
@@ -1738,7 +1742,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .tptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tp .tptile{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;border:0;border-radius:10px;background:var(--bd-side);color:inherit;font:inherit;text-align:center;padding:10px 6px 8px}.tp button.tptile{cursor:pointer}.tptile .p{height:60px;display:grid;place-items:center;margin-bottom:3px}.tptile b{line-height:1.2;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.tptile small{font-size:15px;color:var(--ez-muted)}.tp .tptile .ezi{width:42px;height:42px}.tptile .bdi{width:42px;height:42px}.tptile .tpteam .bdi{width:26px;height:26px}.tptile .bdf{width:44px;height:44px;font-size:17px;box-shadow:0 0 0 2px var(--bd-side)}.tptile .tpfaces{gap:0}.tptile .bdf+.bdf{margin-left:-8px}.tptile .bdf:nth-last-child(3),.tptile .bdf:nth-last-child(3)~.bdf{width:36px;height:36px;font-size:15px}.tptile .bdcal.s{width:52px;border-width:1.5px}.tptile .bdcal.s span{font-size:23px;padding:3px 0 5px}
 button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .tptile[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--ez-ink)}
 .tpedit{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--rad);background:var(--hov)}.tpedit label{font-weight:700}.tpedit input{width:100%}.tprow2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tprow2 .g{flex:1;min-width:0;overflow-wrap:anywhere}.tprow2 label{flex:1 0 100%}.tprow2 input{flex:1 1 150px}
-.tp .tpcard .ezbtn{border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none;min-height:44px}.tp .tpcard .ezbtn.second{box-shadow:inset 0 0 0 1px var(--ez-ink)}
+.tp .tpcard .ezbtn{display:inline-flex;align-items:center;text-decoration:none}
 .tpedit .opick{min-height:44px;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg)}.tpedit .opick input{border:0;min-height:32px;width:auto;flex:1 1 90px;font-size:16px}.tpedit :is(.ochip,.oopt){font-size:15px}.tpedit .oopt{min-height:44px}
 .tpopts button,.tpls button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--ez-line);background:transparent;color:inherit;text-align:left;cursor:pointer;padding:4px 0}.tpls button span{flex:1;min-width:0;overflow-wrap:anywhere}.tpls small{font-size:15px;color:var(--ez-muted)}
 .tpwhy{display:flex;flex-direction:column;gap:8px}.tpwhy li{display:flex;align-items:center;border-radius:10px;overflow:hidden;background:var(--bd-side);min-height:48px}.tp .tpwhy .p{width:48px;min-height:48px}.tpwhy .p svg{width:28px;height:28px}.tpwhy li>span:last-child{padding:6px 12px;min-width:0;overflow-wrap:anywhere;font-weight:600}
@@ -1747,7 +1751,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .tpedit .ini{display:none}      /* the name is right beside it */
 /* the bar at the bottom: keep it, or put it back */
 .tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:#1a2e1a;color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
-.tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:#1a2e1a;border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);box-shadow:inset 0 0 0 1px var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
+.tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:#1a2e1a;display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);border-color:var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
 @media (max-width:1100px){.tp.carded .ezbody{grid-template-columns:minmax(0,1fr)}.tpcard{position:fixed;top:auto;right:0;bottom:0;left:auto;width:min(460px,100vw);height:calc(100vh - var(--toph,64px));max-height:none;z-index:21;border-radius:0;border-width:0 0 0 1px}.carded .tpkeep{z-index:22}.tp.carded:has(.tpkeep) .tpcard{padding-bottom:120px}}
 @media (max-width:760px){
   .tp{--tpd:64px}.tpback{left:0}.tpticks{position:static}
@@ -1781,7 +1785,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .fyq .fyn{margin-left:auto;font-size:15px;font-weight:500;color:var(--ez-muted)}
 .fyq .fyk{max-width:none;display:flex;gap:9px;align-items:center;font-size:16px;font-weight:700}
 .fyacts,.fymore{display:flex;flex-wrap:wrap;gap:10px}.fymore{gap:2px 24px}.fymore .ezlink{min-height:44px;display:inline-flex;align-items:center}
-.fy .ezbtn,.sh .ezbtn{border-radius:var(--rad);display:inline-flex;align-items:center;text-decoration:none;text-align:left}.fyrest .fyacts{gap:10px}.fy .fyq .ezbtn.second,.fyside .ezbtn.second,.sh .ezbtn.second{box-shadow:inset 0 0 0 1px var(--ez-ink)}.fy .fyq .ezbtn:disabled{opacity:.6;cursor:default}
+.fy .ezbtn,.sh .ezbtn{display:inline-flex;align-items:center;text-decoration:none;text-align:left}.fyrest .fyacts{gap:10px}.fy .fyq .ezbtn:disabled{opacity:.6;cursor:default}
 .fyform,.fyadd{display:flex;flex-wrap:wrap;gap:8px 10px;width:100%}.fyform label{flex:1 0 100%;font-weight:700}
 .ez :is(.fyform,.fyadd,.shedit,.shpick) :is(input,textarea){flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);color:var(--ez-ink);padding:0 12px;font:inherit;box-shadow:none}
 .fysaid{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;min-height:32px}
@@ -1791,7 +1795,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .ez .fytick{width:44px;height:44px;flex:none;margin-left:-12px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}.fytick:hover{background:var(--hov)}
 .ez :is(.fyadd,.fyform,.shpick) input::placeholder{color:var(--ez-muted);opacity:1}.ez .fyadd input{border:0;border-radius:0;padding:0 0 0 2px;border-bottom:1px solid var(--ez-line)}.fyadd input:placeholder-shown+button{display:none}
 .fyacts.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.fyacts.big:has(>:only-child){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.fy .fyans{display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:transparent;color:var(--ez-ink);padding:7px 14px;font:inherit;font-weight:700;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer;min-width:0}.fyans>span:last-child{min-width:0;overflow-wrap:anywhere}.fy .fyans.go{background:var(--ez-ink);color:var(--ez-inv)}.fy .fyans:not(.go):hover{background:var(--hov)}.fy .fyans:disabled{opacity:.6;cursor:default}
+.fy .fyans{display:flex;align-items:center;gap:12px;min-height:60px;border-color:var(--ez-ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ez-ink);padding:7px 14px;font:inherit;font-weight:700;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer;min-width:0}.fyans>span:last-child{min-width:0;overflow-wrap:anywhere}.fy .fyans.go{background:var(--ez-ink);color:var(--ez-inv)}.fy .fyans:not(.go):hover{background:var(--hov)}.fy .fyans:disabled{opacity:.6;cursor:default}
 .fyans .bdi{flex:none;width:26px;height:26px}.fyans .bdf{flex:none;width:34px;height:34px;font-size:15px}
 .fyq .fyform{flex-wrap:nowrap;gap:10px}.ez .fyq .fyform input{min-height:60px;padding:0 16px;flex:2 1 0}.fyq .fyform .fyans{flex:1 1 0}
 /* a line of time with only what the question is about */
@@ -1958,24 +1962,31 @@ dialog.bddlg{min-height:0;display:block;border:0;border-radius:var(--rad-card);p
 .top .status{color:var(--on-brand)}
 .top .sep{background:rgba(255,255,255,.4)}
 .top .menu{color:var(--ink);font-size:13px}
-.top .tools>.btn,.top .tools>*>.btn,.top #linked>.btn,.top .chip{background:transparent;color:var(--on-brand);border:0;border-radius:var(--rad);box-shadow:none;font-family:inherit;font-weight:600}
+.top .tools>.btn,.top .tools>*>.btn,.top #linked>.btn,.top .chip{min-height:44px;background:transparent;color:var(--on-brand);border:0;border-radius:var(--rad-ctl);box-shadow:none;font-family:inherit;font-weight:600}
 .top .tools>.btn:hover:not(:disabled),.top .tools>*>.btn:hover:not(:disabled),.top #linked>.btn:hover:not(:disabled),.top .chip:hover{background:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .top .tools>.btn:active:not(:disabled),.top .tools>*>.btn:active:not(:disabled){background:rgba(0,0,0,.18)}
 .top .btn:disabled{opacity:.6}
 .top .chip i{background:var(--on-brand)}
 .top #linked>.btn.primary{background:var(--on-brand);color:var(--brand)}
-body.newtop .top{padding:16px clamp(16px,4vw,48px) 6px;gap:6px 26px;font-size:16px}
+body.newtop .top{padding:16px clamp(16px,4vw,48px) 6px;gap:6px 18px;font-size:16px}
+body.newtop .top .tools{gap:0}body.newtop .top .tools .btn{min-width:44px;padding:4px 8px}
 body.newtop .top .brand{gap:12px}
 body.newtop .top .brand .ezmark{width:30px;height:30px}
 body.newtop .top .brand b{font-size:24px}
-body.newtop .eznav{display:flex;flex-wrap:wrap;gap:0 24px}
+body.newtop .eznav{display:flex;flex-wrap:wrap;gap:0 20px}
 .eznav button{border:0;background:transparent;color:var(--on-brand);font-size:16px;font-weight:500;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;text-decoration-thickness:3px;text-underline-offset:8px}
 .eznav button:hover,.eznav button[aria-current="page"]{text-decoration-line:underline;text-decoration-thickness:3px}
 .eznav button[aria-current="page"]{font-weight:700}
 body.newtop .top .title,body.newtop .top .sep,body.simple #undo,body.simple #redo,body.simple #present,body.simple #assistantChanges,body.simple #refresh,body.simple .editstrip:not(.mine),body.paged .editstrip.ro,body.simple #wsbar{display:none!important}   /* read-only is on the file button, and Start editing beside it: a strip saying both again pushed the work down */
 body.simple.presenting #present{display:inline-flex!important}
-body.newtop .top .status{font-size:14px;order:5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* a longer one is said in full under the bar */
+body.newtop .top .status{font-size:14px;order:5;flex-basis:120px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* a longer one is said in full under the bar */
 body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
+.fic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.homebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.phoneonly,.phoneacts,#sourceShort{display:none}
+.phoneacts .ezbtn{display:inline-flex;align-items:center;justify-content:center}
+.phoneacts .ini{display:inline-grid;place-items:center;min-width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--ez-ink);color:var(--ez-inv);font-size:12px;font-style:normal}
+.phoneacts .wn-dot{position:static;display:inline-block;margin-left:8px}
 /* The switcher: one square per tool in that tool's color, the outlined one is this tool. Hidden until a tool is linked. */
 .othertools{display:flex;gap:6px;margin-left:8px}
 .othertools[hidden],body.presenting .othertools{display:none}
@@ -2000,7 +2011,7 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .smalldlg :is(input,select,textarea,.opick:focus-within,button):is(:focus-visible,.opick){outline:3px solid var(--ink);outline-offset:2px}.smalldlg .opick:not(:focus-within){outline:0}.smalldlg .opick input,.smalldlg .opick input:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
 .smalldlg .sdmsg{margin-top:16px;font-weight:700}.smalldlg .sdmsg:empty{display:none}.smalldlg .sdmsg::before{content:"! ";color:var(--bad)}
 .smalldlg .sdfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:24px}
-.sdbtn{min-height:44px;padding:0 20px;border:0;border-radius:var(--rad-ctl);background:var(--ink);color:var(--surface);font:inherit;font-weight:700;cursor:pointer}.sdbtn.second{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sdbtn{padding:0 20px;background:var(--ink);color:var(--surface);font:inherit;font-weight:700}.sdbtn.second{background:transparent;color:var(--ink)}
 .smalldlg .sdlist{list-style:none;margin:0;padding:0;max-height:min(320px,34vh);overflow:auto;border-top:1px solid var(--rule)}.smalldlg .sdlist li{display:flex;gap:18px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)}.smalldlg .sdlist .n{font-weight:700;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.smalldlg .sdlist .d{flex:none;color:var(--ink-3);font-size:14px;padding-top:2px}
 .smalldlg .sdfact{font-weight:700}.smalldlg .linkish{align-self:flex-start;min-height:44px;font-size:16px;font-weight:700}
 @media (max-width:480px){.smalldlg form{padding:18px}.smalldlg .sdtwo{grid-template-columns:1fr}.smalldlg .sdfoot .sdbtn{flex:1 1 auto}}
@@ -2011,10 +2022,6 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .snp[aria-current="page"],.snk[aria-current="page"]{background:var(--hov);box-shadow:inset 4px 0 0 var(--accent);font-weight:700}
 /* What needs someone is the one solid dark bar (cream in dark mode). */
 .banner.bad,.banner.warn{background:var(--ink);color:var(--surface)}
-.btn.primary{background:var(--ink);color:var(--surface);font-weight:700}
-.btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 84%,var(--surface))}
-.btn.primary:active:not(:disabled){background:color-mix(in srgb,var(--ink) 72%,var(--surface))}
-.seg button[aria-pressed="true"]::before,.seg button.on::before{box-shadow:inset 0 0 0 2px var(--ink)}
 .banner.bad :is(a,.linkish,.hint),.banner.warn :is(a,.linkish,.hint){color:inherit}
 .banner.info{color:var(--ink)}
 .banner.bad .btn,.banner.warn .btn{background:transparent;color:inherit;border-color:currentColor}
@@ -2029,25 +2036,19 @@ body.paged>*{flex:none;min-width:0}
 #pageTop .ezslab h1:focus-visible{outline-offset:4px}
 #pageTop.full .ezslab{padding-top:6px}#pageTop.full .ezslab h1{font-size:30px}#pageTop.full .ezarcs{width:100px;height:50px}#pageTop.full .ezslab>div{padding-bottom:16px}
 .pgbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:16px var(--ez-gut) 6px}
-.pgtabs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;min-width:0;margin-left:-16px}
-.ez .pgtabs button:not(.ezlink){display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;min-height:44px;padding:0 16px;border-radius:var(--rad-ctl);font-weight:600;cursor:pointer;white-space:nowrap}
-.ez .pgtabs button:not(.ezlink):hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.ez .pgtabs button[aria-current="page"]{background:var(--ez-soft);font-weight:800}
-:root[data-theme="dark"] .ez .pgtabs button[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--block-edge)}
-.pgtabs .n{font-size:13px;font-weight:700;line-height:20px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--ez-ink);color:var(--ez-inv);text-align:center;box-sizing:border-box}
-.pgtabs .ezlink{margin-left:12px;min-height:44px;white-space:nowrap}
-.homebar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:-8px}.ez .homesw{flex-wrap:wrap}
+.pgback{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-right:auto}
+.ez .pgback .ezbtn{display:inline-flex;align-items:center;gap:6px;padding-left:12px}.pgback .ezbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pgside{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-:is(.ez,.pl) .ezbtn.sm{min-height:36px;padding:0 14px;font-size:15px}
-.ez .pick{display:inline-flex;gap:8px}.ez .pick .ezbtn[aria-pressed="false"]{background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink)}
+:is(.ez,.pl) .ezbtn.sm{padding:0 14px;font-size:15px}
+.ez .pick{display:inline-flex;gap:8px}.ez .pick .ezbtn[aria-pressed="false"]{background:transparent;color:var(--ez-ink);border-color:var(--ez-ink)}
 :is(.ez,.pl) select.ezbtn,:is(.ez,.pl) select.ezbtn.sm{padding-right:34px}
-:is(.ez,.pl) select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);box-shadow:inset 0 0 0 2px var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
+:is(.ez,.pl) select.ezbtn{appearance:none;background:transparent;color:var(--ez-ink);border-color:var(--ez-ink);font:inherit;font-size:15px;font-weight:700;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat}
 :is(.ez,.pl) select.ezbtn option{background:var(--surface);color:var(--ink)}
 body.paged #wsbar{padding:6px clamp(16px,4vw,48px)}body.paged.nobar #wsbar{display:none}
 body.paged #planTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.paged #ws-timeline>.layout[hidden]{display:none}
 @media (min-width:701px){html:has(body.paged){scroll-padding-bottom:90px}body.paged .gscroll{max-height:calc(100vh - var(--toph,60px) - var(--wsh,46px) - 98px)}}
-@media (max-width:700px){#pageAsk{position:static}.pgtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--ez-gut)) 0 -12px;max-width:100vw;scrollbar-width:none}.pgtabs>*{flex:none}#pageTop .ezarcs{width:84px;height:42px}}
+@media (max-width:700px){#pageAsk{position:static}.ez .pick{display:flex;flex-wrap:wrap}#pageTop .ezarcs{width:84px;height:42px}}
 #listWs,#standupWs,#roadmapWs{margin:12px 16px}
 /* Today and Sprint in the same look: what needs someone is the one dark card, everything else is plain rows under a headline. */
 #today,#standupWs{--ez-tool:var(--brand);--ez-on:var(--on-brand);--ez-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));--ez-bg:var(--surface);--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule)}
@@ -2077,7 +2078,7 @@ body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
 #today .tname{font-size:16px;font-weight:700;color:inherit;text-decoration:none;white-space:normal;overflow-wrap:anywhere;line-height:1.35}#today .tname:hover{text-decoration:underline;text-underline-offset:3px}
 #today .trow small,#today .tmeta,#today .treason,#today .twho,#today .twho .hint{font-size:14px;color:var(--ink-3)}#today .trow small{white-space:normal}
 #today .trow .overdue{color:var(--bad)}
-#today .tacts{gap:8px}#today .tacts .btn,#today .tbulk{min-height:36px;padding:0 14px;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ink);box-shadow:none}
+#today .tacts{gap:8px}#today .tacts .btn,#today .tbulk{min-height:44px;padding:0 14px;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ink);box-shadow:none}
 #today .tacts .btn:hover,#today .tbulk:hover{text-decoration:underline;text-underline-offset:3px}
 #today .tmore{font-size:16px;font-weight:700;min-height:36px;margin-top:6px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 #today .tsec.hot{background:var(--ink);color:var(--surface);border-radius:var(--rad-card);padding:14px 20px 12px}
@@ -2088,7 +2089,7 @@ body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
 #today .tsec.hot .trow:is(:focus-visible,:has(.tname:focus-visible)){background:color-mix(in srgb,var(--surface) 16%,transparent);outline-color:var(--surface)}
 #today .tsum{border:0;padding:0;margin:0;gap:30px 48px;background:transparent;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #today .tsum h3{margin-bottom:10px}#today .tsum-list{font-size:16px;gap:0;border-top:1px solid var(--rule)}#today .tsum-list li{border-bottom:1px solid var(--rule);padding:10px 0}
-#today .tchip{font-size:15px;min-height:36px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--rad-ctl);color:var(--ink)}
+#today .tchip{font-size:15px;padding:0 14px;color:var(--ink)}
 #today .ezi{width:20px;height:20px;flex:none}#today .tcol.side{padding:0;margin:0}
 #today .hint{font-size:14px}.thead p:empty{display:none}#standupWs .tbl a{color:inherit;text-underline-offset:3px}
 #today .tclear{border:0;padding:0;font-size:16px;color:var(--ink)}
@@ -2129,12 +2130,25 @@ body.newtop #status:empty{flex:0 0 0;margin-left:-26px}   /* with nothing to say
 body.newtop .top .eznav{margin-right:auto}
 body.simple #banners{display:flow-root;padding-bottom:10px}
 body.simple #banners:empty{display:none}
-@media (max-width:900px){body.newtop .top .status{display:none}}
+@media (max-width:900px){body.newtop .top .status{display:none}#banners .banner.bad:has(#saidClose){position:fixed;inset:auto 8px 8px;z-index:60}}
 @media (max-width:700px){
   body.newtop .top{position:static}
   body.paged:not(.presenting) #present{display:none}   /* for a big screen in a meeting; on a phone it pushed your name onto a row of its own */
   body.newtop .top .brand b{display:inline;font-size:21px}
   body.newtop .eznav{order:7;flex:1 1 100%;gap:0 20px}
+  .phoneonly{display:contents}
+  .phoneacts{display:flex}
+  #sourceText{display:none}#sourceShort{display:inline}
+  body.newtop:not(.presenting) .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "nav nav";align-items:center;gap:0 8px;padding:10px 16px 4px}
+  body.newtop:not(.presenting) .top .brand{grid-area:brand;align-self:stretch;align-items:flex-start;min-height:46px}
+  body.newtop:not(.presenting) .top .chip{grid-area:brand;align-self:stretch;justify-self:start;align-items:flex-end;min-width:0;max-width:100%;min-height:46px;margin:0;padding:0 0 2px 42px;font-size:13px;line-height:1.3;overflow:visible}
+  body.newtop .top #sourceShort{overflow:visible}
+  body.newtop:not(.presenting) .top .chip i{display:none}
+  body.newtop:not(.presenting) .top .tools{grid-area:tools;flex-wrap:nowrap;margin:0;gap:4px}
+  body.newtop:not(.presenting) .top .eznav{grid-area:nav}
+  body.newtop:not(.presenting) .top :is(.tools>.grp,#present,#fileMenuBtn,#assistantChanges,#meBtn){display:none!important}
+  body.newtop:not(.presenting) .top .menuwrap{display:contents}
+  body.newtop:not(.presenting) .top :is(#fileMenu,#meMenu){position:fixed;inset:8px 8px auto;width:auto;max-height:calc(100dvh - 16px);overflow:auto}
   .ezrow{grid-template-columns:minmax(0,1fr)}
   .ezrow>.nm{padding:8px 0 0}
   .ezrow.weeks>.nm{display:none}
@@ -2149,8 +2163,7 @@ body.simple #banners:empty{display:none}
   .ezask{position:static}
   .ezask form{flex-wrap:nowrap;gap:10px}
   .ezask label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  body.newtop .top .chip{margin-left:auto}
-  .othertools{gap:4px}
+    .othertools{gap:4px}
 }
 .snhome{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:0 8px 6px;min-height:36px;padding:0 10px;border:0;border-radius:var(--rad);background:var(--brand);color:var(--on-brand);font-weight:700;text-align:left;cursor:pointer}
 .snhome svg{width:18px;height:18px;flex:none}
@@ -2169,7 +2182,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 /* ---- Menus, pop-ups and windows: one look, the same as the pages ----
    A menu is a card: 16px words, a row you can hit with a thumb, headings you can read. A window is the New project window's look. */
 .menu{border:2px solid var(--ink);border-radius:var(--rad-card);padding:8px;font-size:16px;line-height:1.35;color:var(--ink);box-shadow:none;min-width:300px;max-width:calc(100vw - 16px);max-height:min(80dvh,calc(100dvh - var(--toph,60px) - 16px));overflow:auto}
-.menu button:not(.linkish,.ezbtn,.fchip,.seg button),.menu .mi{font-size:16px;font-weight:500;line-height:1.35;min-height:44px;padding:8px 12px;gap:12px;border-radius:10px;color:var(--ink)}
+.menu button:not(.linkish,.ezbtn,.fchip,.winx,.seg button),.menu .mi{font-size:16px;font-weight:500;line-height:1.35;min-height:44px;padding:8px 12px;gap:12px;border-radius:10px;color:var(--ink)}
 .menu button:hover:not(:disabled,.fchip,.on,.seg button),.menu .mi:hover,.menu button:focus-visible:not(.fchip,.seg button),.menu .mi:focus-visible{background:var(--hov)}
 .menu .mh,#addMenu>.mh:first-child,#addMenu>.mh.sub,.fgroup .fh{font-size:15px;font-weight:700;line-height:1.35;color:var(--ink-3);padding:10px 12px 4px}
 .fgroup .fh{padding:0;margin-bottom:8px}
@@ -2189,7 +2202,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 .filterpop{padding:16px;gap:16px}.filterpop .fchip{font-size:15px;min-height:36px;padding:4px 12px;border:2px solid var(--rule);border-radius:var(--rad-ctl);font-weight:500}
 .fchips{gap:8px}.fcheck{font-size:16px;gap:10px;min-height:32px}.fcheck input{width:20px;height:20px;accent-color:var(--brand)}.ffoot{border-top:2px solid var(--rule-2);padding-top:12px;flex-wrap:wrap}
 .layoutpop{padding:8px 16px 16px;gap:8px}.layoutpop .mh{padding-left:0}
-.findpop{padding:16px}.findpop[hidden],.menu[hidden]{display:none}#findList{margin-top:8px}
+.menu[hidden]{display:none}
 .fhit{padding:8px 12px;border-radius:10px;column-gap:12px;min-height:44px;grid-template-columns:24px 1fr;align-content:center}.fhit .ft{font-size:16px}.fhit small,#findList :is(.hint,.fgh,[role=presentation]),#findList>:not(.fhit){font-size:15px}
 #recapText{font-size:15px;border:2px solid var(--rule);border-radius:10px;padding:12px}
 .toast{font-size:16px;font-weight:600;padding:12px 20px;border-radius:var(--rad-card);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;bottom:88px}.toast .linkish{white-space:nowrap}
@@ -2198,7 +2211,7 @@ dialog:not(.bddlg,.smalldlg)::backdrop{background:rgb(26 46 26 / 60%)}
 dialog:not(.bddlg,.smalldlg,#dlgHelp,#dlgReleases){padding:24px;border-top:12px solid var(--brand)}
 #dlgHelp,#dlgReleases{border:0;border-top:12px solid var(--brand);border-radius:var(--rad-card)}#dlgHelp::backdrop,#dlgReleases::backdrop{background:rgb(26 46 26 / 60%)}
 dialog:not(.bddlg,.smalldlg) :is(h2,h3):not(#helpBody *,.rn *,#dlgActivity section h3){font-family:var(--font-head);font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-dialog:not(.bddlg,.smalldlg) .btn:not(.icon-btn,.x){font-size:16px;font-weight:700;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ink);box-shadow:none}
+dialog:not(.bddlg,.smalldlg) .btn:not(.icon-btn,.x,.winx){font-size:16px;font-weight:700;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:var(--rad-ctl);background:transparent;color:var(--ink);box-shadow:none}
 dialog:not(.bddlg,.smalldlg) .btn.primary{background:var(--ink);color:var(--surface)}
 dialog:not(.bddlg,.smalldlg) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select){font-size:16px;min-height:44px;padding:6px 12px;border:2px solid var(--ink-3);border-radius:10px;background:var(--surface);color:var(--ink)}
 dialog:not(.bddlg,.smalldlg) textarea{font-size:15px;padding:12px;border:2px solid var(--ink-3);border-radius:10px;background:var(--surface);color:var(--ink)}
@@ -2206,13 +2219,13 @@ dialog:not(.bddlg,.smalldlg) :is(p,label,.hint,.status,.err,li){font-size:16px;l
 dialog:not(.bddlg,.smalldlg) :is(.hint,.status,.capage){color:var(--ink-3)}
 dialog{outline:2px solid var(--block-edge)}#tpDateWork{margin-top:16px}
 dialog .dlg-actions{gap:12px;margin-top:20px}
-dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;font-size:26px;border-radius:50%}
+dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{font-size:26px}
 #dlgJira .hlphead{padding:0 0 8px}
 .hlp{grid-template-columns:240px minmax(0,1fr)}.hlpnav{padding:16px 12px}.hlpbrand{font-size:16px;padding:4px 12px 12px}
 .hlpnav button{font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--ink)}
 .hlpnav button[aria-selected="true"],.rn-item[aria-current="true"]{background:var(--ink);color:var(--surface);font-weight:700;box-shadow:none}
 .rn-item[aria-current="true"],.rn-item[aria-current="true"]:hover{background:var(--ink)}.rn-item[aria-current="true"] *{color:inherit!important;background:transparent}dialog .linkish{font-size:16px;min-height:44px}#relDetail,#relDetail *:not(h2,h3){font-size:16px}#helpBody :is(p,li,td,th,dd,dt,kbd,.hint),#helpBody h3,#helpBody h4{font-size:16px}#helpBody :is(h3,h4){font-weight:800;margin-top:20px}#helpBody .hint{color:var(--ink)}
-.rn-head h2 span{font-family:var(--font-ui);letter-spacing:0;font-size:15px}#findPop kbd,#helpBody kbd{font-size:15px}.rn-month,.rn-item :is(.l1,.d,.h,.n),.rn-chip,.rn-tag,.rn-empty,.rn-meta,.rn-filtered,.rn-group h4,.rn-tools input,.rn-tools select{font-size:15px}.rn-item .l1{flex-wrap:wrap}.rn-chip{min-height:36px;padding:4px 14px;border:2px solid var(--rule);border-radius:var(--rad-ctl)}.rn-item{border-radius:10px;min-height:44px}
+.rn-head h2 span{font-family:var(--font-ui);letter-spacing:0;font-size:15px}#findPop kbd,#helpBody kbd{font-size:15px}.rn-month,.rn-item :is(.l1,.d,.h,.n),.rn-chip,.rn-tag,.rn-empty,.rn-meta,.rn-filtered,.rn-group h4,.rn-tools input,.rn-tools select{font-size:15px}.rn-item .l1{flex-wrap:wrap}.rn-chip{padding:4px 14px}.rn-item{border-radius:10px;min-height:44px}
 .swopt{min-height:44px;font-size:16px;gap:12px}.swopt input{width:20px;height:20px;accent-color:var(--brand)}
 @media (max-width:700px){.menu{min-width:min(300px,calc(100vw - 16px))}.hlp{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.hlpnav{flex-direction:row;flex-wrap:wrap;padding:8px;border-right:0}.hlpnav button{padding:8px 10px}.hlpbrand{display:none}dialog:not(.bddlg,.smalldlg,#dlgHelp,#dlgReleases){padding:16px}}
 .bdbody :is(h1,h2)[tabindex="-1"]:focus{outline:none}
@@ -2232,7 +2245,7 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
   <span class="brand" title="Sightline: your team's work, in plain sight"><svg class="ezmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><b>Sightline</b></span>
   <nav class="eznav" id="ezNav" aria-label="Pages"></nav>
   <input class="title" id="title" aria-label="Plan title">
-  <button type="button" class="chip" id="source" aria-haspopup="menu" title="Where this plan lives. Click for file options."><i></i><span id="sourceText">Starting…</span></button>
+  <button type="button" class="chip" id="source" aria-haspopup="menu" title="Where this plan lives. Click for file options."><i></i><span id="sourceText">Starting…</span><span id="sourceShort"></span></button>
   <span class="status" id="status" role="status" aria-live="polite"></span>
   <div class="tools">
     <span class="grp edit">
@@ -2255,6 +2268,12 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
     <div class="menuwrap" id="menuwrap">
       <button class="btn" id="fileMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="fileMenu">File ▾</button>
       <div class="menu" id="fileMenu" role="menu" hidden>
+        <div class="phoneonly" id="phoneFile" hidden>
+          <button type="button" role="menuitem" id="mStart">Start editing</button>
+          <button type="button" role="menuitem" id="mSave">Save</button>
+          <button type="button" role="menuitem" id="mDone">Done editing</button>
+          <button type="button" role="menuitem" id="mRefresh">Refresh</button>
+        </div>
         <div class="mh">Shared file</div>
         <button type="button" role="menuitem" id="link">Open shared plan…</button>
         <button type="button" role="menuitem" id="newShared">Save as a new shared plan…</button>
@@ -2294,12 +2313,13 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
         <button type="button" role="menuitem" id="help" title="Help and shortcuts (?)" aria-label="Help">Help and shortcuts</button>
       </div>
     </div>
+    <button type="button" class="btn" id="findBtn" aria-haspopup="dialog" aria-expanded="false" title="Find anything, or an action by name (/ or Ctrl+K)"><svg class="fic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Find</button>
     <nav class="othertools" id="otherTools" aria-label="Your tools" hidden></nav>
   </div>
 </div>
 
 <nav class="sidenav" id="sidenav" aria-label="Main navigation">
-  <div class="snbar"><span>All pages</span><button type="button" class="sntoggle" id="navToggle" aria-label="Close the menu" title="Close the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="snbar"><span>All pages</span><button type="button" class="winx sntoggle" id="navToggle" aria-label="Close the menu" title="Close the menu (\)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <button type="button" class="snhome" id="navHome" title="Boards: the plan in pictures"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><span>Coming up</span></button>
   <div class="snpins" id="snpins" role="group" aria-label="Pinned pages" hidden></div>
   <div class="snpins snstars" id="snstars" role="group" aria-label="Starred" hidden></div>
@@ -2366,7 +2386,6 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
     <span class="viewctl">
       <button type="button" class="btn" id="viewBtn" aria-haspopup="menu" aria-expanded="false">All work ▾</button>
       <button type="button" class="btn primary" id="viewSave" hidden title="Save changes to this view">Save</button>
-      <button type="button" class="btn" id="findBtn" aria-haspopup="dialog" aria-expanded="false" title="Find anything, or an action by name (/ or Ctrl+K)">⌕ Find</button>
       <button type="button" class="btn" id="notesBtn" aria-haspopup="menu" aria-controls="notesMenu" aria-expanded="false" title="Show or hide notes (N)">Notes</button>
       <button type="button" class="btn" id="filterBtn" aria-haspopup="dialog" aria-expanded="false" title="Filter what's shown (F)">Filters</button>
     </span>
@@ -2529,21 +2548,24 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
   <div class="dlg-actions"><button class="btn" id="dlgCancel">Cancel</button><button class="btn primary" id="dlgOk">Load</button></div>
 </dialog>
 
-<div class="menu findpop" id="findPop" role="dialog" aria-label="Find" hidden>
-  <input id="findIn" type="search" placeholder="Find an initiative, task, Jira story, person, Jira key…" autocomplete="off" aria-controls="findList" aria-autocomplete="list">
-  <div id="findList" role="listbox" aria-label="Results"></div>
-</div>
+<dialog class="menu findpop" id="findPop" aria-labelledby="findH" hidden>
+  <div class="findin">
+    <div class="findhd"><h2 id="findH">Find</h2><button type="button" class="winx" id="findClose" aria-label="Close Find">×</button></div>
+    <input id="findIn" type="search" placeholder="Find an initiative, task, Jira story, person, Jira key…" autocomplete="off" aria-controls="findList" aria-autocomplete="list">
+    <div id="findList" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
 <dialog id="dlgHelp" aria-labelledby="helpTitle">
   <div class="hlp">
     <nav class="hlpnav" role="tablist" aria-label="Help topics" id="helpNav"></nav>
     <div class="hlpbody">
-      <div class="hlphead"><h2 id="helpTitle">Help</h2><button type="button" class="x nav" id="helpClose" aria-label="Close help">×</button></div>
+      <div class="hlphead"><h2 id="helpTitle">Help</h2><button type="button" class="winx nav" id="helpClose" aria-label="Close help">×</button></div>
       <div id="helpBody" role="tabpanel"></div>
     </div>
   </div>
 </dialog>
 <dialog id="dlgReleases" aria-labelledby="relTitle">
-  <div class="hlphead rn-head"><h2 id="relTitle">What's new in Sightline<span id="relVersion"></span></h2><button type="button" class="x nav" id="relClose" aria-label="Close what's new">×</button></div>
+  <div class="hlphead rn-head"><h2 id="relTitle">What's new in Sightline<span id="relVersion"></span></h2><button type="button" class="winx nav" id="relClose" aria-label="Close what's new">×</button></div>
   <div class="rn" id="relBox">
     <div class="rn-side">
       <div class="rn-tools">
@@ -2557,7 +2579,7 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{width:44px;height:44px;
   </div>
 </dialog>
 <dialog id="dlgJira" aria-labelledby="jiraTitle">
-  <div class="hlphead"><h2 id="jiraTitle">Jira status</h2><button type="button" class="x nav" id="jiraClose" aria-label="Close">×</button></div>
+  <div class="hlphead"><h2 id="jiraTitle">Jira status</h2><button type="button" class="winx nav" id="jiraClose" aria-label="Close">×</button></div>
   <div id="jiraBody"></div>
 </dialog>
 <dialog id="dlgDates">
@@ -2848,6 +2870,8 @@ function h(tag, attrs, ...kids){
   for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
   return el;
 }
+// The one close button for windows and panels.
+const closeX = props => h("button",{type:"button",class:"winx","aria-label":"Close",...props}, "×");
 // One live region for everything. The edit strip also announces its state here, but must not wipe out a message an
 // operation just set (e.g. why a save was refused), so remember who spoke last.
 let statusAt = 0, statusFromStrip = false;
@@ -2861,10 +2885,12 @@ function syncHeaderGeometry(){
 // The top bar has room for two lines. Anything longer (why a save was refused, say) is also a note under it, until it's
 // closed or the next thing is said; on a phone the bar shows no status at all, so the note is the only place it's read.
 const STATUS_FITS = 110;
-function sayInFull(t){ if (typeof t === "string" && t.length > STATUS_FITS && !present) setBanner("said", "info", [h("span",{style:{flex:"1 1 260px"}}, t), h("button",{type:"button",class:"btn",id:"saidClose",onclick:()=>clearBanner("said")}, "Close")]);
+function sayInFull(t, unsaved){ if (typeof t === "string" && (unsaved || t.length > STATUS_FITS) && !present) setBanner("said", unsaved ? "bad" : "info", [h("span",{style:{flex:"1 1 260px"}}, t), h("button",{type:"button",class:"btn",id:"saidClose",onclick:()=>clearBanner("said")}, "Close")]);
   else if (banners.has("said")) clearBanner("said"); }
 function setStatus(t, fromStrip){ const el = $("#status"); const same = el.textContent === t; if (!same){ el.textContent = t; el.title = t; } statusAt = Date.now(); statusFromStrip = !!fromStrip; if (!fromStrip) sayInFull(t); if (typeof ResizeObserver === "undefined") syncHeaderGeometry();
   if (!fromStrip && !same && t && el.animate && !calmMotion()) el.animate([{opacity:.3, transform:"translateY(2px)"}, {opacity:1, transform:"none"}], {duration:160, easing:EASE}); }
+// Where the top bar has no room for the status line, a save that didn't happen is said under it as well.
+function notSaved(t){ setStatus(t); if (window.matchMedia && matchMedia("(max-width:900px)").matches) sayInFull(t, true); }
 // Motion answers what a person did. Reduced motion turns it off; so does a page nobody can see.
 const EASE = "cubic-bezier(.2,.7,.2,1)";
 const calmMotion = () => document.hidden || !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -3771,7 +3797,7 @@ function setSayg(on){
     setStatus(on ? "Save as you go is on: edit anything, and each change saves on its own." : "Save as you go is off. Click Start editing to change the plan."); };
   if (on || !file.dirty || file.holdLock) return done();
   setStatus("Saving your last change first…");                 // turning it off must not strand an unsaved change
-  return runSayg(true).then(ok=>{ if (ok && !file.dirty) done(); else setStatus("Couldn't save your last change, so Save as you go stays on. Try again, or keep editing."); }); }
+  return runSayg(true).then(ok=>{ if (ok && !file.dirty) done(); else notSaved("Couldn't save your last change, so Save as you go stays on. Try again, or keep editing."); }); }
 const otherLock = () => { const l = lockOf(S); return !!(l && !l.mine && !l.expired); };
 const saygLive = () => saygOn() && !!file.handle && !file.holdLock && !otherLock();
 let saygBusy = false, saygT = null;
@@ -4352,7 +4378,7 @@ function flushPersist(){
       if (file.dirty) FileStore.draft.put(file.handle.name, file.baseHash, planOfRecord(S));
       else FileStore.draft.clear();
     } else LocalStore.put(planOfRecord(S));
-  } catch(e){ setStatus("Couldn't save in this browser. Use Download JSON."); }
+  } catch(e){ notSaved("Couldn't save in this browser. Use Download JSON."); }
 }
 function markDirty(){ if (file.handle){ if (!file.dirty) cleanSnap = past.length ? (jiraShadow.size ? JSON.stringify(planOfRecord(JSON.parse(past[past.length - 1]))) : past[past.length - 1]) : null; file.dirty = true; if (saygLive() && !quickMode) scheduleSayg(); } changeGen++; schedulePersist(); updateFileUI(); updateUndo(); }
 // The change log (vision.md): one record per quick update and per save, {id, by, at, what, ops}. It says what changed
@@ -5091,8 +5117,8 @@ function save(){
   return exclusive(async ()=>{
     const hd = file.handle, gen = file.gen;
     if (!hd) return;
-    if (!file.holdLock){ setStatus("Your edit lock isn't active. Click Start editing (your unsaved edits are kept), then Save."); return; }
-    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ setStatus("Permission to save the file was denied"); return; }
+    if (!file.holdLock){ notSaved("Your edit lock isn't active. Click Start editing (your unsaved edits are kept), then Save."); return; }
+    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ notSaved("Permission to save the file was denied"); return; }
     let current;
     try { current = await readFile(hd); } catch(e){ showLinkProblem(hd, e.message); return; }
     if (gen !== file.gen) return;
@@ -5134,11 +5160,11 @@ function quickSave(what, mutate, tries = 0, ops = null, isUndo = false, fromSayg
   if (file.handle && file.holdLock && !editable()) return op.chain.then(()=>editable() ? commit(mutate, {grow:true}) : (setStatus("Couldn't apply that right now. Try again."), false));   // my own save is running: apply after it
   if ((editable() && !saygLive()) || !file.handle) return Promise.resolve(commit(mutate, {grow:true}));
   if (saygLive() && !fromSayg && mutate){ const ok = commit(mutate, {grow:true}); return Promise.resolve(ok ? runSayg().then(r=>r && !file.dirty) : false); }   // Save as you go: an ordinary edit, saved on its own; true once it's in the file
-  if (file.dirty && !file.holdLock && !fromSayg){ setStatus("You have unsaved edits from your editing session. Click Start editing and save them before making quick updates."); return Promise.resolve(false); }
+  if (file.dirty && !file.holdLock && !fromSayg){ notSaved("You have unsaved edits from your editing session. Click Start editing and save them before making quick updates."); return Promise.resolve(false); }
   return exclusive(async ()=>{
-    if ((file.dirty && !fromSayg) || file.holdLock){ setStatus("You have unsaved edits. Save them before making quick updates."); return false; }   // state changed while this was queued
+    if ((file.dirty && !fromSayg) || file.holdLock){ notSaved("You have unsaved edits. Save them before making quick updates."); return false; }   // state changed while this was queued
     const hd = file.handle, gen = file.gen, keepSel = sel; if (!tries) woBacked = false;
-    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ setStatus("Permission to save the file was denied"); return false; }
+    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ notSaved("Permission to save the file was denied"); return false; }
     let now; try { now = await readFile(hd); } catch(e){ showLinkProblem(hd, e.message); return false; }
     if (gen !== file.gen) return false;
     let plan; try { plan = parseText(now); } catch(e){ setStatus("The file can't be read: " + e.message); return false; }
@@ -5147,7 +5173,7 @@ function quickSave(what, mutate, tries = 0, ops = null, isUndo = false, fromSayg
     const mineS = fromSayg ? clone(S) : null;                // what this tab had, in case the change can't land
     if (ops && ops.some(o=>o.type === "planningGuide" && o.op === "add" && (plan.planningGuide || []).some(x=>x.id === o.id && x.text !== o.value.text))){
       backup(mineS || applyOps(plan, ops).plan, "mine");
-      setStatus("Not saved: a teammate added guidance to the same section. Your version was downloaded as a backup; check the shared plan before trying again.");
+      notSaved("Not saved: a teammate added guidance to the same section. Your version was downloaded as a backup; check the shared plan before trying again.");
       return false;
     }
     const before = clone(plan), theirLock = plan.meta.lock || null;
@@ -5174,12 +5200,12 @@ function quickSave(what, mutate, tries = 0, ops = null, isUndo = false, fromSayg
     if (!realOps(myOps).length){ installPlan(plan, now, hd); sel = keepSel; render(); planChanged("quick"); setStatus(`Nothing changed, so nothing was saved: ${what}`); return true; }   // never a new revision for nothing
     const rec = changeRecord(what, myOps, mutate && mutate.via), out = clone(S); { if (rec) out.changes = pruneChanges([...(out.changes || []), rec]); } out.meta.revision = (plan.meta.revision||0) + 1; out.meta.savedAt = new Date().toISOString(); out.meta.lock = theirLock;
     const text = serialize(out, hd.name);
-    { const n = overLimit(text, 64, now); if (n){ installPlan(plan, now, hd); sel = keepSel; render(); setStatus(n); return false; } }
+    { const n = overLimit(text, 64, now); if (n){ installPlan(plan, now, hd); sel = keepSel; render(); notSaved(n); return false; } }
     let res; try { res = await FileStore.apply(hd, now, text, cur=>backupBeforeUpgrade(hd, cur)); }
-    catch(e){ setStatus("Couldn't save: " + e.message); installPlan(plan, now, hd); sel = keepSel; render(); return false; }
+    catch(e){ notSaved("Couldn't save: " + e.message); installPlan(plan, now, hd); sel = keepSel; render(); return false; }
     if (res !== "ok"){ installPlan(plan, now, hd); sel = keepSel;
       if (tries < 2){ setStatus("Someone saved at the same moment. Trying again…"); return {retry: mutate && mutate.rerun ? null : myOps}; }   // retried below; a rerun change is worked out again on the latest file
-      render(); setStatus("Couldn't save: the file keeps changing. Try again in a moment."); return false; }
+      render(); notSaved("Couldn't save: the file keeps changing. Try again in a moment."); return false; }
     S.meta.revision = out.meta.revision; S.meta.savedAt = out.meta.savedAt; S.meta.lock = theirLock; S.changes = out.changes;
     file.baseText = text; file.baseHash = hashText(text); file.dirty = false; markFileChecked(hd, file.gen); resetHistory(); flushPersist();
     noteMySave(hd, plan, rec, what, myOps, (ops && ops.tries) || 0);
@@ -5307,7 +5333,7 @@ function putBackGaveUp(p, redo, what, times = 1){
   setBanner("putback", "bad", [h("b",{}, `Your update (${what}) didn't stay saved.`), ` It was put back ${times === 1 ? "once" : times + " times"}, and the file changed back again, so Sightline stopped trying.${who}`,
     mine ? " Your version was downloaded as a backup; make the change again once that's fixed." : " Make the change again once that's fixed.", " ",
     h("button",{type:"button",class:"btn",id:"putBackDismiss",onclick:()=>clearBanner("putback")}, "Dismiss")]);
-  setStatus(`Not saved: your update (${what}) keeps being overwritten. Stopped putting it back.`);
+  notSaved(`Not saved: your update (${what}) keeps being overwritten. Stopped putting it back.`);
 }
 // Replay my unsaved edits on top of the file's newer version (teammates' quick saves). False if someone else took over editing.
 // Merge my edits (base -> mine) onto a teammate's newer file (theirs). Pure: returns {plan, kept, keptDel, skipped}, or
@@ -5388,7 +5414,7 @@ function rebaseOnto(theirs, text){
 }
 let mergeNote = "";
 const withMergeNote = t => { const n = mergeNote; mergeNote = ""; if (n) showToast(n); return n ? `${t} ${n}` : t; };
-function checkWritable(plan){ try { normalize(clone(plan), true); return true; } catch(e){ setStatus("Not saved: the plan has a problem (" + e.message + "). Undo the last change and try again."); return false; } }
+function checkWritable(plan){ try { normalize(clone(plan), true); return true; } catch(e){ notSaved("Not saved: the plan has a problem (" + e.message + "). Undo the last change and try again."); return false; } }
 // What a save would really change: the plan's content, not its bookkeeping (the change log, author stamps, a field
 // going from null to missing). The lock,
 // revision and save time aren't compared at all. Nothing real to save means no write and no new revision, ever.
@@ -5402,7 +5428,7 @@ async function writeMine(hd, keepLock){
     const l = base && lockOf(base), pre = file.preLock;
     const asBefore = pre && pre.locked === file.baseText && (()=>{ try { return !lockOf(parseText(pre.text)); } catch(e){ return false; } })();
     if (base && l && l.mine){ base.meta.lock = null; const text = asBefore ? pre.text : serialize(base, hd.name);
-      try { if (await writeIfUnchanged(hd, file.baseText, text) !== "ok"){ setStatus("Not released: someone saved at the same moment. Click Done editing again."); return false; } }
+      try { if (await writeIfUnchanged(hd, file.baseText, text) !== "ok"){ notSaved("Not released: someone saved at the same moment. Click Done editing again."); return false; } }
       catch(e){ setStatus("Couldn't finish editing: " + e.message); return false; }
       file.baseText = text; file.baseHash = hashText(text); }
     file.preLock = null; S.meta.lock = null; file.dirty = false; file.holdLock = false; markFileChecked(hd, file.gen); flushPersist();
@@ -5415,23 +5441,23 @@ async function writeMine(hd, keepLock){
   const out = withRec(clone(planOfRecord(S))); out.meta.revision = (S.meta.revision||0) + 1; out.meta.savedAt = new Date().toISOString();
   out.meta.lock = keepLock ? {by:myName()||"Someone", id:SESSION, at:new Date().toISOString()} : null;
   let moved = histPatch(out);
-  let text; try { text = serialize(out, hd.name); } catch(e){ setStatus("Not saved: " + e.message + "."); return false; }
-  { const n = overLimit(text, 64, file.baseText); if (n){ const go = keepLock && histMoveOn(); setStatus(go ? "Not saved yet: the plan is at its size limit. Older history is being copied to the history files; save again in a few minutes and it will be taken out of the plan file, which makes room. Your edits are kept here." : n); if (go) histFlush(true); return false; } }
+  let text; try { text = serialize(out, hd.name); } catch(e){ notSaved("Not saved: " + e.message + "."); return false; }
+  { const n = overLimit(text, 64, file.baseText); if (n){ const go = keepLock && histMoveOn(); notSaved(go ? "Not saved yet: the plan is at its size limit. Older history is being copied to the history files; save again in a few minutes and it will be taken out of the plan file, which makes room. Your edits are kept here." : n); if (go) histFlush(true); return false; } }
   const before = file.baseText;
   try {
     let res = await writeIfUnchanged(hd, file.baseText, text);
     if (res === "changed"){                          // a teammate's quick update landed a moment ago: merge it and try once more
       const cur = await readFile(hd); let theirs = null; try { theirs = parseText(cur); } catch(e){}
-      if (theirs && tooNew(theirs)){ setStatus(`Not saved: someone just saved with Sightline ${tooNew(theirs).version}, which has things this copy doesn't know about. Your edits are kept here; get the latest Sightline to save them.`); return false; }
-      if (!(theirs && rebaseOnto(theirs, cur))){ setStatus("Not saved: the file changed while saving. Your edits are kept; save again."); return false; }
+      if (theirs && tooNew(theirs)){ notSaved(`Not saved: someone just saved with Sightline ${tooNew(theirs).version}, which has things this copy doesn't know about. Your edits are kept here; get the latest Sightline to save them.`); return false; }
+      if (!(theirs && rebaseOnto(theirs, cur))){ notSaved("Not saved: the file changed while saving. Your edits are kept; save again."); return false; }
       const out2 = withRec(clone(planOfRecord(S))); out2.meta.revision = (S.meta.revision||0) + 1; out2.meta.savedAt = out.meta.savedAt; out2.meta.lock = out.meta.lock;
       moved = histPatch(out2); Object.assign(out, out2); text = serialize(out, hd.name);
       { const n = overLimit(text, 64, cur); if (n){ setStatus(n); return false; } }
       res = await writeIfUnchanged(hd, file.baseText, text);
     }
-    if (res !== "ok"){ setStatus("Not saved: someone saved at the same moment. Your edits are kept; save again."); return false; }
+    if (res !== "ok"){ notSaved("Not saved: someone saved at the same moment. Your edits are kept; save again."); return false; }
   }
-  catch(e){ setStatus("Couldn't save: " + e.message); return false; }
+  catch(e){ notSaved("Couldn't save: " + e.message); return false; }
   S.meta.revision = out.meta.revision; S.meta.savedAt = out.meta.savedAt; S.meta.lock = out.meta.lock; S.changes = out.changes;
   histBackupFirst(hd, before, out);
   try { const base = parseText(file.baseText); noteMySave(hd, base, rec, rec && rec.what, diffPlans(base, planOfRecord(S))); } catch(e){}      // before what moved to the history files leaves S
@@ -5557,7 +5583,7 @@ function startEditing(takeOver){
   const name = askName();
   return exclusive(async ()=>{
     const hd = file.handle, gen = file.gen;
-    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ setStatus("Permission to save the file was denied"); return; }
+    if (!(await hasPerm(hd,"readwrite")) && !(await askPerm(hd,"readwrite"))){ notSaved("Permission to save the file was denied"); return; }
     let now; try { now = await readFile(hd); } catch(e){ showLinkProblem(hd, e.message); return; }
     if (gen !== file.gen) return;
     let plan; try { plan = parseText(now); } catch(e){ setStatus("The file can't be read: " + e.message); return; }
@@ -5671,26 +5697,30 @@ function updateFileUI(){
   $("#newShared").title = file.holdLock ? "Click Done editing first" : "Save this plan as a new file (for example in your OneDrive folder) and share it";
   $("#linked").hidden = !file.handle; $("#linkedMenu").hidden = !file.handle; $("#saygMenu").checked = saygOn(); $("#saygMenu").disabled = file.holdLock;
   const chip = $("#source"), l = lockOf(S);
-  let cls, text, tip;
-  if (locked && !file.handle){ cls = "bad"; text = "Reconnect the shared file"; tip = "The browser needs your OK to open the shared file again."; }
-  else if (!file.handle){ cls = "local"; text = FS_OK ? "This browser only · Share…" : "This browser only"; tip = FS_OK ? "Only you can see this plan. Click to save it as a shared plan, or open one your team already shares." : "Only you can see this plan. Use Edge or Chrome to share it through a file."; }
+  let cls, text, tip, short = "Read only";
+  if (locked && !file.handle){ cls = "bad"; short = "Reconnect file"; text = "Reconnect the shared file"; tip = "The browser needs your OK to open the shared file again."; }
+  else if (!file.handle){ cls = "local"; short = "Not shared"; text = FS_OK ? "This browser only · Share…" : "This browser only"; tip = FS_OK ? "Only you can see this plan. Click to save it as a shared plan, or open one your team already shares." : "Only you can see this plan. Use Edge or Chrome to share it through a file."; }
   else {
     const n = file.handle.name;
-    if (op.busy){ cls = "ro"; text = `${n} · working…`; }
-    else if (file.holdLock){ cls = file.dirty ? "unsaved" : "saved"; text = `${n} · editing · ${file.dirty ? "unsaved" : "no unsaved edits"}`; }
+    if (saygLive()) short = file.dirty ? "Not saved" : "Saved";
+    if (op.busy){ cls = "ro"; short = "Working…"; text = `${n} · working…`; }
+    else if (file.holdLock){ cls = file.dirty ? "unsaved" : "saved"; short = file.dirty ? "Not saved" : "Editing"; text = `${n} · editing · ${file.dirty ? "unsaved" : "no unsaved edits"}`; }
     else if (l && !l.mine && !l.expired){ cls = "ro"; text = `${n} · ${l.by || "someone"} is editing`; }
     else { cls = "ro"; text = `${n} · read-only`; }
     tip = `Shared file: ${n}${S.meta.savedAt ? `, saved ${fmtTime(S.meta.savedAt)}` : ""}${S.meta.revision ? `, revision ${S.meta.revision}` : ""}. Click for file options.`;
   }
-  chip.className = "chip " + cls; $("#sourceText").textContent = text; chip.title = tip;
+  chip.className = "chip " + cls; $("#sourceText").textContent = text; $("#sourceShort").textContent = short; chip.title = tip;
+  $("#phoneFile").hidden = !file.handle;
   if (file.handle){
     $("#startEdit").hidden = file.holdLock; $("#saveFile").hidden = !file.holdLock; $("#doneEdit").hidden = !file.holdLock;
     $("#saveFile").disabled = op.busy || !file.dirty || locked;
     $("#startEdit").disabled = op.busy || locked; $("#doneEdit").disabled = op.busy;
     $("#refresh").disabled = op.busy; $("#unlink").disabled = op.busy;
     $("#reviewCopy").disabled = op.busy || file.dirty || !!tooNew();
+    for (const [m, b] of PHONE_FILE){ $(m).hidden = $(b).hidden; $(m).disabled = $(b).disabled; }
   }
 }
+const PHONE_FILE = [["#mStart","#startEdit"],["#mSave","#saveFile"],["#mDone","#doneEdit"],["#mRefresh","#refresh"]];
 
 // ================= downloads =================
 function stamp(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}-${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}`; }
@@ -7326,11 +7356,12 @@ const HELP = [
     h("h3",{},"Two ways to change things"),
     h("ul",{}, h("li",{}, h("b",{},"Quick updates"), " (anyone, any time): mark something in progress, done or blocked, write an update, stick a note on it, or move late work. Each one saves to the file straight away."),
       h("li",{}, h("b",{},"Editing the plan"), " (one person at a time): click ", h("b",{},"Start editing"), ", change dates, add work, rearrange, then ", h("b",{},"Save"), " and ", h("b",{},"Done editing"), ". Quick updates teammates make meanwhile are merged in when you save.")),
-    h("p",{class:"hint"},h("b",{}, "Boards"), " is what it opens on: pictures that say if you're OK, what's finishing and who's around. Press a picture or anything in it to go in, and Back to come out. Make a board of your own and share it with the team. ", h("b",{}, "The plan"), " has every project in one picture. Click a project for its details, or drag it to try a move. ", h("b",{}, "For you"), " asks what needs an answer, one question at a time. ", h("b",{}, "More"), " has every other page, with Share, Coming up, Projects and People first. The black bar at the bottom of these pages sends what you type to your assistant, or copies it when none is connected here. If you also use Dailies or Flightdeck, link them with ", h("b",{}, "Your other tools"), " on More. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu.")]],
+    h("p",{class:"hint"},h("b",{}, "Boards"), " is what it opens on: pictures that say if you're OK, what's finishing and who's around. Press a picture or anything in it to go in, and Back to come out. Make a board of your own and share it with the team. ", h("b",{}, "The plan"), " has every project in one picture. Click a project for its details, or drag it to try a move. ", h("b",{}, "For you"), " asks what needs an answer, one question at a time. ", h("b",{}, "More"), " has every other page, with Share, Coming up, Projects and People first. The black bar at the bottom of these pages sends what you type to your assistant, or copies it when none is connected here. If you also use Dailies or Flightdeck, link them with ", h("b",{}, "Your other tools"), " on More. To open on another page, use ", h("b",{}, "Start Sightline with"), " in your menu."),
+    h("p",{class:"hint"}, h("b",{}, "Find"), " is at the top of every page. On a phone, ", h("b",{}, "Add"), ", ", h("b",{}, "File"), ", ", h("b",{}, "Undo"), ", ", h("b",{}, "Redo"), " and your own menu are under ", h("b",{}, "More"), ".")]],
   ["daily", "Every day", ()=>[
     h("h3",{},"The Today tab"),
     h("p",{}, "What needs attention, for you (Mine) or the whole team: ", h("b",{},"blocked"), " work (oldest first), ", h("b",{},"stale"), " work (past due, nobody's said anything), ", h("b",{},"late"), " work (past due, but updated), work that ", h("b",{},"should have started"), ", what's ", h("b",{},"due soon"), " and, for the team, captures ", h("b",{},"waiting in triage"), " over 30 days. On the right: today's meetings, decisions due this week, who's out, and what got done."),
-    h("p",{}, "Every row has buttons: move it, mark it done, unblock it. The red number on the tab is blocked + late."),
+    h("p",{}, "Every row has buttons: move it, mark it done, unblock it. The red number on Today counts everything late, stuck or due today."),
     h("h3",{},"Your own list"),
     h("p",{}, "In Mine, Today starts with your own list: type what you're working on and press Enter (Q gets you there from anywhere). Check an item off and it moves to Done today; ", h("b",{},"⋯"), " pins it to today, marks it not doing, says what it's part of, or moves it into an initiative as a task. Your Jira issues follow, matched by your linked Jira user. The list is saved in the shared plan, so the team can see it; Team shows how many items are on people's lists."),
     h("h3",{},"On any task or initiative"),
@@ -7354,7 +7385,7 @@ const HELP = [
     h("p",{}, "Holidays (More → Holidays and meetings) and each person's time off (People → Load by week) are skipped when counting working days. ", h("b",{},"Set baseline"), " (More → History, Saved copies) before a review; afterwards moved items show how far they slipped.")]],
   ["views", "Views and finding", ()=>[
     h("ul",{}, h("li",{}, h("b",{},"Weeks / Days"), " (W, D): the big picture, or day by day with tasks."), h("li",{}, h("b",{},"By workstream / By person / By epic"), " (R): rows per workstream, per person with their load, or per Jira epic, nested."),
-      h("li",{}, h("b",{},"Find"), keysIn(" (/ or Ctrl+K): any item, person, meeting, note or Jira key. It unfolds and un-filters what's hiding the result.")),
+      h("li",{}, h("b",{},"Find"), keysIn(", at the top of every page (/ or Ctrl+K): any item, person, meeting, note or Jira key. It unfolds and un-filters what's hiding the result.")),
       h("li",{}, h("b",{},"Stars"), " (,): star what you've selected to get back to it fast. Your stars are under Starred in the menu and first in an empty Find (/). Yours alone, in this browser."),
       h("li",{}, h("b",{},"Back to where I was"), ": going to something your view hides, from Find, a star or a link, changes the view to show it; Back to where I was above the chart, or the browser's Back, puts the page, filters, zoom, folds and selection back. Find marks such results first (Outside your filter, Folded row). Show linked work offers the same way back."),
       h("li",{}, h("b",{},"Filters"), " (F): by person, workstream, status (including Blocked), kind, dates. ", h("b",{},"Views"), " (V) save a filter and layout, for you or the team."),
@@ -7427,7 +7458,7 @@ function openPlanningSkills(){
   const opener = document.activeElement, has = !!BUNDLED_SKILLS.files.length;
   const note = h("p",{id:"skillsStatus",role:"status","aria-live":"polite",class:"hint"}, "Choose the folder where your assistant discovers skills. Different existing files are kept; use a new folder for an update.");
   const zip = h("button",{id:"skillsDownload",type:"button",class:"btn primary",disabled:!has,onclick:()=>downloadPlanningSkills()},"Download skills ZIP");
-  const close = h("button",{id:"skillsClose",type:"button",class:"btn",onclick:()=>dialog.close()},"Close");
+  const close = closeX({id:"skillsClose",class:"winx dlgx",onclick:()=>dialog.close()});
   const install = h("button",{id:"skillsInstall",type:"button",class:"btn",hidden:!window.showDirectoryPicker,disabled:!has,onclick:async ()=>{
     if (skillsInstalling) return; skillsInstalling = true; zip.disabled = install.disabled = close.disabled = true;
     try {
@@ -7440,11 +7471,11 @@ function openPlanningSkills(){
     finally { skillsInstalling = false; zip.disabled = install.disabled = !has; close.disabled = false; }
   }},"Install to folder…");
   const dialog = h("dialog",{id:"dlgSkills","aria-labelledby":"skillsTitle",style:{maxWidth:"680px",width:"calc(100% - 48px)",maxHeight:"90vh",overflow:"auto"}},
-    h("h2",{id:"skillsTitle"},"Planning skills, ready to take with you"),
+    close, h("h2",{id:"skillsTitle",style:{paddingRight:"56px"}},"Planning skills, ready to take with you"),
     h("p",{}, has ? `${BUNDLED_SKILLS.files.length === 1 ? "One skill" : BUNDLED_SKILLS.files.length + " skills"} bundled with Sightline ${BUNDLED_SKILLS.version}. Everything you need is in this HTML file. It replaces the seven skills earlier versions installed: install into a new folder, then delete the older sightline- folders your assistant reads, so it doesn't follow old instructions.` : "Open the built Sightline HTML to get its bundled skills."),
     h("p",{class:"hint"},"Use it with an assistant that supports skills and can read your private plan context. For an assistant you paste into, Copy for my assistant includes it. The in-app chat uses its built-in guidance; installing the skill doesn't change it."),
     h("ul",{}, ...BUNDLED_SKILLS.files.map(item=>h("li",{}, h("b",{},item.name), h("p",{class:"hint"},item.description)))),
-    h("div",{class:"qrow"},zip,install,close), note,
+    h("div",{class:"qrow"},zip,install), note,
     !window.showDirectoryPicker ? h("p",{class:"hint"},"Unzip the download into your assistant's skills directory. Direct folder installation is available in Chrome or Edge.") : null);
   dialog.addEventListener("cancel", e=>{ if (skillsInstalling) e.preventDefault(); });
   dialog.addEventListener("close", ()=>{ dialog.remove(); (opener?.isConnected && !opener.closest("[hidden]") ? opener : [document.getElementById("assistantChanges"), document.getElementById("meBtn")].find(b=>b && !b.hidden))?.focus(); });
@@ -7986,7 +8017,7 @@ function smallDialog(id, title, onSave){
   document.getElementById(id)?.remove();
   const at = document.activeElement, from = at && at !== document.body ? at : addMenuReturn, body = h("div",{class:"sdbody"}), msg = h("p",{class:"sdmsg",role:"alert"}), foot = h("div",{class:"sdfoot"}), head = h("h2",{id:id + "H"}, title);
   const dlg = h("dialog",{id,class:"smalldlg","aria-labelledby":id + "H"}, h("form",{novalidate:true,onsubmit:e=>{ e.preventDefault(); msg.textContent = ""; onSave(); }}, head, body, msg, foot));
-  const gone = ()=>{ if (!dlg.isConnected) return; dlg.remove(); (from && from.isConnected && from.offsetParent ? from : $("#addBtn"))?.focus?.(); };
+  const gone = ()=>{ if (!dlg.isConnected) return; dlg.remove(); (from && from.isConnected && from.offsetParent ? from : standIn($("#addBtn")))?.focus?.(); };
   dlg.addEventListener("close", gone);
   return {dlg, head, body, foot, shut:()=>{ dlg.close(); gone(); }, say:(t, q)=>{ msg.textContent = t; if (q) dlg.querySelector(q)?.focus(); },
     show:q=>{ document.body.append(dlg); dlg.showModal(); dlg.querySelector(q)?.focus(); }};
@@ -9029,9 +9060,12 @@ function showToast(msg, action, fn){
 }
 
 // ---------- view menu + filter popover ----------
+// A button that isn't on screen (the toolbar on another page, the top bar on a phone) is stood in for by one that says data-for.
+const standIn = btn => btn.offsetWidth ? btn : [...document.querySelectorAll(`[data-for~="${btn.id}"]`)].find(x=>x.offsetWidth) || btn;
+const isPhone = () => !!(window.matchMedia && matchMedia("(max-width:700px)").matches);
 function placePop(el, anchor){
   el.hidden = false;
-  if (!anchor.offsetWidth) anchor = [...document.querySelectorAll(`[data-for~="${anchor.id}"]`)].find(x=>x.offsetWidth) || anchor;   // the toolbar isn't on every page
+  anchor = standIn(anchor);
   const r = anchor.getBoundingClientRect(), w = el.offsetWidth || 300;
   el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px"; el.style.top = (r.bottom + 6) + "px";
 }
@@ -9207,7 +9241,7 @@ const COMMANDS = [
   {id:"week-later", label:"Move the selection a week later", keys:["}"], also:"push slip delay", when:()=>!!selMovable(), run:()=>moveSelTo(selStartDay(selMovable()) + 7)},
   {id:"week-earlier", label:"Move the selection a week earlier", keys:["{"], also:"pull sooner", when:()=>!!selMovable(), run:()=>moveSelTo(selStartDay(selMovable()) - 7)},
   {id:"next-sprint", label:"Move the selection to the next sprint", keys:["Shift+N"], also:"push slip", when:()=>{ const it = selMovable(); return !!it && nextSprintDay(it) != null; }, run:()=>moveSelTo(nextSprintDay(selMovable()))},
-  {id:"add", label:"Add an initiative, milestone, gate…", keys:["A"], when:()=>editable(), run:()=>openAddMenu($("#addBtn").getBoundingClientRect(), {})},
+  {id:"add", label:"Add an initiative, milestone, gate…", keys:["A"], when:()=>editable(), run:()=>openAddMenu(standIn($("#addBtn")).getBoundingClientRect(), {})},
   {id:"edit", label:"Start editing", keys:["E"], when:()=>!!file.handle && !file.holdLock && !present, run:()=>startEditing()},
   {id:"edit-done", label:"Done editing", keys:["E"], when:()=>!!file.handle && !!file.holdLock && !present, run:()=>doneEditing()},
   {id:"undo", label:"Undo", keys:["Ctrl+Z"], when:()=>undoable(false), run:()=>undo()},
@@ -9245,12 +9279,12 @@ const CMD_APP = ["copy-ask-stars","assistant","add","edit","edit-done","undo","r
 let findFresh = false;
 function openFind(){
   closeViewMenu(); closeFilterPop(); closeNotesMenu(); closeAddMenu(false);
-  const p = $("#findPop"); p.hidden = false; placePop(p, $("#findBtn")); $("#findBtn").setAttribute("aria-expanded","true");
+  const p = $("#findPop"); p.hidden = false; if (!p.open) p.showModal ? p.showModal() : p.setAttribute("open", ""); $("#findBtn").setAttribute("aria-expanded","true");
   findSel = sel ? {type:sel.type, id:sel.id} : null;
   findFresh = true; setTimeout(()=>{ findFresh = false; }, 0);   // the click that opened it goes on to the page: it isn't a click away
   const inp = $("#findIn"); inp.value = ""; renderFind(""); setTimeout(()=>{ if (!p.hidden) inp.focus(); }, 0);   // not if it closed meanwhile
 }
-function closeFind(){ const p = $("#findPop"); if (p.hidden) return; p.hidden = true; $("#findBtn").setAttribute("aria-expanded","false"); }
+function closeFind(){ const p = $("#findPop"); if (p.hidden) return; p.hidden = true; if (p.open) p.close ? p.close() : p.removeAttribute("open"); $("#findBtn").setAttribute("aria-expanded","false"); }
 function findHitEl(x, i){ const on = i === findIdx, base = {type:"button",role:"option","aria-selected":String(on),id:"fhit" + i};
   if (x.kind === "cmd") return h("button",{...base,class:"fhit fcmd" + (on ? " on" : ""),"data-cmd":x.id,onclick:e=>{ e.stopPropagation(); findCmd(x.id); }},
     h("span",{class:"fi"}, "›"), h("span",{class:"ft"}, x.text), h("small",{}, x.keys.length ? h("span",{}, "Action · ", ...x.keys.map((k, j)=>[j ? " or " : "", h("kbd",{}, keyLabel(k))]).flat()) : "Action"));
@@ -9385,6 +9419,10 @@ function reveal(kind, id){
   if (kind === "decision" || kind === "risk"){ UI.planTab = kind + "s"; setWs("plan"); setTimeout(()=>{ if (!still()) return; showPlanRow(kind + "s", id); }, 60); }
 }
 $("#findBtn").onclick = e=>{ e.stopPropagation(); $("#findPop").hidden ? openFind() : closeFind(); };
+const leaveFind = e=>{ e.preventDefault(); closeFind(); $("#findBtn").focus(); };
+$("#findClose").onclick = leaveFind;
+$("#findPop").addEventListener("cancel", leaveFind);
+$("#findPop").addEventListener("click", e=>{ if (e.target === e.currentTarget) leaveFind(e); });      // the shade around it
 $("#findIn").addEventListener("input", e=>renderFind(e.target.value));
 $("#findIn").addEventListener("keydown", e=>{
   const move = d => { if (!findHits.length) return; findIdx = (findIdx + d + findHits.length) % findHits.length; $("#findList").querySelectorAll(".fhit").forEach((b,i)=>{ b.classList.toggle("on", i===findIdx); b.setAttribute("aria-selected", String(i===findIdx)); }); $("#fhit"+findIdx)?.scrollIntoView({block:"nearest"}); $("#findIn").setAttribute("aria-activedescendant","fhit"+findIdx); };
@@ -9724,9 +9762,9 @@ function homeSwitch(){ const cur = curPart(), p = homeOf(cur); if (!p || !p.part
   const b = (id, label, cls) => h("button",{type:"button",class:"ezbtn sm" + cls,id:"pt-" + id,"aria-pressed":String(id === cur),onclick:()=>{ goPart(id); $("#pt-" + id)?.focus({preventScroll:true}); }}, label);
   return h("div",{class:"pick homesw",role:"group","aria-label":`Parts of ${p.name || $("#" + p.id).querySelector(".snl").textContent}`}, ...p.parts.map(([id, l])=>b(id, l, "")), ...(p.also || []).map(([id, l])=>b(id, l, ""))); }
 // The menu opens over the page when you ask for it (All pages, or the \ key) and closes when you pick a page.
-let navShown = false;
-function showNav(on){ if (navShown === on || (on && !isPaged())) return; navShown = on; renderMainNav(); renderPageTop();
-  if (on) (MAIN_NAV.nav.querySelector('[aria-current="page"]') || $("#navToggle")).focus(); else $("#pgMenu")?.focus({preventScroll:true}); }
+let navShown = false, navFrom = null;
+function showNav(on){ if (navShown === on || (on && !isPaged())) return; if (on) navFrom = document.activeElement; navShown = on; renderMainNav();
+  if (on) (MAIN_NAV.nav.querySelector('[aria-current="page"]') || $("#navToggle")).focus(); else (navFrom && navFrom !== document.body && navFrom.isConnected ? navFrom : $("#pgToMore"))?.focus({preventScroll:true}); }
 const toggleNav = () => { if (isPaged()) showNav(!navShown); else goWs("more"); };
 const pageOn = b => b.dataset.section ? UI.ws === "plan" && UI.planTab === b.dataset.section : b.dataset.ws ? UI.ws === b.dataset.ws : false;
 // Pinned pages sit above the groups, in this browser only. Never set: the four pages most people use daily. At most five.
@@ -9739,7 +9777,7 @@ function setPin(id, on){
   const b = $("#" + id), lbl = b ? b.querySelector(".snl").textContent : "", p = navPins().filter(x=>x !== id);
   if (on && p.length >= PIN_MAX){ setStatus(`You can pin up to ${PIN_MAX} pages. Unpin one first.`); return; }
   if (on){ p.push(id); freshPin = id; } UI.navPins = p; saveUI(); renderMainNav(); renderPageTop();
-  setStatus(on ? `Pinned ${lbl}. It's in the row at the top.` : `Unpinned ${lbl}. It's still in its group.`); }
+  setStatus(on ? `Pinned ${lbl}. It's at the top of More.` : `Unpinned ${lbl}. It's still in its group.`); }
 let pinsKey = "";
 function renderPins(current){
   const box = $("#snpins"), pins = navPins(), cur = current && pins.includes(current.id) ? current.id : "";
@@ -9827,7 +9865,15 @@ function renderWs(){
   const ws = revealWs(), chart = ws === "timeline" && !tlSimple();
   renderMainNav();
   ["#timeControls","#zoomSeg","#zoomBar","#rowsSeg"].forEach(q=>{ $(q).hidden = !chart; });
-  { const c = todayCounts(); const b = $("#todayBadge"); b.hidden = !c; b.textContent = c ? String(c) : ""; b.title = c ? `${c} blocked, late or to escalate` : ""; }
+  { const c = todayCounts(); const b = $("#todayBadge"); b.hidden = !c; b.textContent = c ? String(c) : ""; b.title = c ? `${c} late, stuck or due today` : ""; }
+  { const L = inboxItems(), n = L.length, sp = L.filter(x=>x.at < Infinity).length, b = $("#jiraBadge"), words = `${n.toLocaleString("en-US")} to add${sp ? `, ${sp.toLocaleString("en-US")} in a sprint` : ""}`;      // the same count as the page
+    b.hidden = !n; b.replaceChildren(...(n ? [n.toLocaleString("en-US"), h("span",{class:"vh"}, words)] : [])); b.classList.toggle("hot", !!sp); b.title = n ? words : ""; }
+  const mis = S.milestones.filter(m=>labelMismatch(m,false) || labelMismatch(m,true)).length, hi = S.risks.filter(r=>r.sev === "high" && r.state !== "closed").length;
+  MAIN_NAV.pages.forEach(b=>{ const k = b.dataset.section; if (!k) return;
+    const extra = [k === "milestones" && mis ? h("span",{class:"warnc",title:`${mis} label${mis===1?"":"s"} disagree with the chart`}, "⚠ " + mis) : null,
+      k === "decisions" && hi ? h("span",{class:"warnc",title:`${hi} high risk${hi===1?"":"s"}`}, `${hi} high`) : null].filter(Boolean);
+    const key = extra.map(x=>x.textContent).join("|"); if (b.dataset.extra === key) return; b.dataset.extra = key;
+    b.querySelectorAll(":scope > .snc, :scope > .warnc").forEach(x=>x.remove()); b.append(...extra); });
   drawEzNav(); renderEasyKept();
   if (ws === "today"){ renderToday(); setTimeout(restoreTodayFocus, 0); }
   if (ws === "standup") renderStandup();
@@ -9848,8 +9894,6 @@ function renderWs(){
   if (ws === "plan" && UI.planTab === "proposals") renderProposals();
   if (ws === "plan" && UI.planTab === "cards") renderCardsWs();
   if (ws === "plan" && UI.planTab === "cardlayout") renderCardLayout();
-  { const L = inboxItems(), n = L.length, sp = L.filter(x=>x.at < Infinity).length, b = $("#jiraBadge"), words = `${n.toLocaleString("en-US")} to add${sp ? `, ${sp.toLocaleString("en-US")} in a sprint` : ""}`;      // the same count as the page
-    b.hidden = !n; b.replaceChildren(...(n ? [n.toLocaleString("en-US"), h("span",{class:"vh"}, words)] : [])); b.classList.toggle("hot", !!sp); b.title = n ? words : ""; }
   { const rm = rowsMode(); $("#rLanes").setAttribute("aria-pressed", String(rm === "lanes")); $("#rPeople").setAttribute("aria-pressed", String(rm === "people")); $("#rEpics").setAttribute("aria-pressed", String(rm === "epics")); $("#rEpics").hidden = !hasJiraTree(); }
   $("#layerSeg").hidden = (ws !== "timeline" && ws !== "standup" && ws !== "list") || (!hasJiraWork() && !(S.changes || []).length && !mineOnly());
   $("#lyAll").setAttribute("aria-pressed", String(layerOf() === "all")); $("#lyJira").setAttribute("aria-pressed", String(jiraOnly())); $("#lyMine").setAttribute("aria-pressed", String(mineOnly()));
@@ -9880,12 +9924,6 @@ function renderWs(){
       if (back) $("#hsMore").focus(); }
     hs.classList.toggle("folded", ps.length >= 2); hs.hidden = !ps.length; }
   const pt = PLAN_TABS.some(x=>x[0]===UI.planTab) ? UI.planTab : jiraDir || JIRA || S.bars.some(b=>(b.epics || []).length) ? "epics" : "milestones";
-  const mis = S.milestones.filter(m=>labelMismatch(m,false) || labelMismatch(m,true)).length, hi = S.risks.filter(r=>r.sev === "high" && r.state !== "closed").length;
-  MAIN_NAV.pages.forEach(b=>{ const k = b.dataset.section; if (!k) return;
-    const extra = [k === "milestones" && mis ? h("span",{class:"warnc",title:`${mis} label${mis===1?"":"s"} disagree with the chart`}, "⚠ " + mis) : null,
-      k === "decisions" && hi ? h("span",{class:"warnc",title:`${hi} high risk${hi===1?"":"s"}`}, `${hi} high`) : null].filter(Boolean);
-    const key = extra.map(x=>x.textContent).join("|"); if (b.dataset.extra === key) return; b.dataset.extra = key;
-    b.querySelectorAll(":scope > .snc, :scope > .warnc").forEach(x=>x.remove()); b.append(...extra); });
   renderPins(curPage());
   document.querySelectorAll("#ws-plan [data-plan]").forEach(sec=>{ sec.hidden = !planShows(pt).includes(sec.dataset.plan); });
   $("#ws-plan .sections").classList.toggle("two", planShows(pt).length === 2); $("#ws-plan .sections").classList.toggle("three", planShows(pt).length === 3);
@@ -9919,6 +9957,10 @@ function renderDerived(editStateCurrent = false){ if (UI.view && !activeView()) 
   const wantLoad = UI.ws === "people";
   relaneUI(); { const c = cleanFilter(UI.filter); if (c.lanes.join() !== UI.filter.lanes.join() || c.people.length !== UI.filter.people.length || c.bars.length !== (UI.filter.bars || []).length){ UI.filter = c; saveUI(); } } renderViewBar(); renderWs(); if (wantLoad) renderLoad(); if (chartShown()) markJiraLocks(); drawBanners(); if (!editStateCurrent){ updateUndo(); updateFileUI(); } }
 function updateUndo(){
+  setUndo();
+  for (const id of ["undo", "redo"]) document.querySelectorAll(`[data-for="${id}"]`).forEach(b=>{ b.disabled = $("#" + id).disabled; });
+}
+function setUndo(){
   if (quickUndoable()){ const u = quickStack(quickDone).at(-1), r = quickStack(quickUndone).at(-1);
     $("#undo").disabled = !u; $("#redo").disabled = !r; $("#undo").title = keysIn(u ? `Undo ${u.what} (Ctrl+Z)` : "Undo (Ctrl+Z)"); $("#redo").title = r ? `Redo ${r.what}` : "Redo"; return; }
   $("#undo").disabled = !past.length || !editable(); $("#redo").disabled = !future.length || !editable(); $("#undo").title = keysIn("Undo (Ctrl+Z)"); $("#redo").title = "Redo"; }
@@ -13353,7 +13395,7 @@ addMenu.addEventListener("keydown", e=>{
   else if (e.key === "ArrowUp"){ e.preventDefault(); items[(i-1+items.length) % items.length]?.focus(); }
   else { const hit = items.find(b=>b.dataset.key === e.key.toUpperCase()); if (hit){ e.preventDefault(); e.stopPropagation(); hit.click(); } }
 });
-document.addEventListener("click", e=>{ if (!addMenu.hidden && !e.target.closest("#addMenu,#addBtn,.insbtn")) closeAddMenu(false); });
+document.addEventListener("click", e=>{ if (!addMenu.hidden && !e.target.closest('#addMenu,#addBtn,.insbtn,[data-for~="addBtn"]')) closeAddMenu(false); });
 function whoAmI(anchor, then, force, returnTo, skippable){
   if (meId() && !force) return then(meId());
   const ppl = team(); if (!ppl.length){ addMyself(then); return; }
@@ -14242,7 +14284,7 @@ function renderSide0(){
   put(h("div",{class:"sidehead"}, h("h3",{}, sideIcon(), h("span",{class:"sht",title:titles[sel.type] || "Edit"}, titles[sel.type] || "Edit")), sideCopy(),
     STAR_TYPES.includes(sel.type) && navFind(sel.type, sel.id) ? (()=>{ const on = !!starOf(sel.type, sel.id), t = sel.type, id = sel.id;
       return h("button",{type:"button",class:"sidestar" + (on ? " on" : "") + (on && freshStar === starKeyOf(t, id) ? " fresh" : ""),id:"sideStar","aria-pressed":String(on),"aria-label":on ? "Starred. Unstar it" : "Star it",title:on ? "Unstar it (,)" : "Star it, to get back here fast (,). / lists your stars.",onclick:()=>{ toggleStar(t, id); $("#sideStar")?.focus(); }}, icon("star")); })() : null,
-    h("button",{class:"x nav",type:"button","aria-label":"Close panel",title:"Close (Esc)",onclick:()=>{ sel=null; render(true); }},"×")));
+    closeX({class:"winx nav","aria-label":"Close panel",title:"Close (Esc)",onclick:()=>{ sel=null; render(true); }})));
   if (sel.type !== "help" && !present && !editable() && file.handle && !file.holdLock) put(h("div",{class:"viewonly"}, (sel.type === "bar" || sel.type === "task") ? "Quick updates below save right away. To change anything else, click " : "View only. Click ", h("b",{},"Start editing"), (sel.type === "bar" || sel.type === "task") ? "." : " in the toolbar to make changes."));
   { const hk = {meeting:"meeting", gate:"gate", block:"process", release:"release", ms:"milestone", deliverable:"deliverable"}[sel.type];
     if (hk && ["timeline","people","list"].includes(UI.ws)) put(h("div",{class:"sidehide"}, h("button",{type:"button",class:"linkish",id:"sideHideKind",title:keysIn("Just for you, in this plan. Show everything (Shift+H) brings them back"),
@@ -15279,7 +15321,10 @@ function todayRead(scope){
   const oldCaps = scope === "team" ? (S.deliverables || []).filter(d=>capOpen(d) && capAge(d).days > 30).sort((a, b)=>capAge(b).days - capAge(a).days) : [];
   return {t0, blocked, late, stale, notStarted, dueSoon, doneWeek, decisions, escalate, meetings, out, oldCaps};
 }
-function todayCounts(){ try { const d = todayData(); return d.blocked.length + d.late.length + d.stale.length + d.escalate.length; } catch(e){ return 0; } }
+// What's late, stuck or due today: the badge on Today and its headline are this one number.
+function todayNeeds(D){ const urgent = new Set(D.escalate.map(e=>e.x));
+  return D.escalate.length + D.blocked.length + D.late.length + D.stale.length + D.notStarted.length + D.decisions.filter(x=>!urgent.has(x) && isoToDay(x.due) <= D.t0).length; }
+function todayCounts(){ try { return todayNeeds(todayData()); } catch(e){ return 0; } }
 // Standup (vision.md, many views on one wall): this sprint's work by person, in To do / In progress / Done. Jira
 // stories, Jira-linked tasks, and the plan's own tasks and initiatives, each drawn the Jira way or the plan's way, with
 // what needs saying at standup flagged. The same layers, hides and filters as the timeline apply.
@@ -17760,7 +17805,7 @@ function openRecap(){
       h("p",{class:"hint"}, "What happened to captures since the date below, to read out or paste. It starts from your last meeting."),
       h("div",{class:"qrow"}, field("recapSince", "Since", since), h("label",{class:"chk"}, names, " Say who asked")),
       out,
-      h("div",{class:"qrow"}, h("button",{type:"submit",class:"btn primary",id:"recapCopy"}, "Copy the recap"), h("button",{type:"button",class:"linkish",id:"recapClose",onclick:()=>dialog.close()}, "Close"))));
+      h("div",{class:"qrow"}, h("button",{type:"submit",class:"btn primary",id:"recapCopy"}, "Copy the recap")), closeX({id:"recapClose",class:"winx dlgx",onclick:()=>dialog.close()})));
   const opener = document.activeElement && document.activeElement.id;
   dialog.addEventListener("close", ()=>{ dialog.remove(); const back = opener && document.getElementById(opener); if (back) back.focus(); });
   document.body.append(dialog); dialog.showModal(); since.focus();
@@ -18074,7 +18119,7 @@ function openCustomerNotes(){
   document.getElementById("customerReleasesDialog")?.remove();
   const releases = (JIRA && JIRA.releases || []).slice().sort((a,b)=>(b.date || "").localeCompare(a.date || ""));
   const dialog = h("dialog",{id:"customerReleasesDialog","aria-labelledby":"customerReleasesTitle"},
-    h("div",{class:"hlphead"}, h("h2",{id:"customerReleasesTitle"}, "Product release notes"), h("button",{type:"button",class:"x","aria-label":"Close release list",onclick:()=>dialog.close()},"×")),
+    h("div",{class:"hlphead"}, h("h2",{id:"customerReleasesTitle"}, "Product release notes"), closeX({"aria-label":"Close release list",onclick:()=>dialog.close()})),
     h("p",{class:"hint"},"Choose a release to read what changed for customers. Final notes include completed work with approved wording."),
     releases.length ? h("ul",{class:"tasklist"}, ...releases.map(r=>h("li",{}, h("button",{type:"button","data-release":r.id,onclick:()=>{ dialog.close(); goWs("roadmap"); sel = {type:"release",id:r.id}; render(); }},
       h("b",{},r.name), " · ", r.date ? fullDate(isoToDay(r.date)) : "No date in Jira", " · ", r.released ? "Released" : "Planned"))))
@@ -18297,11 +18342,12 @@ function todayAssessment(){
 }
 // The headline: how many things need someone, then what they are.
 function todayHead(){
-  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, stuckLate = D.blocked.filter(it=>it.sp.e < D.t0).length, n = D.escalate.length + D.blocked.length + late + D.notStarted.length + now, day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
+  const D = todayData(), A = todayAssessment(), late = D.stale.length + D.late.length, urgent = new Set(D.escalate.map(e=>e.x)), soon = D.decisions.filter(x=>!urgent.has(x)), now = soon.filter(x=>isoToDay(x.due) <= D.t0).length, stuckLate = D.blocked.filter(it=>it.sp.e < D.t0).length, n = todayNeeds(D), day = `Today is ${WD_SHORT[dow(D.t0)]}, ${ezLong(D.t0)}.`;
   if (A.empty) return {title:"Nothing planned yet", sub:day};
-  if (!n) return A.missing ? {title:"Connect Jira to see what needs you", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing needs you today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late or stuck${soon.length ? `. ${ezN(soon.length, "decision is", "decisions are")} due in the next week` : ", or waiting on a decision"}.`};
+  if (!n) return A.missing ? {title:"Connect Jira to see what's late or stuck", sub:"Some of this work follows Jira, and its data isn't here yet."} : {title:"Nothing is late, stuck or due today", sub:A.incomplete ? `${day} Nothing is late, stuck or overdue in the data we have, but the Jira data needs a check.` : `${day} Nothing is late or stuck${soon.length ? `. ${ezN(soon.length, "decision is", "decisions are")} due in the next week` : ", or waiting on a decision"}.`};
   const parts = [[D.escalate.length, "to escalate"], [now, now === 1 ? "decision due" : "decisions due"], [D.blocked.length, "blocked" + (stuckLate ? ` (${stuckLate} late too)` : "")]].filter(x=>x[0]).map(x=>x.join(" ")), lateSaid = lateWords(lateCounts(todayScope() === "me" ? meId() : "")), after = D.notStarted.length ? [`${D.notStarted.length} should have started`] : [];
-  return {title:`${ezN(n, "thing needs", "things need")} ${todayScope() === "me" ? "you" : "someone"} today`, sub:`${day} ${[...parts, ...(lateSaid ? [lateSaid] : []), ...after].join(", ")}.`}; }
+  const what = todayScope() === "me" ? ezN(n, "thing of yours is", "things of yours are") : ezN(n, "thing is", "things are");
+  return {title:`${what} late, stuck or due today`, sub:`${day} ${[...parts, ...(lateSaid ? [lateSaid] : []), ...after].join(", ")}.`}; }
 function todaySummary(D, scope){
   const t0 = D.t0, hs = HS();
   const assessment = todayAssessment();
@@ -19413,7 +19459,7 @@ $("#identityBtn").addEventListener("click",()=>{ closeNotesMenu(); closeFilterPo
 // A small menu under its button: arrow keys move, Escape closes and returns to the button, a click outside closes it.
 function popMenu(btn, pop, opts = {}){
   const items = () => [...pop.querySelectorAll("button")].filter(x=>!x.disabled && !x.closest("[hidden]"));
-  const close = refocus => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); if (refocus) btn.focus(); };
+  const close = refocus => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); if (refocus) standIn(btn).focus(); };
   const open = () => { closeMenu(); closeNotesMenu(); closeShowMenu(); closeViewMenu(); closeFilterPop(); pop.hidden = false; btn.setAttribute("aria-expanded", "true");
     setTimeout(()=>(pop.querySelector('[aria-pressed="true"]:not([hidden])') && opts.focusPressed ? pop.querySelector('[aria-pressed="true"]:not([hidden])') : items()[0])?.focus(), 0); };
   btn.addEventListener("click", e=>{ e.stopPropagation(); pop.hidden ? open() : close(); });
@@ -19470,7 +19516,7 @@ $("#viewMenu").addEventListener("keydown", e=>{
   else if (e.key === "ArrowUp"){ e.preventDefault(); items[(i-1+items.length) % items.length]?.focus(); }
 });
 $("#filterPop").addEventListener("keydown", e=>{ if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeFilterPop(true); } });
-$("#addBtn").onclick = e=>{ e.stopPropagation(); addMenu.hidden ? openAddMenu($("#addBtn").getBoundingClientRect(), {}) : closeAddMenu(true); };
+$("#addBtn").onclick = e=>{ e.stopPropagation(); addMenu.hidden ? openAddMenu(standIn($("#addBtn")).getBoundingClientRect(), {}) : closeAddMenu(true); };
 $("#addGroup").onclick = ()=>createAt("group");
 $("#addType").onclick = ()=>createAt("type");
 $("#addCeremony").onclick = ()=>{ const people = team().filter(pp=>!pp.external).map(pp=>pp.id), id = newId("meet");
@@ -19537,7 +19583,7 @@ function cycleReview(key){
 $("#present").onclick = ()=>setPresent(!present);
 const menu = $("#fileMenu"), menuBtn = $("#fileMenuBtn");
 // A menu never runs off the screen: however it was placed, it's moved in from the side and scrolls when it's long.
-function menuFit(m){ if (m.hidden || !m.isConnected || !m.offsetHeight) return; m.style.maxHeight = ""; let r = m.getBoundingClientRect(); const fixed = getComputedStyle(m).position === "fixed", tall = m.scrollHeight + 4;
+function menuFit(m){ if (m.hidden || !m.isConnected || !m.offsetHeight || m.tagName === "DIALOG") return; m.style.maxHeight = ""; let r = m.getBoundingClientRect(); const fixed = getComputedStyle(m).position === "fixed", tall = m.scrollHeight + 4;
   if (fixed && r.right > innerWidth - 8) m.style.left = Math.max(8, innerWidth - r.width - 8) + "px";
   if (fixed && tall > innerHeight - r.top - 8 && innerHeight - r.top < 340) m.style.top = Math.max(8, innerHeight - 8 - Math.min(tall, 600)) + "px";
   r = m.getBoundingClientRect(); if (tall > innerHeight - r.top - 8) m.style.maxHeight = Math.max(160, Math.floor(innerHeight - r.top - 8)) + "px"; }
@@ -19549,9 +19595,10 @@ function miIcons(){ for (const [id, k] of Object.entries({link:"folder", newShar
 function miIcon(el, k){ if (!el || el.querySelector(".mic")) return; const t = [...el.childNodes].filter(n=>n.nodeType === 3), m = h("span",{class:"ml"}, t.map(n=>n.textContent).join("").trim()); t.forEach(n=>n.remove()); el.prepend(bdIcon(k, "mic"), m); }
 const menuItems = () => [...menu.querySelectorAll("button, label.mi[for], .mi input")].filter(x=>x.offsetParent !== null && !x.disabled);
 function openMenu(){ menu.hidden = false; menuBtn.setAttribute("aria-expanded","true"); setTimeout(()=>menuItems()[0]?.focus(),0); }
-function closeMenu(refocus){ if (menu.hidden) return; menu.hidden = true; menuBtn.setAttribute("aria-expanded","false"); if (refocus) menuBtn.focus(); }
+function closeMenu(refocus){ if (menu.hidden) return; menu.hidden = true; menuBtn.setAttribute("aria-expanded","false"); if (refocus){ const b = standIn(menuBtn); (isPhone() && !b.offsetWidth ? $("#source") : b).focus(); } }
 menuBtn.onclick = e=>{ e.stopPropagation(); menu.hidden ? openMenu() : closeMenu(); };
 $("#source").onclick = e=>{ e.stopPropagation(); if (!present) openMenu(); };
+for (const [m, b] of PHONE_FILE) $(m).onclick = ()=>$(b).click();
 document.addEventListener("click", e=>{ if (!menu.hidden && !e.target.closest("#menuwrap")) closeMenu(); });
 menu.addEventListener("click", e=>{ if (e.target.closest("button, label.mi[for]")) setTimeout(()=>closeMenu(),0); });
 menu.addEventListener("keydown", e=>{
@@ -19678,7 +19725,7 @@ document.addEventListener("keydown", e=>{
   else if (k==="n" && !mod && !e.altKey && !e.shiftKey){ e.preventDefault(); UI.notes = (UI.notes || "all") === "none" ? "all" : "none"; saveUI(); render(); setStatus(UI.notes === "none" ? "Notes hidden (N shows them)" : "Notes shown"); }
   else if (k==="f" && !mod && !e.altKey && !present && ["timeline","people","list"].includes(UI.ws)){ e.preventDefault(); $("#filterPop").hidden ? openFilterPop() : closeFilterPop(true); }
   else if (k==="v" && !mod && !e.altKey && ["timeline","people","list"].includes(UI.ws)){ e.preventDefault(); $("#viewMenu").hidden ? openViewMenu() : closeViewMenu(true); }
-  else if (k==="a" && !mod && !e.altKey && editable()){ e.preventDefault(); openAddMenu($("#addBtn").getBoundingClientRect(), {}); }
+  else if (k==="a" && !mod && !e.altKey && editable()){ e.preventDefault(); openAddMenu(standIn($("#addBtn")).getBoundingClientRect(), {}); }
   else if (UI.ws === "timeline" && !mod && !e.altKey && (e.key==="+" || e.key==="=")){ zoomIn(); }
   else if (UI.ws === "timeline" && !mod && !e.altKey && (e.key==="-" || e.key==="_")){ zoomOut(); }
   else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !mod && !e.altKey && !e.shiftKey && sel && ["bar","task","story"].includes(sel.type) && ["timeline","list"].includes(UI.ws) && !e.target.closest?.(".menu, #peek, details > summary")){ e.preventDefault(); stepItem(e.key === "ArrowDown" ? 1 : -1); }
@@ -19847,7 +19894,7 @@ function ezItem(tag = "section"){
   if (x.kind === "release") row("Status", x.out ? h("span",{class:"ezst"}, ezIcon("done"), "Out") : "Not out yet");
   row("Source", ezSource(x.src));
   const open = {bar:"Open full details", ms:"Open full details", gate:"Open full details", block:"Open full details", meeting:"Open full details", release:"Open full details", holiday:"Open the holidays", sprint:"Open the sprint", away:"Open their load"}[x.kind];
-  return h(tag,{class:"ezitem","aria-labelledby":"ezItemH"}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.kind === "away" ? `${x.name} is away` : x.name), h("button",{type:"button",class:"ezlink",id:"ezItemClose",onclick:ezClose}, "Close")),
+  return h(tag,{class:"ezitem","aria-labelledby":"ezItemH"}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.kind === "away" ? `${x.name} is away` : x.name), closeX({id:"ezItemClose",onclick:ezClose})),
     h("dl",{}, ...rows), x.kind === "bar" && UI.ws === "timeline" ? tlInside(x.b) : null, UI.ws === "theplan" ? tpDateWork(x) : null, h("div",{class:"ezacts"},
       h("button",{type:"button",class:"ezbtn",id:"ezItemOpen",onclick:()=>ezOpen(x)}, open),
       h("button",{type:"button",class:"ezbtn second",id:"ezItemAsk",onclick:()=>{ ezAsk = `About ${x.kind === "away" ? x.name + "'s time off" : `"${x.name}"`} (${ezSpan(x.s, x.e)}): `; ezAskNote = false; ezRedraw(); const i = $("#ezAskIn"); if (i){ i.focus(); i.setSelectionRange?.(i.value.length, i.value.length); } }}, "Ask for a change"))); }
@@ -19948,9 +19995,21 @@ const EZ_ABOUT = {"tab-today":"What's stuck, late or due, and your own list","ta
   "delivery-gates":"What has to be true before work can go on","delivery-risks":"What could go wrong","set-meetings":"Meetings that repeat","set-types":"Sprints, ceremonies and other set times","updates-notes":"What to tell customers","delivery-snapshots":"The plan as it was",
   "set-details":"Name, start date and length","set-tags":"Labels for the plan's items","set-cards":"What each card shows","set-guide":"One question to start, for your assistant","set-jira":"Where Jira's work comes from"};
 function renderMore(){ const go = (id, label, run) => h("button",{type:"button",class:"ezbtn second sm",id,onclick:run}, label);
+  const page = (b, attr = "data-page") => h("li",{}, h("button",{type:"button",[attr]:b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""),
+    ...[...b.querySelectorAll(":scope > .tbadge, :scope > .warnc")].filter(x=>!x.hidden && x.title).map(x=>h("em",{}, x.title))));
+  const pins = navPins(), pinned = h("section",{id:"ezPinned"}, h("h2",{}, "Pinned"), h("ul",{}, ...pins.map(id=>page($("#" + id), "data-pinpage"))),
+    h("button",{type:"button",class:"ezlink",id:"ezPinsGo",onclick:()=>{ goWs("settings"); showNav(true); }}, pins.length ? "Change pinned pages" : "Pin pages"));
   $("#moreWs").replaceChildren(ezPage(ezSlab("Everything else", h("p",{class:"sub"}, `${EASY_MORE.length + MAIN_NAV.pages.length} pages for a closer look. Find knows the old page names too.`)), true,
+    present ? null : phoneActs(),
     h("div",{class:"homebar",id:"ezMoreGo"}, go("ezFind", "Find anything", e=>{ e.stopPropagation(); openFind(); }), go("ezHelp", "Help and shortcuts", ()=>openHelp()), go("ezNews", "What's new", ()=>$("#whatsNew").click())),
-    h("div",{class:"ezcols",id:"ezMore"}, h("section",{}, h("h2",{}, "At a glance"), h("ul",{}, ...EASY_MORE.map(([k, l, say])=>h("li",{}, h("button",{type:"button","data-page":k,onclick:()=>{ goWs(k); window.scrollTo?.(0, 0); }}, h("b",{}, l), h("span",{}, say)))))), ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>h("li",{}, h("button",{type:"button","data-page":b.id,onclick:()=>b.click()}, h("b",{}, b.querySelector(".snl").textContent), h("span",{}, EZ_ABOUT[b.id] || ""))))))))));  }
+    h("div",{class:"ezcols",id:"ezMore"}, pinned, h("section",{}, h("h2",{}, "At a glance"), h("ul",{}, ...EASY_MORE.map(([k, l, say])=>h("li",{}, h("button",{type:"button","data-page":k,onclick:()=>{ goWs(k); window.scrollTo?.(0, 0); }}, h("b",{}, l), h("span",{}, say)))))), ...MAIN_NAV.groups.map(g=>h("section",{}, h("h2",{}, g.querySelector(".snh .snl").textContent), h("ul",{}, ...[...g.querySelectorAll(".snp")].map(b=>page(b)))))))); }
+// The top bar's own actions, which a phone keeps here. Each presses the real button, so they can't disagree.
+function phoneActs(){
+  const press = (id, ...kids) => { const b = $("#" + id); return h("button",{type:"button",class:"ezbtn second" + (b.closest(".edit") ? " edit" : ""),id:"ph-" + id,"data-for":id,disabled:b.disabled,"aria-haspopup":b.getAttribute("aria-haspopup"),onclick:e=>{ e.stopPropagation(); b.click(); }}, ...kids); };
+  const me = meId(), pp = me && personById(me), you = press("meBtn", pp ? h("i",{class:"ini","aria-hidden":"true"}, pp.initials) : null, pp ? personName(me) : "You", $("#meBtn .wn-dot").hidden ? null : h("span",{class:"wn-dot"}));
+  you.setAttribute("aria-label", $("#meBtn").getAttribute("aria-label") || "You");
+  return h("div",{class:"homebar phoneacts",id:"phoneActs",role:"group","aria-label":"This plan"}, press("addBtn", "Add"), press("undo", "Undo"), press("redo", "Redo"), press("fileMenuBtn", "File"), you,
+    $("#assistantChanges").hidden ? null : press("assistantChanges", $("#assistantChanges").textContent)); }
 // Ask: your assistant answers in the private folder you connected. Not connected, the button copies the question for it.
 const ezAskCopy = () => [`Use the sightline-plan skill. ${ezAsk.trim()}`, "", askFresh(), "Propose the changes for me to review in Sightline. Don't edit the plan file directly."].join("\n");
 async function ezSend(){
@@ -19985,9 +20044,9 @@ drawOtherTools(); window.addEventListener("storage", e=>{ if (e.key === TOOLS_KE
 $("#navHome").onclick = ()=>goWs("boards");
 window.addEventListener("resize", (()=>{ let t = 0; return ()=>{ clearTimeout(t); t = setTimeout(()=>{ if (["upcoming", "theplan"].includes(UI.ws) || tlSimple()) renderEasyKept(); }, 150); }; })());
 
-// ================= every other page: its answer on top, your pages in a row, then the page =================
-// Same top as the simple pages. The row holds the pages you pinned (up to five), Settings, and the page you're on when it
-// isn't one of them; Change opens the menu of every page. Presenting shows the page alone.
+// ================= every other page: its answer on top, the way back and its switch, then the page =================
+// Same top as the simple pages. The row under it leads back to More and holds what this page lets you switch. Every page
+// is listed on More, pinned ones first; the \ key opens the list over the page. Presenting shows the page alone.
 const isPaged = () => !present && !isEasy();
 { const ask = h("div",{class:"ez",id:"pageAsk",hidden:true}); $("#ws-plan").after(ask); }
 const pageBtn = () => MAIN_NAV.parts.find(pageOn), pageLabel = () => { const p = homeOf(curPart()), b = p && p.id === "set-home" ? pageBtn() : curPage(); return p && p.name || (b ? b.querySelector(".snl").textContent : "Timeline"); };
@@ -20145,25 +20204,20 @@ function pageSide(){      // what this page lets you switch, at the right of the
   const out = [homeOf(curPart())?.easy ? null : homeSwitch()].filter(Boolean), pick = (label, ...bs) => h("div",{class:"pick",role:"group","aria-label":label}, ...bs), one = (id, t, on, run) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(on),onclick:run}, t);
   if (UI.ws === "today"){ const me = meId(), mine = todayScope() === "me";
     out.push(pick("Whose work", one("tTeam", "Whole team", !mine, ()=>{ UI.todayScope = "team"; saveUI(); render(); }), one("tMe", me ? "Just mine" : "Just mine…", mine, ()=>{ if (!me){ whoAmI(null, ()=>{ UI.todayScope = "me"; saveUI(); render(); }); return; } UI.todayScope = "me"; saveUI(); render(); }))); }
-  if (document.body.classList.contains("nobar")) out.push(h("button",{type:"button",class:"ezbtn second sm",id:"pgFind","data-for":"findBtn","aria-haspopup":"dialog",title:keysIn("Find anything, or an action by name (/ or Ctrl+K)"),onclick:e=>{ e.stopPropagation(); $("#findPop").hidden ? openFind() : closeFind(); }}, "Find"));
   return out; }
 let pageTopKey = "";
 function renderPageTop(){
   const top = $("#pageTop"), on = isPaged(); top.hidden = $("#pageAsk").hidden = !on;
   if (!on){ if (pageTopKey){ pageTopKey = ""; top.replaceChildren(); $("#pageAsk").replaceChildren(); } return; }
-  const H = pageHead(), cur = curPage(), inEasy = !!(homeOf(curPart()) || {}).easy, pins = navPins(), settings = workspaceGroup() === "settings", ids = cur && !pins.includes(cur.id) && !settings ? [...pins, cur.id] : pins, back = wayBack();
-  const marks = b => [...b.querySelectorAll(":scope > .tbadge, :scope > .warnc")].filter(x=>!x.hidden).map(x=>[(x.querySelector(".vh") ? x.firstChild.textContent : x.textContent).replace("⚠ ", ""), x.title]);
-  const tabs = (inEasy ? [] : ids).map(id=>{ const b = $("#" + id); return [id, b.querySelector(".snl").textContent, b.title, b === cur, marks(b)]; });
-  const key = JSON.stringify([UI.ws, curPart(), H.title, H.sub, H.full, H.key, tabs, settings, navShown, !!back, UI.ws === "today" && [todayScope(), meId()]]);
-  if (key !== pageTopKey){ pageTopKey = key; const a = document.activeElement, id = a && top.contains(a) ? a.id : "", at = top.querySelector(".pgtabs")?.scrollLeft || 0;
+  const H = pageHead(), inEasy = !!(homeOf(curPart()) || {}).easy, back = wayBack(), inSettings = UI.ws !== "settings" && (homeOf(curPart()) || {}).id === "set-home";
+  const key = JSON.stringify([UI.ws, curPart(), H.title, H.sub, H.full, H.key, !!back, UI.ws === "today" && [todayScope(), meId()]]);
+  if (key !== pageTopKey){ pageTopKey = key; const a = document.activeElement, id = a && top.contains(a) ? a.id : "", to = (id, label, ws) => h("button",{type:"button",class:"ezbtn second",id,onclick:()=>goWs(ws)}, bdIcon("back"), label);
     top.classList.toggle("full", !!H.full);
     top.replaceChildren(ezSlab(H.title, H.sub ? h("p",{class:"sub",id:"pageSub"}, H.sub) : null, H.act || null), h("div",{class:"pgbar"},
-      inEasy ? homeSwitch() : h("nav",{class:"pgtabs",id:"pgTabs","aria-label":"Your pages"}, ...tabs.map(([k, label, title, here, ms])=>h("button",{type:"button",id:"pg-" + k,"aria-current":here ? "page" : null,title:title || null,onclick:()=>$("#" + k).click()}, label, ...ms.map(([t, say])=>h("span",{class:"n",title:say || null}, t)))),
-        h("button",{type:"button",id:"pg-settings","aria-current":settings ? "page" : null,onclick:()=>goWs("settings")}, "Settings"),
-        h("button",{type:"button",class:"ezlink",id:"pgMenu","aria-expanded":String(navShown),"aria-controls":"sidenav",title:"Every page, and the ones you keep here (\\)",onclick:()=>showNav(!navShown)}, "All pages"),
+      h("div",{class:"pgback"}, to("pgToMore", "More", "more"), inSettings ? to("pgSettings", "Settings", "settings") : null,
         back ? h("button",{type:"button",class:"ezlink",id:"pgBack",title:"Put the page, filters, zoom and scroll back as they were before you went there",onclick:()=>backWhereIWas()}, "Back to where I was") : null),
+      inEasy ? homeSwitch() : null,
       h("div",{class:"pgside"}, ...pageSide())));
-    const nav = top.querySelector(".pgtabs"); if (nav && nav.scrollWidth > nav.clientWidth){ nav.scrollLeft = at; const c = nav.querySelector('[aria-current="page"]'); if (c && (c.offsetLeft < at || c.offsetLeft + c.offsetWidth > at + nav.clientWidth)) nav.scrollLeft = Math.max(0, c.offsetLeft - 24); }      // the page you're on is always in sight
     if (id) $("#" + CSS.escape(id))?.focus({preventScroll:true}); }
   drawPageAsk(); }
 function drawPageAsk(force){ const box = $("#pageAsk"); if (!isPaged()) return; const key = `${ezAskNote}|${!!(AM && AM.dir)}`; if (!force && box.dataset.key === key && box.childElementCount) return;
@@ -20295,7 +20349,7 @@ function openActivity(said = ""){
     h("details",{id:"daHow",open:!I && !daAsk}, h("summary",{}, "Share your own work"), h("p",{class:"hint"}, "Each person shares from their own computer and picks the projects. Anyone who can open the plan's folder can read what's shared: titles, one line on what's happening, and who's on it. Code, commits and notes stay in Dailies."),
       h("ol",{}, h("li",{}, "Get the helper. It needs Python and Dailies on your computer. ", h("button",{type:"button",class:"btn sm",id:"daHelper",disabled:!DAILIES_HELPER.text,onclick:()=>download(DAILIES_HELPER.text, DAILIES_HELPER.name, "text/x-python")}, "Download the helper")),
         h("li",{}, "See your Dailies projects: ", cmd(`${py} share "path/to/plan.json"`)), h("li",{}, "Add the names you want to share: ", cmd(`${py} share "path/to/plan.json" "Search"`)), h("li",{}, "Keep it fresh: ", cmd(`${py} install`)), h("li",{}, "Stop at any time: ", cmd(`${py} stop "path/to/plan.json"`)))),
-    h("div",{class:"dlg-actions"}, h("button",{type:"button",class:"btn",id:"daClose",onclick:shut}, "Close")));
+    closeX({id:"daClose",class:"winx dlgx",onclick:shut}));
   dlg.addEventListener("close", ()=>{ dlg.remove(); document.querySelector('[data-set="activity"]')?.focus({preventScroll:true}); });
   document.body.append(dlg); dlg.showModal(); (dlg.querySelector(".btn.primary") || dlg.querySelector("#daClose")).focus(); }
 
@@ -20338,7 +20392,7 @@ function tpTry(id, what, run, quiet){
     tpTrial.moved = moved; tpTrial.others = others.length;
     tpTrial.say = me && was && (me.s !== was.s || me.e !== was.e) ? me.s === was.s ? `${me.name} would finish ${fmtDay(me.e)}${by(me.e - was.e)}.` : `${me.name} would run ${ezSpan(me.s, me.e)}${by(me.s - was.s)}.` : others.length || ms.length ? "" : "Nothing else moves.";
     tpTrial.also = [others.length ? `This also moves ${tpNames(others.map(x=>x.name))}.` : "", ms.length ? `${ms.length === 1 ? ms[0].label + " moves too" : `${ms.length} dates move too`}.` : ""].filter(Boolean).join(" ");
-    tpTrial.warn = fresh.length ? fresh[0].text + (fresh.length > 1 ? `, and ${ezN(fresh.length - 1, "more thing")} to look at` : "") + "." : ""; });
+    tpTrial.warn = fresh.length ? fresh[0].text + (fresh.length > 1 ? `, and ${ezN(fresh.length - 1, "more warning")}` : "") + "." : ""; });
   return tpTrial; }
 // Move a project to start on a day, or end on one. What's inside goes with it; Jira's own dates never move.
 function tpMove(id, mode, day, quiet){
@@ -20514,7 +20568,7 @@ function tpCard(ix){
     tile("start", bdCal(r.s, true), fmtDay(r.s), r.s > ix.t ? "Starts" : "Started"), tile("end", bdCal(r.e, true), fmtDay(r.e), r.done ? "Ended" : r.late ? "Was due" : "Ends"), tile("status", ezIcon(r.late ? "need" : r.st[0], "var(--bd-side)"), stw, "Status"),
     tile("after", bdIcon("link"), after.length ? after.length > 1 ? `${after.length} projects` : after[0].name : "Nothing", "Waits for", after.length ? tpNames(after.map(x=>x.name), 4) : "nothing"), tile("lane", tpTeamPic(team.name, team.ink), lane ? lane.name || "Workstream" : "None", "Workstream"));
   const open = (x, note) => h("li",{}, h("button",{type:"button",onclick:()=>tpPick(x.id)}, x.st ? ezIcon(x.st[0]) : null, h("span",{}, x.name), h("small",{}, note || (x.e ? fmtDay(x.e) : "")))), sec = (t, ...k) => h("section",{}, h("h3",{}, t), ...k), u = updatesFor("bar:" + b.id)[0], gates = (b.waitsFor || []).map(gateById).filter(Boolean);
-  return h("aside",{class:"tpcard",id:"tpCard","aria-labelledby":"tpCardH"}, h("div",{class:"tpch"}, bdMarks(xs.length ? kinds : [tpKind(r)], r.done ? {icon:"check", most:24} : prog || xs.length ? {say:pct + "%", most:24} : bdTeamMid(team.name || r.name)), h("div",{class:"w"}, h("h2",{id:"tpCardH",tabindex:"-1"}, barTitle(b)), h("p",{}, r.done ? "Done" : r.late ? `${bdDays(-left)} late` : r.s > ix.t ? `Starts ${bdLeft(r.s - ix.t)}` : `Ends ${bdLeft(left)}`)), h("button",{type:"button",class:"ezlink",id:"tpCardX",onclick:tpClose}, "Close")),
+  return h("aside",{class:"tpcard",id:"tpCard","aria-labelledby":"tpCardH"}, h("div",{class:"tpch"}, bdMarks(xs.length ? kinds : [tpKind(r)], r.done ? {icon:"check", most:24} : prog || xs.length ? {say:pct + "%", most:24} : bdTeamMid(team.name || r.name)), h("div",{class:"w"}, h("h2",{id:"tpCardH",tabindex:"-1"}, barTitle(b)), h("p",{}, r.done ? "Done" : r.late ? `${bdDays(-left)} late` : r.s > ix.t ? `Starts ${bdLeft(r.s - ix.t)}` : `Ends ${bdLeft(left)}`)), closeX({id:"tpCardX",onclick:tpClose})),
     h("div",{class:"tpcb"}, tiles, can && tpEdit && tpEdit !== "dailies" ? tpEditor(r, L, after) : null, (W=>W.length ? h("ul",{class:"tpwhy"}, ...W.slice(0, 4).map(w=>h("li",{title:w.text}, bdWhyPic(w), h("span",{}, w.rank === 0 ? w.text.replace(/^.* is stuck: /, "Stuck: ") : bdWhySay(r, w))))) : null)(r.why.filter(w=>w.rank !== 2)), daSection(b), can && tpEdit === "dailies" ? daEditor(b) : null,
     tpTrial && tpTrial.plan ? null : tpInside(b, xs, kinds, prog),
     gates.length ? sec("Must be true first", h("ul",{class:"tpls"}, ...gates.map(g=>h("li",{}, h("button",{type:"button",onclick:()=>goTo("gate", g.id)}, tpDisc("gate"), h("span",{}, g.gate || "Gate"), h("small",{}, validIso(g.date) ? fmtDay(isoToDay(g.date)) : "No date")))))) : null,
@@ -20907,10 +20961,10 @@ function bdFacts(){ const ix = tpIndex(), t = ix.t; if (bdMemo && bdMemo.ix === 
   const live = ix.rows.filter(r=>!r.done), kind = r => r.done ? "done" : r.st[0] === "stuck" || r.late ? "late" : r.st[0] === "todo" ? "todo" : "going", hot = r => !r.done && (r.late || r.st[0] === "stuck");
   const teams = S.lanes.map(l=>({id:l.id, name:l.name || "Workstream", rows:ix.rows.filter(r=>r.lane === l.id && (!r.done || W.has(r.id)))})).filter(x=>x.rows.length).map(x=>({...x, late:x.rows.filter(r=>!r.done && r.late).length, stuck:x.rows.filter(r=>!r.done && !r.late && r.st[0] === "stuck").length, look:x.rows.filter(r=>!r.done && r.why.length).length}));
   return bdMemo = {ix, t, gen:calGen, live, won, teams, kind, hot, dates:tpDates(t, t + 90)}; }
-const bdHot = x => [x.late ? `${x.late} late` : "", x.stuck ? `${x.stuck} stuck` : ""].filter(Boolean).join(", ") || (x.look ? `${x.look} to look at` : "On track");
+const bdHot = x => [x.late ? `${x.late} late` : "", x.stuck ? `${x.stuck} stuck` : ""].filter(Boolean).join(", ") || (x.look ? ezN(x.look, "needs a look", "need a look") : "On track");
 const bdOnPlan = id => { tpSel = id; tpEdit = ""; tpOnly = ""; tpSince = ""; tpFind = ""; goWs("theplan"); $("#tpCardH")?.focus({preventScroll:true}); };
 const bdOpen = id => bdIn("bar:" + id);
-const bdRow = r => ({r, st:r.late ? "need" : r.st[0], text:`${r.name}, ${r.done ? "done" : r.late ? "was due " + fmtDay(r.e) : r.st[0] === "stuck" ? "stuck, ends " + fmtDay(r.e) : r.st[0] === "todo" ? `starts ${fmtDay(r.s)}, ends ${fmtDay(r.e)}` : "ends " + fmtDay(r.e)}`});
+const bdRow = r => ({r, st:r.late ? "need" : r.st[0], text:`${r.name}, ${r.done ? "done" : r.late ? "was due " + fmtDay(r.e) : r.st[0] === "stuck" ? "stuck, ends " + fmtDay(r.e) : r.st[0] !== "todo" ? "ends " + fmtDay(r.e) : r.s < todayDay() ? `ends ${fmtDay(r.e)}, should have started ${fmtDay(r.s)}` : `starts ${fmtDay(r.s)}, ends ${fmtDay(r.e)}`}`});
 
 // ---- the pictures ----
 // One ring for a team, one mark for each project (36 at most, in proportion): done, going, late or stuck, not started.
@@ -21057,7 +21111,7 @@ function bdTileEl(x, i, F, o = {}){ const P = BD_P[x.k], {w, h:y} = bdSize(x.z),
     ...(raw ? body : [h("header",{}, h("h2",{}, h("button",{type:"button",class:"bdttl","data-bd":`w:${x.k}:${i}`,"aria-label":`${title}: ${x.k === "one" ? "open it" : "see all of it"}`,onclick:()=>bdInto(x, F)}, h("span",{}, title), bdE("svg", {viewBox:"0 0 10 16", "aria-hidden":"true"}, bdE("path", {d:"M2 2l6 6-6 6", style:"fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"}))))), h("div",{class:"bdp"}, ...body)]), pick, tools); }
 
 // ---- the windows ----
-function bdDialog(id, title, ...kids){ document.getElementById(id)?.remove(); const from = document.activeElement, key = from && from.getAttribute && from.getAttribute("data-bd"), dlg = h("dialog",{id,class:"ez bd bddlg","aria-labelledby":id + "H"}, h("div",{class:"bdh"}, h("h2",{id:id + "H",tabindex:"-1"}, title), h("button",{type:"button",class:"ezbtn second",onclick:()=>dlg.close()}, "Close")), ...nonNull(...kids));
+function bdDialog(id, title, ...kids){ document.getElementById(id)?.remove(); const from = document.activeElement, key = from && from.getAttribute && from.getAttribute("data-bd"), dlg = h("dialog",{id,class:"ez bd bddlg","aria-labelledby":id + "H"}, h("div",{class:"bdh"}, h("h2",{id:id + "H",tabindex:"-1"}, title), closeX({onclick:()=>dlg.close()})), ...nonNull(...kids));
   dlg.addEventListener("close", ()=>{ dlg.remove(); (from && from.isConnected ? from : key && document.querySelector(`#boardsWs [data-bd="${CSS.escape(key)}"]`))?.focus?.({preventScroll:true}); }); dlg.addEventListener("click", e=>{ if (e.target === dlg) dlg.close(); });
   document.body.append(dlg); dlg.showModal(); dlg.scrollTop = 0; return dlg; }
 // ================= going in: what a mark is made of =================
@@ -21074,18 +21128,21 @@ function bdOut(n){ bdPath = bdPath.slice(0, n); bdOpenAll = {}; renderEasy(); sy
 function bdInto(x, F){ if (x.k === "one"){ const r = bdOne(x, F); if (r) bdIn("bar:" + r.id); return; } if (x.k === "q" || x.k === "todo"){ goWs("foryou"); window.scrollTo?.(0, 0); return; } bdIn(x.k === "ok" ? "teams" : "pic:" + x.k); }
 
 // ---- things you can press: a picture of each, its name, and where it stands in words ----
-const bdSt = r => r.done ? "done" : r.late ? "need" : r.st[0], bdSayRow = r => r.done ? "Done" : r.late ? `${bdDays(todayDay() - r.e)} late` : r.st[0] === "stuck" ? "Stuck" : r.st[0] === "todo" ? `Starts ${fmtDay(r.s)}` : `Ends ${fmtDay(r.e)}`;
+const bdSt = r => r.done ? "done" : r.late ? "need" : r.st[0], bdSayRow = r => r.done ? "Done" : r.late ? `${bdDays(todayDay() - r.e)} late` : r.st[0] === "stuck" ? "Stuck" : r.st[0] === "todo" ? `${r.s < todayDay() ? "Should have started" : "Starts"} ${fmtDay(r.s)}` : `Ends ${fmtDay(r.e)}`;
+// When a project ends, in the tense that's true; under it, what else there is to say about its dates.
+const bdEndSay = r => `${r.e < todayDay() ? "Was due" : "Ends"} ${fmtDay(r.e)}`;
+const bdEndMore = r => r.late ? `${bdDays(todayDay() - r.e)} late` : r.st[0] === "stuck" ? "Stuck" : r.st[0] !== "todo" ? "" : `${r.s < todayDay() ? "Should have started" : "Starts"} ${fmtDay(r.s)}`;
 const bdPress = (p, q) => !!q.late - !!p.late || (q.st[0] === "stuck") - (p.st[0] === "stuck") || !!q.why.length - !!p.why.length || p.done - q.done || (p.st[0] === "todo") - (q.st[0] === "todo") || p.e - q.e;      // what needs a look first, then what's going
 function bdInside(F, b){ const m = F.inside || (F.inside = new Map()); if (!m.has(b.id)) m.set(b.id, tlWork(b).map(x=>({...x, late:x.st[0] !== "done" && x.at < F.t}))); return m.get(b.id); }
 const bdKind = x => x.st[0] === "done" ? "done" : x.st[0] === "stuck" || x.late ? "late" : x.st[0] === "todo" ? "todo" : "going";
 function bdBarRing(F, r){ const xs = bdInside(F, r.b); return bdMarks(xs.length ? xs.map(bdKind) : [F.kind(r)], r.done ? {icon:"check"} : xs.length ? {say:Math.round(xs.filter(x=>x.st[0] === "done").length / xs.length * 100) + "%"} : bdTeamMid(r.name)); }
 const bdDateWord = x => ({release:"Release", gate:"Must be true by then", ms:"Milestone", holiday:"Day off", sprint:"Sprint"})[x.kind] || "", bdLeft = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n > 0 ? `in ${bdDays(n)}` : `${bdDays(-n)} ago`;
-const bdOfBar = (F, r, say) => ({key:"in:" + r.id, go:()=>bdIn("bar:" + r.id), pic:()=>bdBarRing(F, r), name:r.name, st:bdSt(r), say:say || bdSayRow(r)});
+const bdOfBar = (F, r, say, more) => ({key:"in:" + r.id, go:()=>bdIn("bar:" + r.id), pic:()=>bdBarRing(F, r), name:r.name, st:bdSt(r), say:say || bdSayRow(r), more});
 const bdOfTeam = (F, x) => ({key:"in:" + x.id, go:()=>bdIn("team:" + x.id), pic:()=>bdRing(x.rows, F, bdTeamMid(x.name)), name:x.name, st:bdTeamSt(x), say:bdHot(x)});
 const bdOfDate = (F, x, say) => ({key:`in:${x.kind}:${x.id}`, go:["ms", "gate", "release"].includes(x.kind) ? ()=>bdIn(`date:${x.kind}:${x.id}`) : null, pic:()=>bdCal(x.kind === "sprint" ? x.e : x.s, true), name:x.name, say:say || `${bdDateWord(x)}, ${bdLeft(x.s - F.t)}`});
 const bdOfPerson = (p, say, st) => ({key:"in:p:" + p.id, go:()=>bdIn("person:" + p.id), pic:()=>bdFace(p), name:p.name, st, say});
 const bdOfWork = x => ({key:"in:" + x.k, go:()=>bdIn(x.k), name:x.name, st:x.late ? "need" : x.st[0], who:x.ids.length ? personById(x.ids[0]) : null, whoSay:x.who, say:x.st[0] === "done" ? "Done" : x.late ? `Late, due ${x.when}` : x.when});
-const bdCard = o => h(o.go ? "button" : "div",{type:o.go ? "button" : null,class:"bdcard","data-bd":o.key,onclick:o.go || null}, h("span",{class:"pic"}, o.pic()), h("span",{class:"w"}, h("b",{title:o.name}, o.name), h("span",{class:"bdst"}, o.st ? ezIcon(o.st, "var(--bd-side)") : null, o.say)));
+const bdCard = o => h(o.go ? "button" : "div",{type:o.go ? "button" : null,class:"bdcard","data-bd":o.key,onclick:o.go || null}, h("span",{class:"pic"}, o.pic()), h("span",{class:"w"}, h("b",{title:o.name}, o.name), h("span",{class:"bdst"}, o.st ? ezIcon(o.st, "var(--bd-side)") : null, o.say), o.more ? h("span",{class:"bdmore"}, o.more) : null));
 // A dozen at first, then all of them, up to 120. Only what's shown is drawn, so thousands cost nothing.
 function bdGroup(key, title, xs, o = {}){ if (!xs.length) return null; const few = o.few || BD_CARDS, all = !!bdOpenAll[key], shown = xs.slice(0, all ? BD_ALL : xs.length <= few + 2 ? few + 2 : few), left = xs.length - shown.length;
   return h("section",{class:"bdsec","aria-label":title}, title ? h("h2",{}, title, xs.length > few ? h("small",{}, xs.length.toLocaleString("en-US")) : null) : null, h("div",{class:"bdcards"}, ...shown.map(bdCard)),
@@ -21120,7 +21177,7 @@ const BD_IN = {
   bar:(id, F)=>{ const b = barById(id); if (!b) return null; return {name:chartLabel(b), draw:()=>{ const r = F.ix.by.get(id) || asReading(()=>tpRow(b)), xs = bdInside(F, b), done = xs.filter(x=>x.st[0] === "done").length, ps = r.who.map(personById).filter(Boolean), left = r.e - F.t, top = F.ix.by.has(id);
       const befo = (b.dependsOn || []).map(x=>F.ix.by.get(x)).filter(Boolean), next = F.ix.rows.filter(x=>(x.b.dependsOn || []).includes(id)), gates = (b.waitsFor || []).map(g=>bdFindDate(F, "gate", g)).filter(Boolean), ms = S.milestones.filter(m=>(m.after || []).includes(id)).map(m=>bdFindDate(F, "ms", m.id)).filter(Boolean), u = updatesFor("bar:" + id)[0];
       const why = r.why.filter(w=>w.rank !== 2).slice(0, 4), st = r.done ? "Done" : r.late ? "Late" : r.st[1];
-      return [bdScenePage({name:r.name, sub:[(S.lanes.find(l=>l.id === b.lane) || {}).name, why.length ? ezN(why.length, "thing") + " to look at" : "", daOf(id)?.live.length ? "being worked on now" : ""].filter(Boolean).join(", "), each:xs.length ? "One mark for each piece of work" : "", stuck:xs.some(x=>x.st[0] === "stuck"), dials:[
+      return [bdScenePage({name:r.name, sub:[(S.lanes.find(l=>l.id === b.lane) || {}).name, why.length > 1 ? `needs a look for ${why.length} reasons` : why.length ? "needs a look" : "", daOf(id)?.live.length ? "being worked on now" : ""].filter(Boolean).join(", "), each:xs.length ? "One mark for each piece of work" : "", stuck:xs.some(x=>x.st[0] === "stuck"), dials:[
           {pic:bdCal(r.s), name:r.s > F.t ? "Starts" : "Started", say:bdLeft(r.s - F.t)}, {pic:bdBarRing(F, r), name:xs.length ? `${done} of ${xs.length} done` : st, st:xs.length ? bdSt(r) : null, say:xs.length ? st : "Nothing inside it yet"},
           {pic:bdCal(r.e), name:r.done ? "Ended" : r.late ? "Was due" : "Ends", st:r.late ? "need" : null, say:r.done ? fmtDay(r.e) : r.late ? `${bdDays(-left)} late` : bdLeft(left)}, {pic:bdFacesPic(ps), name:ps.length ? tpNames(ps.map(p=>p.name), 1) : "No one yet", key:"in:who", say:ps.length === 1 ? "See their work" : "", go:ps.length === 1 ? ()=>bdIn("person:" + ps[0].id) : null}]}),
         why.length ? h("section",{class:"bdsec","aria-label":"Look at this"}, h("h2",{}, "Look at this"), h("div",{class:"bdlooks"}, ...why.map(w=>{ const k = BD_WHY[w.rank]; return h("div",{class:"bdlook"}, h("span",{class:"p",style:{"--c":BD_INK[k[1]][0], "--k":BD_INK[k[1]][1]}}, bdIcon(k[0])), h("span",{class:"w"}, h("b",{}, w.short), h("span",{class:"sub"}, w.text))); }))) : null,
@@ -21143,11 +21200,14 @@ const BD_IN = {
   late:(id, F)=>({name:"Late", draw:()=>{ const rows = F.live.filter(r=>r.late); return bdProjects(F, rows, {name:rows.length ? `${ezN(rows.length, "project is", "projects are")} late` : "Nothing is late", sub:rows.length ? "The longest late are first" : ""}); }}),
   person:(id, F)=>{ const p = personById(id); if (!p) return null; return {name:p.name, draw:()=>{ const rows = F.live.filter(r=>r.who.includes(id)), off = ezAway(p, F.t, F.t + 90), L = bdLoad(F), me = L.xs.find(x=>x.p.id === id);
       return [...bdProjects(F, rows, {name:p.name, sub:[rows.length ? `On ${ezN(rows.length, "project")}` : "Not on a project right now", me && L.pointed ? `${me.v} of ${ezN(me.cap, "point")} in ${ezCut(L.sp.name, 40)}` : ""].filter(Boolean).join(", ")}), bdGroup("away", "Time off", off.map(x=>({key:"in:off:" + x.s, pic:()=>bdCal(Math.max(F.t, x.s), true), name:ezSpan(Math.max(F.t, x.s), x.e), say:x.s <= F.t ? "Away now" : bdLeft(x.s - F.t)})), {few:6})]; }}; },
-  pic:(k, F)=>{ if (!Object.hasOwn(BD_P, k) || ["ok", "one", "q", "todo"].includes(k)) return null; const name = BD_P[k].t; return {name, draw:()=>{ const xs = BD_P[k].w(F, {k}), card = (x, i) => x.r ? {...bdOfBar(F, x.r, x.say), st:x.st === "date" ? null : x.st === "stuck" || x.st === "need" || x.st === "done" ? x.st : bdSt(x.r), key:"in:" + i} : x.p ? {...bdOfPerson(x.p, x.say, x.st === "need" ? "need" : null), key:"in:" + i} : x.d ? {...bdOfDate(F, x.d, x.say), key:"in:" + i} : {key:"in:" + i, pic:()=>ezIcon(x.st === "date" ? "todo" : x.st, "var(--bd-side)"), name:x.text, say:""}, cards = xs.map(card);
+  pic:(k, F)=>{ if (!Object.hasOwn(BD_P, k) || ["ok", "one", "q", "todo"].includes(k)) return null; const name = BD_P[k].t; return {name, draw:()=>{ const xs = BD_P[k].w(F, {k}), byEnd = k === "weeks" || k === "tl", card = (x, i) => x.r ? {...(byEnd ? bdOfBar(F, x.r, bdEndSay(x.r), bdEndMore(x.r)) : bdOfBar(F, x.r, x.say)), st:x.st === "date" ? null : x.st === "stuck" || x.st === "need" || x.st === "done" ? x.st : bdSt(x.r), key:"in:" + i} : x.p ? {...bdOfPerson(x.p, x.say, x.st === "need" ? "need" : null), key:"in:" + i} : x.d ? {...bdOfDate(F, x.d, x.say), key:"in:" + i} : {key:"in:" + i, pic:()=>ezIcon(x.st === "date" ? "todo" : x.st, "var(--bd-side)"), name:x.text, say:""}, cards = xs.map(card);
       if (k !== "weeks" && k !== "tl") return [bdPlain(name, BD_SAY[k] ? BD_SAY[k](F, xs) : ""), cards.length ? bdGroup("all", "", cards, {few:24}) : BD_SAY[k] ? null : h("p",{class:"muted"}, "Nothing here right now.")];
       const m = mondayOf(F.t), by = new Map(); xs.forEach((x, i)=>{ const w = x.r.late ? -1 : Math.floor((x.r.e - m) / 7), g = w < 0 ? "Late" : w === 0 ? "This week" : w === 1 ? "Next week" : w < 12 ? `Week of ${fmtDay(m + w * 7)}` : "Later"; if (!by.has(g)) by.set(g, []); by.get(g).push(cards[i]); });
       return [bdPlain(name, cards.length ? `${ezN(cards.length, "project")}, by when ${cards.length === 1 ? "it finishes" : "they finish"}` : "Nothing finishes soon"), ...[...by].map(([g, L])=>bdGroup(g, g, L, {few:6}))]; }}; } };
-const BD_SAY = {look:(F, xs)=>xs.length ? `${ezN(xs.length, "project")}, most pressing first` : "Nothing needs a look", who:F=>{ const n = bdAway(F).away.length; return n ? `${ezN(n, "person", "people")} away in the next two weeks` : "Everyone's here for the next two weeks"; }, date:(F, xs)=>`${ezN(xs.length, "date")} in the next three months`, load:F=>bdLoad(F).pointed ? `Points in ${ezCut(bdLoad(F).sp.name, 40)}, most room first` : "Projects each person is on, most room first", won:(F, xs)=>`${ezN(xs.length, "project")} in the last 30 days`, moved:(F, xs)=>xs.length ? "The biggest moves this week are first" : "No end dates moved this week"};
+// The list holds two kinds, so each is counted by its own name: "need a look" means here what it means on The plan.
+const bdSayLooks = xs => { const look = xs.filter(x=>x.r.why.length).length, free = xs.length - look;
+  return [look ? ezN(look, "project needs", "projects need") + " a look" : "", free ? `${free} ${free === 1 ? "has no one on it" : "have no one on them"}` : ""].filter(Boolean).join(", "); };
+const BD_SAY = {look:(F, xs)=>xs.length ? `${bdSayLooks(xs)}. Most pressing first` : "Nothing needs a look", who:F=>{ const n = bdAway(F).away.length; return n ? `${ezN(n, "person", "people")} away in the next two weeks` : "Everyone's here for the next two weeks"; }, date:(F, xs)=>`${ezN(xs.length, "date")} in the next three months`, load:F=>bdLoad(F).pointed ? `Points in ${ezCut(bdLoad(F).sp.name, 40)}, most room first` : "Projects each person is on, most room first", won:(F, xs)=>`${ezN(xs.length, "project")} in the last 30 days`, moved:(F, xs)=>xs.length ? "The biggest moves this week are first" : "No end dates moved this week"};
 
 // The page for the step you're on. False when you're on the board itself.
 function bdDeep(host){ let F = null, at = null; while (bdPath.length && !at){ F = F || bdFacts(); const v = bdPath.at(-1), i = v.indexOf(":"), k = i < 0 ? v : v.slice(0, i); at = BD_IN[k](i < 0 ? "" : v.slice(i + 1), F); if (!at) bdPath = bdPath.slice(0, -1); } if (!at) return false;

@@ -11,7 +11,9 @@ Four pages are at the top. The first three cover most days:
 - **Boards** answers the usual questions in pictures: are we OK, what's finishing, who's around. Sightline opens here.
 - **The plan** shows every project in one picture you can move things in.
 - **For you** asks what needs an answer, one question at a time. The number beside it says how many are waiting.
-- **More** lists every other page, with **Share**, **Coming up**, **Projects** and **People** first. Each full page under it has the same top: its answer in a headline, then a row of the pages you keep.
+- **More** lists every other page, with **Share**, **Coming up**, **Projects** and **People** first. Each full page under it has the same top: its answer in a headline, then a way back to **More** and the page's own switch, if it has one. Pages you've pinned are first on More.
+
+**Find** is at the top of every page. On a phone, the top has two rows, the name and Find and then the menu; **Add**, **File**, **Undo**, **Redo** and your own menu are under **More**. Whether the plan is saved shows under the name, and a save that fails says why at the bottom of the screen.
 
 **Ask your assistant**, at the bottom, sends what you type to your connected assistant. Without one, its button says **Copy** and copies the question for the assistant you use.
 
@@ -127,12 +129,10 @@ more than one part has a button for each part, so nothing is more than a press a
 
 Pages keep the names they had in **Find**: typing Milestones, Capacity or Cards still takes you there, and old links open the same thing.
 
-A row under the headline holds the pages you keep: Today, Sprint and Timeline until you change them, then
-**Settings**. When you open another page, it joins the row while you're on it. **All pages**, or the `\` key, opens the menu;
-Esc or a click outside closes it. In the menu, every page has one home in a group.
+The pages you've pinned are first on **More**: Today, Sprint and Timeline until you change them. **Change pinned pages**, or the `\` key, opens the menu of every page; Esc, its close button or a click outside closes it. In the menu, every page has one home in a group.
 
 Groups start closed. Click a group's heading to open or fold it; the group you're in opens unless its page is pinned.
-A number shows only when something needs you, such as high risks on Decisions and risks or what needs attention on Today, and a
+A number shows only when there's something to deal with, such as high risks on Decisions and risks or what's late, stuck or due today on Today, and a
 closed group shows a dot when something inside it does. To pin a page, point at it in its group and click the pin, or
 focus it in the menu and press P (the arrow keys move through the menu). A filled pin means it's pinned. Unpin it the
 same way, from its group or from the top. You can pin up to five pages; pins stay in this browser and
@@ -140,7 +140,7 @@ never change the plan.
 
 Four of these pages say how things stand first:
 
-- **Today** counts what needs someone. The most pressing list is the dark card, longest overdue first. A long list shows five; **Show all** opens the rest. **Whole team** and **Just mine** are at the right of the row.
+- **Today** counts what's late, stuck or due today. The most pressing list is the dark card, longest overdue first. A long list shows five; **Show all** opens the rest. **Whole team** and **Just mine** are at the right of the row.
 - **Sprint** says how many points ahead or behind an even pace the sprint is. What to settle before you commit is the dark card, with the checks that passed folded under it. Next to the chart, each person's points are measured against what they can take; **Every sprint and allocation** opens the full table.
 - **Timeline** opens on a simple view: each workstream's projects on up to three lines, late work first. Choose rows by workstream or person, and 4, 12 or 26 weeks. Press a project to see the work inside it, with each piece's status, person and sprint. A late project that was due before these weeks shows as a stub at the left edge. **Full chart** has every task and date, and is where you move things; **Simple view** goes back. Sightline remembers which you use, and anything that points at an item or a date opens the full chart. A plan with no projects opens the full chart.
 - **Settings** says where the plan is kept and whether Jira is up to date, then lists each setting with what it's set to now. **Status words** opens what each Jira status means.

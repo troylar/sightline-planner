@@ -37,7 +37,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
     ok("C2b it's the last work section, after what's due this week", order[order.length - 1] === "Waiting in triage" && order.indexOf("Due in the next 3 working days") === order.length - 2, JSON.stringify(order));
     const chip = $('#todaySum [data-tchip="Waiting in triage"]');
     ok("C3 Needs attention counts them, and the count jumps to the list", chip && chip.textContent === "2 waiting in triage", chip && chip.textContent);
-    ok("C4 the sidebar badge stays urgent work only", T(`todayCounts()`) === T(`(()=>{ const d = todayData(); return d.blocked.length + d.late.length + d.stale.length + d.escalate.length; })()`));
+    ok("C4 the sidebar badge counts what's late, stuck or due today, not what waits in triage", T(`todayCounts()`) === T(`(()=>{ const d = todayData(); const urgent = new Set(d.escalate.map(e=>e.x)); return d.blocked.length + d.late.length + d.stale.length + d.escalate.length + d.notStarted.length + d.decisions.filter(x=>!urgent.has(x) && isoToDay(x.due) <= d.t0).length; })()`));
     const tb = [...sec.querySelectorAll('[data-tkey="capture:k-older"] .tacts button')];
     ok("C5a each row has one Triage button, like the rest of Today", tb.length === 1 && tb[0].textContent === "Triage");
     tb[0].click(); await wait(30);

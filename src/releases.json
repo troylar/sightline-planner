@@ -1,5 +1,76 @@
 [
 {
+  "version": "1.215.0",
+  "date": "2026-12-26",
+  "headline": "Easier on a phone, and one look for every button",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Phones",
+      "title": "A shorter top on a phone",
+      "now": "The top is two rows: the name and Find, then the menu. Add, Undo, Redo, File and your own menu are under More, each with its word. Whether the plan is saved shows under the name.",
+      "before": "The top took up much more of the screen, with small buttons and bare icons.",
+      "where": "On a phone, the top of every page and More"
+    },
+    {
+      "kind": "fixed",
+      "area": "Saving",
+      "title": "A save that didn't happen is easy to see",
+      "now": "On a phone or a narrow window, the reason appears at the bottom of the screen until you close it.",
+      "before": "The reason was written in a line that narrow screens hide.",
+      "where": "Any page"
+    },
+    {
+      "kind": "improved",
+      "area": "Find",
+      "title": "Find is on every page",
+      "now": "A Find button is at the top of every page and opens a window in the middle of the screen. The / key still opens it.",
+      "before": "Some pages had no Find button, and it opened in a corner.",
+      "where": "The top of every page"
+    },
+    {
+      "kind": "improved",
+      "area": "More",
+      "title": "One way back instead of a row of pages",
+      "now": "A full page under More has a way back to More and its own switch, if it has one. Your pinned pages are first on More, as you saved them. A page that was in the row is now one press further: More, then the page.",
+      "before": "A row of pinned pages under the headline ran off the side of a phone.",
+      "where": "More and the pages under it"
+    },
+    {
+      "kind": "improved",
+      "area": "Buttons",
+      "title": "One kind of button everywhere",
+      "now": "Buttons are rounded, filled or outlined, and big enough to press. Windows and panels close with the same round button.",
+      "before": "Older pages had small square buttons, and each window closed its own way.",
+      "where": "Every page, including Timeline, Sprint, Status update, Roadmap and Settings"
+    },
+    {
+      "kind": "fixed",
+      "area": "Boards",
+      "title": "Finishing soon says when each project ends",
+      "now": "Each project shows the date it ends, or was due. If it should have started by now, a second line says so.",
+      "before": "A project that hadn't started showed only a start date that had already passed, as if it were still ahead.",
+      "where": "Boards, Finishing soon"
+    },
+    {
+      "kind": "fixed",
+      "area": "Today",
+      "title": "The number on Today matches its headline",
+      "now": "Both count what's late, stuck or due today, including work that should have started.",
+      "before": "The number beside Today and the headline could differ.",
+      "where": "Today"
+    },
+    {
+      "kind": "improved",
+      "area": "Counts",
+      "title": "Each count says what it counts",
+      "now": "Boards says projects need a look, the same words as The plan. The list behind it says how many need a look and how many have no one on them.",
+      "before": "Boards used other words for the same projects, and one total mixed two kinds.",
+      "where": "Boards"
+    }
+  ]
+},
+{
   "version": "1.214.0",
   "date": "2026-12-26",
   "headline": "For you and Share, easier to take in",

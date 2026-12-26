@@ -161,7 +161,7 @@ function contrast(sel){
         await page.screenshot({path:path.join(process.env.SHOTS || require("os").tmpdir(), `leads-here-card-${theme}.png`), clip:box}); }
       await page.close();
     }
-    // The Time button: open at 1400 the toolbar is no taller than with every control always out (1.165.0's one row), and
+    // The Time button: open at 1400 the toolbar is no taller than one row of 44px buttons (1.165.0's one row), and
     // the status text keeps its row, whole. Closed, it's one row too.
     for (const theme of ["light", "dark"]){
       const page = await b.newPage({viewport:{width:1400, height:800}}); page.on("pageerror", e=>errs.push(String(e)));
@@ -175,8 +175,8 @@ function contrast(sel){
         return {h:Math.round(r(w).height), rows, sameRow:Math.abs(r(sl).top + r(sl).height / 2 - (r(wr).top + r(wr).height / 2)) < 12,
           whole:[sl, ...sl.querySelectorAll("*")].every(x=>x.scrollWidth <= x.clientWidth + 1), titled:!!sl.textContent && sl.title === sl.textContent}; });
       const shut = await bar(); await page.click("#timeSummary"); await page.waitForTimeout(150); const open = await bar();
-      ok(`L16 1400px ${theme}: closed, the toolbar is one row`, shut.rows === 1 && shut.h <= 44, JSON.stringify(shut));
-      ok(`L17 1400px ${theme}: open, the time controls fit the same one row, no taller than before`, open.rows === 1 && open.h <= 44 && open.h <= shut.h, JSON.stringify(open));
+      ok(`L16 1400px ${theme}: closed, the toolbar is one row`, shut.rows === 1 && shut.h <= 57, JSON.stringify(shut));
+      ok(`L17 1400px ${theme}: open, the time controls fit the same one row, no taller than before`, open.rows === 1 && open.h <= 57 && open.h <= shut.h, JSON.stringify(open));
       ok(`L18 1400px ${theme}: open, the status text keeps its row and isn't cut`, open.sameRow && open.whole, JSON.stringify(open));
       ok(`L18b 1400px ${theme}: the status text's full words are in its tooltip, so a wider font that cuts it never hides them`, shut.titled && open.titled, JSON.stringify([shut.titled, open.titled]));
       await page.focus("#timeSummary"); await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");

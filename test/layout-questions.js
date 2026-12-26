@@ -15,7 +15,8 @@ const plan = {meta:{title:"Sample", start:"2026-09-21", weeks:12, sprintWeeks:2,
   const open = async (width, height, theme) => { const ctx = await b.newContext({viewport:{width, height}}), p = await ctx.newPage(); p.on("pageerror", e=>errs.push(String(e))); await p.clock.install({time:new Date("2026-10-15T12:00:00")});
     await p.addInitScript(t=>localStorage.setItem("timeline-planner-theme", t), theme || "light"); await p.goto("file://" + HTML); await p.waitForTimeout(250); await p.clock.runFor(300); await p.evaluate(t=>{ askWhoOnStart = ()=>{}; S = normalize(JSON.parse(t), false); resetHistory(); setMe("p0"); goWs("projects"); render(); }, JSON.stringify(plan)); await p.clock.runFor(400); return p; };
   try {
-    const add = async (p, t) => { await p.locator("#addBtn").click(); await p.locator("#addMenu button", {hasText:t}).first().click(); await p.clock.runFor(200); };
+    const add = async (p, t) => { if (await p.locator("#addBtn").isVisible()) await p.locator("#addBtn").click(); else { await p.evaluate(()=>goWs("more")); await p.locator("#ph-addBtn").click(); }      // a phone keeps Add under More
+      await p.locator("#addMenu button", {hasText:t}).first().click(); await p.clock.runFor(200); };
     const press = async (p, q, at) => { const e = p.locator(q); await e.scrollIntoViewIfNeeded(); const r = await e.boundingBox(); await p.mouse.move(r.x + (at ? at.x : r.width / 3), r.y + (at ? at.y : r.height / 2)); await p.mouse.down(); await p.clock.runFor(60); await p.mouse.up(); await p.clock.runFor(200); };
     const on = p => p.evaluate(()=>[document.activeElement.id || document.activeElement.tagName, document.activeElement.value || ""].join("|"));
     const p = await open(1440, 1100); await p.evaluate(()=>{ openTimeline("chart"); }); await p.clock.runFor(400); await add(p, "Initiative"); await p.clock.runFor(300);
