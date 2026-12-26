@@ -213,6 +213,14 @@ A picture replaces words. It never sits beside them saying the same thing, and i
 - **An icon always has a word next to it.** People are initials in a circle, with the full name on hover and focus.
 - **Ten times more:** a picture keeps its size and counts what it can't draw. Show the few that need a look first, then
   one mark that says “19 more teams”. Never shrink words to fit; 15px is the least on a board.
+- **A project is a block, and its name is in it.** Its color is its workstream's: the tool's color, gold and rust, in the
+  order of the workstreams. The color only groups, so the same project has it everywhere on the page. Where it stands is a
+  shape on the block, and how far along it is a strip along the bottom. A block that hasn't started is an outline with a
+  colored edge. On a phone the name has a line of its own over the block, so it's never cut to fit.
+- **A person has one color too**, on their initials wherever they show.
+- **Details are tiles, not a sentence.** Six at most: a picture, one or two words, and what it's for. The whole tile is the button that
+  changes it. Work inside a project is a square for each piece and a count for each status, and a list only after a press.
+- **Dates are a calendar.** Monday to Friday, two or three things a day, then “4 more”.
 - **Dark:** outline a shape that would fade into the page, as for any chart.
 - **Nothing in a picture is only a picture.** Anything you can press is a button, in reading order, with a name.
 

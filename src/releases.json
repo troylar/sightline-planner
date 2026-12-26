@@ -1,5 +1,44 @@
 [
 {
+  "version": "1.213.0",
+  "date": "2026-12-26",
+  "headline": "The plan in pictures",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "The plan",
+      "title": "Projects are blocks of color, with their names in them",
+      "now": "Each project has its workstream's color, who's on it, how far along it is and the day it ends. On a phone every name keeps a line of its own. What needs a look is up to three pictures at the top, and the headline is one count.",
+      "before": "The plan was mostly lines of text next to thin bars, and hard to take in, above all in dark mode.",
+      "where": "The plan"
+    },
+    {
+      "kind": "improved",
+      "area": "The plan",
+      "title": "A project opens as six pictures",
+      "now": "See who's on it, when it starts and ends, where it stands, what it waits for and its workstream, and press one to change it. The work in it is squares and counts, and a count opens its first few.",
+      "before": "A project opened as a sentence with words to press, then a long list.",
+      "where": "The plan, then a project"
+    },
+    {
+      "kind": "improved",
+      "area": "The plan",
+      "title": "By date is a calendar",
+      "now": "Each week is Monday to Friday, with what starts, ends and happens on each day. A full week has Show all beside it.",
+      "before": "By date was a list of lines for each week.",
+      "where": "The plan, then Date"
+    },
+    {
+      "kind": "improved",
+      "area": "The plan",
+      "title": "See how busy each week is, with hundreds of projects",
+      "now": "A closed workstream or person shows how many projects run each week, taller when there are more. Days away are on a line of their own over a person's projects.",
+      "before": "A closed workstream only counted what was due, and days away were stripes over the names.",
+      "where": "The plan, with more than 24 projects in view"
+    }
+  ]
+},
+{
   "version": "1.212.0",
   "date": "2026-12-25",
   "headline": "Press anything in a picture to go in",

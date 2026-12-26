@@ -46,7 +46,7 @@ async function open({ui, hash, plan, jira} = {}){
   });
   await sec("N", async()=>{
     const calm = PLAN(); calm.people[1].off = []; const p = await open({plan:calm}); ok("N1 with nothing wrong, the page says so and lists nothing", p.text(".tpslab h1") === "Everything is on track" && !p.$(".tpneed"), p.text(".tpslab h1"));
-    p.ev(`barById("b1").blocked = {reason:"waiting on test data", since:day0()}`.replace("day0()", JSON.stringify(day(-3)))); p.ev("render()"); ok("N2 one stuck project is the headline", p.text(".tpslab h1") === "Search relevance is stuck. Everything else is on track", p.text(".tpslab h1"));
+    p.ev(`barById("b1").blocked = {reason:"waiting on test data", since:day0()}`.replace("day0()", JSON.stringify(day(-3)))); p.ev("render()"); ok("N2 one stuck project is the headline", p.text(".tpslab h1") === "1 project is stuck" && /Search relevanceStuck: waiting on test data/.test(p.text(".tplook")), p.text(".tpslab h1"));
     ok("N3 it says why, and opens the project", /waiting on test data/.test(p.text(".tpneed")) && (p.$('[data-tpneed="b1"]').click(), p.text("#tpCardH") === "Search relevance"), p.text(".tpneed"));
     const q = await open({plan:PLAN({bars:Array.from({length:14}, (_, i)=>({id:"x" + i, lane:"l1", start:0, span:1, label:"Job " + i, owners:[], status:"inprogress", kind:"work"}))})});
     ok("N4 with many, three are listed and the rest is one press away", q.$$("[data-tpneed]").length === 3 && q.text("#tpNeed") === "Show all 14 that need a look" && q.text(".tpslab h1") === "14 projects are late", q.text(".tpslab h1"));
@@ -56,9 +56,9 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("B", async()=>{
     const p = await open({plan:PLAN(), ui:{who:"x"}}); p.ev('setMe("pb"); tpSetBy("person")');
     ok("B1 by person, you're first, each person has their work, and nobody is a group too", p.$$(".tpgh b").map(x=>x.textContent).join() === "Blake Rivera,Avery Stone", p.$$(".tpgh b").map(x=>x.textContent).join());
-    ok("B2 days away show on that person's line", p.$$(".tpoff").length === 1 && /Away/.test(p.$(".tpoff").title));
+    ok("B2 days away show on that person's line", p.$$(".tpaway .tpoff").length === 1 && /Away/.test(p.$(".tpaway .tpoff").title) && /Away/.test(p.text(".tpaway")));
     p.ev('tpSetBy("date")'); const wk = p.$$(".tpwk h2").map(x=>x.firstChild.textContent); ok("B3 by date is week by week", wk[0] === "This week" && wk[1] === "Next week" && /^Week of /.test(wk[2]), wk.join());
-    ok("B4 with what starts, finishes and happens", /Usage dashboard starts/.test(p.text("#tpPic")) && /Search relevance finishes/.test(p.text("#tpPic")) && /Search goes live/.test(p.text("#tpPic")) && /Founders Day day off/.test(p.text("#tpPic")));
+    ok("B4 with what starts, finishes and happens", /Usage dashboard starts/.test(p.text("#tpPic")) && /Search relevance ends/.test(p.text("#tpPic")) && /Search goes live/.test(p.text("#tpPic")) && /Founders Day day off/.test(p.text("#tpPic")));
     ok("B5 the choice is this browser's, not the plan's", /"tpBy":"date"/.test(p.w.localStorage.getItem("timeline-planner-ui")) && !/tpBy/.test(p.ev("JSON.stringify(S)")));
   });
   await sec("T", async()=>{
@@ -81,9 +81,9 @@ async function open({ui, hash, plan, jira} = {}){
   });
   await sec("E", async()=>{
     const p = await open({plan:PLAN()}); p.$('[data-tp="b2"]').click(); const word = k => p.$(`[data-tpw="${k}"]`).click();
-    ok("E1 a project is a sentence", /^Blake Rivera is on this, from .* to .*\. It's not started\. It waits for nothing\. It belongs to Search\.$/.test(p.text(".tpsay")), p.text(".tpsay")); ok("E2 with what waits for it, marked in the picture too", /Refunds/.test(p.text("#tpCard")) && p.text('[data-tprow="b3"] .tplink') === "Waits for it");
+    ok("E1 a project is six pictures, each with its answer and what it's about", p.$$(".tptile").length === 6 && /BlakeOn it\|.*Starts\|.*Ends\|Not startedStatus\|NothingWaits for\|.*SearchWorkstream$/.test(p.$$(".tptile").map(x=>x.textContent).join("|")), p.$$(".tptile").map(x=>x.textContent).join("|")); ok("E2 with what waits for it, marked in the picture too", /Refunds/.test(p.text("#tpCard")) && p.text('[data-tprow="b3"] .tplink') === "Waits for it");
     word("status"); p.$('[data-tpst="inprogress"]').click(); await wait(30); ok("E3 its status changes there", p.ev('barById("b2").status') === "inprogress");
-    if (!p.$("#tpStuck")) word("status"); p.$("#tpStuck").value = "waiting on a key"; p.$("#tpEdit form").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); await wait(30); ok("E4 stuck, with the reason", p.ev('barById("b2").blocked?.reason') === "waiting on a key" && /stuck/.test(p.text(".tpsay")), p.text(".tpsay"));
+    if (!p.$("#tpStuck")) word("status"); p.$("#tpStuck").value = "waiting on a key"; p.$("#tpEdit form").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); await wait(30); ok("E4 stuck, with the reason", p.ev('barById("b2").blocked?.reason') === "waiting on a key" && /Stuck/.test(p.text('[data-tpw="status"]')) && /Stuck: waiting on a key/.test(p.text(".tpwhy")), p.text(".tpwhy"));
     if (!p.$("#tpLane")) word("lane"); p.$("#tpLane").value = "l2"; p.$("#tpLane").dispatchEvent(new p.w.Event("change", {bubbles:true})); await wait(30); ok("E5 its workstream", p.ev('barById("b2").lane') === "l2");
     if (!p.$("#tpDay")) word("end"); const e0 = p.ev('barEndDay(barById("b2"))'); p.$("#tpDay").value = p.ev(`dayToIso(${e0 + 7})`); p.$("#tpDay").dispatchEvent(new p.w.Event("change", {bubbles:true})); ok("E6 a new end is tried first", p.ev('barEndDay(barById("b2"))') === e0 && /would finish/.test(p.text(".tpkeep")), p.text(".tpkeep")); p.$("#tpKeep").click(); await wait(30); ok("E7 and then kept", p.ev('barEndDay(barById("b2"))') === e0 + 7);
     p.ev('tpPick("b5")'); word("after"); p.$("#tpAfter").value = "search"; p.$("#tpAfter").dispatchEvent(new p.w.Event("input", {bubbles:true})); p.$("#tpOpts button").click(); if (p.$("#tpKeep")) p.$("#tpKeep").click(); await wait(30); ok("E8 what it waits for", p.ev('(barById("b5").dependsOn || []).join()') === "b1", p.text(".tpkeep"));
@@ -97,7 +97,7 @@ async function open({ui, hash, plan, jira} = {}){
     p.w.__done = 0; p.ev('JIRA_KEEP = JIRA; adopt(__f, true).then(()=>{ JIRA = JIRA_KEEP; setMe("pa"); goWs("theplan"); render(); __done = 1; })'.replace("JIRA_KEEP = JIRA", "var JIRA_KEEP = JIRA")); for (let i = 0; i < 40 && !p.w.__done; i++) await wait(50);
     const s2 = start(p, "b2"); ok("F1 the file is open to read, and Jira's dates show", p.w.__done === 1 && !p.ev("editable()") && start(p, "b1") === 2 && s2 === 4, `${start(p, "b1")} ${s2}`);
     p.drag('[data-tpbar="b2"]', 7); const said = p.text(".tpkeep"), end = p.when("b2"); p.$("#tpKeep").click(); await wait(500); const J = () => JSON.parse(f.text), at = (id, k = "start") => J().bars.find(b=>b.id === id)[k];
-    ok("F2 what's saved is what was tried", start(p, "b2") === 5 && at("b2") === 5 && p.when("b2") === end.replace(/was.*/, ""), `${said} | saved ${at("b2")}`); ok("F3 and it says everyone sees it", /Kept\. Everyone sees it now\./.test(p.text(".tpkeep")), p.text(".tpkeep"));
+    ok("F2 what's saved is what was tried", start(p, "b2") === 5 && at("b2") === 5 && p.when("b2") === end.replace(/ was.*/, ""), `${said} | saved ${at("b2")}`); ok("F3 and it says everyone sees it", /Kept\. Everyone sees it now\./.test(p.text(".tpkeep")), p.text(".tpkeep"));
     ok("F4 Jira's dates aren't written into the plan", at("b1") === 1 && at("b1", "span") === 9 && !J().changes.some(c=>c.ops.some(o=>o.id === "b1")), at("b1") + " " + at("b1", "span"));
     p.$("#tpUndo")?.click(); await wait(500); ok("F5 put it back, in the file too", at("b2") === 4 && start(p, "b2") === 4, at("b2")); ok("F6 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
@@ -111,7 +111,7 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("S", async()=>{
     const lanes = Array.from({length:24}, (_, i)=>({id:"w" + i, name:"Team " + i})), people = Array.from({length:60}, (_, i)=>({id:"q" + i, name:"Person " + i})), bars = Array.from({length:400}, (_, i)=>({id:"z" + i, lane:"w" + i % 24, start:i % 8, span:2 + i % 5, label:"Project " + i, owners:["q" + i % 60], status:i % 8 < 2 ? "inprogress" : "notstarted", kind:"work"}));
     const p = await open({plan:PLAN({lanes, people, bars, milestones:[]})}), n = () => p.$$("#theplanWs *").length;
-    ok("S1 with 400 projects it opens as ten workstreams, one line each", p.$$(".tpgh").length === 10 && !p.$(".tprow") && p.text("#tpGroups") === "Show all 24 workstreams", p.$$(".tpgh").length); ok("S2 each with how many are due when", /\d+ due/.test(p.text(".tpg")), p.text(".tpg"));
+    ok("S1 with 400 projects it opens as ten workstreams, one line each", p.$$(".tpgh").length === 10 && !p.$(".tprow") && p.text("#tpGroups") === "Show all 24 workstreams", p.$$(".tpgh").length); ok("S2 each with how many run each week", /\d+ projects, \w+ \d+ to/.test(p.text(".tpg")), p.text(".tpg"));
     ok("S3 the page stays small", n() < 700, n()); p.$(".tpgh button").click(); ok("S4 one opens ten at a time", p.$$(".tprow").length === 10 && /^Show all \d+ in Team/.test(p.text("[data-tpall]")), p.$$(".tprow").length);
     p.$("#tpGroups").click(); p.ev('S.lanes.forEach(l=>tpGroupOpen["l-" + l.id] = true); render()'); ok("S5 with everything open it's still under 6,000 parts", p.$$(".tpgh").length === 24 && n() < 6000, n());
     p.ev('tpSetBy("person")'); ok("S6 sixty people are ten lines first", p.$$(".tpgh").length === 10 && p.text("#tpGroups") === "Show all 60 people", p.text("#tpGroups"));
