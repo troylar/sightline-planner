@@ -1,4 +1,4 @@
-// The pages under More in the simple look: the headline and the row of your pages, the Timeline's simple view, Today, Sprint and
+// The pages under More in the simple look: the headline and the way back to More, the Timeline's simple view, Today, Sprint and
 // Settings. Fails on the build before this. The plan is small and invented, dated around today.
 const {JSDOM, VirtualConsole} = require("jsdom"), fs = require("fs"), path = require("path");
 const html = fs.readFileSync(process.env.SIGHTLINE_HTML || path.join(__dirname, "..", "dist", "sightline.html"), "utf8").replace(/<link[^>]+fonts[^>]+>/, "");
@@ -37,18 +37,18 @@ async function open({ui, hash, plan, jira} = {}){
   const two = [{id:"l1", name:"Search"}, {id:"l2", name:"Platform"}];
   await sec("P", async()=>{
     const p = await open({plan:PLAN()}); p.ev("goWs('today')");
-    ok("P1 a page under More has a headline, then your pages in a row with Settings at the end", p.$$("#pageTop h1").length === 1 && p.$$("#pgTabs button:not(.ezlink)").map(b=>b.firstChild.textContent).join() === "Today,Sprint,Timeline,Settings" && p.$('#pgTabs [aria-current="page"]').textContent.startsWith("Today"), p.text("#pgTabs"));
-    p.$("#pg-tab-standup").click(); ok("P2 a page in the row opens that page", p.ev("UI.ws") === "standup" && p.$('#pgTabs [aria-current="page"]').id === "pg-tab-standup");
-    p.ev("goWs('roadmap')"); ok("P3 a page that isn't pinned joins the row while you're on it", p.text('#pgTabs [aria-current="page"]') === "Roadmap" && p.$$("#pgTabs button:not(.ezlink)").length === 5);
-    p.$("#pgMenu").click(); ok("P4 Change opens the menu of every page", !p.$("#sidenav").hidden && p.$("#pgMenu").getAttribute("aria-expanded") === "true"); p.ev("showNav(false)");
-    p.ev("setPin('delivery-milestones', true)"); ok("P5 pinning a page puts it in the row at once", !!p.$("#pg-delivery-milestones"));
+    ok("P1 a page under More has a headline, then the way back to More and no row of pages", p.$$("#pageTop h1").length === 1 && !p.$("#pgTabs") && /More/.test(p.text("#pgToMore")), p.text(".pgbar"));
+    p.$("#pgToMore").click(); p.$('#ezPinned [data-pinpage="tab-standup"]').click(); ok("P2 a pinned page is two presses away: More, then it", p.ev("UI.ws") === "standup");
+    p.ev("goWs('roadmap')"); ok("P3 a page that isn't pinned has the same way back", !!p.$("#pgToMore") && !p.$("#pgTabs"));
+    p.$("#pgToMore").click(); p.$("#ezPinsGo").click(); ok("P4 Change pinned pages opens the menu of every page", !p.$("#sidenav").hidden); p.ev("showNav(false)");
+    p.ev("setPin('delivery-milestones', true); goWs('more')"); ok("P5 pinning a page puts it on More at once", !!p.$('#ezPinned [data-pinpage="delivery-milestones"]')); p.ev("goWs('today')");
     ok("P6 the ask bar is on these pages too", !!p.$("#pageAsk #ezAskIn"));
     p.$("#ezAskIn").value = "Move it"; p.$("#ezAskIn").dispatchEvent(new p.w.Event("input", {bubbles:true})); p.$("#ezAskIn").focus(); p.ev("render()"); ok("P7 …and a redraw keeps what you typed", p.$("#ezAskIn").value === "Move it", p.$("#ezAskIn").value);
     p.ev("present = true; render()"); ok("P8 presenting shows the page alone", p.$("#pageTop").hidden && p.$("#pageAsk").hidden && p.$("#sidenav").hidden); p.ev("present = false; render()");
     ok("P9 no page errors", !p.w.errs.length, p.w.errs.join());
   });
   await sec("L", async()=>{
-    const p = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(10)]}), jira:JIRA}), kept = p.ev("JSON.stringify(planOfRecord(S))"); p.ev("goWs('today')"); p.$("#pg-tab-timeline").click();
+    const p = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(10)]}), jira:JIRA}), kept = p.ev("JSON.stringify(planOfRecord(S))"); p.ev("goWs('today')"); p.ev("goPart('tab-timeline')");
     ok("L1 the Timeline opens on the simple view", p.ev("tlSimple()") === true && !p.$("#tlEasy").hidden && p.$("#ws-timeline > .layout").hidden);
     ok("L2 the headline says how many projects are late", /^10 projects are late$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
     ok("L3 a row per workstream, with its projects and how many are late", p.$$("#tlRows [data-row^='l-']").length === 2 && /7 projects, 5 late/.test(p.text("#tlRows [data-row='l-l1']")), p.text("#tlRows [data-row='l-l1'] .nm"));
@@ -63,9 +63,9 @@ async function open({ui, hash, plan, jira} = {}){
     const press = k => p.d.dispatchEvent(new p.w.KeyboardEvent("keydown", {key:k, bubbles:true})), on = () => p.d.activeElement.dataset.ez; p.d.activeElement.blur();
     press("j"); const j1 = on(); press("j"); const j2 = on(); press("k"); ok("L10b J and K step through the projects here too", !!j1 && !!j2 && j1 !== j2 && on() === j1, [j1, j2, on()].join());
     p.$("#tlChart").click(); ok("L11 Full chart has the whole Timeline", p.ev("tlSimple()") === false && !p.$("#ws-timeline > .layout").hidden && !!p.$("#gantt .bar"));
-    p.ev("goWs('today')"); p.$("#pg-tab-timeline").click(); ok("L12 …and is what opens next time", p.ev("tlSimple()") === false); p.$("#tlSimpleGo").click(); ok("L13 Simple view goes back", p.ev("tlSimple()") === true);
+    p.ev("goWs('today')"); p.ev("goPart('tab-timeline')"); ok("L12 …and is what opens next time", p.ev("tlSimple()") === false); p.$("#tlSimpleGo").click(); ok("L13 Simple view goes back", p.ev("tlSimple()") === true);
     p.ev("select('bar','b1')"); ok("L14 anything that points at an item opens the full chart", p.ev("UI.ws === 'timeline' && !tlSimple()") === true);
-    const e = await open({plan:PLAN({bars:[]})}); e.ev("goWs('today')"); e.$("#pg-tab-timeline").click(); ok("L15 a plan with no projects opens the full chart", e.ev("tlSimple()") === false);
+    const e = await open({plan:PLAN({bars:[]})}); e.ev("goWs('today')"); e.ev("goPart('tab-timeline')"); ok("L15 a plan with no projects opens the full chart", e.ev("tlSimple()") === false);
     const dup = PLAN(); const par = dup.bars.find(b=>b.id === "b1"); par.epics = ["ABC-10"]; dup.bars.push({id:"leaf", lane:par.lane, parent:par.id, start:0, span:1, label:"Leaf for a story", jira:"ABC-20", status:"inprogress", kind:"work"});
     const q = await open({plan:dup, jira:{...JIRA, issues:{"ABC-20":{summary:"Story twenty", status:"In Progress", category:"inprogress"}, "ABC-21":{summary:"Story twenty-one", status:"In Progress", category:"inprogress"}}, rollups:{[par.epics[0]]:{total:2, todo:0, inprogress:2, done:0, unknown:0, points:0, pointsDone:0, unestimated:2, byState:{}, childrenCut:false, children:["ABC-20", "ABC-21"]}}}});
     const inside = q.ev(`(b => { const el = tlInside(b); return el ? [...el.querySelectorAll("li .g > :first-child")].map(x=>x.textContent) : []; })(S.bars.find(b=>b.id === "${par.id}"))`);
@@ -74,19 +74,19 @@ async function open({ui, hash, plan, jira} = {}){
   });
   await sec("T", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:many(12)})}); p.ev("UI.todayScope = 'team'; goWs('today')");
-    ok("T1 Today's headline counts what needs someone", /^12 things need someone today$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
+    ok("T1 Today's headline counts what's late, stuck or due", /^12 things are late, stuck or due today$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
     const hot = () => p.$("#today .tsec.hot"); ok("T2 one list is the dark card, and it comes first", p.$$("#today .tsec.hot").length === 1 && p.$("#today .tsec") === hot());
     ok("T3 a long list shows five, then a button for the rest", hot().querySelectorAll("li").length === 5 && /Show all 12/.test(hot().textContent)); hot().querySelector(".tmore").click(); ok("T4 …which shows them all, and keeps focus on it", hot().querySelectorAll("li").length === 12 && p.d.activeElement === hot().querySelector(".tmore"));
     ok("T5 the late strip isn't repeated above it", !/12 late:/.test(p.text("#banners")));
-    const q = await open({plan:PLAN({bars:[]})}); q.ev("goWs('today')"); ok("T6 with nothing waiting it says so", /Nothing needs you today/.test(q.text("#pageTop h1")), q.text("#pageTop h1"));
+    const q = await open({plan:PLAN({bars:[]})}); q.ev("goWs('today')"); ok("T6 with nothing waiting it says so", /Nothing is late, stuck or due today/.test(q.text("#pageTop h1")), q.text("#pageTop h1"));
     const iso = n => p.ev(`dayToIso(todayDay() + ${n})`), dec = async n => { const x = await open({plan:PLAN({bars:[], decisions:[{id:"d1", text:"Pick a vendor", state:"open", due:iso(n)}]})}); x.ev("UI.todayScope = 'team'; goWs('today')"); return x; };
     const d0 = await dec(0), d3 = await dec(3);
-    ok("T6a a decision due today counts in the headline", /^1 thing needs someone today$/.test(d0.text("#pageTop h1")) && /1 decision due/.test(d0.text("#pageTop")), d0.text("#pageTop h1"));
-    ok("T6b one due later this week is named, not called clear", /Nothing needs you today/.test(d3.text("#pageTop h1")) && /1 decision is due in the next week/.test(d3.text("#pageTop")) && !/waiting on a decision/.test(d3.text("#pageTop")) && !!d3.$("#todaySum [data-tchip='Decisions due']"), d3.text("#pageTop"));
+    ok("T6a a decision due today counts in the headline", /^1 thing is late, stuck or due today$/.test(d0.text("#pageTop h1")) && /1 decision due/.test(d0.text("#pageTop")), d0.text("#pageTop h1"));
+    ok("T6b one due later this week is named, not called clear", /Nothing is late, stuck or due today/.test(d3.text("#pageTop h1")) && /1 decision is due in the next week/.test(d3.text("#pageTop")) && !/waiting on a decision/.test(d3.text("#pageTop")) && !!d3.$("#todaySum [data-tchip='Decisions due']"), d3.text("#pageTop"));
     ok("T7 no page errors", !p.w.errs.length && !q.w.errs.length, p.w.errs.concat(q.w.errs).join());
   });
   await sec("S", async()=>{
-    const p = await open({plan:PLAN(), jira:JIRA}); p.ev("goWs('today')"); p.$("#pg-settings").click();
+    const p = await open({plan:PLAN(), jira:JIRA}); p.ev("goWs('settings')");
     ok("S1 Settings is a page of its own: where the plan is, Jira, then every setting", p.ev("UI.ws") === "settings" && /only in this browser/.test(p.text("#pageTop h1")) && !!p.$("#setSave") && /Jira is connected/.test(p.text("#settingsWs")) && p.$$("#setCols section").length === 3);
     ok("S2 each setting says what it's set to now", /Sample, 14 weeks/.test(p.text("[data-set=details]")) && /None yet/.test(p.text("[data-set=tags]")) && /Not connected yet/.test(p.text("[data-set=assistant]")) && /Boards/.test(p.text("[data-set=start]")), p.text("#setCols"));
     p.$("[data-set=details]").click(); ok("S3 a setting opens where you change it", p.ev("UI.ws") === "plan" && p.ev("UI.planTab") === "details");

@@ -59,8 +59,8 @@ async function page(opts = {}){
     // ---- the broken corners and the dead hover ----
     const seg = decl(/^\.seg$/, "overflow"), segBorder = decl(/^\.seg$/, "border");
     ok("C1 a segmented control no longer clips its segments (no overflow:hidden, no outer border)", !seg.includes("hidden") && !segBorder.some(v=>/solid/.test(v)), JSON.stringify([seg, segBorder]));
-    ok("C1 …it's a track, and the selected segment is a raised pill drawn inside it", decl(/^\.seg$/, "background").includes("var(--track)") && has(/\.seg button\[aria-pressed="true"\]::before/, r=>/background:\s*var\(--surface\)/.test(r.text) && /box-shadow/.test(r.text)));
-    ok("C1 …List's layout control uses the same pill, not its own accent fill", !/\.listbar \.seg \.btn\.on/.test(css) && has(/\.seg button\.on::before/));
+    ok("C1 …it's separate pills, and the chosen one is filled", has(/^\.seg button\[aria-pressed="true"\], \.seg button\.on$/, r=>/background:\s*var\(--ink\)/.test(r.text)) && !has(/\.seg button[^,{]*::before/));
+    ok("C1 …List's layout control is the same pill, not its own accent fill", !/\.listbar \.seg \.btn\.on/.test(css));
     ok("C2 hovering a filled button keeps its own color: no gray ring around primary or on", has(/^\.btn\.primary:hover:not\(:disabled\)$/, r=>/border-color:\s*transparent/.test(r.text)) && has(/^\.btn\.on:hover:not\(:disabled\)$/, r=>/border-color:\s*transparent/.test(r.text)));
     ok("C3 the current page and hover differ in the menu (a tint and an edge, not the hover's gray)", has(/^\.snp\[aria-current="page"\]$/, r=>/inset 2px 0 0 var\(--accent\)/.test(r.text) && /--accent\) 14%/.test(r.text)) && rules.some(r=>/^:is\(\.fchip/.test(r.sel) && /:hover/.test(r.sel) && r.sel.includes(".snp")));
     ok("C4 a wrapped link-style button reads left to right everywhere", decl(/^\.linkish$/, "text-align").includes("left") && !/\.lwaits \.linkish\{text-align:left\}/.test(css));
@@ -79,7 +79,7 @@ async function page(opts = {}){
     ok("H8 transitions are on color, shadow and transform only, and fast", rules.some(r=>/transition:/.test(r.text) && /background-color var\(--state\)/.test(r.text) && !/(?:^|[ ,])(width|left|top|height) /.test(r.text.split("transition:")[1].split(";")[0])));
     ok("H9 the interaction block is screen only, so print is unchanged", rules.filter(r=>/:active/.test(r.sel) && /scale|translateY/.test(r.text) && !/^\.btn/.test(r.sel)).every(r=>/screen/.test(r.media)));
     ok("H10 reduced motion turns transitions, animations and the press step off", /@media \(prefers-reduced-motion:\s*reduce\)\s*\{\s*\*, \*::before, \*::after\s*\{[^}]*transition-duration:\s*0s\s*!important/.test(css.replace(/\s+/g, " ").replace(/,(\S)/g, ", $1").replace(/\{ /g, "{").replace(/ \}/g, "}").replace(/\{/g, " { ").replace(/\s+/g, " ")) || /prefers-reduced-motion:reduce\)\{\s*\*,\*::before,\*::after\{transition-duration:0s!important/.test(css.replace(/\s+/g, "")));
-    ok("H11 forced colors: the selected pill and focus use the system's Highlight", /@media\(forced-colors:active\)\{[^@]*::before[^}]*background:Highlight/.test(css.replace(/\s+/g, "")) && /:focus-visible\{outline:2pxsolidHighlight/.test(css.replace(/\s+/g, "")));
+    ok("H11 forced colors: the selected pill and focus use the system's Highlight", /@media\(forced-colors:active\)\{[^@]*\.seg[^}]*background:Highlight/.test(css.replace(/\s+/g, "")) && /:focus-visible\{outline:2pxsolidHighlight/.test(css.replace(/\s+/g, "")));
 
     // ---- motion that answers an action ----
     const pick = ev(`(()=>{ const x = S.bars.find(b=>!b.parent && !(b.tasks||[]).length && !b.jira && b.start + b.span + 1 < S.meta.weeks && !S.bars.some(y=>(y.dependsOn||[]).includes(b.id)) && !S.milestones.some(m=>(m.after||[]).includes(b.id))); return x && x.id; })()`);

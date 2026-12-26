@@ -37,7 +37,7 @@ const checks = [], ok = (name, pass)=>checks.push(`${pass ? 'PASS' : 'FAIL'} ${n
     }
     ev("JIRA=null;goWs('roadmap')");d.querySelector('#updates-notes').click();
     ok('D7 release notes explain empty connection',d.querySelector('#customerReleasesDialog')?.open && d.querySelector('#customerReleasesDialog').textContent.includes('No Jira releases'));
-    d.querySelector('#customerReleasesDialog .x').click();
+    d.querySelector('#customerReleasesDialog .winx').click();
     ok('D8 release notes dialog closes cleanly',!d.querySelector('#customerReleasesDialog'));
     ev("JIRA={releases:[{id:'rel-one',name:'Synthetic release',date:'2026-10-20'}],issues:{}};JIRA_ISSUES=null;dropJiraMemos();render()");
     d.querySelector('#updates-notes').click();d.querySelector('#customerReleasesDialog [data-release]').click();

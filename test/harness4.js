@@ -90,7 +90,7 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   ev("S.milestones").forEach(m=>{ ev(`select("ms","${m.id}")`); if (/\bnull\b/.test(d.querySelector("#side").textContent)) nulls.push(m.id); });
   ev("S.lanes").forEach(l=>{ ev(`select("lane","${l.id}")`); if (/\bnull\b/.test(d.querySelector("#side").textContent)) nulls.push(l.id); });
   ok("no 'null' text in any side panel", nulls.length===0, nulls.join(","));
-  d.querySelector(".sidehead .x").click(); ok("close button clears selection", ev("sel")===null);
+  d.querySelector(".sidehead .winx").click(); ok("close button clears selection", ev("sel")===null);
   // view-only: linked file without the lock
   ev("file.handle = {name:'x.json'}; file.holdLock = false; render()");
   ok("view-only: editable() false", ev("editable()")===false);
@@ -180,7 +180,7 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   tb.click(); ok("theme → back to auto", !d.documentElement.hasAttribute("data-theme"));
   const css = [...d.querySelectorAll("style")].map(x=>x.textContent).join("\n");
   ok("dark tokens under both media query and [data-theme=dark]", /prefers-color-scheme:dark\)\{:root:not\(\[data-theme="light"\]\)\{[^}]*--on-accent/.test(css) && /:root\[data-theme="dark"\]\{[^}]*--tip-bg/.test(css));
-  ok("no hardcoded light-only text colors left in tooltip/buttons", !/#dragtip\{[^}]*background:var\(--ink\)/.test(css) && /\.btn\.primary\{[^}]*var\(--on-accent\)/.test(css));
+  ok("no hardcoded light-only text colors left in tooltip/buttons", !/#dragtip\{[^}]*background:var\(--ink\)/.test(css) && /\.btn\.primary, \.btn\.on ?\{[^}]*var\(--surface\)/.test(css.replace(/,(\S)/g, ", $1")));
   // --- milestone dates ---
   ok("parse '~Oct 16' label", ev(`dayToIso(parseLabelDay("~Oct 16"))`)==="2026-10-16");
   ok("parse range 'Nov 2–13' takes first date", ev(`dayToIso(parseLabelDay("Nov 2–13"))`)==="2026-11-02");
