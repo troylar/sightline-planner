@@ -40,7 +40,7 @@
       "kind": "improved",
       "area": "Buttons",
       "title": "One kind of button everywhere",
-      "now": "Buttons are rounded, filled or outlined, and big enough to press. Windows and panels close with the same round button.",
+      "now": "Buttons are rounded, filled or outlined, and big enough to press. Windows and panels close with the same round button. The button that removes one row of a list stays plain until you point at it or tab to it.",
       "before": "Older pages had small square buttons, and each window closed its own way.",
       "where": "Every page, including Timeline, Sprint, Status update, Roadmap and Settings"
     },

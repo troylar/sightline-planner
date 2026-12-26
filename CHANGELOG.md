@@ -11,7 +11,7 @@ Easier on a phone, and one look for every button.
 - **A shorter top on a phone** (Phones). The top is two rows: the name and Find, then the menu. Add, Undo, Redo, File and your own menu are under More, each with its word. Whether the plan is saved shows under the name. *Where:* On a phone, the top of every page and More
 - **Find is on every page** (Find). A Find button is at the top of every page and opens a window in the middle of the screen. The / key still opens it. *Where:* The top of every page
 - **One way back instead of a row of pages** (More). A full page under More has a way back to More and its own switch, if it has one. Your pinned pages are first on More, as you saved them. A page that was in the row is now one press further: More, then the page. *Where:* More and the pages under it
-- **One kind of button everywhere** (Buttons). Buttons are rounded, filled or outlined, and big enough to press. Windows and panels close with the same round button. *Where:* Every page, including Timeline, Sprint, Status update, Roadmap and Settings
+- **One kind of button everywhere** (Buttons). Buttons are rounded, filled or outlined, and big enough to press. Windows and panels close with the same round button. The button that removes one row of a list stays plain until you point at it or tab to it. *Where:* Every page, including Timeline, Sprint, Status update, Roadmap and Settings
 - **Each count says what it counts** (Counts). Boards says projects need a look, the same words as The plan. The list behind it says how many need a look and how many have no one on them. *Where:* Boards
 
 ### Fixed
