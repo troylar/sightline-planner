@@ -46,14 +46,17 @@ own and 40 shared ones, with 30 pictures each. The pictures are drawn from the p
 
 ## The plan
 
-**The plan** shows every project in one picture: a name, a bar and the day it finishes. It opens on the next six
-weeks with one sentence on how things stand and up to three projects that need a look. The rest is one press away:
+**The plan** shows every project in one picture: a block in its workstream's color, with its name, who's on it and how far along it is, and
+the day it finishes. It opens on the next six weeks with one count of how things stand and up to three projects that need a look. The rest is one press away:
 
 - **By project, person or date**, for two weeks, six weeks, three months or a year. With more than 24 projects in view, each
-  workstream or person is one line of counts until you open it, then ten projects at a time.
+  workstream or person is one line, with how many projects run each week, until you open it. Then it's ten projects at a time.
+- **By date** is a calendar, Monday to Friday, with what starts, ends and happens each day. A full week has **Show all** beside it.
+- **By person** shows days away on a line of their own over that person's projects.
 - **Move a project**: drag its bar (or the end of it), or press the arrow keys on its name: a day, a week with Shift, its end with Alt.
   The page shows what else would move. **Keep it** changes the plan, **Put it back** doesn't. A project scheduled by Jira moves in Jira.
-- **Press a project** to read it as a sentence. Press a word in it to change who's on it, its dates, its status, what it waits for or its workstream.
+- **Press a project** to see it as six pictures: who's on it, when it starts and ends, its status, what it waits for and its workstream. Press
+  one to change it. Under them is what to look at, what's happening now, and the work in it as squares and counts. Press a count for its first few.
 - **What changed?** shows only what finishes later or earlier than a week ago, and what's new. Saved copies of the plan can be compared too.
 
 By and Next are kept in this browser, never in the plan. The Timeline and the other pages are still there.
