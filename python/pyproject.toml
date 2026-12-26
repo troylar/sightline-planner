@@ -14,8 +14,6 @@ license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
 requires-python = ">=3.10"
 dependencies = []
 keywords = ["roadmap", "delivery-planning", "jira", "agent-skills", "ai-assistant", "offline"]
-# PyPI refuses an upload that carries this classifier. Remove it in the change that publishes the package, not before.
-classifiers = ["Private :: Do Not Upload"]
 
 [project.urls]
 Homepage = "https://github.com/troylar/sightline-planner"
