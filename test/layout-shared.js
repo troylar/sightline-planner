@@ -81,13 +81,13 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       }
       ok(`${name}: windows and panels close with the one round button`, !shut.length, shut.join(" | "));
       await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closeFind(); showNav(false); });
-      for (const [what, how] of [["the start window", "openStartWith()"], ["other tools", "openOtherTools()"], ["pasting changes", "openPasteChanges()"], ["capture", "openCapture()"], ["a new project", "openNewProject()"], ["your menu", "document.getElementById('meBtn').click()"]]){
+      for (const [what, how] of [["the start window", "openStartWith()"], ["other tools", "openOtherTools()"], ["pasting changes", "openPasteChanges()"], ["capture", "openCapture()"], ["a new project", "openNewProject()"], ["your menu", "if (document.getElementById('meBtn').checkVisibility()) document.getElementById('meBtn').click(); else { goWs('more'); document.getElementById('ph-meBtn').click(); }"]]){
         await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); goWs("boards"); });
         await p.evaluate(x=>{ try { (0, eval)(x); } catch(e){} }, how); await p.waitForTimeout(60); odd.push(...await stray(p, what)); await p.keyboard.press("Escape");
       }
       ok(`${name}: every button is one of the family`, !odd.length, `${odd.length}: ${[...new Set(odd.map(x=>x.replace(/^[^:]+: /, "")))].slice(0, 6).join(" | ")}`);
       // Find in the middle
-      await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closeFind(); goWs("boards"); window.scrollTo(0, 0); });
+      await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closeFind(); goWs("boards"); window.scrollTo(0, 0); document.activeElement.blur(); });
       await p.keyboard.press("/"); await p.waitForTimeout(100);
       const f = await p.evaluate(()=>{ const e = document.querySelector("#findPop"), r = e.getBoundingClientRect(); return {tag:e.tagName, l:r.left, r:innerWidth - r.right, t:r.top, w:r.width, typing:document.activeElement.id}; });
       ok(`${name}: Find opens as a window in the middle, ready to type`, f.tag === "DIALOG" && Math.abs(f.l - f.r) <= 2 && f.l >= 0 && f.t >= 0 && f.typing === "findIn", JSON.stringify(f));
