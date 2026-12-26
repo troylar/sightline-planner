@@ -221,6 +221,12 @@ A picture replaces words. It never sits beside them saying the same thing, and i
 - **Details are tiles, not a sentence.** Six at most: a picture, one or two words, and what it's for. The whole tile is the button that
   changes it. Work inside a project is a square for each piece and a count for each status, and a list only after a press.
 - **Dates are a calendar.** Monday to Friday, two or three things a day, then “4 more”.
+- **A page's job decides how much picture it gets.** A question gets one small line of time that shows why it matters: the
+  project, what waits for it, and today. A page whose result is words someone will send, such as Share, stays words, on a
+  light sheet in both themes. Don't add a hill, a scene or a chart to a page that doesn't need one.
+- **An answer is a big button** with a small drawing: a calendar page for a date, a person's initials for asking them, a
+  check for done. Three at most, with the likely one filled. The rest are links under them.
+- **What's left is counted by kind** when there are more than three: a number and one or two words on each tile.
 - **Dark:** outline a shape that would fade into the page, as for any chart.
 - **Nothing in a picture is only a picture.** Anything you can press is a button, in reading order, with a name.
 

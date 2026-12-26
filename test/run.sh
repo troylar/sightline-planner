@@ -276,6 +276,7 @@ main(){
     "harness212 120 node harness212.js"
     "harness213 120 node harness213.js"
     "harness214 120 node harness214.js"
+    "harness215 120 node harness215.js"
     "compat-old 180 node compat-old-page.js"
     "harness188 60 node harness188.js"
     "harness144 90 node harness144.js"

@@ -34,21 +34,21 @@ const LATE = () => PLAN({bars:[{id:"b1", lane:"l1", start:0, span:1, label:"Sear
 const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"pa", due:day(-1), state:"open", item:"b1"};
 (async()=>{
   const sec = async (n, fn) => { try { await fn(); } catch(e){ ok(n + " ran", false, String(e && e.stack || e).slice(0, 280)); } };
-  const H = p => p.text("#fyH"), A = p => p.$$(".fyq .fyacts > *, .fyq .fymore > *").map(x=>x.textContent), hit = async (p, t) => { const b = p.$$("#foryouWs button, #shareWs button").find(x=>x.textContent === t || x.getAttribute("aria-label") === t); if (!b) throw new Error("no button " + t + " in " + A(p)); b.click(); await wait(60); };
+  const H = p => p.text("#fyH"), L = x => x.matches(".fyans") ? x.lastElementChild.textContent : x.textContent, A = p => p.$$(".fyq .fyacts > *, .fyq .fymore > *").map(L), hit = async (p, t) => { const b = p.$$("#foryouWs button, #shareWs button").find(x=>L(x) === t || x.getAttribute("aria-label") === t); if (!b) throw new Error("no button " + t + " in " + A(p)); b.click(); await wait(60); };
   await sec("Q", async()=>{
     const P = LATE(); P.decisions = [DEC]; const p = await open({plan:P}), was = p.ev("JSON.stringify(planOfRecord(S))");
-    ok("Q1 the page asks one thing, and it's the most pressing", H(p) === DEC.text && p.$$(".fyq").length === 1 && /To decide since/.test(p.text(".fyk")), H(p));
+    ok("Q1 the page asks one thing, and it's the most pressing", H(p) === DEC.text && p.$$(".fyq").length === 1 && /waiting/.test(p.text(".fyk")), H(p));
     ok("Q2 the headline and the count on the menu agree", p.text(".tpslab h1") === "2 things need you" && p.text('[data-easy="foryou"] i') === "2", p.text(".tpslab h1"));
     p.$("#fyIn").value = "Use the second one"; p.$("#fyIn").dispatchEvent(new p.w.Event("input")); p.ev("render()"); ok("Q3 what you're typing survives a refresh", p.$("#fyIn").value === "Use the second one");
     p.$(".fyform").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); await wait(80);
     ok("Q4 the answer is kept with the question, as decided", p.ev("S.decisions[0].state") === "decided" && p.ev("S.decisions[0].text") === "Which provider do we use? Decided: Use the second one", p.ev("JSON.stringify(S.decisions[0])"));
-    ok("Q5 then it says so and asks the next one, with the focus on it", /^Decided/.test(p.text(".fysaid")) && /Search relevance was due/.test(H(p)) && p.d.activeElement.id === "fyH", H(p));
+    ok("Q5 then it says so and asks the next one, with the focus on it", /^Decided/.test(p.text(".fysaid")) && H(p) === "When will Search relevance be done?" && p.d.activeElement.id === "fyH", H(p));
     p.$("#fyUndo").click(); await wait(60); ok("Q6 Put it back puts it back", p.ev("JSON.stringify(planOfRecord(S))") === was && H(p) === DEC.text, H(p));
     ok("Q7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   await sec("L", async()=>{
     const p = await open({plan:LATE(), ui:{todayScope:"team"}});
-    ok("L1 late work that holds up something else comes first, and says what waits", /Usage dashboard was due/.test(H(p)) && /Refunds waits for it/.test(p.text(".fyq")), p.text(".fyq").slice(0, 200));
+    ok("L1 late work that holds up something else comes first, and says what waits", H(p) === "When will Usage dashboard be done?" && /It was due/.test(p.text(".fyq")) && /Refunds waits for it/.test(p.text(".fyq")), p.text(".fyq").slice(0, 200));
     const before = p.ev('barEndDay(barById("b2"))'), give = A(p)[0], held = p.ev('JSON.stringify(planOfRecord(S))'); ok("L2 the date is on the button, and what else moves is under it", /^Give it until /.test(give) && /Nothing else moves|also moves/.test(p.text(".fyq")), give);
     ok("L3 working that out changes nothing", p.ev('JSON.stringify(planOfRecord(S))') === held);
     await hit(p, give); ok("L4 the button does what it says", p.ev('barEndDay(barById("b2"))') > before && give.endsWith(p.ev('fmtDay(barEndDay(barById("b2")))')), give + " / " + p.ev('fmtDay(barEndDay(barById("b2")))'));
@@ -58,12 +58,12 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
     ok("L7 with names to press", A(p).includes("Avery Stone") && A(p).includes("Blake Rivera"), A(p).join()); await hit(p, "Blake Rivera"); ok("L8 that puts them on it", p.ev('barById("b4").owners.join()') === "pb");
   });
   await sec("P", async()=>{
-    const p = await open({plan:LATE()}); ok("P1 just yours: someone else's late work isn't asked", H(p).startsWith("Search relevance") && p.text(".tpslab h1") === "1 thing needs you", H(p));
+    const p = await open({plan:LATE()}); ok("P1 just yours: someone else's late work isn't asked", H(p) === "When will Search relevance be done?" && p.text(".tpslab h1") === "1 thing needs you", H(p));
     const was = p.ev("JSON.stringify(planOfRecord(S))"); await hit(p, "Not now"); ok("P2 Not now changes nothing in the plan", p.ev("JSON.stringify(planOfRecord(S))") === was && p.text(".tpslab h1") === "Nothing needs you");
-    ok("P3 and is easy to take back", p.text("#fyLaterGo") === "Bring back the one you put off"); p.$("#fyLaterGo").click(); ok("P4 it comes back", H(p).startsWith("Search relevance"));
-    await hit(p, "Not now"); p.ev("__later(1); dropJiraMemos(); render()"); ok("P5 and by itself tomorrow", H(p).startsWith("Search relevance"), H(p));
+    ok("P3 and is easy to take back", p.text("#fyLaterGo") === "Bring back the one you put off"); p.$("#fyLaterGo").click(); ok("P4 it comes back", /Search relevance/.test(H(p)));
+    await hit(p, "Not now"); p.ev("__later(1); dropJiraMemos(); render()"); ok("P5 and by itself tomorrow", /Search relevance/.test(H(p)), H(p));
     await hit(p, "The whole team"); ok("P6 the whole team's questions are one press away", +p.text('[data-easy="foryou"] i') > 1);
-    await hit(p, "Copy a question for Blake Rivera").catch(()=>{}); ok("P7 a question for someone is copied, ready to send", p.w.__clip.length === 1 && /Usage dashboard was due .*When do you think/.test(p.w.__clip[0]), p.w.__clip.join());
+    await hit(p, "Ask Blake: copy a question for Blake Rivera").catch(()=>{}); ok("P7 a question for someone is copied, ready to send", p.w.__clip.length === 1 && /Usage dashboard was due .*When do you think/.test(p.w.__clip[0]), p.w.__clip.join());
   });
   await sec("S", async()=>{
     const P = LATE(); P.bars[0].start = 1; P.bars[0].span = 5; P.bars[0].blocked = {reason:"waiting on test data", since:day(-3)}; const p = await open({plan:P});
@@ -78,13 +78,13 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
   await sec("M", async()=>{
     const P = PLAN({bars:Array.from({length:40}, (_, i)=>({id:"x" + i, lane:"l1", start:0, span:1, label:"Job " + i, owners:["pa"], status:"inprogress", kind:"work"})), decisions:Array.from({length:12}, (_, i)=>({...DEC, id:"d" + i, item:"", text:`Question ${i}?`}))}); const p = await open({plan:P});
     ok("M1 forty late projects are one question, not forty", p.text(".tpslab h1") === "13 things need you" && p.ev("fyQ().filter(q=>q.id === 'lates').length") === 1, p.text(".tpslab h1"));
-    ok("M2 seven at a sitting", p.$$(".fydots i").length === 7 && /7 to go/.test(p.text(".fydots"))); for (let i = 0; i < 7; i++) await hit(p, "Not now");
+    ok("M2 seven at a sitting", p.text(".fyn") === "1 of 7 for now"); for (let i = 0; i < 7; i++) await hit(p, "Not now");
     ok("M3 then it stops, and says the rest can wait", H(p) === "That's the 7 that mattered most" && /6 more can wait/.test(p.text(".fyq")) && p.text("#fyMore") === "Answer 6 more", H(p)); p.$("#fyMore").click(); ok("M4 or goes on", !!p.$("[data-fyq]"));
-    for (let i = 0; i < 9 && !/40 projects/.test(H(p)); i++) await hit(p, "Not now"); await hit(p, "Go through them one at a time"); ok("M5 the late ones can be gone through too", /^Job \d+ was due/.test(H(p)), H(p));
+    for (let i = 0; i < 9 && !/40 projects/.test(H(p)); i++) await hit(p, "Not now"); await hit(p, "Go through them one at a time"); ok("M5 the late ones can be gone through too", /^When will Job \d+ be done/.test(H(p)), H(p));
   });
   await sec("O", async()=>{
     const P = LATE(); P.own = Array.from({length:10}, (_, i)=>({id:"o" + i, text:"Thing " + i, owner:"pa"})); const p = await open({plan:P});
-    ok("O1 your own list is beside it, seven at first", p.$$(".fylist li").length === 7 && p.text('[data-fyall="own"]') === "Show all 10"); p.$('[data-fyown="o0"] button').click(); await wait(60); ok("O2 checking one off closes it", !!p.ev('S.own.find(o=>o.id === "o0").closed'));
+    ok("O1 your own list is beside it, five at first", p.$$(".fylist li").length === 5 && p.text('[data-fyall="own"]') === "Show all 10"); p.$('[data-fyown="o0"] button').click(); await wait(60); ok("O2 checking one off closes it", !!p.ev('S.own.find(o=>o.id === "o0").closed'));
     p.$("#fyAdd").value = "Call the bank"; p.$(".fyadd").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); await wait(60); ok("O3 and one line adds one", p.ev('S.own.some(o=>o.text === "Call the bank" && o.owner === "pa")'));
     p.$('[data-fyon="b1"]').click(); ok("O4 a project you're on opens on The plan", p.ev("UI.ws") === "theplan" && p.text("#tpCardH") === "Search relevance");
   });
@@ -95,20 +95,20 @@ const DEC = {id:"d1", text:"Which provider do we use?", owners:["pa"], decider:"
     ok("N7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   await sec("H", async()=>{
-    const P = LATE(); P.decisions = [{...DEC, due:day(5)}]; const p = await open({plan:P, ws:"share"}), was = p.ev("JSON.stringify(planOfRecord(S))"), line = t => p.$$(".shl").find(x=>x.textContent.includes(t)), T = () => p.ev("shText(shDoc())");
-    ok("H1 the update is written: what's late, what's next, what's to decide", /Search relevance was due .*\(Avery Stone\)/.test(T()) && /Starting next\n- Gift cards, starts/.test(T()) && /To decide\n- Which provider/.test(T()), T());
-    line("Usage dashboard was due").click(); ok("H2 press a line to change it", p.d.activeElement.id === "shIn"); p.$("#shIn").value = "The dashboard lands next week"; p.$(".shedit").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); ok("H3 your words are used, and the plan isn't changed", /The dashboard lands next week/.test(T()) && !/Usage dashboard was due/.test(T()) && p.ev("JSON.stringify(planOfRecord(S))") === was);
-    line("Search relevance was due").click(); p.$("#shDrop").click(); ok("H4 a line can be left out", !/Search relevance was due/.test(T()) && p.text("#shBack") === "Put back the line you left out"); p.$("#shBack").click(); ok("H5 and put back", /Search relevance was due/.test(T()) && /dashboard lands/.test(T()));
+    const P = LATE(); P.decisions = [{...DEC, due:day(5)}]; const p = await open({plan:P, ws:"share"}); p.$('[data-shon="next"]').click(); p.$('[data-shon="ask"]').click(); const was = p.ev("JSON.stringify(planOfRecord(S))"), line = t => p.$$(".shl").find(x=>x.textContent.includes(t)), T = () => p.ev("shText(shDoc())");
+    ok("H1 the update is written: what's late, what's next, what's to decide", /Search relevance is \d+ days? late \(Avery\)/.test(T()) && /Starting next\n- Gift cards, starts/.test(T()) && /To decide\n- Which provider/.test(T()), T());
+    line("Usage dashboard is").click(); ok("H2 press a line to change it", p.d.activeElement.id === "shIn"); p.$("#shIn").value = "The dashboard lands next week"; p.$(".shedit").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); ok("H3 your words are used, and the plan isn't changed", /The dashboard lands next week/.test(T()) && !/Usage dashboard is/.test(T()) && p.ev("JSON.stringify(planOfRecord(S))") === was);
+    line("Search relevance is").click(); p.$("#shDrop").click(); ok("H4 a line can be left out", !/Search relevance is/.test(T()) && p.text("#shBack") === "Put back the line you left out"); p.$("#shBack").click(); ok("H5 and put back", /Search relevance is/.test(T()) && /dashboard lands/.test(T()));
     p.ev('barById("b2").span = 1.4; dropJiraMemos(); render()'); ok("H6 a line you wrote says when the plan has changed since", /The plan has changed since/.test(line("dashboard lands").textContent), line("dashboard lands").textContent);
-    line("dashboard lands").click(); p.$("#shPlan").click(); ok("H7 and can go back to the plan's words", /Usage dashboard was due/.test(T()));
+    line("dashboard lands").click(); p.$("#shPlan").click(); ok("H7 and can go back to the plan's words", /Usage dashboard is \d+ days? late/.test(T()));
     p.$("#shNote").value = "A good week."; p.$("#shNote").dispatchEvent(new p.w.Event("input")); p.$("#shCopy").click(); await wait(40); ok("H8 Copy takes your words first, then the rest", p.w.__clip[0].split("\n")[2] === "A good week." && /Needs a look\n- /.test(p.w.__clip[0]) && /^Copied/.test(p.text(".fysaid")), p.w.__clip[0]);
-    p.$("#shSave").click(); await wait(100); const r = p.ev("JSON.stringify(S.reports[0] || null)"); ok("H9 Save keeps it with the other status updates", r !== "null" && /A good week/.test(r) && /was due/.test(JSON.parse(r).sections.risk) && /^Saved/.test(p.text(".fysaid")), r);
+    p.$("#shSave").click(); await wait(100); const r = p.ev("JSON.stringify(S.reports[0] || null)"); ok("H9 Save keeps it with the other status updates", r !== "null" && /A good week/.test(r) && /days? late/.test(JSON.parse(r).sections.risk) && /^Saved/.test(p.text(".fysaid")), r);
     p.ev("__later(7); dropJiraMemos(); render()"); ok("H10 next week starts fresh", !/A good week/.test(T()));
   });
   await sec("W", async()=>{
     const P = LATE(); P.bars[0].blocked = {reason:"Blake Rivera is out", since:day(-3)}; const p = await open({plan:P, ws:"share"}); await hit(p, "Leaders"); const T = () => p.ev("shText(shDoc())"); ok("W1 leaders get it shorter, without who's on what", !/\((Avery|Blake)/.test(T()) && /Not going to plan/.test(T()), T());
     await hit(p, "Customers"); ok("W2 customers get nothing until you pick it", !/Search|Usage|Refunds|Gift/.test(T()) && p.$("#shCopy").disabled && !p.$("#shSave"), T());
-    p.$('[data-shpick="b3"]').click(); ok("W3 then only that, by month, with no names, dates or status", /^What's coming\n\nComing in \w+( \d+)?\n- Refunds\n$/.test(T()), T()); p.$(".shl").click(); p.$("#shIn").value = "Faster refunds"; p.$(".shedit").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); ok("W4 in words customers know", /- Faster refunds/.test(T()) && !/- Refunds/.test(T()));
+    p.$('[data-shpick="b3"]').click(); ok("W3 then only that, by month, with no names, dates or status", /^What's coming\n\n[A-Z][a-z]+( \d+)?\n- Refunds\n$/.test(T()), T()); p.$(".shl").click(); p.$("#shIn").value = "Faster refunds"; p.$(".shedit").dispatchEvent(new p.w.Event("submit", {bubbles:true, cancelable:true})); ok("W4 in words customers know", /- Faster refunds/.test(T()) && !/- Refunds/.test(T()));
     p.$('[data-shpick="b2"]').click(); ok("W4b a late one is coming soon, not promised for this month", /Coming soon\n- Usage dashboard\n/.test(T()), T());
     p.ev("render()"); await hit(p, "Team"); ok("W5 each reader has their own", !/Faster refunds/.test(T())); ok("W6 text from the plan is only ever text", (p.ev('barById("b3").label = "<img src=x onerror=alert(1)>"; dropJiraMemos(); render(); shSet("customers")'), !p.$("#shareWs img") && !/<img/.test(p.ev("shHtml(shDoc())"))));
     ok("W7 no page errors", !p.w.errs.length, p.w.errs.join(" | "));

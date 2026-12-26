@@ -64,12 +64,15 @@ By and Next are kept in this browser, never in the plan. The Timeline and the ot
 ## For you
 
 **For you** asks one question at a time and saves the answer: a decision that's due, a late project, stuck work, a start that's
-overdue, a project with no one on it, a change your assistant suggests, something new in Jira. The most pressing comes first.
+overdue, a project with no one on it, a change your assistant suggests, something new in Jira. The most pressing comes first. A
+decision that work is already waiting for comes before one for work that starts later, and one for finished work comes last.
 
-- The answers are buttons. A button that moves a date names the date, and the line under it says what else would move.
+- A small picture shows why it matters: the project and what waits for it, on a line of time, with today. Press a name in it to open that project.
+- The answers are up to three big buttons. A button that moves a date names the date, and a line over the picture says what else would move.
+- Under the question is what's next: each one by name when there are three or fewer, or how many of each kind. Press a kind to answer only those.
 - After seven it stops. The rest can wait, or you can go on. More than five of one kind are asked about once, together.
 - **Not now** puts a question off until tomorrow, in this browser. **Put it back** takes your last answer back.
-- **Just mine** or **The whole team** says whose questions you see. Your own list and the projects you're on are beside them.
+- **Just mine** or **The whole team** says whose questions you see. Your own list is beside them, and three of the projects you're on. **See all on The plan** has the rest.
 - Dates and statuses that come from Jira change in Jira, so the button opens it. Sightline can't message anyone; it copies a question you can paste.
 
 The questions are worked out from the plan each time and never saved in it. **See everything at once, on Today** opens the full lists.
@@ -78,6 +81,8 @@ The questions are worked out from the plan each time and never saved in it. **Se
 
 **Share**, first under **More** and on every board, writes this week's update from the plan, for your **team**, for **leaders** (shorter, without who's on what) or for **customers**.
 
+- It starts with what someone has to know: what's done, what's late or needs a look, and what changed. Leaders also get what you need
+  from them. **What's in it** lists the other parts and how much is in each. Your ticks stay from week to week, in this browser.
 - Press a line to say it your way, leave it out, or go back to the plan's words. Lines you wrote say when the plan has changed since.
 - **Copy it** copies the words, **Copy the picture** the next ten projects to finish. **Save a copy** keeps it with the plan's status updates.
 - Customers get only what you pick, by month, with no names, status or exact dates. Your picks and your words for them stay until you change them.
