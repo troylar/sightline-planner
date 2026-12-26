@@ -14,9 +14,10 @@ const PLAN = (over = {}) => ({meta:{title:"Sample", start:day(-14), weeks:30, sp
     {id:"b3", lane:"l2", start:5, span:2, label:"Refunds", owners:["pa"], status:"notstarted", kind:"work", dependsOn:["b2"]}, {id:"b4", lane:"l2", start:0, span:1, label:"Old invoices", owners:["pb"], status:"done", kind:"work"},
     {id:"b5", lane:"l2", start:20, span:2, label:"Gift cards", owners:[], status:"notstarted", kind:"work"}],
   milestones:[{id:"m1", what:"Search goes live", lane:"l1", at:6.2, status:"commit"}], ...over});
-async function open({ui, hash, plan, jira, ws = "foryou", me = "pa"} = {}){
+async function open({ui, hash, plan, jira, ws = "foryou", me = "pa", at} = {}){
   const dom = new JSDOM(html, {runScripts:"dangerously", pretendToBeVisual:true, url:"https://local.test/" + (hash || ""), virtualConsole:new VirtualConsole(), beforeParse(w){
     if (ui) w.localStorage.setItem("timeline-planner-ui", JSON.stringify(ui));
+    if (at) { const D = w.Date, stamp = +new D(at); w.Date = class extends D { constructor(...args){ super(...(args.length ? args : [stamp])); } static now(){ return stamp; } }; }
     w.HTMLDialogElement.prototype.showModal = function(){ this.open = true; }; w.HTMLDialogElement.prototype.close = function(){ this.open = false; };
     w.showOpenFilePicker = async()=>[]; w.showSaveFilePicker = async()=>null; w.indexedDB = undefined; w.confirm = ()=>true; w.prompt = ()=>"Tester"; w.alert = ()=>{}; w.URL.createObjectURL = ()=>"blob:x"; w.URL.revokeObjectURL = ()=>{};
     w.HTMLAnchorElement.prototype.click = function(){}; w.Element.prototype.scrollIntoView = function(){}; w.scrollTo = ()=>{}; w.HTMLCanvasElement.prototype.getContext = ()=>null;
@@ -77,6 +78,36 @@ const job = (id, name, start, span, over = {}) => ({id, lane:"l1", start, span, 
     p.ev("present = true; render()"); ok("S9 presenting shows the update, not the choices", !p.$("[data-shon]") && !!p.$(".shsheet")); ok("S10 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
     const q = await open({plan:PLAN({bars:[job("b1", "Refunds", 1, 6, {owners:["pb"]}), job("b3", "Gift cards", 5, 2, {status:"notstarted"})], people:[{id:"pa", name:"Avery Stone"}, {id:"pb", name:"Blake Rivera"}]}), ws:"share"}); ok("S11 a quiet week says what's going on instead of nothing", /Going on now\n- Refunds, ends .*\(Blake\)/.test(T(q)) && /Starting next\n- Gift cards/.test(T(q)), T(q));
     const x = await open({plan:PLAN({bars:[job("b1", "<b>Refunds</b><img src=x>", 0, 1)]}), ws:"share"}); ok("S12 a name with code in it is only ever text", !x.$(".shsheet img") && x.text(".shl b") === "<b>Refunds</b><img src=x>" && !/<img/.test(x.ev("shHtml(shDoc())")), x.text(".shl"));
+  });
+  await sec("W", async()=>{
+    const long = "Azurelianthamarindelphorionverylongname Quill of Brindle";
+    const symbols = 'Quill <b title="A & B">"Ink"</b>';
+    const p = await open({ws:"share", at:"2026-10-15T12:00:00", plan:PLAN({meta:{title:"Sample team plan", start:"2026-09-28", weeks:30, sprintWeeks:2, planId:"p-share-owners"}, holidays:[], milestones:[],
+      people:[{id:"pa", name:"Nim Fern"}, {id:"pb", name:"Lumen Vale"}, {id:"pc", name:"Lumen Reed"}, {id:"pd", name:"Orin Flare"}, {id:"pe", name:long}, {id:"pf", name:symbols}],
+      bars:[job("late", "Quick filters", 0, 1), job("dupe", "Offline maps", 1, 5, {status:"atrisk", owners:["pb", "pc"]}),
+        job("none", "Saved trails", 1, 5, {status:"atrisk", owners:[]}), job("many", "Route sharing", 1, 5, {status:"atrisk", owners:["pa", "pc", "pd"]}),
+        job("long", "Map labels", 1, 5, {status:"atrisk", owners:["pe"]}), job("symbols", "Map legend", 1, 5, {status:"atrisk", owners:["pf"]})]})});
+    const expected = {dupe:"Offline maps is at risk (Lumen Vale and Lumen Reed)", none:"Saved trails is at risk (No owner yet)",
+      many:"Route sharing is at risk (Nim, Lumen Reed and Orin)", long:`Map labels is at risk (${long})`, symbols:`Map legend is at risk (${symbols})`};
+    const line = id => p.$(`[data-shl="look:${id}"]`);
+    for (const [id, text] of Object.entries(expected)) ok(`W page shows the owner for ${id}`, line(id)?.textContent === text, line(id)?.textContent);
+    ok("W owner markup is escaped on the page", !line("symbols")?.querySelector("b[title]") && /&lt;b title="A &amp; B"&gt;"Ink"&lt;\/b&gt;/.test(line("symbols")?.innerHTML));
+    const lines = [line("late").textContent, ...Object.values(expected)];
+    ok("W a late line still uses a first name", /^Quick filters is \d+ days? late \(Nim\)$/.test(lines[0]), lines[0]);
+    const hasLines = text => lines.every(x=>text.split("\n").includes("- " + x));
+    p.$("#shCopy").click(); await wait(40);
+    ok("W the plain clipboard fallback includes the same owners", hasLines(p.w.__clip[0] || ""));
+    let formats;
+    p.w.Blob = Blob;
+    p.w.ClipboardItem = class { constructor(data){ this.data = data; } };
+    Object.defineProperty(p.w.navigator, "clipboard", {value:{write:async ([item])=>{ formats = item.data; }}});
+    p.$("#shCopy").click(); await wait(40);
+    ok("W rich clipboard plain text includes the same owners", hasLines(await formats["text/plain"].text()));
+    const rich = new p.w.DOMParser().parseFromString(await formats["text/html"].text(), "text/html");
+    const richLines = [...rich.querySelectorAll("li")].map(x=>x.textContent);
+    ok("W rich clipboard HTML includes the same owners as safe text", lines.every(x=>richLines.includes(x)) && !rich.querySelector("b[title]"));
+    p.$("#shSave").click(); await wait(100);
+    ok("W a saved copy includes the same owners", hasLines(p.ev('S.reports[0]?.sections.risk || ""')));
   });
   await sec("B", async()=>{      // ten times more
     const p = await open({ws:"share", plan:PLAN({lanes:Array.from({length:14}, (_, i)=>({id:"l" + i, name:"Group " + i})), bars:Array.from({length:400}, (_, i)=>job("x" + i, "Job " + i, i < 6 ? 0 : 1 + i % 9, i < 6 ? 1 : 4 + i % 5, {lane:"l" + (i < 6 ? i % 2 : i % 14)}))})}), t = T(p);

@@ -10,7 +10,7 @@ For you and Share, easier to take in.
 
 - **See why a question matters** (For you). Each question has a small picture of time: the project, what waits for it, and today. Under it are up to three big answers, with the date or the person on them. *Where:* For you
 - **What's left, by kind** (For you). When more than three questions are left, you see how many are decisions, late projects and so on. Press one to answer only those. *Where:* For you, under the question
-- **The update starts short, and you choose the rest** (Share). It starts with what's done, what's late or needs a look, and what changed. What's in it lists the other parts to tick, with how much is in each, and remembers your choice. Names are in bold, on the page and when you paste. *Where:* More, then Share
+- **The update starts short, and you choose the rest** (Share). It starts with what's done, what's late or needs a look, and what changed. What's in it lists the other parts to tick, with how much is in each, and remembers your choice. Project names are in bold, on the page and when you paste. The team update says who owns each project that needs a look. *Where:* More, then Share
 - **Pick what customers see by month** (Share). What you can pick is grouped by done, late and the month it's due, and the update they get is laid out the same way. *Where:* More, then Share, then Customers
 
 ### Fixed

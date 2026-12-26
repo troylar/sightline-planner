@@ -20801,8 +20801,10 @@ function shParts(who){
   const fresh = ix.rows.filter(r=>r.done && r.b.doneAt && stampDay(r.b.doneAt) > t - 7).sort((a, b)=>stampDay(b.b.doneAt) - stampDay(a.b.doneAt));
   part("done", "Done this week", fresh.map(r=>({k:r.id, st:"done", b:r.name, text:r.name + (team1 ? shPeople(r) : "")})));
   const look = open.filter(r=>r.why.length && (team1 || r.why[0].rank < 4)).sort(tpPress), B = tpBefore("week"), C = B && tpChanged(ix, B);
-  const lateN = r => bdDays(t - r.e), said = r => ({k:r.id, b:r.name, st:r.late || r.st[0] !== "stuck" ? "need" : "stuck", text:r.late ? `${r.name} is ${lateN(r)} late${team1 ? shPeople(r) : ""}` : r.why[0].text + (team1 && r.st[0] === "stuck" ? shPeople(r) : "")});
-  if (big) part("late", "Late", look.filter(r=>r.late).map(said)); part("look", team1 ? "Needs a look" : "Not going to plan", look.filter(r=>!big || !r.late).map(said));
+  const said = (r, noOwner) => ({k:r.id, b:r.name, st:r.late || r.st[0] !== "stuck" ? "need" : "stuck",
+    text:(r.late ? `${r.name} is ${bdDays(t - r.e)} late` : r.why[0].text) + (team1 ? shPeople(r) || noOwner : "")});
+  if (big) part("late", "Late", look.filter(r=>r.late).map(r=>said(r, "")));
+  part("look", team1 ? "Needs a look" : "Not going to plan", look.filter(r=>!big || !r.late).map(r=>said(r, " (No owner yet)")));
   if (C){ const by = r=>{ const w = B.was.get(r.id); return w && w.e != null ? Math.abs(r.e - w.e) : 0; }; part("changed", "Changed since last week", ix.rows.filter(r=>C.ids.has(r.id) && !r.done).sort((a, b)=>by(b) - by(a)).map(r=>{ const w = B.was.get(r.id); return {k:r.id, st:r.st[0], b:r.name, text:B.isNew(r.id) ? `${r.name} is new, and ends ${fmtDay(r.e)}` : w.e !== r.e ? `${r.name} moved ${bdDays(Math.abs(r.e - w.e))} ${r.e > w.e ? "later" : "earlier"}, to ${fmtDay(r.e)}` : `${r.name} now starts ${fmtDay(r.s)}, not ${fmtDay(w.s)}`}; })); }
   const on = open.filter(r=>r.st[0] !== "todo" && !r.late).sort((a, b)=>a.e - b.e);
   if (big){ const soon = t + 28, lines = S.lanes.map(l=>({l, rs:open.filter(r=>r.lane === l.id)})).filter(x=>x.rs.length).map(x=>({...x, late:x.rs.filter(r=>r.late).length, due:x.rs.filter(r=>!r.late && r.e <= soon).length})).sort((a, b)=>b.late - a.late || b.due - a.due || b.rs.length - a.rs.length);
