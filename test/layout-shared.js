@@ -168,6 +168,27 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       ok(`${name}: on the full chart today's line passes behind the bars`, !!line && line.n > 0 && !line.over, JSON.stringify(line));
       await p.context().close();
     }
+    // the review of PR 215: each fix, as drawn
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900], ["wide", 1920, 1080]]){
+      const p = await open(w, h);
+      const tile = await p.evaluate(()=>{ S.milestones.push({id:"m-long", what:"Loyalty rewards, gift cards and the new checkout for every storefront", lane:S.lanes[0].id, at:(todayDay() + 6 - isoToDay(S.meta.start)) / 7, status:"commit"}); render(); goWs("boards"); [...document.querySelectorAll(".bdtab")][2].click(); const e = document.querySelector(".bdt .bdrow:has(.bdcal):has(.nm1)"); if (!e) return null;
+        const box = s => e.querySelector(s).getBoundingClientRect(), cal = box(".bdcal"), nm = box(".nm1"), sub = e.querySelector(".sub"); return {below:nm.top >= cal.bottom - 1, wide:nm.width >= e.getBoundingClientRect().width - 2, lines:sub ? Math.round(sub.getBoundingClientRect().height / parseFloat(getComputedStyle(sub).lineHeight)) : 1, over:e.scrollWidth - e.clientWidth}; });
+      ok(`${name}: the next big date keeps its name on a line of its own, and "days to go" on one`, !!tile && tile.below && tile.wide && tile.lines === 1 && tile.over <= 0, JSON.stringify(tile));
+      for (const id of ["tab-today", "delivery-status", "set-team"]){
+        const back = await p.evaluate(x=>{ document.getElementById(x).click(); window.scrollTo(0, 0); return {back:document.querySelector("#pageTop .pgback").getBoundingClientRect().bottom, head:document.querySelector("#pageTop h1").getBoundingClientRect().top}; }, id);
+        ok(`${name}: ${id}: the way back is above the headline`, back.back <= back.head + 1, JSON.stringify(back));
+      }
+      const said = await p.evaluate(()=>{ const seen = []; for (const [id, sel] of [["delivery-status", ".jhead h2"], ["tab-roadmap", ".rmhead h2 > span"]]){ document.getElementById(id).click(); const e = document.querySelector(sel); seen.push(!!e && e.getBoundingClientRect().width <= 2); }
+        const frames = []; for (const id of ["cap-load", "cap-forecast", "work-cards", "delivery-status", "set-jira", "tab-roadmap"]){ if (id.startsWith("cap-")) goCap(id.slice(4)); else document.getElementById(id).click(); for (const e of document.querySelectorAll("#ws-plan .sections>.panel, #ws-people>.panel, #ws-roadmap>.panel")) if (e.checkVisibility() && parseFloat(getComputedStyle(e).borderLeftWidth)) frames.push(id); } return {seen, frames}; });
+      ok(`${name}: Status update and Roadmap don't say their name twice`, said.seen.every(Boolean), JSON.stringify(said.seen));
+      ok(`${name}: no outer frame under the headline`, !said.frames.length, said.frames.join());
+      if (w === 1080) for (const editing of [false, true]){
+        const bar = await p.evaluate(on=>{ if (on){ locked = false; file.holdLock = true; } openTimeline("chart"); render(); const xs = [...document.querySelectorAll(".top .tools .btn")].filter(e=>e.checkVisibility() && e.getBoundingClientRect().width).map(e=>e.getBoundingClientRect()).sort((a, b)=>a.left - b.left);
+          return {n:xs.length, rows:new Set(xs.map(r=>Math.round(r.top))).size, gap:Math.min(...xs.slice(1).map((r, i)=>r.left - xs[i].right))}; }, editing);
+        ok(`${name}: the top bar's tools are one line with space between them${editing ? ", while editing too" : ""}`, bar.n >= 4 && bar.rows === 1 && bar.gap >= 3.5, JSON.stringify(bar));
+      }
+      await p.context().close();
+    }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));
   } catch(e){ ok("no crash", false, String(e && e.stack || e).slice(0, 400)); }
   await b.close(); console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);

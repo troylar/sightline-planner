@@ -581,6 +581,7 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   ok("L8: stretch label is editable", !!d.querySelector("#f-mstl") && (ev("showPlanRow('milestones', S.milestones[0].id)"), [...d.querySelectorAll("#t-milestones .planedit .flabel")].some(x=>x.textContent==="Stretch date in words")));
   ev("sel=null;setWs('timeline')");
   ok("L9: initials pick a readable text color", ev(`iniFg("#f0e68c")`)!=="#ffffff" && ev(`iniFg("#1f3f6b")`)==="#ffffff");
+  ok("L9b: every face reads at 4.5 to 1, the mid colors too", ev(`typeof iniBg === \"function\" && [...PERSON_COLORS,"#888888","#c05a17","#767676","#777777"].every(c => contrastOf(iniBg(c), iniFg(c)) >= 4.5) && iniBg("#2c6fbb") === "#2c6fbb"`));
   ev("UI.ws='people'; render()"); ok("L10: scope line on People doesn't repeat the page name", !/Load by person/.test(d.querySelector("#scopeLine").textContent)); ev("UI.ws='timeline'; render()");
   ev("UI.filter=normFilter({kinds:['milestone'], mstatus:['gated']}); render()");
   ok("L10b: scope counts milestones when only milestones show", /milestones: gated/.test(d.querySelector("#scopeLine").textContent) && /\d+ milestones?/.test(d.querySelector("#scopeLine").textContent));

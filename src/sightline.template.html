@@ -290,7 +290,8 @@ td.spname input{width:100%}
 .bar.st-inprogress{border-left-color:#fff}
 .bar.st-done,.tbar.st-done{opacity:1}
 .bar.st-done::after,.tbar.st-done::after{content:"";position:absolute;inset:0;background:var(--surface);opacity:.5;pointer-events:none;border-radius:inherit}
-body.split :is(.bar,.tbar).st-done::after{content:none}body.split :is(.bar,.tbar).st-done{filter:saturate(.35)}      /* done is the check mark and a quieter color, never a veil over the words */
+.bar.st-done>.oav,.tbar.st-done .oav,.bar.st-done .jkey,.tbar.st-done .jkey{z-index:1}.tbar.st-done .jkey,.bar.st-done .jkey{position:relative}      /* the done veil stays under the words, the key and the initials */
+body.split :is(.cvcard,.sucard,.dvcard):is(.st-done,.st-abandoned,.st-dropped){opacity:1}body.split .cvcard:is(.st-done,.st-abandoned) .cvt{color:var(--sightline-muted);text-decoration:line-through}      /* done is struck through and quieter; fading took initials under 4.5 to 1 */
 .bar.st-done .nm,.bar.st-done .tags,.tbar.st-done .nm,.tbar.st-done .tags,.tbar.st-done .who{position:relative;z-index:1;color:var(--ink)}
 .bar.st-done>.bin{position:relative;z-index:1}   /* a name held at the edge is moved with a transform, which would put it under the wash */
 .bar.st-atrisk{border-left-color:var(--warn)}
@@ -1859,7 +1860,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 /* a page of a calendar */
 .bdcal{width:112px;flex:none;box-sizing:border-box;border-radius:var(--rad-card);overflow:hidden;background:var(--s1);color:var(--bd-deep);text-align:center;border:2px solid var(--bd-deep)}.bdcal b{display:block;background:var(--s4);color:var(--s1);font-size:16px;padding:5px 0 6px}.bdcal span{display:block;font-family:var(--bd-h);font-weight:800;font-size:52px;line-height:1;padding:12px 0 14px}
 .bdcal.s{width:62px;border-radius:10px}.bdcal.s b{font-size:15px;padding:1px}.bdcal.s span{font-size:27px;padding:5px 0 7px}
-.bdrow{display:flex;gap:16px;align-items:center;min-width:0}.bdrow>div:last-child{min-width:0}.bdt .nm1{font-weight:700;margin-top:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bdrow{display:flex;gap:16px;align-items:center;min-width:0}.bddate{flex-wrap:wrap;gap:8px 16px;text-align:left}.bddate>div:nth-child(2) .sub{white-space:nowrap}.bdt .bddate>.nm1{flex:1 0 100%;margin-top:0;min-width:0}.bdrow>div:last-child{min-width:0}.bdt .nm1{font-weight:700;margin-top:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* things to look at */
 .bdlooks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));flex:1}.ez.bd .bdlook{display:flex;border:0;padding:0;border-radius:var(--rad-card);overflow:hidden;background:var(--ez-bg);color:inherit;min-height:120px;text-align:left;cursor:pointer}
 .bdlook .p{width:92px;flex:none;align-self:stretch;background:var(--c);display:grid;place-items:center;color:var(--k)}.bdlook .p svg{width:54px;height:54px}.bdlook .w{padding:12px 16px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:2px}.bdlook b{font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.bdlook:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -2285,7 +2286,8 @@ body.split .ezslab .sub{color:var(--sightline-past-muted);font-size:14px;margin-
 body.split #pageTop{min-height:0;background:var(--sightline-past);position:relative}
 body.split #pageTop .pgside{background:transparent}
 body.split:not(.now) #pageTop :is(.pgback,.pgside,.pgbar>.pick){padding:0 22px 10px;margin:0;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:8px}
-body.split:not(.now) #pageTop .pgbar{display:block;padding:0;margin:0}
+body.split:not(.now) #pageTop{display:flex;flex-direction:column}
+body.split:not(.now) #pageTop .pgback{order:-1;padding-block:10px 0}
 body.now #pageTop{display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
 body.now #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
 body.split #pageTop .ezslab{background:transparent;align-items:flex-start}
@@ -2415,6 +2417,8 @@ body.split .today{border-left:3px solid var(--now);margin-left:-1.5px;filter:dro
 .lgrid .hd .nowtag,.gweek .nowtag,.rmcol .nowtag{background:var(--now);color:var(--on-now);border-radius:var(--rad);padding:0 5px;font-weight:800}
 body.split .todaylab{background:var(--now);color:var(--on-now);font-size:13px;font-weight:800;line-height:18px;border-radius:var(--rad)}
 body.split .panel{border-color:var(--sightline-rule);border-radius:var(--rad-card);box-shadow:none}
+body.split :is(#ws-plan .sections>.panel,#ws-people>.panel,#ws-list>.panel,#ws-standup>.panel,#ws-roadmap>.panel){border:0;border-radius:0;background:transparent;box-shadow:none}
+body.split #ws-people>.panel~.panel{border-top:1px solid var(--sightline-rule)}
 body.split .side{border-color:var(--sightline-outline)}
 body.split #side .btn{font-size:14px}
 body.split #side input,body.split #side select,body.split #side textarea{border:1.5px solid var(--sightline-outline);background:var(--sightline-page)}
@@ -2510,7 +2514,7 @@ body.split .prj .ezbtn.second{color:inherit}
   body.split :is(#ws-people,#ws-today,#ws-standup,#ws-list,#ws-roadmap){padding-inline:max(0px,(100% - 1320px) / 2)}
 }
 /* ---- narrower screens ---- */
-@media (max-width:1100px){body.split.newtop .top{column-gap:6px;padding-right:6px}body.split.newtop .top .tools>*{margin:0}body.split.newtop .eznav{gap:0 7px}body.split.newtop .eznav button{font-size:15px;padding-inline:2px}body.split.newtop .top .tools{gap:0}body.split.newtop .top .tools .btn{padding:4px;font-size:14px}}
+@media (max-width:1100px){body.split.newtop .top{column-gap:6px;padding-right:6px}body.split.newtop .top .tools>*{margin:0}body.split.newtop .eznav{gap:0 7px}body.split.newtop .eznav button{font-size:15px;padding-inline:2px}body.split.newtop .top .tools,body.split.newtop .top #linked{gap:0 4px}body.split.newtop:not(.now) .top{grid-template-columns:calc(var(--split) - 48px) auto minmax(0,1fr)}body.split.newtop .top .tools .btn{padding:4px;font-size:14px}}
 @media (max-width:900px){.tl2{--nm:170px}}
 @media (max-width:660px){
   body.split{--split:46%;--splitw:46cqw}
@@ -2850,7 +2854,7 @@ body.split .prj .ezbtn.second{color:inherit}
     <div class="field planname"><label for="planName">Plan name</label><input id="planName" maxlength="200" autocomplete="off"></div>
     <dl class="setlist" id="detailsList"></dl>
     <p class="hint" id="detailsHint">Jira connection, tags and how your team plans have their own pages in Settings.</p></section>
-  <section class="panel sec wide" data-plan="team"><header><h2>People</h2><button class="btn edit" id="addPerson">+ Person</button></header>
+  <section class="panel sec wide" data-plan="team"><header><h2 class="vh">People</h2><button class="btn edit" id="addPerson">+ Person</button></header>
     <p class="hint">Owners are picked from this list. Working days per week and time off feed people load, and a person's time off pushes their tasks out, like a holiday.</p>
     <div class="tbl" id="t-team"></div>
     <header style="margin-top:14px"><h2>Groups</h2><button class="btn edit" id="addGroup">+ Group</button></header>
@@ -3319,7 +3323,11 @@ function assigneeOf(x){
 }
 const leadOf = x => { const a = assigneeOf(x); return a && a.id ? own(x).filter(id=>id !== a.id) : own(x); };
 const peopleOf = x => { const a = assigneeOf(x); return [...new Set([...(a && a.id ? [a.id] : []), ...leadOf(x)])]; };
-const iniFg = c => /^#[0-9a-f]{6}$/i.test(c || "") ? textOn(c) : "#ffffff";
+// A person's face: their color and initials that read at 4.5 to 1. The few mid colors where neither white nor dark passes are drawn a little darker, under white.
+const faceReads = c => contrastOf(c, textOn(c)) >= 4.5;
+const iniFg = c => !/^#[0-9a-f]{6}$/i.test(c || "") ? "#ffffff" : faceReads(c) ? textOn(c) : "#ffffff";
+const iniBg = c => { if (!/^#[0-9a-f]{6}$/i.test(c || "") || faceReads(c)) return c; let d = c; for (let k = .98; contrastOf(d, "#ffffff") < 4.5 && k > 0; k -= .02) d = "#" + [1, 3, 5].map(i=>Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join(""); return d; };
+function contrastOf(a, b){ const lum = hex => [1, 3, 5].map(i=>parseInt(hex.slice(i, i + 2), 16) / 255).map(v=>v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)).reduce((n, v, i)=>n + v * [.2126, .7152, .0722][i], 0), [x, y] = [lum(a), lum(b)].sort((p, q)=>q - p); return (x + .05) / (y + .05); }
 // Who owns a Jira item, as an avatar: initials in a circle, computed here from the plan's people and the Jira files'
 // display names. No pictures and nothing fetched. Two owners with the same initials get a third letter.
 let avMemo = null;
@@ -3342,7 +3350,7 @@ function ownerAv(who, beside){   // beside: the name is written next to it, so i
   if (!name) return h("i",{class:"oav none",...named("Unassigned")});
   const k = pp ? pp.id : "~" + name, c = pp ? pp.color : avColor(name), say = `Owner: ${name}` + (pp && pp.external ? " (outside the team)" : "");
   const ini = avIndex().ini.get(k) || autoInitials(name);   // three letters set smaller: on a bar the circle never grows past the room kept for it
-  return h("i",{class:"oav" + (pp && pp.external ? " ext" : "") + (UI.spot && UI.spot === k ? " spot" : "") + ([...ini].length > 2 ? " x3" : ""),...named(say),"data-who":k,style:{"--pc":c,"--pf":iniFg(c)}}, ini);
+  return h("i",{class:"oav" + (pp && pp.external ? " ext" : "") + (UI.spot && UI.spot === k ? " spot" : "") + ([...ini].length > 2 ? " x3" : ""),...named(say),"data-who":k,style:{"--pc":iniBg(c),"--pf":iniFg(c)}}, ini);
 }
 // An item's title. If its own Jira key is in the Jira files, it's Jira's summary (shown, never copied into the plan);
 // if the files aren't loaded, the stored label, marked stale; otherwise the plan's label. from: "jira" | "stale" | "plan".
@@ -9146,7 +9154,7 @@ const noteColor = n => personById(n.author)?.color || "#c9a400";
 function noteEl(n, style){
   const el = h("div",{class:"note" + (sel && sel.type==="note" && sel.id===n.id ? " selected" : ""), role:"button", tabindex:"0", "data-peek-type":"note", "data-peek-id":n.id,
     "aria-label":`Note by ${n.author ? personName(n.author) : "someone"}, ${fmtDay(isoToDay(n.date))}: ${n.text || "empty"}`, style:Object.assign({"--nc":noteColor(n)}, style)},
-    n.author ? h("i",{class:"ini",style:{background:noteColor(n), color:iniFg(noteColor(n))}}, personById(n.author)?.initials || "?") : null, noteSnippet(n));
+    n.author ? h("i",{class:"ini",style:{background:iniBg(noteColor(n)), color:iniFg(noteColor(n))}}, personById(n.author)?.initials || "?") : null, noteSnippet(n));
   el.addEventListener("click", e=>{ e.stopPropagation(); select("note", n.id); });
   el.addEventListener("dblclick", e=>e.stopPropagation());
   el.addEventListener("keydown", e=>{ if (e.key==="Enter" || e.key===" "){ e.preventDefault(); select("note", n.id); } else if ((e.key==="Delete" || e.key==="Backspace") && editable()){ e.preventDefault(); del("note", n.id); } });
@@ -9358,7 +9366,7 @@ function personLabel(pp, items){
   const now = items.filter(it=>!itemDone(it) && it.s <= todayDay() && it.e >= todayDay()).length;
   if (!pp) return h("div",{class:"lname plabel unassigned"}, h("span",{class:"lstick"}, h("b",{}, "Unassigned"), h("span",{}, `${items.length} item${items.length===1?"":"s"} with no owner`)));
   return h("button",{class:"lname plabel" + (sel && sel.type==="person" && sel.id===pp.id ? " selected" : ""),type:"button","data-key":"person:"+pp.id,"data-peek-type":"person","data-peek-id":pp.id,onclick:()=>select("person", pp.id)},
-    h("span",{class:"lstick"}, h("b",{}, h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials), pp.name),
+    h("span",{class:"lstick"}, h("b",{}, h("i",{class:"ini",style:{background:iniBg(pp.color), color:iniFg(pp.color)}}, pp.initials), pp.name),
     h("span",{}, [pp.inactive ? "inactive: reassign their work" : pp.external ? "outside owner" : pp.role, now ? `${now} active now` : "nothing active now", pp.days < 5 ? `${pp.days}d/wk` : ""].filter(Boolean).join(" · ")),
     (pp.skills || []).length ? skillChips(pp.skills.slice(0, 3)) : null));
 }
@@ -11927,7 +11935,7 @@ function propChip(keys){ const n = keys.reduce((a, k)=>a + openProposals(k).leng
 function tagDots(x, type){ const ids = tagsOf(x, type); if (!ids.length) return null; const T = tagIndex();
   return h("span",{class:"tagdots",title:"Tags: " + ids.map(id=>T.defs.get(id).name).join(", ")}, ...ids.slice(0, 4).map(id=>h("i",{style:{background:T.defs.get(id).color}}))); }
 function authorChip(x){ const pp = x.added && x.added.by && personById(x.added.by); if (!pp) return null;
-  return h("span",{class:"achip",title:`Added by ${pp.name}`,style:{background:pp.color || "#888", color:iniFg(pp.color)}}, pp.initials || "?"); }
+  return h("span",{class:"achip",title:`Added by ${pp.name}`,style:{background:iniBg(pp.color || "#888"), color:iniFg(pp.color)}}, pp.initials || "?"); }
 // A workstream can have a start and an end (starting in 2027, say). Where the dates on screen don't reach it at all, its
 // row isn't drawn and the hidden note says so; where they cross its start or end, the part outside is faded with the
 // date at the edge, so it's clear what's happening as you scroll.
@@ -12462,7 +12470,7 @@ const PEEK_OPEN_MS = 350, PEEK_SWITCH_MS = 120, PEEK_CLOSE_MS = 100;
 let peekT = null, peekCloseT = null, peekFor = null, peekPt = null;
 function closePeek(){ clearTimeout(peekT); clearTimeout(peekCloseT); peekT = peekCloseT = null; if (peekFor && peekFor.getAttribute("aria-describedby") === "peek") peekFor.removeAttribute("aria-describedby"); peekFor = null; const el = $("#peek"); if (el && !el.hidden){ el.hidden = true; el.setAttribute("aria-hidden","true"); } }
 const skillChips = ids => h("span",{class:"skchips"}, ...ids.map(id=>(S.skills || []).find(x=>x.id === id)).filter(Boolean).map(x=>h("span",{class:"skchip"}, x.label)));
-const initialsRow = ids => h("span",{class:"pk-ppl"}, ...ids.map(id=>{ const pp = personById(id); return h("span",{class:"pk-p"}, h("i",{class:"ini",style:{background:pp?.color||"#888", color:iniFg(pp?.color||"#888")}}, pp?.initials || "?"), pp ? pp.name : "Unknown"); }));
+const initialsRow = ids => h("span",{class:"pk-ppl"}, ...ids.map(id=>{ const pp = personById(id); return h("span",{class:"pk-p"}, h("i",{class:"ini",style:{background:iniBg(pp?.color||"#888"), color:iniFg(pp?.color||"#888")}}, pp?.initials || "?"), pp ? pp.name : "Unknown"); }));
 // ---------- stories: one markdown renderer, built node by node ----------
 // GitHub-style subset: headings (# to ###, drawn as h3 to h5), paragraphs and line breaks, bulleted, numbered, nested and
 // task lists, bold, italic, strikethrough, inline code, fenced code, blockquotes, rules, tables with alignment, and https
@@ -13013,7 +13021,7 @@ function renderLoad(){
   firstTen(people, "load").forEach(([pid,arr])=>{
     const pp = personById(pid), name = pp ? pp.name + (pp.inactive ? " (inactive)" : "") : "Unknown", off = pp ? personOff(pp) : new Set();
     const row = h("div",{class:"lrow","data-pid":pid,"aria-label":name,onkeydown:e=>{ if (e.key === "Enter" && e.target === e.currentTarget && pp){ e.preventDefault(); select("person", pid); } }},
-      h("div",{class:"p",title:name}, pp ? h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials) : null, " ", name));
+      h("div",{class:"p",title:name}, pp ? h("i",{class:"ini",style:{background:iniBg(pp.color), color:iniFg(pp.color)}}, pp.initials) : null, " ", name));
     grid.append(row);
     arr.forEach((items,i)=>{
       const n = items.length, c0 = cols[i], label = days ? fmtDay(c0) : "week of " + wkDate(c0);
@@ -13263,7 +13271,7 @@ function renderDays(){
           keyChip(t, "task"),
           h("span",{class:"nm"}, (t.status==="done" ? "✓ " : "") + taskTitle(t)), noteBadge(noteKeysOf(t, "task")),
           h("span",{class:"tags"}, late ? h("span",{class:"tag bad"},"late") : null, hereTag(t, "task"), tooEarly(t, x.s) ? h("span",{class:"tag bad",title:"Starts before what it waits for finishes"},"too early") : null, t.rough ? h("span",{class:"tag",title:"Length is a guess"},"guess") : null, isBlocked(t) ? h("span",{class:"tag bad",title:"Blocked: " + t.blocked.reason},"⛔") : null, (m => m ? h("span",{class:"tag jira",title:"Jira and the plan disagree"}, `Jira: ${JCAT_LABEL[m.category]}`) : null)(jiraMismatch(t)), sl ? h("span",{class:"tag"+(sl>0?" bad":"")}, fmtD(sl)) : null),
-          t.jira && jiraOf(t.jira) ? ownerAv(jiraWho(jiraOf(t.jira))) : own(t).length ? h("span",{class:"who"}, ...own(t).map(id=>{ const pp = personById(id); return h("i",{class:"ini",style:{background:pp?.color||"#888", color:iniFg(pp?.color)},title:pp?.name||""}, pp?.initials || "?"); })) : null,
+          t.jira && jiraOf(t.jira) ? ownerAv(jiraWho(jiraOf(t.jira))) : own(t).length ? h("span",{class:"who"}, ...own(t).map(id=>{ const pp = personById(id); return h("i",{class:"ini",style:{background:iniBg(pp?.color||"#888"), color:iniFg(pp?.color)},title:pp?.name||""}, pp?.initials || "?"); })) : null,
           h("span",{class:"h r","data-edge":"r","aria-hidden":"true"}));
         el.addEventListener("pointerdown", e=>startTaskDrag(e, t.id, e.target.dataset.edge || "move"));
         el.addEventListener("keydown", e=>taskKey(e, t.id));
@@ -14237,7 +14245,7 @@ function ownerPicker(id, getIds, setIds, opts = {}){
   const wrap = h("div",{class:"opick"});
   const ids = getIds(), focusBack = () => setTimeout(()=>$("#"+id)?.focus(), 0);
   const chips = ids.map(pid=>{ const pp = personById(pid) || (np => np && {...mkPerson(np.id, np.name, S.people.length, np.ext)})((opts.draft || []).find(x=>x.id === pid));      // draft: people named here and not on the team yet
-    return h("span",{class:"ochip"}, h("i",{class:"ini",style:{background:pp?.color||"#888", color:iniFg(pp?.color||"#888")}}, pp?.initials || "?"), pp ? pp.name : "Unknown",
+    return h("span",{class:"ochip"}, h("i",{class:"ini",style:{background:iniBg(pp?.color||"#888"), color:iniFg(pp?.color||"#888")}}, pp?.initials || "?"), pp ? pp.name : "Unknown",
       h("button",{type:"button",class:"ox","aria-label":`Remove ${pp ? pp.name : "person"}`,onclick:()=>{ (opts.save ? opts.save(getIds().filter(x=>x!==pid)) : commit(()=>setIds(getIds().filter(x=>x!==pid)))); focusBack(); }},"×")); });
   const inp = h("input",{id, placeholder: ids.length ? "Add…" : "Pick people…", autocomplete:"off", role:"combobox", "aria-expanded":"false", "aria-autocomplete":"list", "aria-controls":id+"-list"});
   const list = h("div",{class:"olist",role:"listbox",id:id+"-list",hidden:true});
@@ -14247,7 +14255,7 @@ function ownerPicker(id, getIds, setIds, opts = {}){
   const refresh = () => {
     const q = lc(inp.value), taken = getIds();
     const cand = S.people.filter(pp=>!taken.includes(pp.id) && !pp.inactive && (!q || lc(pp.name).includes(q) || lc(pp.initials).startsWith(q)) && (opts.external || opts.outside || !pp.external)).sort((a,b)=>(a.external?1:0)-(b.external?1:0)).slice(0,8);
-    const items = cand.map((pp,i)=>h("button",{type:"button",role:"option",id:`${id}-o${i}`,tabindex:"-1","aria-selected":String(i===0),class:"oopt" + (i===0 ? " act" : ""),onmousedown:e=>e.preventDefault(),onclick:()=>pick(pp.id)}, h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials), pp.name, pp.external ? h("small",{},"outside owner") : pp.role ? h("small",{}, pp.role) : null));
+    const items = cand.map((pp,i)=>h("button",{type:"button",role:"option",id:`${id}-o${i}`,tabindex:"-1","aria-selected":String(i===0),class:"oopt" + (i===0 ? " act" : ""),onmousedown:e=>e.preventDefault(),onclick:()=>pick(pp.id)}, h("i",{class:"ini",style:{background:iniBg(pp.color), color:iniFg(pp.color)}}, pp.initials), pp.name, pp.external ? h("small",{},"outside owner") : pp.role ? h("small",{}, pp.role) : null));
     if (q && !S.people.some(pp=>lc(pp.name) === q)) items.push(h("button",{type:"button",role:"option",id:`${id}-oadd`,tabindex:"-1","aria-selected":String(!items.length),class:"oopt add" + (items.length ? "" : " act"),onmousedown:e=>e.preventDefault(),onclick:()=>addNew(inp.value)}, opts.external ? `+ Add "${inp.value.trim()}" as an outside owner` : `+ Add "${inp.value.trim()}" to the team`));
     if (q && opts.outside && !opts.external && !S.people.some(pp=>lc(pp.name) === q)) items.push(h("button",{type:"button",role:"option",id:`${id}-oaddx`,tabindex:"-1","aria-selected":"false",class:"oopt add",onmousedown:e=>e.preventDefault(),onclick:()=>addNew(inp.value, true)}, `+ Add "${inp.value.trim()}" as an outside owner (a team or vendor)`));
     list.replaceChildren(...items); list.hidden = !items.length || document.activeElement !== inp; inp.setAttribute("aria-expanded", String(!list.hidden));
@@ -14516,7 +14524,7 @@ function renderReport(){
   const edit = patch => { const cur = repDraft() || d; repPut({...cur, ...patch, edited:true}, true); };
   const past = histList("reports").slice().sort(histNewestFirst("at")), away = histOnlyIds("reports");
   const statusSel = h("select",{id:"repStatus","aria-label":"Overall status",onchange:e=>{ edit({status:e.target.value}); }}, ...REP_STATUS.map(([k, t])=>h("option",{value:k, selected:d.status === k}, t)));
-  host.replaceChildren(...[h("div",{class:"jhead"}, h("h2",{}, "Status update"), h("p",{class:"hint",id:"repScope"}, "Whole plan. Timeline and personal filters do not narrow this update."), h("p",{class:"hint"}, "Edit this draft, then copy it into your email or chat. Save it to keep a frozen copy; the next update compares with it.")),
+  host.replaceChildren(...[h("div",{class:"jhead"}, h("h2",{class:"vh"}, "Status update"), h("p",{class:"hint",id:"repScope"}, "Whole plan. Timeline and personal filters do not narrow this update."), h("p",{class:"hint"}, "Edit this draft, then copy it into your email or chat. Save it to keep a frozen copy; the next update compares with it.")),
     h("div",{class:"row repbar"}, h("label",{for:"repStatus"}, "Overall"), statusSel,
       h("button",{type:"button",class:"btn",id:"repCopy",onclick:()=>copyText(repText({...(repDraft() || d), title:repTitle()}, false), "the status update")},"Copy"),
       h("button",{type:"button",class:"btn",id:"repCopyMd",onclick:()=>copyText(repText({...(repDraft() || d), title:repTitle()}, true), "the status update as Markdown")},"Copy as Markdown"),
@@ -15636,7 +15644,7 @@ function quickPanel(key){
     if (composerDrafts.has(editKey)) edit(true);
     const delId = "upd:" + u.id;
     const remove = () => { if (pendingDelete !== delId && !courtesy(u, pp, "Delete")) return; if (!armDelete(delId)){ renderSide(); return; } act("update deleted", (w,s)=>{ const i = (s.updates || []).findIndex(y=>y.id === u.id); if (i < 0) return NOCHANGE; s.updates.splice(i, 1); }); };
-    return h("li",{"data-upd":u.id}, h("div",{class:"uh"}, pp ? h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials) : null, h("b",{}, pp ? pp.name : "Someone"), h("span",{}, `${fmtDay(stampDay(u.at))} ${isNaN(d) ? "" : d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})}`),
+    return h("li",{"data-upd":u.id}, h("div",{class:"uh"}, pp ? h("i",{class:"ini",style:{background:iniBg(pp.color), color:iniFg(pp.color)}}, pp.initials) : null, h("b",{}, pp ? pp.name : "Someone"), h("span",{}, `${fmtDay(stampDay(u.at))} ${isNaN(d) ? "" : d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"})}`),
         u.edited ? h("span",{class:"hint",title:`Edited by ${ed ? ed.name : "someone"}, ${fmtDay(stampDay(u.edited.at))}`}, " · edited") : null,
         upAway.has(u.id) ? h("span",{class:"hint histfrom",title:"Kept in the history files beside the plan"}, " · history file") : null,
         present || upAway.has(u.id) ? null : h("span",{class:"uacts"}, h("button",{type:"button",class:"linkish","data-uedit":u.id,onclick:()=>edit()},"Edit"), h("button",{type:"button",class:"linkish","data-udel":u.id,"data-armed":pendingDelete === delId ? "1" : null,"aria-live":"polite",onclick:remove}, pendingDelete === delId ? "Click again to delete" : "Delete"))),
@@ -18432,7 +18440,7 @@ function renderRoadmap(){
       onclick:()=>{ sel = {type:"deliverable", id:d.id}; render(); }},
       h("span",{class:"dvname"}, d.name),
       h("span",{class:"dvmeta"}, dvClassChip(d), d.kind ? h("span",{class:"dvkind"}, DV_KINDS.find(k=>k[0] === d.kind)[1]) : null, sp && sp.w && (sp.w.prec === "release" || sp.w.prec === "date") ? h("span",{class:"dvwhen"}, "◆ " + sp.w.label) : null,
-        P ? h("span",{class:"dvprog" + (P.missing ? " miss" : ""),title:progTitle(P)}, progText(P)) : null, own.length ? h("span",{class:"dvown",title:own.map(p=>p.name).join(", ")}, ...own.slice(0, 3).map(p=>h("i",{class:"ini",style:{background:p.color || "#888", color:iniFg(p.color || "#888")}}, p.initials || "?"))) : null,
+        P ? h("span",{class:"dvprog" + (P.missing ? " miss" : ""),title:progTitle(P)}, progText(P)) : null, own.length ? h("span",{class:"dvown",title:own.map(p=>p.name).join(", ")}, ...own.slice(0, 3).map(p=>h("i",{class:"ini",style:{background:iniBg(p.color || "#888"), color:iniFg(p.color || "#888")}}, p.initials || "?"))) : null,
         d.stage === "done" ? h("span",{class:"dvb dvb-done"}, "Done") : d.stage === "dropped" ? h("span",{class:"dvb dvb-drop"}, "Dropped") : null),
       b.filter(x=>x[0] !== "jira").length ? h("span",{class:"dvbadges"}, ...b.filter(x=>x[0] !== "jira").map(x=>dvChip(...x))) : null,
       (A=>A.ds.length || A.rs.length ? h("span",{class:"dvrd"}, ...A.ds.map(x=>h("span",{class:"dvrdl wait"}, "Waiting on: " + cutText(x.text, 60))), ...A.rs.map(x=>h("span",{class:"dvrdl risk-" + x.sev}, `Risk (${x.sev}): ${cutText(x.text, 60)}`))) : null)(rdAbout(d.id)),
@@ -18460,7 +18468,7 @@ function renderRoadmap(){
         : [h("select",{class:"ideawhen","aria-label":`When might "${d.name}" ship?`,onchange:e=>{ if (e.target.value) setDvTarget(d.id, e.target.value); }}, h("option",{value:""},"When…"), ...cols.map(c=>h("option",{value:c.target}, c.label)))]),
       h("button",{type:"button",class:"linkish",onclick:()=>dropDv(d.id)},"Drop")) : null);
   host.replaceChildren(...[
-    h("div",{class:"rmhead"}, h("div",{}, h("h2",{}, "Roadmap", " ", amChip()), h("p",{class:"hint"}, "What we plan to ship, in words a customer would understand. Far-out items stay broad; they get sharper as they come into view."), dataCheckedLine("dcRoadmap")),
+    h("div",{class:"rmhead"}, h("div",{}, h("h2",{}, h("span",{class:"vh"}, "Roadmap"), " ", amChip()), h("p",{class:"hint"}, "What we plan to ship, in words a customer would understand. Far-out items stay broad; they get sharper as they come into view."), dataCheckedLine("dcRoadmap")),
       can ? add : null),
     h("div",{class:"rmtools"},
       h("div",{class:"seg",role:"group","aria-label":"Roadmap horizon"},
@@ -18579,7 +18587,7 @@ function drawStandup(host){
   const order = C.rows === "lane" ? [...S.lanes.map(l=>l.id).filter(id=>rows.has(id)), ...(rows.has("") ? [""] : [])]
     : C.rows === "epic" ? [...[...rows.keys()].filter(Boolean).sort(), ...(rows.has("") ? [""] : [])]
     : [...T.map(p=>p.id).filter(id=>rows.has(id)), ...[...rows.keys()].filter(k=>k && !k.startsWith("~") && !onTeam.has(k)), ...[...rows.keys()].filter(k=>k.startsWith("~")).sort(), ...(rows.has("") ? [""] : [])];
-  const rowHead = id => { if (C.rows === "lane"){ const l = lanes.get(id); return h("div",{class:"suwho",role:"rowheader"}, l ? h("i",{class:"ini",style:{background:l.color, color:iniFg(l.color)}}, "") : null, h("b",{}, l ? l.name : "No workstream")); }
+  const rowHead = id => { if (C.rows === "lane"){ const l = lanes.get(id); return h("div",{class:"suwho",role:"rowheader"}, l ? h("i",{class:"ini",style:{background:iniBg(l.color), color:iniFg(l.color)}}, "") : null, h("b",{}, l ? l.name : "No workstream")); }
     if (C.rows === "epic"){ const j = id && issueOf(id); return h("div",{class:"suwho",role:"rowheader"}, id ? h("span",{class:"jkey"}, id) : null, h("b",{}, id ? (j && j.summary) || id : "No epic")); }
     if (id && id.startsWith("~")) return h("div",{class:"suwho",role:"rowheader"}, h("b",{}, id.slice(1)), h("small",{}, "In Jira, not linked here · ", h("button",{type:"button",class:"linkish",onclick:()=>{ goCap("load"); render(); $("#sec-jirapeople")?.scrollIntoView({block:"start"}); }},"Link")));
     return null; };
@@ -18621,7 +18629,7 @@ function drawStandup(host){
       h("div",{class:"surow suhead",role:"row"}, h("div",{role:"columnheader"}, C.rows === "lane" ? "Workstream" : C.rows === "epic" ? "Epic" : "Person"), ...COLS.map(([st, t])=>h("div",{role:"columnheader","aria-label":`${t}, ${its(counts(st))}`}, t, h("span",{class:"cnt"}, String(counts(st)))))),
       ...firstTen(order, "su:" + C.rows).map(id=>{ const mine = rows.get(id), pp = id ? personById(id) : null, busy = mine.filter(x=>x.state === "inprogress").length;
         return h("div",{class:"surow",role:"row","data-person":id || "none"},
-          rowHead(id) || h("div",{class:"suwho",role:"rowheader"}, pp ? h("i",{class:"ini",style:{background:pp.color || "#888", color:iniFg(pp.color)}}, pp.initials || "?") : null, h("b",{}, pp ? pp.name : id ? personOrFormer(id) : "Unassigned"), pp && pp.inactive ? h("span",{class:"tag warn",title:"Inactive: reassign their open work"}, "inactive") : null,
+          rowHead(id) || h("div",{class:"suwho",role:"rowheader"}, pp ? h("i",{class:"ini",style:{background:iniBg(pp.color || "#888"), color:iniFg(pp.color)}}, pp.initials || "?") : null, h("b",{}, pp ? pp.name : id ? personOrFormer(id) : "Unassigned"), pp && pp.inactive ? h("span",{class:"tag warn",title:"Inactive: reassign their open work"}, "inactive") : null,
             h("small",{}, busy ? `${its(busy)} in progress` : "nothing in progress")),
           ...COLS.map(([st, label])=>h("div",{class:"sucol",role:"cell","data-label":label}, ...(xs => { const k = `${id || "none"}|${st}`, open = suMore.has(k), long = xs.length > SU_MOST;
               return [...(long && !open ? xs.slice(0, SU_FIRST) : xs).map(card), long ? h("button",{type:"button",class:"linkish sumore",id:"suMore-" + hashText(k),"aria-expanded":String(open),onclick:()=>{ if (open) suMore.delete(k); else suMore.add(k); renderStandup(); }}, open ? "Show fewer" : `Show ${xs.length - SU_FIRST} more`) : null]; })(mine.filter(x=>x.state === st))))); }),
@@ -18958,7 +18966,7 @@ function ownTeamLine(){ const open = (S.own || []).filter(o=>!o.closed); if (!op
   return h("details",{class:"ownteam",id:"ownTeam",open:!!UI.ownTeamOpen,ontoggle:e=>{ UI.ownTeamOpen = e.currentTarget.open; }},
     h("summary",{}, icon("check"), h("span",{}, `${open.length} open item${open.length === 1 ? "" : "s"} on people's lists`), hidden ? h("span",{class:"hint"}, ` · ${hidden} hidden by your view`) : null),
     h("div",{class:"ownteamgrid"}, ...[...groups, ...(none.length ? [{pp:null, xs:none}] : [])].map(({pp, xs})=>h("div",{class:"ownteamp","data-oteam":pp ? pp.id : ""},
-      h("h4",{}, pp ? h("i",{class:"ini",style:{background:pp.color, color:iniFg(pp.color)}}, pp.initials) : null, pp ? pp.name : "No owner", h("b",{}, String(xs.length))),
+      h("h4",{}, pp ? h("i",{class:"ini",style:{background:iniBg(pp.color), color:iniFg(pp.color)}}, pp.initials) : null, pp ? pp.name : "No owner", h("b",{}, String(xs.length))),
       h("ul",{}, ...xs.map(o=>h("li",{"data-own":o.id}, o.pin && isoToDay(o.pin) <= todayDay() ? h("span",{class:"ownchip ownpin"}, icon("tack"), "Pinned") : null, o.text)))))),
     hidden ? h("p",{class:"hint"}, "People you've hidden are counted, not listed. Show them from the view menu.") : null); }
 // Q, from anywhere: Today, your own scope, the add line focused.
@@ -19044,7 +19052,7 @@ function renderToday(){
         section("decision", "Decisions due", "Open decisions needed within a week", D.decisions.map(x=>h("li",{class:"trow small"}, h("button",{type:"button",class:"linkish tname",onclick:()=>goTo("decision", x.id)}, x.text || "(untitled)"),
           h("small",{class: isoToDay(x.due) < t0 ? "overdue" : ""}, (isoToDay(x.due) < t0 ? "overdue · " : "") + `needed ${fmtDay(isoToDay(x.due))}` + ` · Decider: ${x.decider ? personName(x.decider) : "not set"}` + ((x.owners||[]).length ? " · Owners: " + x.owners.map(personName).join(", ") : "")))), "", null, "decisions due"),
         section("timeoff", "Out", "Today and the rest of this week", D.out.map(x=>{ const now = x.off.has(t0), next = [...x.off].filter(d=>d >= t0).sort((a,b)=>a-b)[0];
-          return h("li",{class:"trow small"}, h("span",{class:"tname"}, h("i",{class:"ini",style:{background:x.pp.color, color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name), h("small",{}, now ? "out today" : `out ${fmtDay(next)}`)); }), "", null, "time off"),
+          return h("li",{class:"trow small"}, h("span",{class:"tname"}, h("i",{class:"ini",style:{background:iniBg(x.pp.color), color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name), h("small",{}, now ? "out today" : `out ${fmtDay(next)}`)); }), "", null, "time off"),
         section("check", "Done this week", "", D.doneWeek.map(it=>h("li",{class:"trow small"}, h("button",{type:"button",class:"linkish tname",onclick:()=>goTo(it.type, it.id)}, itemLabel(it)), h("small",{}, fmtDay(stampDay(it.obj.doneAt))))), "good", null, "finished work"),
         clearLine("This week: no ", "small")))]; })());
   if (typing){ const el = $("#ownAdd"); if (el){ el.focus({preventScroll:true}); try { el.setSelectionRange(typing[0], typing[1]); } catch(e){} } }
@@ -19268,7 +19276,7 @@ function renderOffTracker(){
   const rows = team().flatMap(pp=>(pp.off||[]).map((o,i)=>({pp, o, i, a:isoToDay(o.from), z:isoToDay(o.to)}))).filter(x=>showPast || x.z >= t0).sort((x,y)=>x.a - y.a);
   const soon = rows.filter(x=>x.a <= t0 + 30 && x.z >= t0);
   host.append(h("div",{class:"offsum"},
-    soon.length ? soon.slice(0,6).map(x=>h("span",{class:"offchip"}, h("i",{class:"ini",style:{background:x.pp.color, color:iniFg(x.pp.color)}}, x.pp.initials), `${x.pp.name} ${x.a <= t0 ? "out now" : fmtDay(x.a)}${x.z !== x.a ? " – " + fmtDay(x.z) : ""}`)) : h("span",{class:"hint"},"Nobody is out in the next 30 days."),
+    soon.length ? soon.slice(0,6).map(x=>h("span",{class:"offchip"}, h("i",{class:"ini",style:{background:iniBg(x.pp.color), color:iniFg(x.pp.color)}}, x.pp.initials), `${x.pp.name} ${x.a <= t0 ? "out now" : fmtDay(x.a)}${x.z !== x.a ? " – " + fmtDay(x.z) : ""}`)) : h("span",{class:"hint"},"Nobody is out in the next 30 days."),
     h("label",{class:"fcheck",style:{marginLeft:"auto"}}, h("input",{type:"checkbox",checked:showPast,onchange:e=>{ UI.offPast = e.target.checked; saveUI(); renderOffTracker(); }}), " Show past")));
   if (editable()){
     const who = h("select",{id:"offWho","aria-label":"Person"}, ...team().map(pp=>h("option",{value:pp.id,selected:pp.id===meId()}, pp.name)));
@@ -19281,7 +19289,7 @@ function renderOffTracker(){
   const tbl = h("table",{}, h("thead",{}, h("tr",{}, h("th",{},"Person"), h("th",{},"Dates"), h("th",{},"Working days"), h("th",{},"Note"), h("th",{class:"edit"}))));
   const tb = h("tbody"), hs = HS();
   firstTen(rows, "off").forEach(x=>tb.append(h("tr",{class: x.z < t0 ? "past" : x.a <= t0 ? "now" : ""},
-    h("td",{}, h("button",{class:"linkish",type:"button",onclick:()=>select("person", x.pp.id)}, h("i",{class:"ini",style:{background:x.pp.color, color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name)),
+    h("td",{}, h("button",{class:"linkish",type:"button",onclick:()=>select("person", x.pp.id)}, h("i",{class:"ini",style:{background:iniBg(x.pp.color), color:iniFg(x.pp.color)}}, x.pp.initials), " ", x.pp.name)),
     h("td",{class:"mono"}, `${fmtDay(x.a)}${x.z !== x.a ? " – " + fmtDay(x.z) : ""}`),
     h("td",{class:"mono"}, String(workBetween(x.a, x.z, hs))),
     h("td",{}, x.o.note || ""),
@@ -21283,7 +21291,7 @@ function fyNext(Q, q){
   return h("section",{class:"fynext kinds","aria-labelledby":"fyNextH"}, h("h3",{id:"fyNextH"}, `${rest.length} more, by kind`), h("ul",{}, ...[...M].map(([k, n])=>tile(h("b",{class:"n"}, String(n)), k, "", {"data-fykind":k,"aria-pressed":String(fyKind === k),onclick:()=>{ fyKind = fyKind === k ? "" : k; fyCur = ""; fyBack = ""; fySaid = null; fyRedraw(`[data-fykind="${CSS.escape(k)}"]`); }})))); }
 function fyRest(Q, late){      // nothing left, or enough for one sitting
   const more = Q.length, back = h("button",{type:"button",class:"ezbtn" + (more ? " second" : ""),id:"fyPlan",onclick:()=>goWs("theplan")}, "See the plan"), teamN = !more && fyMine();
-  return h("section",{class:"fyq fyrest","aria-labelledby":"fyH"}, h("h2",{id:"fyH",tabindex:"-1"}, more ? `That's the ${fyN} that mattered most` : fyN ? "That's everything" : "Nothing needs you"), h("p",{}, more ? `${more} more can wait. Come back to them when you like.` : late ? "The rest is put off until tomorrow." : "Everything that needs an answer has one."),
+  return h("section",{class:"fyq fyrest","aria-labelledby":"fyH"}, h("h2",{id:"fyH",tabindex:"-1",class:more || fyN ? null : "vh"}, more ? `That's the ${fyN} that mattered most` : fyN ? "That's everything" : "Nothing needs you"), h("p",{}, more ? `${more} more can wait. Come back to them when you like.` : late ? "The rest is put off until tomorrow." : "Everything that needs an answer has one."),
     h("div",{class:"fyacts"}, more ? h("button",{type:"button",class:"ezbtn",id:"fyMore",onclick:()=>{ fyGoal = fyN + FY_SIT; fyRedraw(); }}, `Answer ${Math.min(FY_SIT, more)} more`) : null, back, teamN ? h("button",{type:"button",class:"ezbtn second",id:"fyTeamGo",onclick:()=>fyScope("team")}, "See what the team needs") : null)); }
 function fyScope(k){ UI.todayScope = k; saveUI(); fyN = 0; fyGoal = FY_SIT; fyCur = ""; fyKind = ""; fyLates = false; fySaid = null; fyRedraw(`[data-fyscope="${k}"]`); }
 // Your own list (the same one as on Today), and the projects you're on.
@@ -21483,7 +21491,7 @@ function bdWhoPic(c, F){ const A = bdAway(F), n = c.h > 1 ? 9 : 4, xs = (c.h > 1
 const bdSayWho = F => { const A = bdAway(F); return A.away.flatMap(({p})=>ezAway(p, Math.max(F.t, A.days[0]), A.days[9]).map(x=>({p, say:`Away ${ezSpan(Math.max(F.t, x.s), x.e)}`, st:"date", text:`${p.name} is away ${ezSpan(Math.max(F.t, x.s), x.e)}`}))); };
 const bdDates = F => F.dates.rows.dates.filter(x=>x.s >= F.t && !x.out);
 function bdDatePic(c, F){ const x = bdDates(F)[0]; if (!x) return bdNone("No releases or milestones in the next three months."); const n = x.s - F.t;
-  return [h("button",{type:"button",class:"bdrow bdgo","data-bd":"date",onclick:()=>bdIn(`date:${x.kind}:${x.id}`)}, bdCal(x.s), h("div",{}, h("div",{class:"bdbig"}, n > 1 ? n : n ? "Tomorrow" : "Today"), n > 1 ? h("div",{class:"sub"}, "days to go") : null), h("p",{class:"nm1"}, x.name))]; }
+  return [h("button",{type:"button",class:"bdrow bdgo bddate","data-bd":"date",onclick:()=>bdIn(`date:${x.kind}:${x.id}`)}, bdCal(x.s), h("div",{}, h("div",{class:"bdbig"}, n > 1 ? n : n ? "Tomorrow" : "Today"), n > 1 ? h("div",{class:"sub"}, "days to go") : null), h("p",{class:"nm1",title:x.name}, x.name))]; }
 function bdSprintNow(F){ const xs = F.dates.rows.sprints.filter(x=>x.src === "jira" || ezSprintsUsed()), on = xs.find(x=>x.s <= F.t && x.e >= F.t), next = xs.find(x=>x.s > F.t), hs = HS(); return {on, next, n:on ? Math.max(1, workBetween(on.s, F.t, hs)) : 0, of:on ? Math.max(1, workBetween(on.s, on.e, hs)) : 0}; }
 function bdSprintPic(c, F){ const {on, next, n, of} = bdSprintNow(F); if (!on) return next ? h("div",{class:"bdrow"}, bdCal(next.s), h("div",{}, h("b",{}, ezCut(next.name, 40)), h("div",{class:"sub"}, `starts ${fmtDay(next.s)}`))) : bdNone("This plan doesn't use sprints yet.");
   const k = Math.min(of, 12), at = Math.max(1, Math.round(n / of * k)); return [h("div",{class:"bdbig"}, `Day ${n} `, h("small",{}, `of ${of}`)), h("div",{class:"bdsteps","aria-hidden":"true"}, ...Array.from({length:k}, (_, i)=>h("i",{class:i + 1 < at ? "d" : i + 1 === at ? "n" : null}))), h("p",{class:"sub aft"}, `${ezCut(on.name, 40)} ends ${on.e === F.t ? "today" : fmtDay(on.e)}`)]; }
