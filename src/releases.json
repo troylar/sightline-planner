@@ -1,5 +1,20 @@
 [
 {
+  "version": "1.216.1",
+  "date": "2027-01-01",
+  "headline": "The keyboard shows where you are in every box",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Keyboard",
+      "title": "Find a project and other boxes show their focus ring again",
+      "now": "Tabbing into Find a project on The plan, the note on Share and other framed boxes draws a ring around the box you're in.",
+      "before": "Nothing changed on screen when the keyboard reached those boxes.",
+      "where": "The plan, Share and other pages with framed boxes"
+    }
+  ]
+},
+{
   "version": "1.216.0",
   "date": "2027-01-01",
   "headline": "A new look, and a Timeline split at today",
