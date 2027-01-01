@@ -221,6 +221,27 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       ok(`${name}, today ${day}: every Timeline date stands on its own Monday, none on top of another or cut off on a phone, also beside the wider "As of" tag`, seen > 8 && !bad.length, JSON.stringify(bad));
       await p.context().close();
     }
+    // framed fields that drop the shadow ring still show one from the keyboard
+    {
+      const p = await open(1080, 900);
+      for (const scheme of ["light", "dark"]){
+        await p.emulateMedia({colorScheme:scheme});
+        const bad = [];
+        for (const [page, sel] of [["theplan", "#tpFind"], ["share", "#shNote"], ["theplan", ".tpedit input"], ["theplan", ".tpedit select.ezbtn"], ["theplan", ".fyform input"], ["theplan", ".fyadd textarea"], ["theplan", ".shedit input"], ["theplan", ".shpick input"], ["theplan", ".bdname select"], ["theplan", ".bdpickone select"], ["theplan", "input.bdsay"]]){
+          const real = sel[0] === "#";
+          await p.evaluate(([page, sel, real])=>{ goWs(page); document.getElementById("probe")?.remove();
+            if (real) return;
+            const [c, t] = sel.split(" "), m = /^(\w+)((?:\.\w+)*)$/.exec(t || c), f = document.createElement(m[1]); f.className = m[2].split(".").join(" ");
+            const box = document.createElement("div"); box.id = "probe"; box.className = "ez bd tp";
+            if (t){ const w = document.createElement("div"); w.className = c.slice(1); w.append(f); box.append(w); } else box.append(f);
+            document.body.prepend(box); }, [page, sel, real]);
+          const got = await p.evaluate(s=>{ const e = document.querySelector(s.startsWith("#") ? s : "#probe " + s); if (!e) return "missing"; e.focus({focusVisible:true}); const c = getComputedStyle(e); return c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2 ? "" : "no ring"; }, sel);
+          if (got) bad.push(`${sel}: ${got}`);
+        }
+        ok(`${scheme}: Find a project, the Share note and the other framed fields show a focus ring`, !bad.length, bad.join("; "));
+      }
+      await p.context().close();
+    }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));
   } catch(e){ ok("no crash", false, String(e && e.stack || e).slice(0, 400)); }
   await b.close(); console.log(R.join("\n")); const f = R.filter(x=>x.startsWith("FAIL")).length; console.log(`\n${R.length - f}/${R.length} passed`); process.exit(f ? 1 : 0);
