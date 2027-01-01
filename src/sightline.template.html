@@ -2440,6 +2440,7 @@ body.split #boardsWs .bdbody{padding:0;gap:0;max-width:none}
 .prj::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent);z-index:0}
 .prj.stale::after{background:repeating-linear-gradient(var(--sightline-ink) 0 7px,transparent 7px 13px);box-shadow:none}
 .prj{container-type:inline-size}
+body.split #boardsWs .bdbody{display:flex;flex-direction:column}body.split #boardsWs .bdbody>.prj{flex:1 0 auto}
 .prj .pr{display:grid;grid-template-columns:var(--split) minmax(0,1fr);position:relative;z-index:1}
 .prj .pr>div{padding:0 22px;min-width:0;display:flow-root}
 .prj .pr>div:first-child{padding-left:max(22px,calc(var(--splitw) - 560px))}.prj .pr>div+div{padding-right:max(22px,calc(100cqw - var(--splitw) - 760px))}
