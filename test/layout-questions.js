@@ -24,7 +24,7 @@ const plan = {meta:{title:"Sample", start:"2026-09-21", weeks:12, sprintWeeks:2,
     ok("F1 after typing a title, the first click on Owner is kept and gets what you type", await on(p) === "f-owner|Blake", await on(p));
     ok("F2 …and the title is kept", await p.evaluate(()=>S.bars.at(-1).label) === "Trial project");
     await p.keyboard.press("Enter"); await p.clock.runFor(200); await p.evaluate(()=>{ document.querySelectorAll("#side details").forEach(d=>{ d.open = true; }); });
-    await press(p, "#f-span"); await p.keyboard.press("Control+A"); await p.keyboard.type("4"); await press(p, "#f-start"); ok("F3 a changed number is kept too, and so is the click after it", await p.evaluate(()=>S.bars.at(-1).span) === 4 && (await on(p)).startsWith("f-start|"), await on(p));
+    await press(p, "#f-span"); await p.keyboard.press("ControlOrMeta+A"); await p.keyboard.type("4"); await press(p, "#f-start"); ok("F3 a changed number is kept too, and so is the click after it", await p.evaluate(()=>S.bars.at(-1).span) === 4 && (await on(p)).startsWith("f-start|"), await on(p));
     await press(p, "#side .sidehead", {x:3, y:3}); await p.keyboard.type("b"); ok("F4 after a press on an empty part of the panel, a letter isn't a shortcut", !(await on(p)).startsWith("q-breason"), await on(p));
     await p.evaluate(()=>select("bar", "b2")); await p.clock.runFor(200); await press(p, '#gantt [data-key="bar:b3"]'); await p.keyboard.press("b"); await p.clock.runFor(100); ok("F5 after pressing an item on the chart, the letter shortcuts work", (await on(p)).startsWith("q-breason"), await on(p));
     for (const [w, h, theme] of [[1440, 900, "light"], [390, 844, "dark"], [320, 640, "light"]]){

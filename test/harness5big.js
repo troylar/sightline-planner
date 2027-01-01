@@ -45,4 +45,5 @@ const w=dom.window, ev=s=>w.eval(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
   ok("lists (decisions/risks) have stable ids", ev("S.decisions.every(x=>x.id) && S.risks.every(x=>x.id)") && ev(`normalize(clone(S),false).risks.map(r=>r.id).join()===S.risks.map(r=>r.id).join()`));
   ok("no runtime errors", w.errs.length===0, w.errs.join(" | "));
   console.log(R.join("\n")); const f=R.filter(r=>r.startsWith("FAIL")).length; console.log(`\n${R.length-f}/${R.length} passed`);
+  process.exit(f ? 1 : 0);
 })();
