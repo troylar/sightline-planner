@@ -22,7 +22,7 @@ examples, phones, and what changes with ten times more on the page. `tools/desig
 |------|-----------|
 | `src/sightline.template.html` | **The source.** All HTML, CSS and JS (~18,000 lines). Edit this. |
 | `src/js-yaml.min.js` | Vendored js-yaml 4.1.0 (MIT). Embedded at build time. Do not edit. |
-| `src/fonts/` | Vendored Rethink Sans and Fraunces (SIL OFL 1.1), pinned in `rethink-sans.json` and `fraunces.json`, embedded as data URIs. Do not edit. |
+| `src/fonts/` | Vendored Schibsted Grotesk (SIL OFL 1.1), pinned in `schibsted-grotesk.json`, embedded as a data URI. Do not edit. |
 | `dist/sightline.html` | Build output. Generated — **never edit by hand**, it is overwritten. |
 | `test/harness*.js` | jsdom test harnesses. |
 | `test/fixtures/sample-plan.json` | Synthetic plan the tests load. |

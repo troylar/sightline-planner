@@ -88,6 +88,16 @@ async function open({ui, hash, plan, jira} = {}){
     box.value = ""; box.focus(); esc(); ok("E7 ...and closes it once there's nothing to lose, back to what opened it", p.ev("sel") === null && p.d.activeElement === bar(), p.d.activeElement.className);
     ok("E8 no page errors", !p.w.errs.length, p.w.errs.join());
   });
+  await sec("F", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA});
+    const put = names => p.ev(`(()=>{ const b = barById("b1"); b.tasks = ${JSON.stringify(names)}.map((label, i)=>({id:"tn" + i, label, start:S.meta.start, days:1, owners:[], jira:"", status:"notstarted"})); render(); goWs("boards"); bdPath = []; bdIn("bar:b1"); })()`);
+    const rows = () => p.$$("#boardsWs .prj .bditem b").filter(x=>/docs|copy/.test(x.textContent));
+    put(["Shared name: docs", "Shared name: copy"]);
+    ok("F1 a start every row has is left off the screen", rows().length === 2 && rows().every(x=>x.querySelector(".vh")?.textContent === "Shared name: "), rows().map(x=>x.innerHTML).join("|"));
+    ok("F2 ...and the whole name stays for screen readers and on hover", rows().every(x=>x.textContent.startsWith("Shared name: ") && x.title === x.textContent));
+    put(["Shared name: docs", "Other: copy"]);
+    ok("F3 rows that don't share one keep their whole names", rows().length === 2 && rows().every(x=>!x.querySelector(".vh") && !x.title), rows().map(x=>x.innerHTML).join("|"));
+  });
   await sec("T", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:many(12)})}); p.ev("UI.todayScope = 'team'; goWs('today')");
     ok("T1 Today's headline counts what's late, stuck or due", /^12 things are late, stuck or due today$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));

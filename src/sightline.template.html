@@ -10,41 +10,15 @@
 <script>/*__JSYAML__*/</script>
 <style>
 /*__FONTS__*/
-:root{
-  --paper:#ebe3d2; --surface:#f3ede1; --ink:#1a2e1a; --ink-2:#38482f; --ink-3:#5b5e4a;
-  --rule:#d8cfbb; --rule-2:#e2d8c2; --accent:#3f6212; --brand:#3f6212; --on-brand:#f3ede1; --today:#1a2e1a; --nowband:rgba(63,98,18,.09); --sel:#3f6212;
-  --ok:#14653f; --warn:#7a4700; --bad:#a8231a; --prog:#3f6212;
-  --ok-bg:#ebe3d2; --warn-bg:#ebe3d2; --bad-bg:#ebe3d2;
-  --on-bad:#f3ede1; --on-accent:#f3ede1; --tip-bg:#1a2e1a; --tip-ink:#f3ede1; --tip-warn:#ffd28a; --tip-ok:#8fe3b5;
-  --drawer-shadow:0 0 0 2px var(--ink);
-  --shadow:none;
-  --font-ui:"Rethink Sans","Segoe UI",system-ui,sans-serif; --font-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --font-head:"Fraunces Headline","Cooper Black",Georgia,serif; --rad:8px; --rad-card:16px; --rad-ctl:22px;
-  /* The stripes and arcs: cream, then the shared palette without Sightline's own olive. */
-  --s1:#f3ede1; --s2:#e6b566; --s3:#c2734a; --s4:#9a3412; --stripes:linear-gradient(var(--s1) 25%,var(--s2) 0 50%,var(--s3) 0 75%,var(--s4) 0);
-  --track:#ddd3bd; --edge:#b3a88f; --block-edge:transparent; --hov:color-mix(in srgb,var(--ink) 6%,transparent); --prs:color-mix(in srgb,var(--ink) 12%,transparent);
-  --lift:none; --ring:0 0 0 2px var(--accent);
+:root{color-scheme:light dark;
+  --rad:6px; --rad-card:8px; --rad-ctl:6px; --shadow:none; --lift:none; --block-edge:transparent;
+  --font-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bd-deep:light-dark(#063f45,#071314); --s1:var(--white); --s2:var(--sightline-lp); --s3:#9fd4d4; --s4:#07464c;
+  --ring:0 0 0 2px var(--accent); --hov:color-mix(in srgb,var(--ink) 6%,transparent); --prs:color-mix(in srgb,var(--ink) 12%,transparent);
   --glow:color-mix(in srgb,var(--sel) 55%,transparent); --fast:90ms; --state:150ms; --glide:240ms; --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#223822; --surface:#1a2e1a; --ink:#f3ede1; --ink-2:#ded8c8; --ink-3:#c9c6b2;
-  --rule:#43573f; --rule-2:#304830; --accent:#b9cf82; --brand:#3f6212; --today:#f3ede1; --nowband:rgba(185,207,130,.13); --sel:#b9cf82;
-  --ok:#5fd09a; --warn:#f0b54a; --bad:#ff8a80; --prog:#b9cf82;
-  --ok-bg:#294029; --warn-bg:#294029; --bad-bg:#294029;
-  --on-bad:#1a2e1a; --on-accent:#1a2e1a; --tip-bg:#f3ede1; --tip-ink:#1a2e1a; --tip-warn:#7a4700; --tip-ok:#14653f;
-  --drawer-shadow:0 0 0 2px var(--ink);
-  --track:#304830; --edge:#6d8068; --block-edge:#c9c6b2; --hov:color-mix(in srgb,#fff 7%,transparent); --prs:color-mix(in srgb,#fff 13%,transparent); --lift:none;
-  --shadow:none; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --paper:#223822; --surface:#1a2e1a; --ink:#f3ede1; --ink-2:#ded8c8; --ink-3:#c9c6b2;
-  --rule:#43573f; --rule-2:#304830; --accent:#b9cf82; --brand:#3f6212; --today:#f3ede1; --nowband:rgba(185,207,130,.13); --sel:#b9cf82;
-  --ok:#5fd09a; --warn:#f0b54a; --bad:#ff8a80; --prog:#b9cf82;
-  --ok-bg:#294029; --warn-bg:#294029; --bad-bg:#294029;
-  --on-bad:#1a2e1a; --on-accent:#1a2e1a; --tip-bg:#f3ede1; --tip-ink:#1a2e1a; --tip-warn:#7a4700; --tip-ok:#14653f;
-  --drawer-shadow:0 0 0 2px var(--ink);
-  --track:#304830; --edge:#6d8068; --block-edge:#c9c6b2; --hov:color-mix(in srgb,#fff 7%,transparent); --prs:color-mix(in srgb,#fff 13%,transparent); --lift:none;
-  --shadow:none; color-scheme:dark;}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.45;font-family:var(--font-ui);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -1518,23 +1492,19 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 }
 /* ---- The simple pages (Coming up, Projects, People, More): the look the sister tools share, a nod to the 1970s. Color only says this is
    Sightline; a status is a black or white shape with a word. Existing pages keep their own look. ---- */
-.ez{--ez-tool:var(--brand);--ez-on:var(--on-brand);--ez-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));--ez-bg:var(--surface);--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);--ez-field:#3f4f3f;--ez-gut:clamp(16px,4vw,48px);
-  font-family:"Rethink Sans","Segoe UI",system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.4;font-variant-numeric:normal;background:var(--ez-bg);color:var(--ez-ink);display:flex;flex-direction:column;min-height:calc(100vh - var(--toph,64px))}
+.ez{--ez-tool:var(--brand);--ez-on:var(--on-brand);--ez-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));--ez-bg:var(--surface);--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule);--ez-field:var(--sightline-ask-field);--ez-gut:clamp(16px,4vw,48px);
+  font-family:var(--font-ui);font-weight:500;font-size:16px;line-height:1.4;font-variant-numeric:normal;background:var(--ez-bg);color:var(--ez-ink);display:flex;flex-direction:column;min-height:calc(100vh - var(--toph,64px))}
 .ez h3{font-family:inherit;font-stretch:normal}
 .ez :focus-visible{outline:3px solid var(--ez-ink);outline-offset:2px}
 .ez .ezslab :focus-visible,.ez .ezask :focus-visible{outline-color:var(--ez-on)}
 .ez button:not(.ezlink){font:inherit}
 .ezst svg.ezi,:is(.ez,.pl) svg.ezi{flex:none;width:20px;height:20px}
 .ezslab{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;background:var(--ez-tool);color:var(--ez-on);padding:14px var(--ez-gut) 20px}
-.ezslab::after{content:"";position:absolute;inset:auto 0 0;height:20px;background:var(--stripes)}
 .ezslab>div{min-width:0;padding:6px 0 26px}
-.ezarcs{flex:none;width:210px;height:105px;margin-right:24px;overflow:hidden;fill:none;stroke-width:18}
-.ezarcs path:nth-child(1){stroke:var(--s4)}.ezarcs path:nth-child(2){stroke:var(--s3)}.ezarcs path:nth-child(3){stroke:var(--s2)}.ezarcs path:nth-child(4){stroke:var(--s1)}
-/* The arcs rise when a page opens, not on every redraw, and not for people who ask for less motion. */
-@media (prefers-reduced-motion:no-preference){.ezarcs.rise path{animation:ezrise .9s cubic-bezier(.3,1.3,.5,1) backwards}.ezarcs.rise path:nth-child(2){animation-delay:.08s}.ezarcs.rise path:nth-child(3){animation-delay:.16s}.ezarcs.rise path:nth-child(4){animation-delay:.24s}@keyframes ezrise{from{transform:translateY(100px)}}
+@media (prefers-reduced-motion:no-preference){
   .hop{animation:ezhop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes ezhop{30%{transform:translateY(-8px) scale(1.06)}}}
 /* A page with a lot on it gives the room to the list. */
-.ez.full .ezslab h1{font-size:32px}.ez.full .ezarcs{width:100px;height:50px}.ez.full .ezslab>div{padding-bottom:20px}
+.ez.full .ezslab h1{font-size:32px}.ez.full .ezslab>div{padding-bottom:20px}
 .ezslab h1{margin:0;font-size:clamp(32px,4.2vw,54px);line-height:1.05;max-width:36ch;text-wrap:balance;overflow-wrap:anywhere}
 .ezslab h1.long{font-size:clamp(26px,3.2vw,40px);line-height:1.08;max-width:34ch}
 .ezslab .sub{margin:10px 0 0;font-size:16px;max-width:70ch}
@@ -1661,7 +1631,7 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 @media (max-width:860px){.eztl.tl .ezrow{grid-template-columns:minmax(0,1fr)}.eztl.tl .weeks>.nm{display:none}.tlin>li{grid-template-columns:minmax(0,1fr) auto}.tlin .g{grid-column:1/-1;order:-1}}
 /* ---- The plan: every project as one picture. Blocks in color with their names in them, drawings before words, small
    corners, the headline font only for titles and numbers in pictures, and nothing under 15px. ---- */
-.tp{--tpn:clamp(196px,18vw,252px);--tpd:96px;--tph:44px;--bd-deep:#1a2e1a;--bd-side:var(--paper);--bd-h:var(--font-head);font-size:16px}
+.tp{--tpn:clamp(196px,18vw,252px);--tpd:96px;--tph:44px;--bd-side:var(--paper);--bd-h:var(--font-head);font-size:16px}
 .ez .tpslab{padding:6px var(--ez-gut) 12px}.tpslab::after{height:12px}.tpslab>div{padding:4px 0 16px}
 .tpslab h1,.tpslab h1.long{font-size:clamp(25px,2.2vw,31px);line-height:1.15;max-width:none}.tpslab .sub{margin-top:4px;max-width:none}
 .tp .ezbody{padding:18px var(--ez-gut) 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px;align-items:start;flex:1}
@@ -1755,8 +1725,8 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .tpsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.tp .tpsum button{display:grid;grid-template-columns:auto 1fr;gap:0 7px;align-items:center;border:0;border-radius:10px;background:var(--bd-side);color:inherit;font:inherit;text-align:left;padding:8px 9px;cursor:pointer;min-width:0}.tpsum b{font-family:var(--bd-h);font-weight:800;font-size:22px;line-height:1.1}.tpsum span{grid-column:1/-1;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.tp .tpsum button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--ez-ink)}.tpls .bdf{width:28px;height:28px}
 .tpedit .ini{display:none}      /* the name is right beside it */
 /* the bar at the bottom: keep it, or put it back */
-.tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:#1a2e1a;color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
-.tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:#1a2e1a;display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);border-color:var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
+.tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:var(--sightline-ask);color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
+.tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:var(--sightline-ask);display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);border-color:var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
 @media (max-width:1100px){.tp.carded .ezbody{grid-template-columns:minmax(0,1fr)}.tpcard{position:fixed;top:auto;right:0;bottom:0;left:auto;width:min(460px,100vw);height:calc(100vh - var(--toph,64px));max-height:none;z-index:21;border-radius:0;border-width:0 0 0 1px}.carded .tpkeep{z-index:22}.tp.carded:has(.tpkeep) .tpcard{padding-bottom:120px}}
 @media (max-width:760px){
   .tp{--tpd:64px}.tpback{left:0}.tpticks{position:static}
@@ -1794,7 +1764,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .fyform,.fyadd{display:flex;flex-wrap:wrap;gap:8px 10px;width:100%}.fyform label{flex:1 0 100%;font-weight:700}
 .ez :is(.fyform,.fyadd,.shedit,.shpick) :is(input,textarea){flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:var(--rad);background:var(--ez-bg);color:var(--ez-ink);padding:0 12px;font:inherit;box-shadow:none}
 .fysaid{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;min-height:32px}
-.fyrest{padding-top:30px}.fyrest .ezarcs{position:static;width:120px;height:60px;margin-bottom:6px}
+.fyrest{padding-top:30px}
 .fyside{display:flex;flex-direction:column;gap:26px;min-width:0}.fy .fyside h2,.sh .fyside h2{margin:0 0 6px;font-size:18px;font-weight:700}.fyside p{margin:0 0 10px}
 .fylist{list-style:none;margin:0;padding:0}.fylist li{display:flex;gap:4px;align-items:flex-start;border-bottom:1px solid var(--ez-line);padding:2px 0}.fylist li>span{padding:10px 0;min-width:0;overflow-wrap:anywhere;line-height:1.4}.fylist li>.ezi{margin:12px 8px 0 0}.fylist small{display:block;font-size:15px;color:var(--ez-muted)}.fylist .off>span{color:var(--ez-muted);text-decoration:line-through}
 .ez .fytick{width:44px;height:44px;flex:none;margin-left:-12px;display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}.fytick:hover{background:var(--hov)}
@@ -1823,7 +1793,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 /* ---- Share: an update written from the plan ---- */
 .shtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;width:100%}
 /* the sheet is what goes out, so it's the light page in both themes */
-.shsheet{--accent:var(--bd-deep);--ring:0 0 0 1px var(--bd-deep);--ez-bg:var(--s1);--ez-ink:var(--bd-deep);--ez-inv:var(--s1);--ez-muted:#5b5e4a;--ez-line:#d8cfbb;--hov:color-mix(in srgb,var(--bd-deep) 7%,transparent);width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:10px;background:var(--ez-bg);color:var(--ez-ink);padding:24px 30px 26px;display:flex;flex-direction:column;gap:14px}.shsheet .ezbtn:not(.second){background:var(--ez-ink);color:var(--ez-inv)}
+.shsheet{--accent:var(--bd-deep);--ring:0 0 0 1px var(--bd-deep);--ez-bg:var(--s1);--ez-ink:var(--bd-deep);--ez-inv:var(--s1);--ez-muted:#41666a;--ez-line:#dcedee;--hov:color-mix(in srgb,var(--bd-deep) 7%,transparent);width:100%;box-sizing:border-box;border:1px solid var(--ez-ink);border-radius:10px;background:var(--ez-bg);color:var(--ez-ink);padding:24px 30px 26px;display:flex;flex-direction:column;gap:14px}.shsheet .ezbtn:not(.second){background:var(--ez-ink);color:var(--ez-inv)}
 .sh .shsheet h2{margin:0;font-family:var(--head);font-size:clamp(23px,2vw,28px);line-height:1.2;letter-spacing:0;outline:none;overflow-wrap:anywhere}.shsheet h3{margin:6px 0 2px;font-size:17px;font-weight:700}.shsheet p{margin:0;overflow-wrap:anywhere}.shsheet .lead{font-size:18px;font-weight:600}
 .ez #shNote{width:100%;box-sizing:border-box;min-height:44px;border:0;border-bottom:1px solid var(--ez-line);border-radius:0;background:transparent;color:var(--ez-ink);padding:10px 0;font:inherit;resize:vertical;box-shadow:none}
 .shsheet ul{list-style:none;margin:0;padding:0}.shsheet li{line-height:1.45}.shsheet li:not(:has(button,form)){padding:5px 0 5px 20px}.shsheet li:not(:has(form)){position:relative}.shsheet li:not(:has(form))::before{content:"";position:absolute;left:5px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--ez-ink)}
@@ -1839,15 +1809,15 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 @media print{.shtop,.sh .fyside{display:none!important}.shsheet{border:0;padding:0}}
 /* ---- Boards: the plan in pictures. Each picture answers one question; its title opens the same facts in words. The drawings use
    the look's own colors, whatever the theme; a status is still a shape with a word. ---- */
-.bd{--bd-deep:#1a2e1a;--bd-side:var(--paper);--bd-h:var(--font-head)}
-.bdstr{height:16px;background:var(--stripes);flex:none}
+.bd{--bd-side:var(--paper);--bd-h:var(--font-head)}
+
 .bdbody{width:100%;max-width:1480px;margin:0 auto;box-sizing:border-box;padding:16px var(--ez-gut) 32px;flex:1}
 .bdtabs{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}.ez.bd .bdtab svg{display:inline-block;width:20px;height:20px;margin-right:7px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bdtabs .sp{flex:1}.ez.bd .bdtab.few{display:none}
 .ez.bd .bdtab{min-height:44px;padding:0 16px;border:0;border-radius:var(--rad-ctl);background:transparent;color:inherit;font-weight:600;cursor:pointer;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ez.bd .bdtab[aria-pressed="true"]{background:var(--ez-ink);color:var(--ez-inv)}.ez.bd .bdtab:not([aria-pressed="true"]):hover{background:var(--bd-side)}
 .bdname{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:18px}.bdname label{font-weight:700}
 .bd :is(.bdname input,.bdname select,.bdsay,.bdpickone select){min-height:44px;box-sizing:border-box;border:2px solid var(--ez-ink);border-radius:var(--rad-ctl);background:var(--ez-bg);color:var(--ez-ink);padding:0 18px;font:inherit;box-shadow:none;max-width:100%}
 .bdsaid{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0 0 14px;min-height:32px}
-.bdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(222px,auto);gap:18px;grid-auto-flow:dense}
+.bdgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(160px,auto);gap:18px;grid-auto-flow:dense}
 .bdt{position:relative;box-sizing:border-box;background:var(--bd-side);border-radius:var(--rad-card);padding:18px 20px;display:flex;flex-direction:column;min-width:0;grid-column:span var(--w);grid-row:span var(--hh)}
 .bdt>header{display:flex;align-items:center;min-height:24px;margin-bottom:12px}.bd .bdt h2{margin:0;font-family:var(--font-ui);letter-spacing:0;font-size:17px;line-height:1.3;font-weight:700;min-width:0}
 .ez.bd .bdttl{border:0;background:transparent;color:inherit;padding:0;font-weight:700;text-align:left;display:flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0;cursor:pointer;max-width:100%}.bdttl span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.bdttl svg{flex:none;width:8px;height:13px;color:var(--ez-muted)}.bdttl:hover{text-decoration:underline;text-underline-offset:4px}
@@ -1855,14 +1825,14 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .bdbig{font-family:var(--bd-h);font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.02em}.bdbig small{font-family:var(--font-ui);font-size:17px;font-weight:500;letter-spacing:0;color:var(--ez-muted)}
 .bdt .sub{color:var(--ez-muted)}.bdt .aft{margin-top:12px}.bdst{display:inline-flex;align-items:center;gap:7px;font-weight:600}
 .bdi{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* are we OK: a sun behind a hill, and a ring for each team */
-.bdt.scene{--ez-inv:var(--bd-deep);outline:1px solid var(--block-edge);padding:0;background:var(--ez-tool);color:var(--ez-on);overflow:hidden;height:478px;isolation:isolate}
-.scene .sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%}.bdsun{position:absolute;z-index:-2;left:50%;transform:translateX(-50%);top:112px;width:320px}
+/* are we OK: a ring for each team */
+.bdt.scene{--ez-inv:var(--bd-deep);padding:0 0 16px;background:var(--ez-tool);color:var(--ez-on)}
+
 .scene .say{text-align:center;padding:24px 18px 0}.ez.bd .bdt.scene .say :is(h1,h2){font-family:var(--bd-h);font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}.scene .say p{margin:6px 0 0;font-size:17px}
-.bdt.half{height:auto;min-height:462px}.half .bdsun{width:250px}
-.dials{position:absolute;left:0;right:0;top:190px;display:flex}.bd .dial.still{cursor:default!important}.ez.bd .dial{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;border:0;background:transparent;color:var(--ez-on);transform:translateY(var(--y));padding:0 6px;text-align:center;cursor:pointer}
+.bdt.half{height:auto}
+.dials{display:flex;align-items:flex-start;margin-top:22px}.bd .dial.still{cursor:default!important}.ez.bd .dial{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;border:0;background:transparent;color:var(--ez-on);padding:0 6px;text-align:center;cursor:pointer}
 .dial .ring{width:124px;height:124px;display:block}.dial b{margin-top:6px;font-size:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.half .dial .ring{width:96px;height:96px}
-.scene .bdk{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px 18px;justify-content:center;font-size:15px;flex-wrap:wrap}.bdk span{display:inline-flex;gap:7px;align-items:center}.scene .bdk i{display:block;width:9px;border-radius:var(--rad);background:var(--s1)}
+.scene .bdk{display:flex;gap:6px 18px;justify-content:center;font-size:15px;flex-wrap:wrap;width:fit-content;max-width:calc(100% - 24px);margin:18px auto 0;padding:8px 16px;border-radius:var(--rad-card);background:var(--bd-deep);color:var(--white)}.bdk span{display:inline-flex;gap:7px;align-items:center}.scene .bdk i{display:block;width:9px;border-radius:var(--rad);background:var(--s1)}
 .scene :focus-visible{outline-color:var(--ez-on)}
 /* going in: the way back, the thing on the hill, and what's inside it */
 .ez.bd :is(.bdwk,.bdwho,.bdload,.bdrib,.bdmv,.dapic,.bdp) button:is(.c,.n,.late,.now,.bdgo,.dait,.bdwk>*,.bdrib>*,.bdmv>*){border:0;background:transparent;color:inherit;padding:0;margin:0;font:inherit;text-align:left;cursor:pointer;border-radius:var(--rad)}.ez.bd .bdwk>button{padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
@@ -1909,7 +1879,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .bdring{width:124px;height:124px;flex:none}.bdfs{display:flex;margin-top:10px;gap:4px;flex-wrap:wrap}.bdst .bdi{width:20px;height:20px}
 .bdtodo{list-style:none;margin:0;padding:0}.bdtodo li{border-bottom:1px solid var(--ez-line)}.ez.bd .bdtodo button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:left;border:0;background:transparent;color:inherit;padding:4px 0;cursor:pointer}.bdtodo span{overflow-wrap:anywhere}.bdtodo .off span{text-decoration:line-through;color:var(--ez-muted)}
 /* your questions */
-.bdt.q{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.bdt.q .art{background:var(--ez-tool);color:var(--ez-on);overflow:hidden;min-height:250px;position:relative}.q .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}.q .art text{font-family:var(--font-ui);font-weight:700}
+.bdt.q{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr)}.bdt.q:not(:has(.art)){grid-template-columns:minmax(0,1fr)}.bdt.q .art{background:var(--bd-deep);color:var(--white);overflow:hidden;min-height:250px;position:relative}.q .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}.q .art text{font-family:var(--font-ui);font-weight:700}
 .q .bdq{padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}.bd .bdt.q h2{font-family:var(--font-ui);font-size:clamp(21px,2vw,29px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;outline:none}.bd .bdt.q h2.long{font-size:20px}.q .bdq p{margin:0}
 .bdans{display:flex;gap:10px;flex-wrap:wrap}.ez.bd .bdans :is(button,a){box-sizing:border-box;border:2px solid var(--ez-ink);border-radius:var(--rad-card);padding:12px 10px 10px;width:124px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;font-weight:600;line-height:1.2;text-align:center;background:transparent;color:inherit;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}.ez.bd .bdans>:first-child{background:var(--ez-ink);color:var(--ez-inv)}.bdans :disabled{opacity:.6}.bdans .bdi{width:34px;height:34px;stroke-width:2}
 .bdsuns{display:flex;gap:7px;align-items:center;color:var(--ez-muted);flex-wrap:wrap}.bdsuns svg{width:26px;height:16px}
@@ -1930,10 +1900,10 @@ dialog.bddlg{min-height:0;display:block;border:0;border-radius:var(--rad-card);p
 @media (max-width:1060px){.bdgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bdt{grid-column:span min(var(--w),2)}.dial .ring{width:104px;height:104px}}
 @media (max-width:760px){.bdgrid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:14px}.bdt{grid-column:auto;grid-row:auto;padding:16px}.bdp{min-height:120px}
   .bdtabs{gap:6px 2px}.ez.bd .bdtabs :is(.bdtab,.ezbtn){padding-inline:11px}.ez.bd .bdtabs .ezbtn{padding-inline:9px}.bdtabs .sp,.ez.bd .bdtab.far{display:none}.ez.bd .bdtab.every{display:block}
-  .bdt.scene{height:auto;min-height:0;padding-bottom:14px;background:linear-gradient(var(--ez-tool) 400px,var(--bd-deep) 0)}.scene .sky{height:478px}.scene .bdsun{width:260px;top:120px}.dials{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px 0;margin-top:92px}.ez.bd .dial{transform:none}.bdway ol li:not(:nth-last-child(2)){display:none}.bdway li+li::before{display:none}.bdway{margin-bottom:14px}.dials .dial:last-child:nth-child(odd){grid-column:1/-1}.scene .bdk{position:static;margin-top:18px;gap:8px 16px;padding:0 12px}
+  .dials{display:grid;grid-template-columns:1fr 1fr;gap:16px 0}.bdway ol li:not(:nth-last-child(2)){display:none}.bdway li+li::before{display:none}.bdway{margin-bottom:14px}.dials .dial:last-child:nth-child(odd){grid-column:1/-1}.scene .bdk{gap:8px 16px}
   .bdt.q,.half.q{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.bdt.q .art{min-height:210px}.ez.bd .bdans :is(button,a){flex:1 1 30%;width:auto;min-width:92px;padding-inline:4px}
   .bdwho{grid-template-columns:34px minmax(0,1fr) repeat(10,minmax(8px,18px));gap:7px 3px}.bdtl{grid-template-columns:112px minmax(0,1fr) 58px;gap:0 8px}.bdwk>*:nth-child(n+6){display:none}.bdtl .hd span:nth-child(even){display:none}dialog.bddlg{padding:18px;max-width:none}.bdgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media (prefers-reduced-motion:no-preference){.bdsun.rise{animation:bdrise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes bdrise{from{transform:translate(-50%,70px)}}.dial .ring{transition:transform .2s}.dial:hover .ring{transform:scale(1.05)}}
+@media (prefers-reduced-motion:no-preference){.dial .ring{transition:transform .2s}.dial:hover .ring{transform:scale(1.05)}}
 @media print{.bdtabs,.bdway,.bd .ezask{display:none!important}.bdt{break-inside:avoid}}
 @media (forced-colors:active){.bdt{border:1px solid CanvasText}.bdwk i,.bdload .c>i,.bdbr,.bdwho i{border:1px solid CanvasText}}
 /* a long list: one line each, 44px */
@@ -1945,17 +1915,17 @@ dialog.bddlg{min-height:0;display:block;border:0;border-radius:var(--rad-card);p
 /* ask. The bar stays at the bottom, so what the keyboard reaches stops above it. */
 @media (min-width:701px){html:has(body.simple){scroll-padding-bottom:90px}}
 .gscroll{scroll-padding-bottom:48px}
-.ezask{margin-top:auto;background:#1a2e1a;color:var(--ez-on);padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
+.ezask{margin-top:auto;background:var(--sightline-ask);color:var(--ez-on);padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
 :root[data-theme="dark"] .ezask{border-top:1px solid var(--ez-line)}
 .ezask form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .ezask label{font-weight:700;font-size:17px}
 .ez .ezask input{flex:1 1 150px;min-width:0;height:44px;border:0;border-radius:var(--rad-ctl);background:var(--ez-field);color:var(--ez-on);padding:0 18px;font:inherit}
-.ezask input::placeholder{color:#d8d3c1;opacity:1}
+.ezask input::placeholder{color:var(--sightline-ask-hint);opacity:1}
 .ez .ezask .ezbtn{background:var(--ez-tool);color:var(--ez-on);min-height:44px;padding:0 24px}
 .ezask .rs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px}
 /* the top bar on the simple pages: brand, four pages, the file, you */
 .eznav{display:none}
-/* Every page: the top bar is one block of Sightline's olive, with cream type. */
+/* Every page: the top bar is one block of the past color. */
 .top,body.simple #banners{background:var(--brand);color:var(--on-brand)}
 .top{border-bottom:0}
 .top>:focus-visible,.top .tools>.btn:focus-visible,.top .tools>*>.btn:focus-visible,.eznav :focus-visible{outline-color:var(--on-brand)}
@@ -1997,14 +1967,14 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .othertools[hidden],body.presenting .othertools{display:none}
 .othertools>*{display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--on-brand);border-radius:10px;color:var(--on-brand)}
 .othertools svg{width:22px;height:22px;fill:currentColor}
-.othertools>[data-tool="flightdeck"]{background:#e6b566;color:#1a2e1a}
-.othertools>[data-tool="dailies"]{background:#9a3412;color:#f3ede1}
+.othertools>[data-tool="flightdeck"]{background:var(--sightline-ask);color:var(--white)}
+.othertools>[data-tool="dailies"]{background:var(--white);color:var(--sightline-ask)}
 .othertools>a:hover{outline:2px solid var(--on-brand);outline-offset:2px}
 .othertools>a:focus-visible{outline:3px solid var(--on-brand);outline-offset:2px}
 #dlgTools{max-width:480px}#dlgTools label{display:block;margin-top:12px;font-weight:600}#dlgTools input{display:block;width:100%;min-height:40px;margin-top:5px;padding:0 10px;border:1px solid var(--ink);border-radius:var(--rad);background:var(--surface);color:var(--ink);font:inherit;font-weight:400}#toolsMsg{margin-top:12px}#toolsMsg:empty{display:none}
 .smalldlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--rad-card);background:var(--surface);color:var(--ink);font-size:16px;line-height:1.4;overflow:auto}
-.smalldlg::backdrop{background:rgb(26 46 26 / 60%)}
-.smalldlg form{padding:24px;border-top:12px solid var(--brand)}
+.smalldlg::backdrop{background:rgb(4 38 42 / 60%)}
+.smalldlg form{padding:24px}
 .smalldlg h2{margin:0 0 12px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .smalldlg p{margin:0;font-size:16px;line-height:1.4}.smalldlg p.hint,.smalldlg .sdstep{font-size:14px;color:var(--ink-3)}
 .smalldlg .sdbody,.smalldlg .sdform{display:flex;flex-direction:column;gap:16px}
@@ -2020,12 +1990,12 @@ body.newtop .top .btn,body.newtop .top .chip{font-size:15px}
 .smalldlg .sdlist{list-style:none;margin:0;padding:0;max-height:min(320px,34vh);overflow:auto;border-top:1px solid var(--rule)}.smalldlg .sdlist li{display:flex;gap:18px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule)}.smalldlg .sdlist .n{font-weight:700;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.smalldlg .sdlist .d{flex:none;color:var(--ink-3);font-size:14px;padding-top:2px}
 .smalldlg .sdfact{font-weight:700}.smalldlg .linkish{align-self:flex-start;min-height:44px;font-size:16px;font-weight:700}
 @media (max-width:480px){.smalldlg form{padding:18px}.smalldlg .sdtwo{grid-template-columns:1fr}.smalldlg .sdfoot .sdbtn{flex:1 1 auto}}
-/* The menu carries the olive across the corner; the page you're on has a solid olive edge. */
+/* The menu's top carries the past color; the page you're on has a solid edge. */
 .sidenav{padding-top:0;border-right-color:var(--rule)}
 .snbar{align-items:center;justify-content:space-between;min-height:60px;margin:0 -8px 10px;padding:0 10px 0 18px;font-weight:700;font-size:16px;color:var(--on-brand);background:var(--brand);flex:none}
 .snbar .sntoggle{color:var(--on-brand)}.snbar .sntoggle:hover{background:rgba(0,0,0,.18);color:var(--on-brand)}.snbar :focus-visible{outline-color:var(--on-brand)}
 .snp[aria-current="page"],.snk[aria-current="page"]{background:var(--hov);box-shadow:inset 4px 0 0 var(--accent);font-weight:700}
-/* What needs someone is the one solid dark bar (cream in dark mode). */
+/* What needs someone is the one solid dark bar (light in dark mode). */
 .banner.bad,.banner.warn{background:var(--ink);color:var(--surface)}
 .banner.bad :is(a,.linkish,.hint),.banner.warn :is(a,.linkish,.hint){color:inherit}
 .banner.info{color:var(--ink)}
@@ -2039,7 +2009,7 @@ body.paged{display:flex;flex-direction:column;min-height:100vh}
 body.paged>*{flex:none;min-width:0}
 #pageTop,#pageAsk{min-height:0}#pageTop[hidden],#pageAsk[hidden]{display:none}#pageAsk{margin-top:auto;position:sticky;bottom:0;z-index:18}#pageAsk .ezask{position:static}
 #pageTop .ezslab h1:focus-visible{outline-offset:4px}
-#pageTop.full .ezslab{padding-top:6px}#pageTop.full .ezslab h1{font-size:30px}#pageTop.full .ezarcs{width:100px;height:50px}#pageTop.full .ezslab>div{padding-bottom:16px}
+#pageTop.full .ezslab{padding-top:6px}#pageTop.full .ezslab h1{font-size:30px}#pageTop.full .ezslab>div{padding-bottom:16px}
 .pgbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:16px var(--ez-gut) 6px}
 .pgback{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-right:auto}
 .ez .pgback .ezbtn{display:inline-flex;align-items:center;gap:6px;padding-left:12px}.pgback .ezbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2053,7 +2023,7 @@ body.paged #wsbar{padding:6px clamp(16px,4vw,48px)}body.paged.nobar #wsbar{displ
 body.paged #planTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.paged #ws-timeline>.layout[hidden]{display:none}
 @media (min-width:701px){html:has(body.paged){scroll-padding-bottom:90px}body.paged .gscroll{max-height:calc(100vh - var(--toph,60px) - var(--wsh,46px) - 98px)}}
-@media (max-width:700px){#pageAsk{position:static}.ez .pick{display:flex;flex-wrap:wrap}#pageTop .ezarcs{width:84px;height:42px}}
+@media (max-width:700px){#pageAsk{position:static}.ez .pick{display:flex;flex-wrap:wrap}}
 #listWs,#standupWs,#roadmapWs{margin:12px 16px}
 /* Today and Sprint in the same look: what needs someone is the one dark card, everything else is plain rows under a headline. */
 #today,#standupWs{--ez-tool:var(--brand);--ez-on:var(--on-brand);--ez-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));--ez-bg:var(--surface);--ez-ink:var(--ink);--ez-inv:var(--surface);--ez-muted:var(--ink-3);--ez-line:var(--rule)}
@@ -2071,7 +2041,7 @@ body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
 #today .tsec,#today .ownteam{background:transparent;border:0;border-radius:0;padding:0}
 #today .tsec header{margin-bottom:10px;gap:4px 12px;align-items:center}
 #today .tsec h3,#today .tsum h3{font-family:var(--font-head);font-size:20px;font-weight:800;letter-spacing:-.01em;gap:10px}
-#today .tsec h3 .ic{display:none}#today .tsec h3 b{font-family:"Rethink Sans",sans-serif;font-size:14px;background:transparent;border:0;padding:0;color:var(--ink-3)}
+#today .tsec h3 .ic{display:none}#today .tsec h3 b{font-family:var(--font-ui);font-size:14px;background:transparent;border:0;padding:0;color:var(--ink-3)}
 #today .tsec header .hint{font-size:14px;color:var(--ink-3)}
 #today .tsec>ul{border-top:1px solid var(--rule)}
 #today .trow{border-top:0;border-bottom:1px solid var(--rule);min-height:52px;padding-block:7px;gap:4px 16px}
@@ -2158,9 +2128,9 @@ body.simple #banners:empty{display:none}
   .ezrow{grid-template-columns:minmax(0,1fr)}
   .ezrow>.nm{padding:8px 0 0}
   .ezrow.weeks>.nm{display:none}
-  .ezslab{gap:12px}.ez .ezarcs{width:100px;height:50px;margin-right:0}.ezslab>div{padding-bottom:20px}
+  .ezslab{gap:12px}.ezslab>div{padding-bottom:20px}
   .ezp{grid-template-columns:minmax(0,1fr) auto}
-  .ez.full .ezarcs{display:none}.ezlist.compact .ezp{padding:7px 0}
+  .ezlist.compact .ezp{padding:7px 0}
   .ezlist.compact .ezp .n{flex-wrap:wrap;gap:0 10px}.ezlist.compact .ezp .n>b{flex:1 1 100%;white-space:normal}.ezlist.compact .ezp .w{flex:0 1 auto;white-space:normal}   /* the name in full, the reason under it: side by side they cut the name or pushed past the screen */
   .ezp .n{grid-column:1/-1;order:-1}
   .ezp .o{display:none}#ws-plan .sections.two{grid-template-columns:minmax(0,1fr)}
@@ -2197,7 +2167,7 @@ body:has(> #bootfail) > :not(#bootfail){display:none !important}
 @media (max-width:700px){#phoneFile:not([hidden]) + .mh{border-top:2px solid var(--rule-2);margin-top:8px;padding-top:12px}}
 .menu .mic{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .menu .mi input[type="checkbox"]{flex:none;width:20px;height:20px;margin:2px;accent-color:var(--brand)}
-.menu{--bd-deep:#1a2e1a}.menu .ml{flex:1;min-width:0}.menu button .bdf{width:32px;height:32px;font-size:15px;flex:none}
+.menu .ml{flex:1;min-width:0}.menu button .bdf{width:32px;height:32px;font-size:15px;flex:none}
 #addMenu .mhint{font-size:15px;padding:0 12px 8px;max-width:320px}
 .addmenu kbd,.fhit kbd{font-size:15px;font-weight:600;border-radius:var(--rad);padding:2px 8px;color:var(--ink-3)}
 .menu .vsaveas{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;border-radius:10px;border-top:0!important}
@@ -2248,15 +2218,14 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{font-size:26px}
   --sightline-rule:light-dark(#dcedee,#152e30);
   --sightline-ask:#063f45; --sightline-ask-field:#0d535a; --sightline-ask-hint:#abdadb;
 }
-body.split{--split:42%;--splitw:42cqw;
+:root{--split:42%;--splitw:42cqw;
   --paper:var(--sightline-page);--surface:var(--sightline-page);--ink:var(--sightline-ink);--ink-2:var(--sightline-ink);--ink-3:var(--sightline-muted);
   --rule:var(--sightline-rule);--rule-2:var(--sightline-rule);--accent:var(--sightline-outline);--sel:var(--sightline-outline);--brand:var(--sightline-past);--on-brand:var(--sightline-past-ink);
   --today:var(--now);--nowband:transparent;--edge:var(--sightline-past-line);--track:var(--sightline-rule);--prog:var(--sightline-bar);
   --ok:var(--sightline-ink);--warn:var(--sightline-ink);--bad:var(--sightline-ink);--ok-bg:var(--sightline-rule);--warn-bg:var(--sightline-rule);--bad-bg:var(--sightline-rule);
   --on-accent:var(--sightline-page);--tip-bg:var(--sightline-ink);--tip-ink:var(--sightline-page);--tip-warn:var(--sightline-page);--tip-ok:var(--sightline-page);
   --font-ui:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--font-head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
-  --rad:6px;--rad-card:8px;--rad-ctl:6px;--drawer-shadow:0 0 0 1.5px var(--sightline-outline);
-  font-size:15px}
+  --rad:6px;--rad-card:8px;--rad-ctl:6px;--drawer-shadow:0 0 0 1.5px var(--sightline-outline);}
 body.split .ez{--ez-tool:var(--sightline-past);--ez-on:var(--sightline-past-ink);--ez-field:var(--sightline-ask-field);--ez-soft:var(--sightline-rule);font-family:var(--font-ui)}
 body.split :focus-visible{outline:2.5px solid var(--sightline-ink);outline-offset:2px}
 body.split .btn,body.split .ezbtn{border-radius:var(--rad-ctl);border-width:1.5px;border-color:var(--sightline-outline);font-weight:700}
@@ -2272,8 +2241,8 @@ body.split .banner .btn{background:transparent;color:var(--sightline-ink)}
 body.split .banner .btn.primary{background:var(--sightline-ink);color:var(--sightline-page)}
 
 /* header: the mark on the past side, the menu on the blank side */
-body.split.newtop .top{display:grid;grid-template-columns:var(--split) auto minmax(0,1fr);align-items:center;gap:0 20px;padding:12px 22px 8px 0;font-size:16px;color:var(--sightline-ink);
-  background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.split.newtop .top{display:grid;grid-template-columns:var(--split) auto minmax(0,1fr);align-items:center;gap:0 20px;padding:12px 22px 8px 0;font-size:16px;color:var(--sightline-ink);background:var(--sightline-past)}
+body.now.newtop .top{background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
 body.split.newtop .top .brand{grid-column:1;grid-row:1;padding-left:22px;color:var(--sightline-past-ink)}
 body.split.newtop .top .brand b{font-size:19px;color:var(--sightline-past-ink);letter-spacing:0}
 body.split.newtop .top .brand .ezmark{display:none}
@@ -2293,8 +2262,9 @@ body.split.newtop .top .status{grid-column:2/4;grid-row:2;color:var(--sightline-
 body.split.newtop .top input.title{grid-column:2/4;grid-row:3;color:var(--sightline-ink)}
 body.split .top>:focus-visible,body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-ink)}
 body.split:is(.simple,.nobar) #banners{background:transparent;color:var(--sightline-ink)}
-body.split:is(.simple,.nobar) #banners:not(:empty){position:relative;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
-body.split:is(.simple,.nobar) #banners:not(:empty)::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none;box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
+body.split:is(.simple,.nobar) #banners:not(:empty){position:relative;background:var(--sightline-past)}
+body.now:is(.simple,.nobar) #banners:not(:empty){background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.now:is(.simple,.nobar) #banners:not(:empty)::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none;box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
 body.split.nobar #banners>.banner{position:relative;z-index:1}     /* a warning covers the line; the line never crosses its words */
 body.split:not(.nobar) #noticeLine{padding:6px var(--gut,16px) 0}
 body.split.nobar #noticeLine{padding:2px 22px 6px;font-size:14px;color:var(--sightline-past-ink);max-width:calc(var(--split) - 12px);box-sizing:border-box}
@@ -2302,12 +2272,14 @@ body.split.nobar #noticeLine :is(.hint,.linkish){color:inherit;font-size:inherit
 
 /* a page's top block: the headline on the past side, what you can pick on the blank side */
 body.split .ezslab{background:var(--sightline-past);color:var(--sightline-past-ink);padding:18px 22px 10px}
-body.split .ezslab::after,body.split .ezarcs{display:none}
+
 body.split .ezslab>div{padding:0}
 body.split .ezslab h1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;max-width:24ch;text-wrap:balance}
 body.split .ezslab .sub{color:var(--sightline-past-muted);font-size:14px;margin-top:4px}
-body.split #pageTop{min-height:0;display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));position:relative}
-body.split #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
+body.split #pageTop{min-height:0;background:var(--sightline-past);position:relative}
+body.split #pageTop .pgside{background:transparent}
+body.now #pageTop{display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.now #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
 body.split #pageTop .ezslab{background:transparent;align-items:flex-start}
 body.split #pageTop .pgbar{display:contents}
 body.split #pageTop .pgback{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;gap:8px 12px;margin:0;padding:10px 22px 0;color:var(--sightline-past-ink)}
@@ -2322,7 +2294,6 @@ body.split .tlchips .ezbtn{border:0;background:transparent;color:var(--sightline
 body.split .tlchips .ezbtn:hover{text-decoration:underline;text-underline-offset:4px}
 body.split .tlchips .ezbtn[aria-pressed="true"]{background:var(--sightline-ink);color:var(--sightline-page);font-weight:700}
 body.split .wsbar{background:var(--sightline-page);border-bottom:1px solid var(--sightline-rule)}
-body.split .ez.bd .bdstr,body.split .ez .bdstr{display:none}
 
 /* ---- Timeline, as rows: days before today sit behind the line, days to come ahead of it ---- */
 body.split #tlEasy.ez{background:var(--sightline-page);min-height:0}
@@ -2446,22 +2417,22 @@ body.split .gweek.tod,body.split .lgrid .hd.tod,body.split .lgrid .hd .nowtag,bo
 
 /* ---- one project ---- */
 body.split #boardsWs .ez.bd{background:var(--sightline-page);color:var(--sightline-ink)}
-body.split #boardsWs .bdbody{padding:0;gap:0;max-width:none}
+body.now #boardsWs .bdbody{padding:0;gap:0;max-width:none}
 .prj{container-type:inline-size;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));position:relative;isolation:isolate}
 .prj::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent);z-index:0}
 .prj.stale::after{background:repeating-linear-gradient(var(--sightline-ink) 0 7px,transparent 7px 13px);box-shadow:none}
 .prj{container-type:inline-size}
-body.split #boardsWs .bdbody{display:flex;flex-direction:column}body.split #boardsWs .bdbody>.prj{flex:1 0 auto}
+body.now #boardsWs .bdbody{display:flex;flex-direction:column}body.now #boardsWs .bdbody>.prj{flex:1 0 auto}
 .prj .pr{display:grid;grid-template-columns:var(--split) minmax(0,1fr);position:relative;z-index:1}
 .prj .pr>div{padding:0 22px;min-width:0;display:flow-root}
 .prj .pr>div:first-child{padding-left:max(22px,calc(var(--splitw) - 560px))}.prj .pr>div+div{padding-right:max(22px,calc(100cqw - var(--splitw) - 760px))}
 .prj .pr>div:first-child{color:var(--sightline-past-ink)}
 .prjway{max-width:none}
-body.split #boardsWs .bdway{background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));padding:10px 22px;margin:0!important;position:relative;color:var(--sightline-past-ink)}
-body.split #boardsWs .bdway::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
-body.split #boardsWs .bdway ol{max-width:calc(var(--split) - 150px);overflow:hidden;min-width:0}
-body.split #boardsWs .bdway .ezlink{color:var(--sightline-past-ink)}
-body.split #boardsWs .bdway #bdBack{border:1.5px solid currentColor;background:transparent;color:var(--sightline-past-ink)}
+body.now #boardsWs .bdway{background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));padding:10px 22px;margin:0!important;position:relative;color:var(--sightline-past-ink)}
+body.now #boardsWs .bdway::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+body.now #boardsWs .bdway ol{max-width:calc(var(--split) - 150px);overflow:hidden;min-width:0}
+body.now #boardsWs .bdway .ezlink{color:var(--sightline-past-ink)}
+body.now #boardsWs .bdway #bdBack{border:1.5px solid currentColor;background:transparent;color:var(--sightline-past-ink)}
 .prj h1{font-size:clamp(32px,4.6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:8px 0 10px;overflow-wrap:anywhere;text-wrap:balance;outline:none}
 .prj h2{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 8px}
 .prj h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:0;padding:8px 0}
@@ -2577,7 +2548,7 @@ body.split .prj .ezbtn.second{color:inherit}
   .prj .strip{display:grid;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
   .prj .strip>div{padding:0!important}
   .prj .pr:first-child>div+div{background:var(--sightline-past);color:var(--sightline-past-ink);padding-bottom:8px}.prj .pr:first-child>div+div .sub{color:var(--sightline-past-muted)}
-  body.split #boardsWs .bdway ol{max-width:none}
+  body.now #boardsWs .bdway ol{max-width:none}
   .prj .pr>div:first-child{background:var(--sightline-past)}
   .prj .strip>div:first-child .pbar{margin-right:0}.prj .strip>div+div .pbar{margin-left:0}
   .prj .pr>div,.prj .pr>div:first-child,.prj .pr>div+div{padding:0 14px}
@@ -2589,14 +2560,14 @@ body.split .prj .ezbtn.second{color:inherit}
   .prj .pbar span{top:44px;font-size:14px}
   .prj .nowb{margin:0;border-radius:0;padding:20px 14px}
   .prj .pr>div+div.col{padding-top:14px}
-  body.split #boardsWs .bdway{background:var(--sightline-past);padding:8px 14px;flex-wrap:wrap}
-  body.split #boardsWs .bdway::after{display:none}
-  body.split #boardsWs .bdway ol{max-width:100%}
+  body.now #boardsWs .bdway{background:var(--sightline-past);padding:8px 14px;flex-wrap:wrap}
+  body.now #boardsWs .bdway::after{display:none}
+  body.now #boardsWs .bdway ol{max-width:100%}
 }
 
 </style>
 </head>
-<body>
+<body class="split">
 <div id="bootfail" role="alert" style="max-width:640px;margin:48px auto;padding:20px 24px;border:2px solid #b3261e;border-radius:10px;background:#fff4f2;color:#410e0b;font:15px/1.5 system-ui,sans-serif">
   <b style="font-size:17px">Sightline didn't start.</b>
   <p id="bootfailSync"><b>If this file is in OneDrive or another synced folder, wait for the sync to finish, then reload.</b> A file that's still arriving looks changed to the browser.</p>
@@ -8236,13 +8207,13 @@ function dayPage(dir){
 let measureCtx;
 const keyW = k => k ? k.length * 6 + 13 : 0;      // a .jkey chip plus its gap
 function textW(t){
-  try { if (measureCtx === undefined){ const c = document.createElement("canvas").getContext("2d"); measureCtx = c || null; if (c) c.font = `${tsSize(11)}px "Rethink Sans", system-ui, sans-serif`; } } catch(e){ measureCtx = null; }
+  try { if (measureCtx === undefined){ const c = document.createElement("canvas").getContext("2d"); measureCtx = c || null; if (c) c.font = `${tsSize(11)}px "Schibsted Grotesk", system-ui, sans-serif`; } } catch(e){ measureCtx = null; }
   return measureCtx ? measureCtx.measureText(t).width : t.length * 6.3 * tsSize(11) / 11;
 }
 // A flag's label is bold; measure it as drawn. Falls back to an estimate where there's no canvas.
 function textWB(t){
   textW(""); if (!measureCtx) return t.length * 6.8 * tsSize(11) / 11;
-  const was = measureCtx.font; measureCtx.font = `600 ${tsSize(11)}px "Rethink Sans", system-ui, sans-serif`; const w = measureCtx.measureText(t).width; measureCtx.font = was; return w;
+  const was = measureCtx.font; measureCtx.font = `600 ${tsSize(11)}px "Schibsted Grotesk", system-ui, sans-serif`; const w = measureCtx.measureText(t).width; measureCtx.font = was; return w;
 }
 function dayCols(){
   let a = startDay(), b = startDay() + S.meta.weeks*7 - 1;
@@ -10211,8 +10182,8 @@ const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira
 // page shows the one you last picked; anything that points at an item, a date or a zoom opens the chart.
 const tlSimple = () => UI.ws === "timeline" && UI.tl === "projects" && !present && (ezProjects().length > 0 || !S.bars.length && !locked && (!!file.handle || UI.noWelcome === true));
 // The screens that have the Split look (DESIGN.md) so far: the Timeline, and one project.
-const splitOn = () => UI.ws === "timeline" || UI.ws === "boards" && String(bdPath.at(-1) || "").startsWith("bar:");
-const drawSplit = () => document.body.classList.toggle("split", splitOn());
+const nowPage = () => UI.ws === "timeline" || UI.ws === "boards" && String(bdPath.at(-1) || "").startsWith("bar:");
+const drawSplit = () => document.body.classList.toggle("now", nowPage());
 function openTimeline(pick){ if (pick) UI.tlPick = pick; if (UI.ws !== "timeline" && UI.ws !== "list" || UI.tlPick !== "chart") sel = null; UI.ws = "timeline"; UI.tl = UI.tlPick === "chart" ? "chart" : "projects"; navShown = false; ezSel = null; saveUI(); render(); }
 const toChart = () => { if (UI.tl === "projects") UI.tl = "chart"; };
 // Picking another tab yourself closes what you had open, so it doesn't cover the new page. (Jumps like "show in the Gates list" use setWs.)
@@ -20295,10 +20266,7 @@ function ezNextList(D){ const all = ezNext(D), list = ezNextAll ? all : all.slic
   return h("section",{"aria-labelledby":"ezNextH"}, h("h2",{id:"ezNextH"}, "Next up"), h("ul",{class:"eznext",id:"ezNext"}, ...list.map(x=>h("li",{}, h("button",{type:"button","data-next":ezKey(x),onclick:()=>ezPick(x)}, h("span",{class:"d"}, ezDate(x.day)), h("span",{class:"n"}, x.label), h("span",{class:"s"}, x.src === "jira" ? "From Jira" : "Added here"))))),
     all.length > 5 ? h("button",{type:"button",class:"ezlink",id:"ezNextAll","aria-expanded":String(ezNextAll),style:{marginTop:"14px"},onclick:()=>{ ezNextAll = !ezNextAll; ezRedraw("#ezNextAll"); }}, ezNextAll ? "Show fewer" : `Show all ${all.length}`) : null); }
 // The arcs are the family's mark, not a chart: Dailies fills its own with work done, and here they only rise.
-let ezRose = "";
-function ezArcs(){ const N = "http://www.w3.org/2000/svg", s = document.createElementNS(N, "svg"); s.setAttribute("viewBox", "0 0 200 100"); s.setAttribute("aria-hidden", "true"); s.setAttribute("class", "ezarcs" + (ezRose === UI.ws ? "" : " rise")); ezRose = UI.ws;
-  [91, 73, 55, 37].forEach(r=>{ const p = document.createElementNS(N, "path"); p.setAttribute("d", `M${100 - r} 100a${r} ${r} 0 0 1 ${2 * r} 0`); s.append(p); }); return s; }
-const ezSlab = (title, ...kids) => h("header",{class:"ezslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), ...kids), ezArcs());
+const ezSlab = (title, ...kids) => h("header",{class:"ezslab"}, h("div",{}, h("h1",{class:title.length > 44 ? "long" : null}, title), ...kids));
 const EZ_FULL = 20, EZ_PAGE = 50;      // more rows than this: one line each; and how many are drawn before you ask for the rest
 let ezListAll = {}, ezDoneWas = -1;      // how many were done at the last look, so one more can hop
 const ezPage = (slab, ask, ...body) => h("div",{class:body.flat().some(x=>x && x.querySelector && (x.matches(".compact") || x.querySelector(".compact"))) ? "ez full" : "ez"}, slab, h("div",{class:"ezbody"}, ...nonNull(...body)), ask && !present ? ezAskBar() : null);
@@ -20744,9 +20712,9 @@ function tlWork(b){
   storiesOf(b).filter(x=>!x.off && !x.real && x.state !== "abandoned").forEach(x=>out.push({k:"story:" + x.key, ids:[], at:x.when ? x.when.e : 1e9, st:st(x.status), name:x.j.summary || x.key, who:x.j.assignee || "", when:x.j.sprint || "No sprint yet", go:()=>goTo("story", x.key), href:x.real || x.inPlan ? "" : jiraUrl(x.key)}));
   return out.sort((p, q)=>p.at - q.at); }
 function tlInside(b, only, side){      // side: "done" or "open" when the two are shown apart
-  const out = tlWork(b).filter(only || (()=>true)); if (!out.length) return null; const key = b.id + (side || ""), all = tlInsideAll === key, MAX = 6;
+  const all0 = tlWork(b), cut = sharedStart(all0.map(x=>x.name)), out = all0.filter(only || (()=>true)); if (!out.length) return null; const key = b.id + (side || ""), all = tlInsideAll === key, MAX = 6;
   return h("div",{id:"tlInside" + (side === "done" ? "Done" : "")}, h("ul",{class:"ezlist tlin"}, ...(all ? out : out.slice(0, MAX)).map(x=>h("li",{}, h("span",{class:"ezst"}, ezIcon(x.st[0]), x.st[1]),
-      h("div",{class:"g"}, x.href ? h("a",{href:x.href,target:"_blank",rel:"noopener noreferrer"}, x.name) : h("button",{type:"button",onclick:x.go}, x.name), h("span",{class:"muted"}, x.who || "No one yet")), h("span",{class:"e"}, x.when)))),
+      h("div",{class:"g"}, x.href ? h("a",{href:x.href,target:"_blank",rel:"noopener noreferrer",title:cut ? x.name : null}, ...shortName(x.name, cut)) : h("button",{type:"button",title:cut ? x.name : null,onclick:x.go}, ...shortName(x.name, cut)), h("span",{class:"muted"}, x.who || "No one yet")), h("span",{class:"e"}, x.when)))),
     out.length > MAX ? h("button",{type:"button",class:"ezlink",id:"tlInsideAll" + (side === "done" ? "Done" : ""),"aria-expanded":String(all),onclick:()=>{ tlInsideAll = all ? "" : key; ezRedraw("#tlInsideAll" + (side === "done" ? "Done" : "")); }}, all ? "Show fewer" : `Show all ${out.length}`) : null); }
 
 // Settings at a glance: where the plan lives, Jira, and every setting with what it's set to now. Each opens its own page.
@@ -21287,7 +21255,7 @@ function fyNext(Q, q){
   return h("section",{class:"fynext kinds","aria-labelledby":"fyNextH"}, h("h3",{id:"fyNextH"}, `${rest.length} more, by kind`), h("ul",{}, ...[...M].map(([k, n])=>tile(h("b",{class:"n"}, String(n)), k, "", {"data-fykind":k,"aria-pressed":String(fyKind === k),onclick:()=>{ fyKind = fyKind === k ? "" : k; fyCur = ""; fyBack = ""; fySaid = null; fyRedraw(`[data-fykind="${CSS.escape(k)}"]`); }})))); }
 function fyRest(Q, late){      // nothing left, or enough for one sitting
   const more = Q.length, back = h("button",{type:"button",class:"ezbtn" + (more ? " second" : ""),id:"fyPlan",onclick:()=>goWs("theplan")}, "See the plan"), teamN = !more && fyMine();
-  return h("section",{class:"fyq fyrest","aria-labelledby":"fyH"}, ezArcs(), h("h2",{id:"fyH",tabindex:"-1"}, more ? `That's the ${fyN} that mattered most` : fyN ? "That's everything" : "Nothing needs you"), h("p",{}, more ? `${more} more can wait. Come back to them when you like.` : late ? "The rest is put off until tomorrow." : "Everything that needs an answer has one."),
+  return h("section",{class:"fyq fyrest","aria-labelledby":"fyH"}, h("h2",{id:"fyH",tabindex:"-1"}, more ? `That's the ${fyN} that mattered most` : fyN ? "That's everything" : "Nothing needs you"), h("p",{}, more ? `${more} more can wait. Come back to them when you like.` : late ? "The rest is put off until tomorrow." : "Everything that needs an answer has one."),
     h("div",{class:"fyacts"}, more ? h("button",{type:"button",class:"ezbtn",id:"fyMore",onclick:()=>{ fyGoal = fyN + FY_SIT; fyRedraw(); }}, `Answer ${Math.min(FY_SIT, more)} more`) : null, back, teamN ? h("button",{type:"button",class:"ezbtn second",id:"fyTeamGo",onclick:()=>fyScope("team")}, "See what the team needs") : null)); }
 function fyScope(k){ UI.todayScope = k; saveUI(); fyN = 0; fyGoal = FY_SIT; fyCur = ""; fyKind = ""; fyLates = false; fySaid = null; fyRedraw(`[data-fyscope="${k}"]`); }
 // Your own list (the same one as on Today), and the projects you're on.
@@ -21369,7 +21337,7 @@ function shSave(){ const d = shDoc(), of = ks => d.parts.filter(p=>ks.includes(p
 // ---- the picture: the next ten to finish, drawn so it can be pasted anywhere ----
 function shPicRows(){ const ix = tpIndex(), t = ix.t; return ix.rows.filter(r=>!r.done && (r.late || r.s <= t + 41)).sort((a, b)=>a.e - b.e).slice(0, SH_PIC); }
 function shDraw(cv, rows){ const g = cv.getContext && cv.getContext("2d"); if (!g) return; const W = Math.max(300, cv.clientWidth - 2 || 480), top = 36, rh = 34, H = top + rows.length * rh + 10, k = Math.max(2, 1200 / W), t = todayDay(), a = mondayOf(t) - 7, N = 49, rx = 62, nx = Math.round((W - rx) * .46), step = W < 420 ? 21 : 14, X = d => nx + Math.max(0, Math.min(N, d - a)) / N * (W - nx - rx), F = 'font-family', fam = getComputedStyle(document.body)[F] || "sans-serif";
-  cv.width = W * k; cv.height = Math.round(H * k); g.scale(k, k); const ink = "#1a2e1a", bg = "#f3ede1", olive = "#3f6212"; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.textBaseline = "middle"; g.font = `500 15px ${fam}`;
+  cv.width = W * k; cv.height = Math.round(H * k); g.scale(k, k); const ink = "#04262a", bg = "#fffefb", olive = "#1f757b"; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.textBaseline = "middle"; g.font = `500 15px ${fam}`;
   const fit = (s, w) => { if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + "\u2026").width > w) s = s.slice(0, -1); return s.trimEnd() + "\u2026"; };
   for (let d = a; d < a + N; d += 7){ g.fillStyle = ink; g.globalAlpha = .2; g.fillRect(X(d), top - 6, 1, H - top); g.globalAlpha = 1; if ((d - a) % step === 0) g.fillText(fmtDay(d), X(d) + 2, 16); }
   rows.forEach((r, i)=>{ const y = top + i * rh + rh / 2, x0 = X(r.s), w = Math.max(4, X(r.e + 1) - x0), done = tpPct(r.b); g.fillStyle = ink; g.fillText(fit(r.name, nx - 18), 8, y); g.fillText(r.late ? "Late" : fmtDay(r.e), W - rx + 8, y);
@@ -21431,7 +21399,7 @@ const bdFaceInk = p => BD_INK[[...String(p.id)].reduce((a, x)=>a * 7 + x.charCod
 function bdFace(p){ if (!p) return h("span",{class:"bdf no",title:"No one yet"}, "?"); const c = bdFaceInk(p); return h("span",{class:"bdf",title:p.name,style:{"--c":c[0], "--k":c[1]}}, String(p.initials || bdLetter(p.name)).slice(0, 2)); }
 function bdCal(d, small){ const x = dayToDate(d); return h("div",{class:"bdcal" + (small ? " s" : ""),"aria-hidden":"true"}, h("b",{}, MON[x.getUTCMonth()]), h("span",{}, x.getUTCDate())); }
 const bdDays = n => ezN(n, "day"), bdNone = say => h("p",{class:"none"}, say);
-let bdAt = "", bdEdit = false, bdWas = null, bdDraft = null, bdSaid = null, bdDragI = null, bdRisen = false, bdMemo = null;      // this visit only
+let bdAt = "", bdEdit = false, bdWas = null, bdDraft = null, bdSaid = null, bdDragI = null, bdMemo = null;      // this visit only
 
 // ---- the facts every picture draws from, read once per draw ----
 function bdFacts(){ const ix = tpIndex(), t = ix.t; if (bdMemo && bdMemo.ix === ix && bdMemo.gen === calGen) return bdMemo;
@@ -21453,26 +21421,23 @@ function bdMarks(kinds, mid){ const O = {done:0, going:1, late:2, todo:3}, a = [
     marks.push(bdE("path", {d:`M${pt(p0)}A${r} ${r} 0 ${p1 - p0 > Math.PI ? 1 : 0} 1 ${pt(p1)}`, fill:"none", style:`stroke:var(${k === "done" || k === "going" ? "--s2" : "--s1"});stroke-width:${{done:10, going:5.5, late:17, todo:2}[k]}`})); }
   const inner = mid.icon ? bdE("path", {d:BD_I[mid.icon], transform:"translate(43 43) scale(1.75)", style:`fill:none;stroke:${mid.ink ? mid.ink[1] : "var(--s1)"};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round`}) : bdE("text", {x:64, y:75, "text-anchor":"middle", style:`font-family:var(--font-head);font-weight:800;font-size:${mid.say.length > 3 ? 25 : 31}px;fill:${mid.ink ? mid.ink[1] : "var(--s1)"}`}, mid.say);
   return bdE("svg", {class:"ring", viewBox:"0 0 128 128", "aria-hidden":"true"}, bdE("circle", {cx:64, cy:64, r:64, style:"fill:var(--bd-deep)"}), marks, bdE("circle", {cx:64, cy:64, r:39, style:`fill:${mid.ink ? mid.ink[0] : "var(--brand)"}`}), inner); }
-const bdSunIn = () => [[160, 0, "--s4"], [126, 34, "--s3"], [92, 68, "--s2"], [58, 102, "--s1"]].map(([r, x, c])=>bdE("path", {d:`M${x} 160a${r} ${r} 0 0 1 ${2 * r} 0z`, style:`fill:var(${c})`}));
 function bdScene(c, F){
   const top = tpTop(F.ix), going = F.live.filter(r=>r.st[0] !== "todo").length, most = c.w > 2 ? 6 : 4; let ts = F.teams, rest = null;
   if (ts.length > most){ const by = [...ts].sort((a, b)=>b.late + b.stuck - a.late - a.stuck || b.look - a.look || b.rows.length - a.rows.length); ts = by.slice(0, most - 1); rest = by.slice(most - 1); }
   const sum = k => rest.reduce((a, x)=>a + x[k], 0), all = rest ? [...ts, {id:"", name:`${rest.length} more teams`, say:"+" + rest.length, rows:rest.flatMap(x=>x.rows), late:sum("late"), stuck:sum("stuck"), look:sum("look")}] : ts;
-  const rise = !bdRisen && !c.still; if (!c.still) bdRisen = true;
-  return bdHill({head:h("h2",{}, top.title), sub:going || F.won.length ? `${going} going, ${F.won.length} done in the last 30 days` : `${ezN(F.live.length, "project")}, not started yet`, rise, each:"One mark for each project", stuck:F.live.some(r=>!r.late && r.st[0] === "stuck"),
+  return bdHill({head:h("h2",{}, top.title), sub:going || F.won.length ? `${going} going, ${F.won.length} done in the last 30 days` : `${ezN(F.live.length, "project")}, not started yet`, each:"One mark for each project", stuck:F.live.some(r=>!r.late && r.st[0] === "stuck"),
     dials:all.map(x=>({key:"team:" + (x.id || "more"), go:()=>bdIn(x.id ? "team:" + x.id : "teams"), pic:bdRing(x.rows, F, x.say ? {say:x.say} : bdTeamMid(x.name)), name:x.name, st:bdTeamSt(x), say:bdHot(x)}))}); }
 const bdTeamMid = name => bdTeamIcon(name) ? {icon:bdTeamIcon(name)} : {say:bdLetter(name)}, bdTeamSt = x => x.late || !x.stuck && x.look ? "need" : x.stuck ? "stuck" : "done";
-// The sun, the hill, and what stands on it: a mark, its name, and where it stands in a word. Each one you can press goes in.
-function bdHill(o){ const n = o.dials.length;
-  return [h("div",{class:"say"}, o.head, o.sub ? h("p",{}, o.sub) : null), bdE("svg", {class:"bdsun" + (o.rise ? " rise" : ""), viewBox:"0 0 320 160", "aria-hidden":"true"}, bdSunIn()),
-    bdE("svg", {class:"sky", viewBox:"0 0 100 478", preserveAspectRatio:"none", "aria-hidden":"true"}, bdE("path", {d:"M0 322Q50 182 100 322V478H0z", style:"fill:var(--bd-deep)"})),
-    h("div",{class:"dials"}, ...o.dials.map((x, i)=>h(x.go ? "button" : "div",{type:x.go ? "button" : null,class:"dial" + (x.go ? "" : " still"),"data-bd":x.key,style:{"--y":(280 * ((i + .5) / n - .5) ** 2).toFixed(0) + "px"},onclick:x.go || null}, x.pic, h("b",{title:x.name}, x.name), x.say ? h("span",{class:"bdst"}, x.st ? ezIcon(x.st, "var(--bd-deep)") : null, x.say) : null))),
+// What stands in the band: a mark, its name, and where it stands in a word. Each one you can press goes in.
+function bdHill(o){
+  return [h("div",{class:"say"}, o.head, o.sub ? h("p",{}, o.sub) : null),
+    h("div",{class:"dials"}, ...o.dials.map(x=>h(x.go ? "button" : "div",{type:x.go ? "button" : null,class:"dial" + (x.go ? "" : " still"),"data-bd":x.key,onclick:x.go || null}, x.pic, h("b",{title:x.name}, x.name), x.say ? h("span",{class:"bdst"}, x.st ? ezIcon(x.st, "var(--ez-tool)") : null, x.say) : null))),
     o.each ? h("div",{class:"bdk"}, h("span",{}, o.each), ...[["Done", 16, "--s2"], ["Going", 9, "--s2"], [o.stuck ? "Late or stuck" : "Late", 21, "--s1"], ["Not started", 3, "--s1"]].map(([t, y, k])=>h("span",{}, h("i",{style:{height:y + "px", background:`var(${k})`}}), t))) : null]; }
 const bdLooks = F => F.live.filter(r=>r.why.length).sort(tpPress), BD_WHY = {0:["stop", 2], 1:["stop", 2], 2:["late", 2], 3:["late", 3], 4:["bag", 1], 5:["warn", 1], 6:["link", 3]};
 const bdWhySay = (r, w = r.why[0]) => w.rank === 2 ? `${bdDays(todayDay() - r.e)} late` : w.rank === 0 ? "Stuck" : w.rank === 4 ? w.short.replace(/ away$/, " is away at the end") : w.short;
 const bdWhyPic = (w, ink) => { const k = BD_WHY[w.rank], c = ink || BD_INK[k[1]]; return h("span",{class:"p",style:{"--c":c[0], "--k":c[1]}}, bdIcon(k[0])); };
 function bdLookPic(c, F){ const t = F.t, xs = bdLooks(F).map(r=>({r, k:BD_WHY[r.why[0].rank], say:bdWhySay(r)})), free = F.live.filter(r=>!r.why.length && !r.who.length && r.b.kind !== "waiting" && r.s <= t + 14).sort((a, b)=>a.s - b.s).map(r=>({r, k:["person", 0], say:`No one on it, ${r.s > t ? "starts" : "started"} ${fmtDay(r.s)}`})), n = c.w > 2 ? 3 : c.w, all = [...xs, ...free];
-  if (!all.length) return h("div",{class:"bdrow"}, bdE("svg", {viewBox:"0 0 320 160", style:"width:150px;flex:none", "aria-hidden":"true"}, bdSunIn()), h("p",{class:"bdbig"}, "Nothing needs a look"));
+  if (!all.length) return h("div",{class:"bdrow"}, h("p",{class:"bdbig"}, "Nothing needs a look"));
   return [h("div",{class:"bdlooks"}, ...all.slice(0, n).map(({r, k, say})=>h("button",{type:"button",class:"bdlook","data-bd":"look:" + r.id,"aria-label":`${r.name}. ${say}`,onclick:()=>bdOpen(r.id)}, h("span",{class:"p",style:{"--c":BD_INK[k[1]][0], "--k":BD_INK[k[1]][1]}}, bdIcon(k[0])), h("span",{class:"w"}, h("b",{}, r.name), h("span",{class:"sub"}, say))))),
     all.length > n ? h("button",{type:"button",class:"ezlink","data-bd":"looks",onclick:()=>bdIn("pic:look")}, `Show all ${all.length}`) : null]; }
 function bdWeeks(c, F){ const n = c.w > 1 ? 8 : 4, m = mondayOf(F.t), W = Array.from({length:n}, ()=>[]), late = F.live.filter(r=>r.late); F.live.forEach(r=>{ const i = Math.floor((r.e - m) / 7); if (!r.late && i >= 0 && i < n) W[i].push(r); });
@@ -21528,20 +21493,19 @@ function bdTodoPic(c){ const me = meId(); if (!me) return h("div",{}, bdNone("Sa
     open.length > n ? h("button",{type:"button",class:"ezlink","data-bd":"own",onclick:()=>goWs("foryou")}, `See all ${open.length}`) : null]; }
 
 // ---- your questions, with a drawing of what each one is about ----
-function bdArt(q, F){ const box = (...k) => bdE("svg", {viewBox:"0 0 440 300", preserveAspectRatio:"xMidYMid slice", "aria-hidden":"true"}, bdE("path", {d:"M0 214Q220 160 440 214V700H0z", style:"fill:var(--bd-deep)"}), k), words = (x, y, s, o = {}) => bdE("text", {x, y, "font-size":o.size || 20, "text-anchor":o.mid ? "middle" : null, style:`fill:var(${o.c || "--s1"})`}, s), big = (k, c, x = 146, y = 40, z = 6.2) => bdE("path", {d:BD_I[k], transform:`translate(${x} ${y}) scale(${z})`, style:`fill:none;stroke:var(${c});stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round`});
-  if (!q) return box(bdE("g", {transform:"translate(60 50)"}, bdSunIn()), bdE("path", {d:"M0 214Q220 160 440 214V700H0z", style:"fill:var(--bd-deep)"}));
+function bdArt(q, F){ const box = (...k) => bdE("svg", {viewBox:"0 0 440 300", preserveAspectRatio:"xMidYMid slice", "aria-hidden":"true"}, k), words = (x, y, s, o = {}) => bdE("text", {x, y, "font-size":o.size || 20, "text-anchor":o.mid ? "middle" : null, style:`fill:var(${o.c || "--s1"})`}, s), big = (k, c, x = 146, y = 40, z = 6.2) => bdE("path", {d:BD_I[k], transform:`translate(${x} ${y}) scale(${z})`, style:`fill:none;stroke:var(${c});stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round`});
   const [kind, id, rank] = q.id.split(":"), r = F.ix.by.get(id);
   if (kind === "late" && r) return box(bdE("path", {d:"M60 201Q130 186 184 187", style:"stroke:var(--s2);stroke-width:16;stroke-linecap:round;fill:none"}), bdE("path", {d:"M198 187Q232 186 300 189", style:"stroke:var(--s1);stroke-width:5;stroke-dasharray:2 11;stroke-linecap:round;fill:none"}),
-    bdE("g", {transform:"translate(184 187)"}, bdE("path", {d:"M0 0V-92", style:"stroke:var(--s1);stroke-width:4"}), bdE("path", {d:"M0-92h84l-13 19 13 19H0z", style:"fill:var(--s4)"}), words(7, -66, fmtDay(r.e))), bdE("g", {transform:"translate(318 190)"}, bdE("path", {d:"M-34 0a34 34 0 0 1 68 0z", style:"fill:var(--s2)"}), bdE("path", {d:"M-19 0a19 19 0 0 1 38 0z", style:"fill:var(--s1)"}), words(0, 28, "Today", {mid:true})));
+    bdE("g", {transform:"translate(184 187)"}, bdE("path", {d:"M0 0V-92", style:"stroke:var(--s1);stroke-width:4"}), bdE("path", {d:"M0-92h84l-13 19 13 19H0z", style:"fill:var(--s4)"}), words(7, -66, fmtDay(r.e))), bdE("g", {transform:"translate(318 190)"}, bdE("rect", {x:-3, y:-40, width:6, height:52, style:"fill:var(--now)"}), words(0, 34, "Today", {mid:true})));
   if (kind === "watch" && r && rank === "4"){ const m = mondayOf(r.e), who = r.who.map(personById).find(p=>p && r.why[0] && r.why[0].text.startsWith(p.name)), off = who ? personOff(who) : new Set();
     return box(Array.from({length:10}, (_, i)=>{ const d = m - 7 + i + (i > 4 ? 2 : 0), x = 42 + i % 5 * 73, y = 40 + Math.floor(i / 5) * 74, a = off.has(d), end = d === r.e; return [bdE("rect", {x, y, width:64, height:66, rx:10, style:`fill:var(${a ? "--s2" : "--s1"})`}), words(x + 8, y + 22, dayToDate(d).getUTCDate(), {c:"--bd-deep"}), end || a ? bdE("path", {d:BD_I[end ? "flag" : "bag"], transform:`translate(${x + 24} ${y + 26}) scale(1.45)`, style:`fill:${end ? "var(--s4)" : "none"};stroke:var(${end ? "--s4" : "--bd-deep"});stroke-width:1.7`}) : null]; }), words(42, 232, "Gold: away. Flag: it ends.")); }
   if (kind === "who" && r) return box(bdE("rect", {x:120, y:72, width:200, height:130, rx:16, style:"fill:var(--s4)"}), bdE("path", {d:"M120 118h200M190 72v130", style:"stroke:var(--s2);stroke-width:16"}), bdE("path", {d:"M190 72c-50-50-70 0 0 0 50-50 70 0 0 0", style:"fill:none;stroke:var(--s2);stroke-width:10"}), bdE("circle", {cx:320, cy:186, r:36, style:"fill:var(--brand);stroke:var(--s1);stroke-width:4;stroke-dasharray:8 7"}), words(320, 199, "?", {size:36, mid:true}), words(220, 252, `Starts ${fmtDay(r.s)}`, {mid:true}));
-  const ic = {lates:["late", "--s2"], watch:["see", "--s2"], stuck:["stop", "--s3"], decide:["chat", "--s2"], start:["flag", "--s2"], am:["mail", "--s1"], copy:["mail", "--s1"], copies:["mail", "--s1"], new:["plus", "--s2"], inbox:["mail", "--s2"], asks:["chat", "--s1"]}[kind] || ["see", "--s2"]; return box(bdE("g", {transform:"translate(110 74) scale(.69)"}, bdSunIn()), bdE("path", {d:"M0 184Q220 150 440 184V700H0z", style:"fill:var(--bd-deep)"}), bdE("circle", {cx:220, cy:150, r:62, style:"fill:var(--bd-deep)"}), big(ic[0], ic[1], 166, 96, 4.5)); }
+  const ic = {lates:["late", "--s2"], watch:["see", "--s2"], stuck:["stop", "--s3"], decide:["chat", "--s2"], start:["flag", "--s2"], am:["mail", "--s1"], copy:["mail", "--s1"], copies:["mail", "--s1"], new:["plus", "--s2"], inbox:["mail", "--s2"], asks:["chat", "--s1"]}[kind] || ["see", "--s2"]; return box(big(ic[0], ic[1], 146, 76, 6.2)); }
 const bdAnsIcon = ([label, x], q) => { const p = q.id.startsWith("who:") && team().find(y=>y.name === label), m = /^(?:Give it until|Start it) (.+)$/.exec(label), d = m && Array.from({length:60}, (_, i)=>todayDay() + i).find(n=>fmtDay(n) === m[1]); return p || x.who && personById(x.who) ? bdFace(p || personById(x.who)) : d || x.day ? bdCal(d || x.day, true) : bdIcon(x.href ? "out" : x.copy ? "chat" : x.save || x.job ? "check" : x.go ? "see" : x.later === true ? "moon" : "check"); };
 function bdQuestion(c, F){ const Q = fyQ(), q = Q.find(x=>x.id === fyCur) || Q[0]; if (!c.still) fyCur = q ? q.id : ""; const said = !c.still && fySaid ? h("p",{class:"bdsaid",role:"status",style:{margin:"0"}}, h("b",{}, fySaid.bad || fySaid.say), !fySaid.bad && fySaid.undo != null && (quickUndoable() || past.length > fySaid.undo) ? h("button",{type:"button",class:"ezlink","data-bd":"qundo",onclick:fyUndo}, "Put it back") : null) : null;
-  if (!q) return [h("div",{class:"art"}, bdArt(null, F)), h("div",{class:"bdq"}, said, h("h2",{tabindex:"-1","data-bd":"qh"}, "Nothing needs you"), h("p",{class:"sub"}, "Everything that needs an answer has one."))];
+  if (!q) return [h("div",{class:"bdq"}, said, h("h2",{tabindex:"-1","data-bd":"qh"}, "Nothing needs you"), h("p",{class:"sub"}, "Everything that needs an answer has one."))];
   const total = Math.min(FY_SIT, Q.length), btns = q.a.filter(a=>a[1].later !== true || a[1].copy).slice(0, 3), no = q.a.find(a=>a[1].later === true && !a[1].copy), ans = a => a[1].href ? h("a",{href:a[1].href,target:"_blank",rel:"noopener noreferrer"}, bdIcon("out"), h("span",{}, a[0])) : h("button",{type:"button","data-bd":"qa" + q.a.indexOf(a),disabled:fyBusy,onclick:e=>fyDo(q, a[1], e.currentTarget)}, bdAnsIcon(a, q), h("span",{}, a[0]));
-  return [h("div",{class:"art"}, bdArt(q, F)), h("div",{class:"bdq"}, said, h("div",{class:"bdsuns"}, ...Array.from({length:total}, ()=>bdE("svg", {viewBox:"0 0 26 16", "aria-hidden":"true"}, bdE("path", {d:"M2 14a11 11 0 0 1 22 0z", style:"fill:var(--s2);stroke:var(--ez-ink);stroke-width:2"}))), h("span",{}, Q.length === 1 ? "Just this one" : `${Q.length} to answer`)), h("h2",{class:q.h.length > 90 ? "long" : null,tabindex:"-1","data-bd":"qh"}, q.h), q.t && q.h.length < 90 ? h("p",{class:"sub"}, ezCut(q.t, 140)) : null,
+  return [h("div",{class:"art"}, bdArt(q, F)), h("div",{class:"bdq"}, said, h("div",{class:"bdsuns"}, ...Array.from({length:total}, ()=>bdE("svg", {viewBox:"0 0 26 16", "aria-hidden":"true"}, bdE("rect", {x:8, y:3, width:10, height:10, style:"fill:var(--ez-ink)"}))), h("span",{}, Q.length === 1 ? "Just this one" : `${Q.length} to answer`)), h("h2",{class:q.h.length > 90 ? "long" : null,tabindex:"-1","data-bd":"qh"}, q.h), q.t && q.h.length < 90 ? h("p",{class:"sub"}, ezCut(q.t, 140)) : null,
     h("div",{class:"bdans"}, ...(q.form && tpCan() ? [h("button",{type:"button","data-bd":"qform",onclick:()=>{ goWs("foryou"); $("#fyIn")?.focus(); }}, bdIcon("chat"), h("span",{}, "Answer it"))] : []), ...btns.slice(0, q.form ? 2 : 3).map(ans)), h("div",{class:"fymore"}, no ? h("button",{type:"button",class:"ezlink","data-bd":"qno",disabled:fyBusy,onclick:()=>fyDo(q, no[1])}, no[0]) : null, h("button",{type:"button",class:"ezlink","data-bd":"qall",onclick:()=>goWs("foryou")}, "More answers, on For you")))]; }
 
 // ---- the fourteen, in the order they're offered ----
@@ -21619,6 +21583,9 @@ const bdOfBar = (F, r, say, more) => ({key:"in:" + r.id, go:()=>bdIn("bar:" + r.
 const bdOfTeam = (F, x) => ({key:"in:" + x.id, go:()=>bdIn("team:" + x.id), pic:()=>bdRing(x.rows, F, bdTeamMid(x.name)), name:x.name, st:bdTeamSt(x), say:bdHot(x)});
 const bdOfDate = (F, x, say) => ({key:`in:${x.kind}:${x.id}`, go:["ms", "gate", "release"].includes(x.kind) ? ()=>bdIn(`date:${x.kind}:${x.id}`) : null, pic:()=>bdCal(x.kind === "sprint" ? x.e : x.s, true), name:x.name, say:say || `${bdDateWord(x)}, ${bdLeft(x.s - F.t)}`});
 const bdOfPerson = (p, say, st) => ({key:"in:p:" + p.id, go:()=>bdIn("person:" + p.id), pic:()=>bdFace(p), name:p.name, st, say});
+// Rows inside one project often all start with its name. That start is left off the screen, and stays for screen readers and on hover.
+const sharedStart = names => { const m = names.length > 1 && /^.*?(?:: | [–—-] )/.exec(names[0]); return m && names.every(n=>n.length > m[0].length && n.startsWith(m[0])) ? m[0] : ""; };
+const shortName = (name, cut) => cut ? [h("span",{class:"vh"}, cut), name.slice(cut.length)] : [name];
 const bdOfWork = x => ({key:"in:" + x.k, go:()=>bdIn(x.k), name:x.name, st:x.late ? "need" : x.st[0], who:x.ids.length ? personById(x.ids[0]) : null, whoSay:x.who, say:x.st[0] === "done" ? "Done" : x.late ? `Late, due ${x.when}` : x.when});
 const bdCard = o => h(o.go ? "button" : "div",{type:o.go ? "button" : null,class:"bdcard","data-bd":o.key,onclick:o.go || null}, h("span",{class:"pic"}, o.pic()), h("span",{class:"w"}, h("b",{title:o.name}, o.name), h("span",{class:"bdst"}, o.st ? ezIcon(o.st, "var(--bd-side)") : null, o.say), o.more ? h("span",{class:"bdmore"}, o.more) : null));
 // A dozen at first, then all of them, up to 120. Only what's shown is drawn, so thousands cost nothing.
@@ -21685,10 +21652,11 @@ function bdProject(id, b, F){
   // a list of things that open; a long one shows a few
   const list = (k, title, items, few, empty) => { if (!items.length && !empty) return null; const all = !!bdOpenAll[k] || items.length <= few + 1, shown = all ? items.slice(0, BD_ALL) : items.slice(0, few);
     return h("section",{class:"bdcol" + (items.length ? "" : " one"),"aria-label":title}, h("h3",{}, title, items.length > 1 ? h("small",{}, items.length.toLocaleString("en-US")) : null),
-      items.length ? h("ul",{class:"pl2"}, ...shown.map(o=>h("li",{}, h("button",{type:"button",class:"bditem","data-bd":o.key,onclick:o.go}, h("b",{}, o.name), h("span",{class:"sub"}, o.face || null, h("span",{}, o.say)))))) : h("p",{class:"muted"}, empty),
+      items.length ? h("ul",{class:"pl2"}, ...shown.map(o=>h("li",{}, h("button",{type:"button",class:"bditem","data-bd":o.key,onclick:o.go}, h("b",{title:o.cut ? o.name : null}, ...shortName(o.name, o.cut || "")), h("span",{class:"sub"}, o.face || null, h("span",{}, o.say)))))) : h("p",{class:"muted"}, empty),
       all ? items.length > BD_ALL ? h("p",{class:"muted"}, `and ${(items.length - BD_ALL).toLocaleString("en-US")} more. `, h("button",{type:"button",class:"ezlink","data-bd":"plan:" + k,onclick:()=>goWs("theplan")}, "The plan has them all")) : null
         : h("button",{type:"button",class:"ezlink","data-bd":"more:" + k,onclick:()=>{ bdOpenAll[k] = true; bdRedraw(`[data-bd="${CSS.escape(items[few].key)}"]`); }}, `Show all ${items.length.toLocaleString("en-US")}`)); };
-  const work = k => xs.filter(x=>bdKind(x) === k).map(x=>{ const o = bdOfWork(x); return {key:o.key, go:o.go, name:o.name, face:o.who ? bdFace(o.who) : null, say:[o.whoSay || "No one yet", k === "done" ? "" : o.say].filter(Boolean).join(", ")}; });
+  const cut = sharedStart(xs.map(x=>x.name));
+  const work = k => xs.filter(x=>bdKind(x) === k).map(x=>{ const o = bdOfWork(x); return {key:o.key, go:o.go, name:o.name, cut, face:o.who ? bdFace(o.who) : null, say:[o.whoSay || "No one yet", k === "done" ? "" : o.say].filter(Boolean).join(", ")}; });
   const proj = x => ({key:"in:" + x.id, go:()=>bdIn("bar:" + x.id), name:x.name, say:bdSayRow(x)}), date = d => { const o = bdOfDate(F, d); return {key:o.key, go:o.go, name:o.name, say:o.say}; };
   const done = work("done").reverse(), going = ["late", "going", "todo"].map(work), count = xs.length ? `${done.length} of ${xs.length} done` : pct != null ? `${pct}% done` : "Nothing inside it yet";
   const who = ps.map(p=>({key:ps.length === 1 ? "in:who" : "in:p:" + p.id, go:()=>bdIn("person:" + p.id), name:p.name, face:bdFace(p), say:p.role || "On this project"}));
@@ -21737,7 +21705,7 @@ const BD_SAY = {look:(F, xs)=>xs.length ? `${bdSayLooks(xs)}. Most pressing firs
 // The page for the step you're on. False when you're on the board itself.
 function bdDeep(host){ let F = null, at = null; while (bdPath.length && !at){ F = F || bdFacts(); const v = bdPath.at(-1), i = v.indexOf(":"), k = i < 0 ? v : v.slice(0, i); at = BD_IN[k](i < 0 ? "" : v.slice(i + 1), F); if (!at) bdPath = bdPath.slice(0, -1); } if (!at) return false;
   const b = bdCur(), up = bdPath.slice(0, -1).map((v, j)=>{ const i = v.indexOf(":"), x = BD_IN[i < 0 ? v : v.slice(0, i)](i < 0 ? "" : v.slice(i + 1), F); return x ? {name:x.name, n:j + 1} : null; }).filter(Boolean), way = [{name:b ? b.n : "Boards", n:0}, ...up], short = way.length > 4 ? [way[0], null, ...way.slice(-2)] : way; let parts; try { parts = nonNull(...at.draw()); } catch(e){ console.error(e); parts = [bdPlain(at.name, "This couldn't be drawn.")]; }
-  host.replaceChildren(h("div",{class:"ez bd"}, h("div",{class:"bdstr"}), h("div",{class:"bdbody"}, h("nav",{class:"bdway","aria-label":"The way back"}, h("button",{type:"button",class:"ezbtn second",id:"bdBack","data-bd":"back",onclick:()=>bdOut(bdPath.length - 1)}, bdIcon("back"), "Back"), h("ol",{}, ...short.map(x=>x ? h("li",{}, h("button",{type:"button",class:"ezlink","data-bd":"way:" + x.n,title:x.name,onclick:()=>bdOut(x.n)}, x.name)) : h("li",{class:"gap","aria-hidden":"true"}, "\u2026")), h("li",{"aria-current":"page"}, h("span",{title:at.name}, at.name)))), ...parts), present ? null : ezAskBar())); return true; }
+  host.replaceChildren(h("div",{class:"ez bd"}, h("div",{class:"bdbody"}, h("nav",{class:"bdway","aria-label":"The way back"}, h("button",{type:"button",class:"ezbtn second",id:"bdBack","data-bd":"back",onclick:()=>bdOut(bdPath.length - 1)}, bdIcon("back"), "Back"), h("ol",{}, ...short.map(x=>x ? h("li",{}, h("button",{type:"button",class:"ezlink","data-bd":"way:" + x.n,title:x.name,onclick:()=>bdOut(x.n)}, x.name)) : h("li",{class:"gap","aria-hidden":"true"}, "\u2026")), h("li",{"aria-current":"page"}, h("span",{title:at.name}, at.name)))), ...parts), present ? null : ezAskBar())); return true; }
 $("#boardsWs").addEventListener("keydown", e=>{ if (e.key !== "Escape" || !bdPath.length || e.defaultPrevented || e.target.matches("input,textarea,select") || document.querySelector("dialog[open]")) return; e.preventDefault(); e.stopPropagation(); bdOut(bdPath.length - 1); });
 const bdMatch = s => Object.keys(BD_P).filter(k=>BD_P[k].k.test(s)).slice(0, 6);
 const BD_ASKS = ["Is anything late?", "Who's away, and what finishes then?", "Who has room for more work?", "What did we finish?", "When is the next release?"];
@@ -21765,7 +21733,7 @@ async function bdShot(){ const src = $("#boardsWs .bdgrid"), W = Math.max(320, s
   const st = document.createElement("style"); st.textContent = `.shotroot{${vars};color-scheme:${root.colorScheme};font:500 16px/1.4 var(--font-ui)}*{box-sizing:border-box}h2,p,b{margin:0}${use.join("\n")}`; const outer = h("div",{xmlns:"http://www.w3.org/1999/xhtml",class:"shotroot"}, st, wrap), w = W + 2 * pad, y = H + head + pad;
   const xml = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(outer)}</foreignObject></svg>`, img = new Image(); img.width = w; img.height = y;
   await new Promise((res, rej)=>{ img.onload = res; img.onerror = ()=>rej(new Error("The picture couldn't be drawn.")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml); }); try { await img.decode(); } catch(e){} await new Promise(r=>setTimeout(r, 60));      // the fonts inside it need a moment
-  const cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(y * k); const g = cv.getContext("2d"); g.scale(k, k); g.fillStyle = root.getPropertyValue("--surface").trim() || "#f3ede1"; g.fillRect(0, 0, w, y); g.drawImage(img, 0, 0, w, y);
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(y * k); const g = cv.getContext("2d"); g.scale(k, k); g.fillStyle = root.getPropertyValue("--sightline-page").trim() || "#f8fdfd"; g.fillRect(0, 0, w, y); g.drawImage(img, 0, 0, w, y);
   return new Promise((res, rej)=>{ try { cv.toBlob(b=>b ? res(b) : rej(new Error("no picture")), "image/png"); } catch(e){ rej(e); } }); }
 function bdShare(){ const b = bdCur(); if (!b) return; const said = h("p",{class:"muted",role:"status"}, b.s ? `Everyone who opens this plan has this board.${(a=>a ? ` ${a.name} shared it.` : "")(personById((bdRaw(S, b.id)?.added || {}).by))}` : "Only you have this board. Share it with the team, or copy it as a picture or words."), tell = t => { said.textContent = t; }, name = `${(b.n || "board").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase() || "board"}-${dayToIso(todayDay())}.png`;
   const save = async () => { tell("Drawing it\u2026"); try { const blob = await bdShot(), a = h("a",{href:URL.createObjectURL(blob),download:name}); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 20000); tell(`Saved as ${name}, in your downloads.`); } catch(e){ console.error(e); tell("This browser can't make the picture. Take a screenshot, or copy the words."); } };
@@ -21810,7 +21778,7 @@ function renderBoards(){
   const name = ed ? h("div",{class:"bdname"}, h("label",{for:"bdName"}, "Its name"), h("input",{id:"bdName",type:"text",maxlength:"40",autocomplete:"off",value:b.n,oninput:e=>{ const v = e.target.value.trim(), L = bdAll(), x = bdCur(L); if (!v || !x) return; x.n = v; bdKeep(L, x); const tab = document.querySelector(`#boardsWs [data-bd="b:${CSS.escape(x.id)}"]`); if (tab) (tab.querySelector("span") || tab).textContent = v; }}), h("button",{type:"button",class:"ezlink","data-bd":"undo",onclick:()=>bdFinish(true)}, "Undo changes"), h("button",{type:"button",class:"ezlink","data-bd":"remove",onclick:bdRemove}, b.s ? "Remove it for everyone" : "Remove this board"), h("span",{class:"muted"}, b.s ? "Drag a picture to move it. Everyone sees your changes once you press Finished." : "Drag a picture to move it. This board is only yours until you share it.")) : null;
   const said = bdSaid ? h("p",{class:"bdsaid",role:"status"}, h("b",{}, bdSaid.say), bdSaid.back ? h("button",{type:"button",class:"ezlink","data-bd":"putback",onclick:()=>{ const s = bdSaid; bdSaid = null; const saved = s.back(), then = ()=>bdGo(s.id); if (saved && saved.then) saved.then(then); else then(); }}, "Put it back") : null) : null;
   const grid = h("div",{class:"bdgrid" + (ed ? " ed" : "")}, ...(b ? b.t.map((x, i)=>bdTileEl(x, i, F, {edit:ed, n})) : []), ed && n < BD_TILES ? h("button",{type:"button",class:"bdadd","data-bd":"add",onclick:bdAddPic}, bdIcon("plus"), "Add a picture") : null);
-  host.replaceChildren(h("div",{class:"ez bd"}, h("div",{class:"bdstr"}), h("div",{class:"bdbody"}, h("h1",{class:"vh"}, b ? `${b.n}, a board` : "Boards"), tabs, name, said, b && !n && !ed ? h("p",{class:"muted"}, "No pictures on this board yet. Press Change this board to add some.") : null, !b ? h("div",{}, h("p",{class:"muted"}, "You have no boards."), h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn","data-bd":"ready",onclick:()=>{ delete UI.boards; bdSaid = null; bdGo("team"); }}, "Bring back the four ready-made ones"))) : grid), present ? null : ezAskBar())); }
+  host.replaceChildren(h("div",{class:"ez bd"}, h("div",{class:"bdbody"}, h("h1",{class:"vh"}, b ? `${b.n}, a board` : "Boards"), tabs, name, said, b && !n && !ed ? h("p",{class:"muted"}, "No pictures on this board yet. Press Change this board to add some.") : null, !b ? h("div",{}, h("p",{class:"muted"}, "You have no boards."), h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn","data-bd":"ready",onclick:()=>{ delete UI.boards; bdSaid = null; bdGo("team"); }}, "Bring back the four ready-made ones"))) : grid), present ? null : ezAskBar())); }
 { const host = $("#boardsWs"), at = e => bdEdit ? e.target.closest?.(".bdgrid.ed .bdt") : null, clear = () => host.querySelectorAll(".over,.drag").forEach(x=>x.classList.remove("over", "drag"));
   host.addEventListener("dragstart", e=>{ const t = at(e); if (!t) return; bdDragI = +t.dataset.i; t.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", ""); });
   host.addEventListener("dragover", e=>{ const t = at(e); if (!t || bdDragI == null) return; e.preventDefault(); if (!t.classList.contains("over")){ host.querySelectorAll(".over").forEach(x=>x.classList.remove("over")); t.classList.add("over"); } });
@@ -21826,7 +21794,7 @@ function loadLocal(){
   resetHistory();
 }
 // The Timeline measures names to place its labels. If it was drawn before the font arrived, place them again.
-if (document.fonts && document.fonts.load) document.fonts.load('11px "Rethink Sans"').then(()=>{ if (chartShown()) renderGantt(); }, ()=>{});
+if (document.fonts && document.fonts.load) document.fonts.load('11px "Schibsted Grotesk"').then(()=>{ if (chartShown()) renderGantt(); }, ()=>{});
 (async function init(){
   S = blankPlan(); S.sprints = evenSprints(12,2,0); syncWeeks(S); locked = true; render();   // nothing editable until we know what to show
   const auto = (await kvGet("auto")) !== false; $("#auto").checked = auto;

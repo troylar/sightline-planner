@@ -123,7 +123,7 @@ async function open({ui, hash, plan, jira} = {}){
     ok("F4 a cut name is whole in its tooltip", /cut$/.test(p.$(".ezp .n").title), p.$(".ezp .n").title);
     p.$("#projectsWs [data-all]").click(); ok("F5 …back to 50", n() === 50, n());
     ok("F6 a small team keeps the roomy rows", await (async()=>{ const q = await open({plan:PLAN()}); q.go("projects"); return !q.$(".ez.full") && !q.$("#ezFindProject"); })());
-    ok("F7 the arcs are decoration: hidden from screen readers, and they rise once, not on every redraw", p.$(".ezarcs").getAttribute("aria-hidden") === "true" && !p.$(".ezarcs").classList.contains("rise"));
+    ok("F7 no decoration stands beside a page's headline", !p.$(".ezslab svg.ezarcs") && !p.$(".ezarcs"));
     ok("F8 no page errors", !p.w.errs.length, p.w.errs.join(" | "));
   });
   await sec("N", async()=>{ // ten times the size: late work comes first, and the project bars say something
