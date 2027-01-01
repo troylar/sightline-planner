@@ -2237,6 +2237,346 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{font-size:26px}
 .swopt{min-height:44px;font-size:16px;gap:12px}.swopt input{width:20px;height:20px;accent-color:var(--brand)}
 @media (max-width:700px){.menu{min-width:min(300px,calc(100vw - 16px))}.hlp{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.hlpnav{flex-direction:row;flex-wrap:wrap;padding:8px;border-right:0}.hlpnav button{padding:8px 10px}.hlpbrand{display:none}dialog:not(.bddlg,.smalldlg,#dlgHelp,#dlgReleases){padding:16px}}
 .bdbody :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+/* ================= Split: the shared look (DESIGN.md). Only screens restyled so far take it: body.split. =================
+   The past side is the tool's color, the side ahead is blank, and the yellow line is now. */
+:root{
+  --now:#ffd21f; --on-now:#1a1400; --white:#fffefb;
+  --sightline-past:light-dark(#b3dfdf,#063f45); --sightline-past-ink:light-dark(#03292d,#e9fbfb); --sightline-past-muted:light-dark(#28585c,#abdadb);
+  --sightline-past-line:light-dark(#80bcbc,#1c6269); --sightline-hover:light-dark(#9fd4d4,#0d535a); --sightline-lp:light-dark(#58b9ba,#58b9ba);
+  --sightline-bar:light-dark(#1f757b,#43aab0); --sightline-hot:light-dark(#07464c,#c3f3f2); --sightline-page:light-dark(#f8fdfd,#071314);
+  --sightline-ink:light-dark(#04262a,#e9fbfb); --sightline-muted:light-dark(#41666a,#93bfc1); --sightline-outline:light-dark(#137b82,#2f9fa6);
+  --sightline-rule:light-dark(#dcedee,#152e30);
+  --sightline-ask:#063f45; --sightline-ask-field:#0d535a; --sightline-ask-hint:#abdadb;
+}
+body.split{--split:42%;--splitw:42cqw;
+  --paper:var(--sightline-page);--surface:var(--sightline-page);--ink:var(--sightline-ink);--ink-2:var(--sightline-ink);--ink-3:var(--sightline-muted);
+  --rule:var(--sightline-rule);--rule-2:var(--sightline-rule);--accent:var(--sightline-outline);--sel:var(--sightline-outline);--brand:var(--sightline-past);--on-brand:var(--sightline-past-ink);
+  --today:var(--now);--nowband:transparent;--edge:var(--sightline-past-line);--track:var(--sightline-rule);--prog:var(--sightline-bar);
+  --ok:var(--sightline-ink);--warn:var(--sightline-ink);--bad:var(--sightline-ink);--ok-bg:var(--sightline-rule);--warn-bg:var(--sightline-rule);--bad-bg:var(--sightline-rule);
+  --on-accent:var(--sightline-page);--tip-bg:var(--sightline-ink);--tip-ink:var(--sightline-page);--tip-warn:var(--sightline-page);--tip-ok:var(--sightline-page);
+  --font-ui:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--font-head:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --rad:6px;--rad-card:8px;--rad-ctl:6px;--drawer-shadow:0 0 0 1.5px var(--sightline-outline);
+  font-size:15px}
+body.split .ez{--ez-tool:var(--sightline-past);--ez-on:var(--sightline-past-ink);--ez-field:var(--sightline-ask-field);--ez-soft:var(--sightline-rule);font-family:var(--font-ui)}
+body.split :focus-visible{outline:2.5px solid var(--sightline-ink);outline-offset:2px}
+body.split .btn,body.split .ezbtn{border-radius:var(--rad-ctl);border-width:1.5px;border-color:var(--sightline-outline);font-weight:700}
+body.split .btn.primary,body.split .btn.on,body.split .ezbtn:not(.second):not(.onslab):not([aria-pressed="false"]){background:var(--sightline-ink);color:var(--sightline-page);border-color:var(--sightline-ink)}
+body.split .ezbtn[aria-pressed="false"]{background:transparent;color:var(--sightline-ink)}
+body.split .menu{border-radius:var(--rad-card)}
+body.split .timesum{justify-content:flex-start;max-width:min(480px,80vw)}body.split .timesum .timetxt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.split input,body.split select,body.split textarea{border-radius:var(--rad-ctl)}
+body.split details>summary{min-height:44px}
+body.split .banner.bad,body.split .banner.warn,body.split .banner.info{background:var(--sightline-rule);color:var(--sightline-ink);border:0;border-left:4px solid var(--sightline-ink);border-radius:0}
+body.split .banner .btn{background:transparent;color:var(--sightline-ink)}
+body.split .banner .btn.primary{background:var(--sightline-ink);color:var(--sightline-page)}
+
+/* header: the mark on the past side, the menu on the blank side */
+body.split.newtop .top{display:grid;grid-template-columns:var(--split) auto minmax(0,1fr);align-items:center;gap:0 20px;padding:12px 22px 8px 0;font-size:16px;color:var(--sightline-ink);
+  background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.split.newtop .top .brand{grid-column:1;grid-row:1;padding-left:22px;color:var(--sightline-past-ink)}
+body.split.newtop .top .brand b{font-size:19px;color:var(--sightline-past-ink);letter-spacing:0}
+body.split.newtop .top .brand .ezmark{display:none}
+body.split .top .splitmark{display:block;width:26px;height:26px;flex:none}
+.splitmark{display:none}
+.splitmark .smw{fill:var(--white)}.splitmark .smp{fill:var(--sightline-lp)}.splitmark .sml{fill:var(--now)}.splitmark .smo{fill:none;stroke:var(--sightline-past-line)}
+body.split.newtop .eznav{grid-column:2;grid-row:1;gap:0 18px}
+body.split .eznav button{color:var(--sightline-ink);text-underline-offset:0;text-decoration:none!important;font-weight:500;border-bottom:2.5px solid transparent;border-radius:0}
+body.split .eznav button:hover{text-decoration:underline!important;text-underline-offset:4px}
+body.split .eznav button[aria-current="page"]{font-weight:800;border-bottom-color:currentColor}
+body.split.newtop .top .tools{grid-column:3;grid-row:1;justify-content:flex-end;flex-wrap:wrap;min-width:0}
+body.split .top .tools>.btn,body.split .top .tools>*>.btn,body.split .top #linked>.btn{color:var(--sightline-ink);border:0;background:transparent}
+body.split .top #linked>.btn.primary{background:var(--sightline-ink);color:var(--sightline-page);border:0}
+body.split.newtop .top .chip{grid-column:1;grid-row:2;justify-self:start;margin-left:22px;color:var(--sightline-past-ink);border:0;max-width:calc(100% - 44px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.split.newtop .top .chip i{background:var(--sightline-past-ink)}
+body.split.newtop .top .status{grid-column:2/4;grid-row:2;color:var(--sightline-muted);justify-self:start}
+body.split.newtop .top input.title{grid-column:2/4;grid-row:3;color:var(--sightline-ink)}
+body.split .top>:focus-visible,body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-ink)}
+body.split.simple #banners{background:transparent;color:var(--sightline-ink)}
+body.split.simple #banners:not(:empty){position:relative;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.split.simple #banners:not(:empty)::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none}
+
+/* a page's top block: the headline on the past side, what you can pick on the blank side */
+body.split .ezslab{background:var(--sightline-past);color:var(--sightline-past-ink);padding:18px 22px 10px}
+body.split .ezslab::after,body.split .ezarcs{display:none}
+body.split .ezslab>div{padding:0}
+body.split .ezslab h1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;max-width:24ch;text-wrap:balance}
+body.split .ezslab .sub{color:var(--sightline-past-muted);font-size:14px;margin-top:4px}
+body.split #pageTop{min-height:0;display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));position:relative}
+body.split #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+body.split #pageTop .ezslab{background:transparent;align-items:flex-start}
+body.split #pageTop .pgbar{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;justify-content:flex-start;gap:8px 12px;padding:10px 22px;background:transparent}
+body.split #pageTop .pgbar{max-width:none;width:auto;margin:0}
+body.split #pageTop .pgback{order:9;margin:0 0 0 auto}
+body.split #pageTop .pgback .ezbtn{border:0;background:transparent;color:var(--sightline-ink);padding:0 6px;font-weight:500}
+.tlchips{display:flex;flex-wrap:wrap;gap:4px}
+body.split .tlchips .ezbtn{border:0;background:transparent;color:var(--sightline-ink);padding:0 11px;font-weight:500}
+body.split .tlchips .ezbtn:hover{text-decoration:underline;text-underline-offset:4px}
+body.split .tlchips .ezbtn[aria-pressed="true"]{background:var(--sightline-ink);color:var(--sightline-page);font-weight:700}
+body.split .wsbar{background:var(--sightline-page);border-bottom:1px solid var(--sightline-rule)}
+body.split .ez.bd .bdstr,body.split .ez .bdstr{display:none}
+
+/* ---- Timeline, as rows: days before today sit behind the line, days to come ahead of it ---- */
+body.split #tlEasy.ez{background:var(--sightline-page);min-height:0}
+.tl2{container-type:inline-size;position:relative;--nm:222px;--pad:22px;isolation:isolate;
+  background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+.tl2::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none;z-index:2;box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+.tl2 .tltools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px var(--pad) 0 calc(var(--split) + 12px)}
+.tl2 .tlax{position:relative;height:30px}
+.tl2 .tlax span{position:absolute;top:6px;white-space:nowrap;font-size:14px;color:var(--sightline-past-muted);transform:translateX(-50%)}
+.tl2 .tlax span.fwd{color:var(--sightline-muted)}
+.tl2 .tlax .tltag{top:3px;z-index:3;background:var(--now);color:var(--on-now);font-weight:800;font-size:15px;padding:1px 9px;border-radius:var(--rad)}
+.tl2.stale::after{background:repeating-linear-gradient(var(--sightline-ink) 0 7px,transparent 7px 13px);box-shadow:none}
+.tl2.stale .tlax .tltag{background:var(--sightline-page);color:var(--sightline-ink);box-shadow:inset 0 0 0 2px var(--sightline-ink)}
+.tl2 .tlsr{position:relative;border-top:1px solid var(--sightline-past-line)}
+.tl2 .ezrow{display:block;border:0;position:relative}
+.tl2 .ezrow>.nm{position:absolute;left:var(--pad);top:0;padding:0;width:var(--nm);min-height:34px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--sightline-past-ink);z-index:1}
+.tl2 .ezrow .t{position:relative;min-height:34px}
+.tl2 .lane{--o:calc(var(--splitw) - var(--pad) - var(--nm));position:absolute;left:calc(var(--pad) + var(--nm));right:0;top:0;bottom:0;overflow:hidden}
+.tl2 .ezit .lb,.tl2 .ezit.pt .lb{background:transparent}
+.tl2 .spbx.cut{border-left-style:none}
+.tl2 .ezit.pt{z-index:3;text-shadow:0 0 4px var(--sightline-page),0 0 4px var(--sightline-page)}
+.tl2 .ezit.pt.cross{background:var(--sightline-page);padding:0 6px;margin-left:-6px;text-shadow:none}
+.tl2 .ezit.pt.flip{transform:translateX(calc(-100% + 10px))}
+.tl2 .ezit{position:absolute;display:flex;align-items:center;gap:6px;height:26px;min-width:12px;border:0;padding:0;background:transparent;color:var(--sightline-ink);font-size:14px;font-weight:650;cursor:pointer;text-align:left;white-space:nowrap;border-radius:var(--rad)}
+.tl2 .spbx{position:absolute;top:3px;height:24px;border:1.5px solid var(--sightline-outline);background:var(--sightline-page);overflow:hidden;box-sizing:border-box}
+.tl2 .ezit.spbx{height:24px}
+.tl2 .spbx s{position:absolute;inset:0 auto 0 0;background:var(--sightline-rule);text-decoration:none}
+.tl2 .spbx .lb{position:relative;padding:0 7px;overflow:hidden;text-overflow:ellipsis}
+.tl2 .spbx.over{border:2px solid var(--sightline-ink);font-weight:800}
+.tl2 .spbx.over::after{content:"";position:absolute;right:0;top:0;bottom:0;width:15%;background:repeating-linear-gradient(135deg,var(--sightline-ink) 0 2px,transparent 2px 5px)}
+.tl2 .dia{width:9px;height:9px;border:2px solid var(--sightline-ink);transform:rotate(45deg);flex:none}
+.tl2 .ezmore{position:absolute;left:var(--pad);min-height:44px;font-size:14px}
+.tl2 .tlg{display:flex;align-items:center;border-top:0;position:relative;z-index:1}
+.tl2 .tlg button{display:flex;align-items:center;gap:9px;min-height:44px;border:0;background:transparent;padding:0 8px 0 var(--pad);cursor:pointer;color:var(--sightline-past-ink);font:inherit;text-align:left;width:var(--split);box-sizing:border-box}
+.tl2 .tlg button::before{content:"";width:7px;height:7px;border:solid var(--sightline-past-muted);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+.tl2 .tlg button[aria-expanded="true"]::before{transform:rotate(45deg) translate(-2px,-2px)}
+.tl2 .tlg button:hover b{text-decoration:underline;text-underline-offset:3px}
+.tl2 .tlg b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.tl2 .tlg small{color:var(--sightline-past-muted);font-size:14px;font-weight:500}
+.tl2 .tlg .gs{padding-left:14px;color:var(--sightline-muted);font-size:14px;min-width:0}
+.tl2 button.ezit.tlrow{position:relative;display:block;width:100%;height:auto;min-height:36px;white-space:normal;font-size:16px;color:var(--sightline-past-ink);border-radius:0}
+.tl2 button.tlrow:hover,.tl2 button.tlrow[aria-pressed="true"]{background:linear-gradient(90deg,var(--sightline-hover) var(--split),var(--sightline-rule) var(--split))}
+.tl2 button.tlrow:focus-visible{outline-offset:-3px;z-index:3}
+.tl2 .tlrow .nm{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;gap:0 8px;box-sizing:border-box;min-height:36px;width:calc(var(--pad) + var(--nm));padding:3px 8px 3px var(--pad);position:relative;z-index:1}
+.tl2 .tlrow .lb{white-space:normal;font-weight:650;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.tl2 .tlrow .nm small{font-size:14px;font-weight:500;color:var(--sightline-past-muted);white-space:nowrap}
+.tl2 .tlrow .nm small.hot{font-weight:800;color:var(--sightline-past-ink)}
+.tl2 .tlrow .pt{position:absolute;left:calc(var(--pad) + var(--nm));right:calc(100% - var(--split));top:0;bottom:0;overflow:hidden}
+.tl2 .tlrow .ft{position:absolute;left:var(--split);right:0;top:0;bottom:0;overflow:hidden}
+.tl2 i.b{position:absolute;display:block;top:11px;height:14px;box-sizing:border-box;min-width:3px}
+.tl2 .pt i.b{right:0;top:23px;height:7px;background:var(--sightline-bar)}
+.tl2 .pt i.b.cut{-webkit-mask-image:linear-gradient(90deg,transparent,var(--sightline-ink) 40px);mask-image:linear-gradient(90deg,transparent,var(--sightline-ink) 40px)}
+.tl2 .pt i.b.todo{top:11px;height:14px;background:none;border:2px solid var(--sightline-bar)}
+.tl2 .pt i.b.stuck{top:8px;height:14px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
+.tl2 .pt i.b.late{top:11px;height:14px;background:repeating-linear-gradient(90deg,var(--sightline-bar) 0 2px,transparent 2px 5px)}
+.tl2 .ft i.b.work{background:var(--sightline-outline)}
+.tl2 .ft i.b.todo{border:2px solid var(--sightline-outline)}
+.tl2 .ft i.b.worked,.tl2 .pt i.b.worked{background:none;border:2px dashed var(--sightline-outline)}
+.tl2 .ft i.b.unk,.tl2 .pt i.b.unk{background:none;border:2px dotted var(--sightline-outline)}
+.tl2 .ft i.b.likely{background:repeating-linear-gradient(90deg,var(--sightline-outline) 0 2px,transparent 2px 5px);border-block:1.5px dashed var(--sightline-outline)}
+.tl2 .ft .rt{position:absolute;top:8px;white-space:nowrap;font-size:14px;font-weight:500;color:var(--sightline-muted)}
+.tl2 .ft .rt.hot{font-weight:800;color:var(--sightline-ink)}
+.tl2 .tlfoot{display:flex;flex-wrap:wrap;gap:0;font-size:14px;border-top:1px solid var(--sightline-past-line)}
+.tl2 .tlfoot>p{margin:0;padding:10px var(--pad);box-sizing:border-box}
+.tl2 .tlfoot .pp{width:var(--split);color:var(--sightline-past-muted)}
+.tl2 .tlfoot .ff{width:calc(100% - var(--split));color:var(--sightline-muted)}
+.tl2 .tlkey{display:inline-flex;align-items:center;gap:7px;margin-right:14px;white-space:nowrap}
+.tl2 .tlkey i{display:inline-block;width:22px;height:11px;box-sizing:border-box}
+.tl2 .tlkey i.work{background:var(--sightline-outline)}.tl2 .tlkey i.todo{border:2px solid var(--sightline-outline)}.tl2 .tlkey i.stuck{background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
+.tl2 .tlkey i.late,.tl2 .tlkey i.likely{background:repeating-linear-gradient(90deg,var(--sightline-outline) 0 2px,transparent 2px 5px)}
+.tl2 .tlkey i.worked{border:2px dashed var(--sightline-outline)}.tl2 .tlkey i.unk{border:2px dotted var(--sightline-outline)}
+/* an opened row: what happened on the past side, what's next on the blank side */
+body.split .tl2 .ezitem.tldet{border:0;border-block:1px solid var(--sightline-past-line);border-radius:0;background:transparent;box-shadow:none;margin:0;max-width:none}
+.tl2 .tldet{display:grid;grid-template-columns:var(--split) minmax(0,1fr);position:relative;z-index:1;border-block:1px solid var(--sightline-past-line);padding:0}
+.tl2 .tldet>div{padding:10px var(--pad) 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tl2 .tldet>div:first-child{color:var(--sightline-past-ink)}
+.tl2 .tldet h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere;outline-offset:3px}
+.tl2 .tldet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.tl2 .tldet dt{color:var(--sightline-past-muted)}.tl2 .tldet>div+div dt{color:var(--sightline-muted)}
+.tl2 .tldet dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.tl2 .tldet .src{margin:0;font-size:14px;color:var(--sightline-past-muted)}.tl2 .tldet>div+div .src{color:var(--sightline-muted)}
+.tl2 .tldet .ezacts{margin:4px 0 0}
+.tl2 .tldet .tophd{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.tl2 .tldet .ezlist{margin:0;padding:0;list-style:none}.tl2 .tldet .ezlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--sightline-rule);align-items:baseline}
+.tl2 .tldet .ezlist li .g{flex:1;min-width:0;display:flex;flex-direction:column}.tl2 .tldet .ezlist li .g>:first-child{border:0;background:none;padding:0;text-align:left;font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:24px;overflow-wrap:anywhere}
+.tl2 .tldet .ezlist .ezst{flex:none;min-width:112px;display:inline-flex;gap:6px;align-items:center;font-size:14px}.tl2 .tldet .ezlist .muted{color:var(--sightline-muted);font-size:14px}
+.tl2 .tldet .ezlist .e{font-size:14px;white-space:nowrap}
+.tlbody{padding:0 0 32px;display:flex;flex-direction:column}
+.tlbody>.tlnote{margin:0;padding:10px 22px;color:var(--sightline-muted);font-size:14px}
+body.split #tlEasy .ezbody{padding:0;gap:0}
+body.split #pageAsk .ez .ezask,body.split .ezask{background:var(--sightline-ask);color:var(--sightline-past-ink)}
+body.split .ezask{color:var(--white)}
+body.split .ezask label{color:var(--white)}
+body.split .ez .ezask input{background:var(--sightline-ask-field);color:var(--white);border-radius:var(--rad-ctl)}
+body.split .ezask input::placeholder{color:var(--sightline-ask-hint)}
+body.split .ez .ezask .ezbtn{background:var(--white);color:var(--sightline-ask);border:0}
+
+/* ---- empty, loading ---- */
+.spstate{display:grid;grid-template-columns:var(--split) minmax(0,1fr);position:relative;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));min-height:280px}
+.spstate::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+.spstate>div{padding:44px 22px 28px;min-width:0}
+.spstate h2{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 8px}
+.spstate p{margin:0 0 14px;max-width:44ch}
+.spstate .tltag{position:absolute;left:var(--split);top:10px;transform:translateX(-50%);background:var(--now);color:var(--on-now);font-weight:800;padding:1px 9px;border-radius:var(--rad);z-index:1;font-style:normal}
+.spstate .sk i{display:block;height:13px;margin:12px 0;background:var(--sightline-hover)}
+.spstate .sk+.sk i,.spstate>div+div .sk i{background:var(--sightline-rule)}
+@media (prefers-reduced-motion:no-preference){.spstate .sk i{animation:spk 1.3s ease-in-out infinite alternate}@keyframes spk{to{opacity:.45}}}
+.spstate .welcome{position:static;width:auto!important;padding:0;align-items:flex-start;text-align:left}
+
+/* ---- the full chart: the same tokens, a yellow line for today, thin lines, square corners ---- */
+body.split .today{border-left:3px solid var(--now);margin-left:-1.5px;filter:drop-shadow(0 0 .6px light-dark(var(--on-now),transparent))}
+body.split .todaylab{background:var(--now);color:var(--on-now);font-size:13px;font-weight:800;line-height:18px;border-radius:var(--rad)}
+body.split .panel{border-color:var(--sightline-rule);border-radius:var(--rad-card);box-shadow:none}
+body.split .side{border-color:var(--sightline-outline)}
+body.split #side .btn{font-size:14px}
+body.split #side input,body.split #side select,body.split #side textarea{border:1.5px solid var(--sightline-outline);background:var(--sightline-page)}
+body.split #side .jbox,body.split #side .sbox,body.split #side .box,body.split #side .card{border:0;border-top:1px solid var(--sightline-rule);border-radius:0;background:transparent;padding-inline:0}
+body.split .gantt .bar,body.split .gantt .tbar{border-radius:var(--rad)}
+
+/* ---- one project ---- */
+body.split #boardsWs .ez.bd{background:var(--sightline-page);color:var(--sightline-ink)}
+body.split #boardsWs .bdbody{padding:0;gap:0;max-width:none}
+.prj{container-type:inline-size;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));position:relative;isolation:isolate}
+.prj::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent);z-index:0}
+.prj.stale::after{background:repeating-linear-gradient(var(--sightline-ink) 0 7px,transparent 7px 13px);box-shadow:none}
+.prj{container-type:inline-size}
+.prj .pr{display:grid;grid-template-columns:var(--split) minmax(0,1fr);position:relative;z-index:1}
+.prj .pr>div{padding:0 22px;min-width:0;display:flow-root}
+.prj .pr>div:first-child{padding-left:max(22px,calc(var(--splitw) - 560px))}.prj .pr>div+div{padding-right:max(22px,calc(100cqw - var(--splitw) - 760px))}
+.prj .pr>div:first-child{color:var(--sightline-past-ink)}
+.prjway{max-width:none}
+body.split #boardsWs .bdway{background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));padding:10px 22px;margin:0!important;position:relative;color:var(--sightline-past-ink)}
+body.split #boardsWs .bdway::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+body.split #boardsWs .bdway ol{max-width:calc(var(--split) - 150px);overflow:hidden;min-width:0}
+body.split #boardsWs .bdway .ezlink{color:var(--sightline-past-ink)}
+body.split #boardsWs .bdway #bdBack{border:1.5px solid currentColor;background:transparent;color:var(--sightline-past-ink)}
+.prj h1{font-size:clamp(32px,4.6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:8px 0 10px;overflow-wrap:anywhere;text-wrap:balance;outline:none}
+.prj h2{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 8px}
+.prj h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:0;padding:8px 0}
+.prj h3 small{font-size:14px;font-weight:500}
+.prj p{margin:0}
+.prj .sub{font-size:14px;color:var(--sightline-past-muted)}
+.prj .pr>div+div .sub,.prj .pr>div+div .muted{color:var(--sightline-muted)}
+.prj .muted{color:var(--sightline-past-muted);font-size:14px}
+.prj .pr>div+div .pst{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-weight:700;margin-top:14px;font-size:17px}
+.prj .pst span{display:inline-flex;gap:8px;align-items:center}
+.prj .pbar{height:64px;position:relative}
+.prj .pbar i{position:absolute;display:block;box-sizing:border-box}
+.prj .pbar .had{top:38px;height:10px;background:var(--sightline-bar)}
+.prj .pbar .had.todo{top:30px;height:18px;background:none;border:2px solid var(--sightline-bar)}
+.prj .pbar .had.stuck{top:30px;height:18px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
+.prj .pbar .had.over{top:30px;height:18px;background:repeating-linear-gradient(90deg,var(--sightline-bar) 0 2px,transparent 2px 5px)}
+.prj .pbar .ahead{top:24px;height:24px;background:var(--sightline-outline)}
+.prj .pbar .ahead.todo{background:none;border:2px solid var(--sightline-outline)}
+.prj .pbar .ahead.worked{background:none;border:2px dashed var(--sightline-outline)}
+.prj .pbar .ahead.unk{background:none;border:2px dotted var(--sightline-outline)}
+.prj .pbar .ahead.likely{top:24px;height:24px;background:repeating-linear-gradient(90deg,var(--sightline-outline) 0 2px,transparent 2px 5px);border-block:1.5px dashed var(--sightline-outline)}
+.prj .pbar span{position:absolute;top:2px;white-space:nowrap;font-size:14px;font-weight:700}
+.prj .ptag{position:absolute;left:var(--split);top:-2px;transform:translateX(-50%);background:var(--now);color:var(--on-now);font-weight:800;padding:1px 9px;border-radius:var(--rad);z-index:3;font-style:normal;font-size:15px}
+.prj.stale .ptag{background:var(--sightline-page);color:var(--sightline-ink);box-shadow:inset 0 0 0 2px var(--sightline-ink)}
+.prj .nowb{position:relative;z-index:2;background:var(--now);color:var(--on-now);max-width:1180px;margin:6px max(5%,calc(50% - 590px)) 18px;padding:20px 26px 22px;border-radius:var(--rad-card)}
+.prj .nowb h2{font-size:clamp(24px,3vw,40px);letter-spacing:-.035em;line-height:1.05;margin:0}
+.prj .nowb .k{font-size:14px;font-weight:700;margin:0 0 4px}
+.prj .nowb ul{list-style:none;margin:10px 0 0;padding:0}
+.prj .nowb li{border-top:1px solid color-mix(in srgb,var(--on-now) 35%,transparent)}
+.prj .nowb li>*{display:flex;gap:10px;align-items:center;min-height:44px;width:100%;border:0;background:transparent;color:inherit;padding:4px 0;font:inherit;text-align:left;overflow-wrap:anywhere}
+.prj .nowb li button{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.prj .nowb svg.ezi{flex:none;width:20px;height:20px;--ez-mark:var(--now)}
+.prj .nowb .ezacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+body.split .prj .nowb :is(.ezbtn,a.ezbtn):not(.second){background:var(--on-now);color:var(--white);border:1.5px solid var(--on-now)}
+body.split .prj .nowb .ezbtn.second{background:transparent;color:var(--on-now);border:1.5px solid var(--on-now)}
+.prj .nowb :focus-visible{outline-color:var(--on-now)!important}
+.prj .col{padding-top:6px;padding-bottom:26px!important}
+.prj .col section{padding:10px 0;border-top:1px solid var(--sightline-past-line)}
+.prj .pr>div.col+div.col section{border-top-color:var(--sightline-rule)}
+.prj ul.pl2{list-style:none;margin:0;padding:0}
+.prj ul.pl2 li+li{border-top:1px solid var(--sightline-past-line)}.prj .pr>div.col+div.col ul.pl2 li+li{border-top-color:var(--sightline-rule)}
+.prj ul.pl2 button,.prj ul.pl2 .still{display:flex;flex-direction:column;gap:2px;width:100%;min-height:44px;justify-content:center;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:5px 0;overflow-wrap:anywhere}
+.prj ul.pl2 button{cursor:pointer}.prj ul.pl2 button:hover b{text-decoration:underline;text-underline-offset:3px}
+.prj ul.pl2 b{font-weight:650;font-size:16px}
+.prj ul.pl2 .sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.prj ul.pl2 .bdf,.prj ul.pl2 .sub i{flex:none}
+.prj .ezlink{color:inherit;font-size:14px}
+.prj .strip{align-items:stretch}.prj .strip>div:first-child .pbar{margin-right:-22px}.prj .strip>div+div .pbar{margin-left:-22px}
+.prj .pbar .had.worked{background:none;border:2px dashed var(--sightline-bar);top:30px;height:18px}.prj .pbar .had.unk{background:none;border:2px dotted var(--sightline-bar);top:30px;height:18px}
+body.split #boardsWs .prj ul.pl2 button.bditem{background:transparent;border-radius:0;margin:0;padding:5px 0;min-height:44px;box-shadow:none}
+.prj .bdsay0{font-size:21px;font-weight:800;letter-spacing:-.025em;padding:10px 0 4px}
+.prj h3 small{margin-left:0}.prj .bdsec{margin:0}
+.prj .pacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+body.split .prj .ezbtn{display:inline-flex;align-items:center;justify-content:center}
+body.split .prj .ezbtn.second{color:inherit}
+
+/* ---- narrower screens ---- */
+@media (max-width:1100px){body.split.newtop .top{column-gap:6px;padding-right:6px}body.split.newtop .top .tools>*{margin:0}body.split.newtop .eznav{gap:0 7px}body.split.newtop .eznav button{font-size:15px;padding-inline:2px}body.split.newtop .top .tools{gap:0}body.split.newtop .top .tools .btn{padding:4px;font-size:14px}}
+@media (max-width:900px){.tl2{--nm:170px}}
+@media (max-width:660px){
+  body.split{--split:46%;--splitw:46cqw}
+  body.split.newtop .top{display:flex;flex-wrap:wrap;background:var(--sightline-past);color:var(--sightline-past-ink);padding:10px 14px 6px;gap:4px 10px}
+  body.split.newtop .top .brand{padding:0}
+  body.split.newtop .eznav{order:5;width:100%}
+  body.split.newtop .top .tools{order:2;margin-left:auto}
+  body.split.newtop .top .chip{order:3;margin:0}
+  body.split .eznav button,body.split .top .tools>.btn,body.split .top .tools>*>.btn,body.split .top #linked>.btn{color:var(--sightline-past-ink)}
+  body.split .top #linked>.btn.primary{background:var(--sightline-past-ink);color:var(--sightline-past)}
+  body.split.newtop .top .status{order:6;width:100%;color:var(--sightline-past-muted)}
+  body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-past-ink)}
+  body.split.simple #banners:not(:empty){background:transparent}body.split.simple #banners::after{display:none}
+  body.split #pageTop{display:block;background:var(--sightline-past)}
+  body.split #pageTop::after{display:none}
+  body.split #pageTop .pgbar{padding:0 10px 8px;color:var(--sightline-past-ink)}
+  body.split #pageTop .ezslab{padding:10px 14px 4px}
+  body.split #pageTop .ezslab h1{font-size:22px}
+  body.split .tlchips .ezbtn,body.split #pageTop .pgback .ezbtn{color:var(--sightline-past-ink)}
+  body.split .tlchips .ezbtn[aria-pressed="true"]{background:var(--sightline-past-ink);color:var(--sightline-past)}
+  .tl2{--pad:14px;--nm:0px}
+  .tl2 .tltools{position:relative;z-index:3;padding:8px var(--pad);justify-content:flex-start;background:var(--sightline-past);color:var(--sightline-past-ink)}
+  body.split .tl2 .tltools .ezbtn{color:var(--sightline-past-ink);border-color:currentColor;padding:0 10px;font-size:14px}
+  .tl2 .ezrow>.nm{position:static;width:var(--split);min-height:24px;padding-left:var(--pad);box-sizing:border-box}
+  .tl2 .lane{--o:calc(var(--splitw) - var(--pad));left:var(--pad)}
+  .tl2 .tlg button{padding-left:var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-content:center;align-items:center}
+  .tl2 .tlg button small{grid-column:2}
+  .tl2 .ezrow[data-row="dates"]{z-index:3;background:var(--sightline-past)}
+  .tl2 .ezrow[data-row="dates"] .lane{position:static;display:flex;flex-direction:column;align-items:flex-start;padding:0 var(--pad) 6px}
+  .tl2 .ezrow[data-row="dates"] .ezit{position:static;transform:none;height:auto;min-height:28px;white-space:normal;color:var(--sightline-past-ink);text-shadow:none}
+  .tl2 .ezrow[data-row="dates"] .ezmore{position:static;display:block;padding-left:var(--pad)}
+  .tl2 .ezrow[data-row="dates"] .dia{border-color:currentColor}
+  .tl2 .tlg .gs{padding-left:8px;font-size:13px}
+  .tl2 .tlrow .lb{-webkit-line-clamp:3}
+  .tl2 .tlrow .nm{width:var(--split);padding-left:var(--pad);padding-bottom:22px}
+  .tl2 .tlrow .pt{left:var(--pad)}
+  .tl2 i.b{top:auto;bottom:6px;height:11px}
+  .tl2 .pt i.b{top:auto;bottom:6px;height:6px}
+  .tl2 .pt i.b.todo,.tl2 .pt i.b.stuck,.tl2 .pt i.b.late{top:auto;height:11px}
+  .tl2 .ft .rt{top:auto;bottom:20px}
+  .tl2 .tldet{display:block;z-index:3}
+  .tl2 .tlnote#tlStale{position:relative;z-index:3;margin:0!important;padding:8px 14px!important;background:var(--sightline-past);color:var(--sightline-past-ink)}
+  .tl2 .tldet>div:first-child{background:var(--sightline-past)}
+  .tl2 .tldet>div+div{background:var(--sightline-page)}
+  .tl2 .tlfoot .pp,.tl2 .tlfoot .ff{width:var(--split)}
+  .tl2 .tlfoot .ff{width:calc(100% - var(--split))}
+  .spstate{display:block;background:var(--sightline-past)}.spstate::after,.spstate .tltag{display:none}
+  .spstate>div{padding:22px 14px}.spstate>div:first-child:empty{display:none}.spstate>div+div{background:var(--sightline-page)}
+  .prj{background:var(--sightline-page)}.prj::after{display:none}
+  .prj .pr{display:block}
+  .prj .strip{display:grid;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+  .prj .strip>div{padding:0!important}
+  .prj .pr:first-child>div+div{background:var(--sightline-past);color:var(--sightline-past-ink);padding-bottom:8px}.prj .pr:first-child>div+div .sub{color:var(--sightline-past-muted)}
+  body.split #boardsWs .bdway ol{max-width:none}
+  .prj .pr>div:first-child{background:var(--sightline-past)}
+  .prj .strip>div:first-child .pbar{margin-right:0}.prj .strip>div+div .pbar{margin-left:0}
+  .prj .pr>div{padding:0 14px}
+  .prj .pbar{height:44px}
+  .prj .pbar .had,.prj .pbar .had.todo,.prj .pbar .had.over,.prj .pbar .had.stuck{top:12px;height:14px}
+  .prj .pr>div+div .pbar{display:block}
+  .prj .pbar .ahead,.prj .pbar .ahead.likely{top:10px;height:18px}
+  .prj .pbar span{top:28px;font-size:14px}
+  .prj .nowb{margin:0;border-radius:0;padding:20px 14px}
+  .prj .pr>div+div.col{padding-top:14px}
+  body.split #boardsWs .bdway{background:var(--sightline-past);padding:8px 14px;flex-wrap:wrap}
+  body.split #boardsWs .bdway::after{display:none}
+  body.split #boardsWs .bdway ol{max-width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -2250,7 +2590,7 @@ dialog .hlphead{padding:20px 24px 8px}dialog .hlphead .x{font-size:26px}
 </div>
 
 <div class="top">
-  <span class="brand" title="Sightline: your team's work, in plain sight"><svg class="ezmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><b>Sightline</b></span>
+  <span class="brand" title="Sightline: your team's work, in plain sight"><svg class="splitmark" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><rect class="smw" width="26" height="26" rx="5"/><path class="smp" d="M5 0h4v26H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5z"/><rect class="sml" x="7.5" width="3.4" height="26"/><rect class="smo" x=".5" y=".5" width="25" height="25" rx="4.5"/></svg><svg class="ezmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 15a8 8 0 0 1 16 0z"/><rect x="2" y="17.5" width="20" height="3"/></svg><b>Sightline</b></span>
   <nav class="eznav" id="ezNav" aria-label="Pages"></nav>
   <input class="title" id="title" aria-label="Plan title">
   <button type="button" class="chip" id="source" aria-haspopup="menu" title="Where this plan lives. Click for file options."><i></i><span id="sourceText">Starting…</span><span id="sourceShort"></span></button>
@@ -9852,7 +10192,10 @@ function setWs(ws){ if (!WS_LIST.includes(ws)) return; if (ws === "timeline") UI
 const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira setup lives in Settings, then Jira connection
 // The Timeline has two views: your projects in a few lines each, and the full chart, where things are moved. Opening the
 // page shows the one you last picked; anything that points at an item, a date or a zoom opens the chart.
-const tlSimple = () => UI.ws === "timeline" && UI.tl === "projects" && !present && ezProjects().length > 0;
+const tlSimple = () => UI.ws === "timeline" && UI.tl === "projects" && !present && (ezProjects().length > 0 || !S.bars.length && !locked && (!!file.handle || UI.noWelcome === true));
+// The screens that have the Split look (DESIGN.md) so far: the Timeline, and one project.
+const splitOn = () => UI.ws === "timeline" || UI.ws === "boards" && String(bdPath.at(-1) || "").startsWith("bar:");
+const drawSplit = () => document.body.classList.toggle("split", splitOn());
 function openTimeline(pick){ if (pick) UI.tlPick = pick; if (UI.ws !== "timeline" && UI.ws !== "list" || UI.tlPick !== "chart") sel = null; UI.ws = "timeline"; UI.tl = UI.tlPick === "chart" ? "chart" : "projects"; navShown = false; ezSel = null; saveUI(); render(); }
 const toChart = () => { if (UI.tl === "projects") UI.tl = "chart"; };
 // Picking another tab yourself closes what you had open, so it doesn't cover the new page. (Jumps like "show in the Gates list" use setWs.)
@@ -9864,6 +10207,7 @@ function revealWs(){
     if (ws === "timeline" && !tlSimple()){ if (side.parentElement !== home) home.append(side); side.classList.remove("floating"); }
     else { if (side.parentElement !== document.body) document.body.append(side); side.classList.add("floating"); } }
   WS_LIST.forEach(k=>{ $("#ws-"+k).hidden = k !== ws; });
+  drawSplit(); drawOpening();
   document.body.classList.toggle("simple", isEasy()); document.body.classList.toggle("paged", isPaged()); document.body.classList.toggle("newtop", isEasy() || isPaged());
   { const easy = tlSimple(); $("#tlEasy").hidden = !easy; document.querySelector("#ws-timeline > .layout").hidden = easy; document.body.classList.toggle("nobar", easy || ["today","plan","roadmap","settings"].includes(ws)); $("#tlSimpleGo").hidden = ws !== "timeline" || easy || present || !ezProjects().length; }
   return ws;
@@ -20032,6 +20376,8 @@ function ezAskBar(){
     ezAskNote && !(AM && AM.dir) ? h("div",{class:"rs",id:"ezAskNote",role:"status"}, h("span",{}, "No assistant is connected here yet. Paste your question into the one you use."), h("button",{type:"button",class:"ezlink",id:"ezConnect",onclick:()=>openAssistant()}, "Connect one")) : null); }
 const EZ_HOSTS = {boards:"#boardsWs", theplan:"#theplanWs", foryou:"#foryouWs", share:"#shareWs", upcoming:"#upcomingWs", projects:"#projectsWs", team:"#teamWs", more:"#moreWs", timeline:"#tlEasy", settings:"#settingsWs"};
 function renderEasy(){
+  drawSplit(); drawEasy(); drawSplit(); }
+function drawEasy(){
   if (daPlan !== S.meta.planId) refreshActivity();      // another plan has its own Dailies folder
   Object.entries(EZ_HOSTS).forEach(([k, id])=>{ if (k !== UI.ws) $(id).replaceChildren(); });      // the four share ids (the Ask box, the open item): only the one on screen has them
   if (ezSel && !ezFresh(ezSel.x)) ezSel = null;
@@ -20040,7 +20386,7 @@ function renderEasy(){
   drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
 function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter", "fyIn", "fyAdd", "shIn", "shNote", "shFind", "bdName"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
-  const attr = inIt && !a.id ? ["data-bd","data-fya","data-fyall","data-fyon","data-fypr","data-fygo","data-fykind","data-fyscope","data-shl","data-shon","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
+  const attr = inIt && !a.id ? ["data-bd","data-fya","data-fyall","data-fyon","data-fypr","data-fygo","data-fykind","data-fyscope","data-shl","data-shon","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-tlg","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
 // The page you're on, and how many questions wait on For you. Counting them reads the whole plan, so on other pages it's done once the page is drawn.
 let fyCount = 0, fyCountT = 0;
@@ -20209,10 +20555,10 @@ function planHead(){
     return {title:de.length ? `${ezN(de.length, "decision is", "decisions are")} still open` : S.decisions.length ? "Everything is decided" : "No decisions yet", sub:[late, UI.planTab === "decisions" ? (risks || "No risks to watch") + "." : ""].filter(Boolean).join(" ") || "What's still open, soonest first."}; }
   return null; }
 function pageSide(){      // what this page lets you switch, at the right of the row
-  const out = [homeOf(curPart())?.easy ? null : homeSwitch()].filter(Boolean), pick = (label, ...bs) => h("div",{class:"pick",role:"group","aria-label":label}, ...bs), one = (id, t, on, run) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(on),onclick:run}, t);
+  const out = [homeOf(curPart())?.easy ? null : homeSwitch()].filter(Boolean), chips = tlSimple() && ezProjects().length ? tlChips() : null, pick = (label, ...bs) => h("div",{class:"pick",role:"group","aria-label":label}, ...bs), one = (id, t, on, run) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(on),onclick:run}, t);
   if (UI.ws === "today"){ const me = meId(), mine = todayScope() === "me";
     out.push(pick("Whose work", one("tTeam", "Whole team", !mine, ()=>{ UI.todayScope = "team"; saveUI(); render(); }), one("tMe", me ? "Just mine" : "Just mine…", mine, ()=>{ if (!me){ whoAmI(null, ()=>{ UI.todayScope = "me"; saveUI(); render(); }); return; } UI.todayScope = "me"; saveUI(); render(); }))); }
-  return out; }
+  return chips ? [chips, ...out] : out; }
 let pageTopKey = "";
 function renderPageTop(){
   const top = $("#pageTop"), on = isPaged(); top.hidden = $("#pageAsk").hidden = !on;
@@ -20235,38 +20581,139 @@ function drawPageAsk(force){ const box = $("#pageAsk"); if (!isPaged()) return; 
 // Timeline, the simple view: each workstream's (or person's) projects on three lines, what needs a look first.
 const TL_WEEKS = [[4, "4 weeks"], [12, "12 weeks"], [26, "26 weeks"]];
 const tlOpen = () => ezProjects().filter(b=>effStatus(b) !== "done"), tlLate = lateProject;
-let tlLateOnly = false, tlInsideAll = "";
+let tlOnly = "", tlInsideAll = "";     // tlOnly: "", "late" or "stuck", this visit
 function tlHead(){
   if (!ezProjects().length) return {title:"Timeline", sub:EZ_ABOUT["tab-timeline"], full:true};
-  const all = tlOpen(), late = all.filter(tlLate).length, next = all.filter(b=>!tlLate(b)).sort((a, b)=>ezEnd(a) - ezEnd(b))[0], lanes = new Set(all.map(b=>b.lane)).size;
-  return {title:late ? `${ezN(late, "project is", "projects are")} late` : next ? `${ezCut(chartLabel(next), 60)} finishes ${ezEnd(next) === todayDay() ? "today" : "next, " + ezLong(ezEnd(next))}` : "Every project is done",
-    sub:all.length ? `${ezN(all.length, "project")} in ${ezN(lanes, "workstream")}` + (n => n ? `. ${late ? lateWords({tasks:n}) + " too" : lateWords({tasks:n})}` : "")(lateCounts().tasks) : "", full:!tlSimple()}; }
-const tlSpan = () => { const w = [4, 12, 26].includes(UI.tlWeeks) ? UI.tlWeeks : $("#ws-timeline").clientWidth && $("#ws-timeline").clientWidth < 861 ? 4 : 12, a = mondayOf(todayDay()) - (w > 4 ? 14 : 0); return {w, a, z:a + w * 7 - 1}; };
+  const all = tlOpen(), late = all.filter(tlLate).length, stuck = all.filter(isBlocked).length, next = all.filter(b=>!tlLate(b)).sort((a, b)=>ezEnd(a) - ezEnd(b))[0], lanes = new Set(all.map(b=>b.lane)).size;
+  return {title:stuck ? [`${stuck.toLocaleString("en-US")} stuck`, late ? `${late.toLocaleString("en-US")} late` : ""].filter(Boolean).join(", ") : late ? `${ezN(late, "project is", "projects are")} late` : next ? `${ezCut(chartLabel(next), 60)} finishes ${ezEnd(next) === todayDay() ? "today" : "next, " + ezLong(ezEnd(next))}` : "Every project is done",
+    sub:all.length ? `${ezN(all.length, "project")} in ${ezN(lanes, "workstream")}` + (n => n ? `. ${late ? lateWords({tasks:n}) + " too" : lateWords({tasks:n})}` : "")(lateCounts().tasks) : "", full:!tlSimple(),
+    key:tlSimple() ? [tlOnly, ...tlCounts()].join() : ""}; }
+const tlSpan = () => { const w = [4, 12, 26].includes(UI.tlWeeks) ? UI.tlWeeks : $("#ws-timeline").clientWidth && $("#ws-timeline").clientWidth < 861 ? 4 : 12; return {w}; };
+const tlCounts = () => { const R = fRangeDays(), seen = tlOpen().filter(b=>barVisible(b, UI.filter, R)); return [seen.length, seen.filter(isBlocked).length, seen.filter(tlLate).length]; };
+function tlChips(){ const [all, stuck, late] = tlCounts(), chip = (k, id, label) => h("button",{type:"button",class:"ezbtn sm",id,"aria-pressed":String(tlOnly === k),onclick:()=>{ tlOnly = tlOnly === k ? "" : k; renderPageTop(); ezRedraw("#" + id); }}, label);
+  if (!stuck && !late && !tlOnly) return null;     // one chip that says "All" is not a choice
+  return h("div",{class:"tlchips",role:"group","aria-label":"Show"}, chip("", "tlAll", `All ${all.toLocaleString("en-US")}`), stuck || tlOnly === "stuck" ? chip("stuck", "tlStuck", `Stuck ${stuck.toLocaleString("en-US")}`) : null, late || tlOnly === "late" ? chip("late", "tlLate", `Late ${late.toLocaleString("en-US")}`) : null); }
+// Where a project's end date comes from: Jira's sprints, worked out from the work inside it, or typed here.
+function tlEndFrom(b){ return derived(b) ? "worked" : (b.jira || barEpics(b).length) && jiraLockOf(b)?.dates ? "jira" : "plan"; }
+const TL_END = {jira:"From Jira sprints", worked:"Worked out from the work inside it", plan:"Entered in Sightline"};
+const tlPct = b => { const e = epicRollup(b), r = rollupOf(b); return e && e.total ? Math.round(e.done / e.total * 100) : r && r.n ? Math.round(r.done / r.n * 100) : null; };
+// A forecast is worked out only when the plan has estimates: a likely end past the planned one, or no estimate to go on.
+function tlForecast(b){ if (!forecastIn(S) || effStatus(b) === "done") return {likely:null, none:false};
+  const st = forecastState(b); if (st === "notcounted") return {likely:null, none:true}; if (st !== "forecast") return {likely:null, none:false};
+  const f = forecastFor().finish(b.id); return {likely:f.likely != null && f.likely > ezEnd(b) ? f.likely : null, none:false}; }
+// Points Jira has in each sprint, against what the team can take. Only where capacity is set; never a guess.
+let tlLoadMemo = null;
+function tlLoad(){ if (tlLoadMemo && tlLoadMemo.J === JIRA && tlLoadMemo.S === S && tlLoadMemo.gen === calGen) return tlLoadMemo.m;
+  const m = new Map(), sum = new Map(); if (JIRA){ Object.values(jiraAll()).forEach(j=>{ if (!j.sprintId || isEpic(j) || /sub-?task/i.test(j.type || "") || (jiraStateOf(j) || {}).state === "abandoned") return; sum.set(j.sprintId, (sum.get(j.sprintId) || 0) + pts(j)); });
+    const T = team(); (JIRA.sprints || []).filter(x=>x.start && x.end).forEach(sp=>{ let cap = 0, any = false; T.forEach(pp=>{ const c = capOf(pp, sp); if (c != null){ cap += c; any = true; } }); if (any && cap > 0) m.set(sp.id, Math.round((sum.get(sp.id) || 0) / cap * 100)); }); }
+  tlLoadMemo = {J:JIRA, S, gen:calGen, m}; return m; }
+const tlStale = () => { const H = jiraHealth(); return !!H && (H.overdue || H.handOld); };
+const TL_SHOW = 10, TL_BUDGET = 50;     // a group shows ten, and about fifty rows are drawn before the rest start closed
+const tlAt = n => `calc(${n} * var(--d))`;
+// One project: behind the line what has happened, ahead of it what is still to come. A bar is solid only as far as the dates show.
+function tlRow(b, G){
+  const t = G.t, s = ezStart(b), e = ezEnd(b), st = ezStatus(b), late = tlLate(b), stuck = isBlocked(b), todo = st[0] === "todo", from = tlEndFrom(b), F = tlForecast(b), pct = tlPct(b), why = ezWhy(b)[0] || null;
+  const small = stuck ? `Stuck${pct == null ? "" : `, ${pct}%`}` : pct != null ? `${pct}%` : todo && s < t ? "Not started" : "";
+  const kind = F.none ? " unk" : from === "worked" ? " worked" : "";
+  const past = [], ahead = [], bar = (list, cls, css) => list.push(h("i",{class:"b " + cls,style:css}));
+  if (s < t){
+    const n = t - s, upTo = late ? e + 1 : t, len = upTo - s, cut = n > G.back ? " cut" : "";
+    if (len > 0) bar(past, (todo ? "todo" : "") + kind + cut, {right:tlAt(t - upTo), width:tlAt(len)});
+    if (late && t - upTo > 0) bar(past, "late", {right:"0px", width:tlAt(t - upTo)});
+    if (stuck){ const since = b.blocked.since ? Math.max(s, Math.min(t - 1, isoToDay(String(b.blocked.since).slice(0, 10)))) : s; bar(past, "stuck", {right:"0px", width:tlAt(Math.max(1, t - since))}); }
+  }
+  let say = "", endX = 0;
+  if (e >= t){
+    const a = todo ? Math.max(s, t) : t, far = e - t >= G.N, z = far ? t + G.N - 1 : e;
+    if (z >= a) bar(ahead, (todo ? "todo" : "work") + kind, {left:tlAt(a - t), width:tlAt(z - a + 1)});
+    say = (far ? "to " : "") + fmtDay(e) + (from === "jira" ? " · Jira" : from === "worked" ? ", worked out" : ""); endX = Math.max(0, z - t + 1);
+    if (F.likely){ const lz = Math.min(F.likely, t + G.N - 1); if (lz > z){ bar(ahead, "likely", {left:tlAt(z - t + 1), width:tlAt(lz - z)}); endX = lz - t + 1; } say += `, likely ${fmtDay(F.likely)}`; }
+    if (F.none) say += ", no estimate";
+  } else say = late ? `${bdDays(t - e)} late, was due ${fmtDay(e)}` : `Ended ${fmtDay(e)}`;
+  if (ahead.length || say) ahead.push(h("small",{class:"rt" + (late || stuck ? " hot" : ""),style:endX * G.dpx + 8 + ezLabelW(say) > G.room ? {right:"6px"} : {left:`calc(${endX} * var(--d) + 8px)`}}, say));
+  const name = chartLabel(b), said = `${name}, ${ezSpan(s, e)}. ${st[1]}${pct == null ? "" : `, ${pct}% done`}. ${TL_END[from]}.${F.likely ? ` Likely ${fmtDay(F.likely)}.` : ""}${F.none ? " No estimate." : ""}${why ? " Needs a look: " + why.short + "." : ""}`;
+  const x = {kind:"bar", id:b.id, name, s, e, src:sideOf(b, "bar"), b, look:why}, on = !!ezSel && ezSel.x.kind === "bar" && ezSel.x.id === b.id;
+  const row = h("button",{type:"button",class:`ezit tlrow${why ? " look" : " bar"}`,"data-ez":ezKey(x),"aria-pressed":String(on),"aria-label":said,title:said,onclick:()=>ezPick(x)},
+    h("span",{class:"nm"}, h("span",{class:"lb"}, name), small ? h("small",{class:stuck ? "hot" : null}, small) : null),
+    h("span",{class:"pt","aria-hidden":"true"}, ...past), h("span",{class:"ft","aria-hidden":"true"}, ...ahead));
+  return {row, used:{late, stuck, todo, worked:from === "worked" && !late, likely:!!F.likely, unk:F.none, jira:from === "jira", started:!todo}}; }
+// An opened project: what has happened on the past side, what is still to come on the blank side.
+function tlDetail(){
+  const x = ezFresh(ezSel.x); if (!x){ ezSel = null; return null; } const b = x.b, F = tlForecast(b), from = tlEndFrom(b), u = updatesFor("bar:" + b.id)[0];
+  const dl = rows => h("dl",{}, ...rows.filter(r=>r[1]).flatMap(([k, v])=>[h("dt",{}, k), h("dd",{}, v)]));
+  return h("div",{class:"ezitem tldet",role:"group","aria-labelledby":"ezItemH"},
+    h("div",{}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.name), closeX({id:"ezItemClose",onclick:ezClose})),
+      dl([["When", ezSpan(x.s, x.e)], ["Done", ezProgress(b)], ["Last update", u ? ezCut(u.text || "", 240) : ""]]), tlInside(b, y=>y.st[0] === "done", "done")),
+    h("div",{}, dl([["Status", ezStatusEl(b)], ["Owner", ezNames(effOwnerIds(b))], ...ezWhy(b).map((w, i)=>[i ? "" : "Needs a look", w.text]),
+        ["End date", `${fmtDay(x.e)}. ${TL_END[from]}`], ["Likely end", F.likely ? `${fmtDay(F.likely)}, worked out from effort` : ""], ["Estimate", F.none ? "No estimate yet" : ""], ["Source", ezSource(x.src)]]),
+      tlInside(b, y=>y.st[0] !== "done", "open"),
+      h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"ezItemOpen",onclick:()=>ezOpen(x)}, "Open full details"),
+        h("button",{type:"button",class:"ezbtn second",id:"ezItemAsk",onclick:()=>{ ezAsk = `About "${x.name}" (${ezSpan(x.s, x.e)}): `; ezAskNote = false; ezRedraw(); const i = $("#ezAskIn"); if (i){ i.focus(); i.setSelectionRange?.(i.value.length, i.value.length); } }}, "Ask for a change")))); }
+function tlEmpty(){ return h("div",{class:"spstate",id:"tlNothing"}, h("div",{}, h("h2",{}, "No projects")), h("div",{}, h("h2",{}, "Your plan goes here"),
+  h("p",{}, "Add a project with a start and an end, or connect Jira."), h("div",{class:"ezacts"}, h("button",{type:"button",class:"ezbtn",id:"tlAdd",onclick:()=>openNewProject()}, "Add a project"), JIRA ? null : h("button",{type:"button",class:"ezbtn second",id:"tlJira",onclick:()=>openJiraSetup()}, "Connect Jira"), h("button",{type:"button",class:"ezbtn second",id:"tlChart",onclick:()=>openTimeline("chart")}, "Full chart")))); }
+function drawOpening(){ const host = $("#ws-timeline"), on = UI.ws === "timeline" && locked && !file.handle && !reconnectHd && !S.bars.length, was = $("#tlOpening"); if (!on){ was?.remove(); return; } if (was) return;
+  const sk = ws => h("div",{class:"sk","aria-hidden":"true"}, ...ws.map(w=>h("i",{style:{width:w + "%"}})));
+  host.prepend(h("div",{class:"spstate",id:"tlOpening",role:"status"}, h("div",{}, h("h2",{}, "Opening your plan"), sk([78, 61, 44, 61])), h("div",{}, sk([70, 55, 41, 55])))); }
 function renderTlSimple(){
-  const host = $("#tlEasy"), {w, a, z} = tlSpan(), full = $("#ws-timeline").clientWidth || 1200, narrow = innerWidth <= 860, W = Math.max(200, full - 2 * Math.min(48, Math.max(16, innerWidth * .04)) - (narrow ? 0 : 210)), D = ezData(a, z), t = todayDay(), R = fRangeDays();
-  const open = tlOpen(), seen = open.filter(b=>barVisible(b, UI.filter, R)), late = seen.filter(tlLate); if (!late.length) tlLateOnly = false;
-  const work = tlLateOnly ? late : seen, by = UI.tlBy === "person" ? "person" : "lane", step = w > 12 ? 28 : w > 4 ? 14 : narrow ? 14 : 7;
-  const items = work.filter(b=>ezStart(b) <= z && (ezEnd(b) >= a || tlLate(b))).map(b=>({kind:"bar", id:b.id, name:chartLabel(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar"), b, look:ezWhy(b)[0] || null}));
-  const name = (color, label, small) => h("span",{class:"nm"}, h("b",{}, color ? h("i",{style:{background:color},"aria-hidden":"true"}) : null, h("span",{}, label)), small ? h("small",{}, small) : null);
-  const groups = by === "lane" ? S.lanes.map(l=>({k:"l-" + l.id, name:l.name || "Workstream", color:l.color, has:b=>b.lane === l.id}))
-    : [...team().map(p=>({k:"p-" + p.id, name:p.name, color:p.color, has:b=>effOwnerIds(b).includes(p.id)})), {k:"p-", name:"No owner yet", has:b=>!effOwnerIds(b).some(id=>team().some(p=>p.id === id))}];
-  const quiet = [], rows = groups.map(g=>{ const mine = work.filter(g.has), xs = items.filter(x=>g.has(x.b)), n = mine.filter(tlLate).length; if (!xs.length){ if (mine.length || by === "lane") quiet.push(g.name); return null; }
-    return ezTrack(g.k, g.name, xs, D, W, {tell:true, lines:3, name:name(g.color, g.name, ezN(mine.length, "project") + (n ? `, ${n} late` : ""))}); }).filter(Boolean);
-  const plain = (k, label) => !tlLateOnly && D.rows[k].length && ezRowOn(k) ? ezTrack(k, label, D.rows[k], D, W, {name:name("", label)}) : null;
-  const choose = (id, label, list, val, set) => h("select",{class:"ezbtn sm",id,"aria-label":label,onchange:e=>{ set(e.target.value); saveUI(); ezRedraw("#" + id); }}, ...list.map(([v, l])=>h("option",{value:v, selected:v === val}, l)));
-  const cut = open.length - seen.length, nf = fCount();
-  host.replaceChildren(h("div",{class:"ezbody"},
-    h("div",{class:"ezacts",style:{marginTop:"0"}},
-      late.length ? h("button",{type:"button",class:"ezbtn sm" + (tlLateOnly ? "" : " second"),id:"tlLate","aria-pressed":String(tlLateOnly),onclick:()=>{ tlLateOnly = !tlLateOnly; ezRedraw("#tlLate"); }}, `Late ${late.length}`) : null,
+  const host = $("#tlEasy"); if (!ezProjects().length){ host.replaceChildren(h("div",{class:"ezbody"}, tlEmpty())); return; }
+  const {w} = tlSpan(), full = $("#ws-timeline").clientWidth || 1200, narrow = full <= 660, N = w * 7, split = narrow ? .46 : .42, room = narrow ? 70 : 140, dpx = Math.max(.5, (full * (1 - split) - room) / N);
+  const t = todayDay(), R = fRangeDays(), back = Math.max(0, Math.floor((full * split - (narrow ? 14 : (full <= 900 ? 192 : 244))) / dpx)), a = t - back, z = t + N - 1, G = {t, N, back, dpx, room:full * (1 - split) - 12};
+  const D = ezData(a, z, true), open = tlOpen(), seen = open.filter(b=>barVisible(b, UI.filter, R)), late = seen.filter(tlLate), stuck = seen.filter(isBlocked);
+  if (tlOnly === "late" && !late.length || tlOnly === "stuck" && !stuck.length) tlOnly = "";
+  const work = tlOnly === "late" ? late : tlOnly === "stuck" ? stuck : seen, by = UI.tlBy === "person" ? "person" : "lane";
+  const inView = b => ezStart(b) <= z && (ezEnd(b) >= a || tlLate(b));
+  const ranks = new Map(), rank = b => { let n = ranks.get(b.id); if (n === undefined){ const y = ezWhy(b)[0]; ranks.set(b.id, n = y ? y.rank : 99); } return n; };      // once each: a sort asks many times
+  const groups = by === "lane" ? S.lanes.map(l=>({k:"l-" + l.id, name:l.name || "Workstream", has:b=>b.lane === l.id}))
+    : [...team().map(p=>({k:"p-" + p.id, name:p.name, has:b=>effOwnerIds(b).includes(p.id)})), {k:"p-", name:"No owner yet", has:b=>!effOwnerIds(b).some(id=>team().some(p=>p.id === id))}];
+  const quiet = [], got = groups.map(g=>{ const mine = work.filter(g.has), xs = mine.filter(inView); if (!xs.length){ if (mine.length || by === "lane") quiet.push(g.name); return null; }
+    xs.sort((p, q)=>rank(p) - rank(q) || ezStart(p) - ezStart(q) || ezEnd(p) - ezEnd(q)); return {g, mine, xs, top:Math.min(...xs.map(rank))}; }).filter(Boolean);
+  got.sort((p, q)=>Number(q.top <= 3) - Number(p.top <= 3));      // what is stuck or late comes first; otherwise the plan's own order
+  const used = {}, far = ezSel && ezSel.x.kind === "bar" ? ezSel.x.id : ""; let drawn = 0, placed = false;
+  const blocks = got.map(({g, mine, xs})=>{
+    const nLate = mine.filter(tlLate).length, nStuck = mine.filter(isBlocked).length, isOpen = ezRowOpen[g.k] ?? (xs.some(b=>b.id === far) || drawn < TL_BUDGET), all = !!ezRowOpen["all:" + g.k] || xs.length <= TL_SHOW + 2;
+    const shown = !isOpen ? [] : all ? xs : xs.filter((b, i)=>i < TL_SHOW || b.id === far); drawn += shown.length;
+    const going = mine.filter(b=>effStatus(b) !== "notstarted").length;
+    return h("div",{class:"tlsr","data-row":g.k,role:"group","aria-label":g.name},
+      h("div",{class:"tlg"}, h("button",{type:"button","data-tlg":g.k,"aria-expanded":String(isOpen),onclick:()=>{ ezRowOpen[g.k] = !isOpen; ezRedraw(`[data-tlg="${CSS.escape(g.k)}"]`); }}, h("b",{}, g.name), h("small",{}, ezN(mine.length, "project") + (nStuck ? `, ${nStuck} stuck` : "") + (nLate ? `, ${nLate} late` : ""))),
+        isOpen ? null : h("span",{class:"gs"}, `${going} started`)),
+      ...shown.flatMap(b=>{ const r = tlRow(b, G); Object.keys(r.used).forEach(k=>{ if (r.used[k]) used[k] = true; }); const here = far === b.id && !placed; if (here) placed = true; return [r.row, here ? tlDetail() : null]; }).filter(Boolean),
+      isOpen && xs.length > TL_SHOW + 2 ? h("div",{class:"tlmore",style:{position:"relative",minHeight:"44px"}}, h("button",{type:"button",class:"ezlink ezmore","data-more":g.k,"aria-expanded":String(all),onclick:()=>{ ezRowOpen["all:" + g.k] = !all; ezRedraw(`[data-more="${CSS.escape(g.k)}"]`); }}, all ? "Show fewer" : `Show ${(xs.length - shown.length).toLocaleString("en-US")} more, ${xs.length} in all`)) : null); });
+  const loads = tlLoad(), sprints = D.rows.sprints.filter(x=>x.e >= a && x.s <= z), pctOf = x => x.id.startsWith("j") ? loads.get(Number(x.id.slice(1))) : null;
+  const overNow = sprints.find(x=>x.e >= t && pctOf(x) > 100), L = (d) => `calc(var(--o) + ${d - t} * var(--d))`;
+  const pick = (x, cls, style, label, ...kids) => h("button",{type:"button",class:"ezit " + cls,"data-ez":ezKey(x),"aria-pressed":String(!!ezSel && ezSel.key === ezKey(x)),"aria-label":label,title:label,style,onclick:()=>ezPick(x)}, ...kids);
+  const sprintRow = !tlOnly && sprints.length && ezRowOn("sprints") ? h("div",{class:"ezrow tlsr","data-row":"sprints",role:"group","aria-label":"Sprints"}, h("span",{class:"nm"}, overNow ? `${overNow.name} is ${pctOf(overNow) - 100}% over` : "Sprints"),
+    h("div",{class:"t"}, h("div",{class:"lane"}, ...sprints.map(x=>{ const p = pctOf(x), s = Math.max(x.s, a), days = x.e - s + 1, px = days * dpx, no = /(\d+)\D*$/.exec(x.name), short = px < 96 ? (no ? no[1] : x.name) : x.name;
+      return pick(x, "spbx" + (p > 100 ? " over" : "") + (x.s < a ? " cut" : ""), {left:L(s), width:`calc(${days} * var(--d) - 3px)`}, `${x.name}, ${ezSpan(x.s, x.e)}${p == null ? "" : `, ${p}% of capacity`}${x.src === "jira" ? ". From Jira" : ""}`,
+        p == null ? null : h("s",{style:{width:Math.min(100, p) + "%"}}), h("span",{class:"lb"}, px < 30 ? "" : p == null ? short : px > 190 ? `${short}, ${p}%${p > 100 ? " over" : " full"}` : px > 96 ? `${no ? no[1] : short}, ${p}%` : short)); })))) : null;
+  // releases and dates: diamonds, each on the first line its name fits
+  const o = full * split - (narrow ? 14 : (full <= 900 ? 192 : 244));
+  const dates = D.rows.dates.filter(x=>x.s >= a && x.s <= z).sort((p, q)=>p.s - q.s), ends = [], placedDates = dates.map(x=>{ if (narrow) return {x, line:ends.push(0) - 1, flip:false, cross:false};     // a phone lists them, each with its day
+    const at = (x.s - t) * dpx, wid = ezLabelW(x.name) + 24, flip = (at < 0 && at + wid > 0 || at + wid > full * (1 - split)) && at - wid >= -o, from = flip ? at - wid : at; let line = ends.findIndex(e=>e <= from - 8); if (line < 0) line = ends.length; ends[line] = flip ? at + 8 : at + wid; return {x, line, flip, cross:!flip && at < 0 && at + wid > 0}; });   // a name that would cross the line reads to the left of its diamond
+  const DL = 3, dopen = !!ezRowOpen.dates, dover = placedDates.filter(p=>p.line >= DL), dshown = placedDates.filter(p=>dopen || p.line < DL), dlines = Math.max(1, ...dshown.map(p=>p.line + 1));
+  const dateRow = !tlOnly && dates.length && ezRowOn("dates") ? h("div",{class:"ezrow tlsr","data-row":"dates",role:"group","aria-label":"Releases and dates"}, h("span",{class:"nm"}, "Releases and dates"),
+    h("div",{class:"t",style:narrow ? null : {height:dlines * 28 + 6 + (dover.length ? 30 : 0) + "px"}}, h("div",{class:"lane"}, ...dshown.map(({x, line, flip, cross})=>pick(x, "pt" + (flip ? " flip" : "") + (cross ? " cross" : ""), {left:`calc(var(--o) + ${x.s - t} * var(--d) - 5px)`, top:line * 28 + 4 + "px"}, `${x.name}, ${fmtDay(x.s)}. ${x.src === "jira" ? "From Jira" : "Added here"}`, h("span",{class:"dia","aria-hidden":"true"}), h("span",{class:"lb"}, narrow ? `${x.name}, ${fmtDay(x.s)}` : x.name)))),
+      dover.length ? h("button",{type:"button",class:"ezlink ezmore","data-more":"dates","aria-expanded":String(dopen),style:{top:dlines * 28 + "px"},onclick:()=>{ ezRowOpen.dates = !dopen; ezRedraw('[data-more="dates"]'); }}, dopen ? "Show fewer" : `Show ${dover.length} more`) : null)) : null;
+  // the dates along the top, and the yellow tag on the line
+  const step = 7 * Math.max(N <= 28 ? 1 : N <= 84 ? 2 : 4, Math.ceil(64 / (7 * dpx))), marks = [];      // dates never closer than 64px
+  for (let k = step; k < N; k += step) marks.push(h("span",{class:"fwd",style:{left:`calc(var(--splitw) + ${k} * var(--d))`}}, fmtDay(mondayOf(t + k))));
+  for (let k = step; k * dpx < o + (narrow ? 0 : 150); k += step) marks.push(h("span",{style:{left:`calc(var(--splitw) - ${k} * var(--d))`}}, fmtDay(mondayOf(t - k))));
+  const stale = tlStale(), src = stale && Date.parse(JIRA.generatedAt);
+  const ax = h("div",{class:"tlax","aria-hidden":"true"}, ...marks, h("span",{class:"tltag",style:{left:"var(--splitw)"}}, stale ? `As of ${fmtDay(isoToDay(dayToIso(Math.floor((src - new Date(src).getTimezoneOffset() * 60000) / 86400000))))}` : fmtDay(t)));
+  const choose = (id, label, list, val, set) => h("select",{class:"ezbtn sm second",id,"aria-label":label,onchange:e=>{ set(e.target.value); saveUI(); ezRedraw("#" + id); }}, ...list.map(([v, l])=>h("option",{value:v, selected:v === val}, l)));
+  const cut = open.length - seen.length, nf = fCount(), sel = ezSel && ezSel.x.kind !== "bar" ? ezItem() : null;
+  const key = (cls, words) => h("span",{class:"tlkey"}, h("i",{class:cls,"aria-hidden":"true"}), words);
+  host.replaceChildren(h("div",{class:"ezbody"}, h("div",{class:"tl2" + (stale ? " stale" : ""),id:"tlRows",style:{"--d":`calc((100cqw - var(--splitw) - ${room}px) / ${N})`}},
+    h("div",{class:"tltools"},
       h("button",{type:"button",class:"ezbtn sm" + (nf ? "" : " second"),id:"tlFilter","data-for":"filterBtn viewBtn","aria-haspopup":"dialog",onclick:e=>{ e.stopPropagation(); $("#filterPop").hidden ? openFilterPop() : closeFilterPop(); }}, nf ? `Filter (${nf})` : "Filter"),
-      choose("tlBy", "Rows", [["lane", "By workstream"], ["person", "By person"]], by, v=>{ UI.tlBy = v; }), choose("tlWeeks", "Weeks on screen", TL_WEEKS, w, v=>{ UI.tlWeeks = +v; }),
+      choose("tlBy", "Rows", [["lane", "By workstream"], ["person", "By person"]], by, v=>{ UI.tlBy = v; }), choose("tlWeeks", "Weeks ahead", TL_WEEKS, w, v=>{ UI.tlWeeks = +v; }),
       h("button",{type:"button",class:"ezbtn second sm",id:"tlChart",title:"Every task and date, to move things around",onclick:()=>openTimeline("chart")}, "Full chart")),
-    cut ? h("p",{class:"muted",id:"tlCut"}, `Your filters or view hide ${ezN(cut, "project")}. `, h("button",{type:"button",class:"ezlink",id:"tlShowAll",onclick:()=>{ UI.filter = normFilter({}); setHide(x=>{ x.people = []; x.unknown = false; }); setLayer("all"); showEverything(); }}, "Show them")) : null,
-    h("div",{class:"eztl tl",id:"tlRows",role:"region","aria-label":`Projects over ${w} weeks`},
-      h("div",{class:"ezrow weeks","aria-hidden":"true"}, h("span",{class:"nm"}), h("div",{class:"t"}, ...Array.from({length:Math.ceil(w * 7 / step)}, (_, i)=>a + i * step).map(d=>h("span",{class:d <= t && t < d + step ? "on" : null,style:{left:(d - a) / (w * 7) * 100 + "%"}}, fmtDay(d))))),
-      plain("sprints", "Sprints"), plain("dates", "Dates"), ...rows),
-    quiet.length && !tlLateOnly ? h("p",{class:"muted",id:"tlQuiet"}, `No open projects in these weeks: ${quiet.slice(0, 8).join(", ")}${quiet.length > 8 ? ` and ${quiet.length - 8} more` : ""}.`) : null,
-    ezItem())); }
+    stale ? h("p",{class:"tlnote",id:"tlStale",role:"status",style:{margin:"6px 0 0",padding:"0 22px 0 calc(var(--split) + 12px)"}}, `Jira's dates are from ${jiraAge()}. `, jiraDir ? h("button",{type:"button",class:"ezlink",id:"tlReload",onclick:async ()=>{ await readJiraDir(jiraDir); render(); }}, "Reload") : h("button",{type:"button",class:"ezlink",id:"tlReload",onclick:()=>openJiraSetup()}, "See the Jira connection")) : null,
+    ax, sprintRow, dateRow, sel, ...blocks,
+    !blocks.length ? h("p",{class:"tlnote",id:"tlNone",style:{padding:"16px 22px 16px calc(var(--split) + 12px)"}}, "No open projects to show in these weeks.") : null,
+    h("div",{class:"tlfoot"}, h("p",{class:"pp"}, used.started ? key("work", "Started") : null, used.stuck ? key("stuck", "Stuck") : null),
+      h("p",{class:"ff"}, used.started ? key("work", "Time left") : null, used.todo ? key("todo", "Not started") : null, used.late ? key("late", "Days late") : null, used.worked ? key("worked", "Date worked out") : null, used.likely ? key("likely", "Likely end") : null, used.unk ? key("unk", "No estimate") : null, used.jira ? h("span",{class:"tlkey"}, "· Jira: end from Jira sprints") : null)),
+    cut ? h("p",{class:"tlnote muted",id:"tlCut"}, `Your filters or view hide ${ezN(cut, "project")}. `, h("button",{type:"button",class:"ezlink",id:"tlShowAll",onclick:()=>{ UI.filter = normFilter({}); setHide(x=>{ x.people = []; x.unknown = false; }); setLayer("all"); showEverything(); }}, "Show them")) : null,
+    quiet.length && !tlOnly ? h("p",{class:"tlnote muted",id:"tlQuiet"}, `No open projects in these weeks: ${quiet.slice(0, 8).join(", ")}${quiet.length > 8 ? ` and ${quiet.length - 8} more` : ""}.`) : null))); }
 // A project's own work: the pieces inside it, its tasks and its Jira stories, in the order they're due.
 function tlWork(b){
   const st = k => k === "done" ? ["done", "Done"] : k === "inprogress" ? ["working", "Working"] : k === "blocked" ? ["stuck", "Stuck"] : ["todo", "Not started"], hs = HS(), out = [];
@@ -20274,11 +20721,11 @@ function tlWork(b){
   (b.tasks || []).forEach(t=>{ const e = taskSpan(t, hs).e; out.push({k:"task:" + t.id, ids:own(t), at:e, st:st(isBlocked(t) ? "blocked" : t.status), name:taskTitle(t), who:ezNames(own(t)), when:fmtDay(e), go:()=>goTo("task", t.id)}); });
   storiesOf(b).filter(x=>!x.off && !x.real && x.state !== "abandoned").forEach(x=>out.push({k:"story:" + x.key, ids:[], at:x.when ? x.when.e : 1e9, st:st(x.status), name:x.j.summary || x.key, who:x.j.assignee || "", when:x.j.sprint || "No sprint yet", go:()=>goTo("story", x.key), href:x.real || x.inPlan ? "" : jiraUrl(x.key)}));
   return out.sort((p, q)=>p.at - q.at); }
-function tlInside(b){
-  const out = tlWork(b); if (!out.length) return null; const all = tlInsideAll === b.id, MAX = 6;
-  return h("div",{id:"tlInside"}, h("ul",{class:"ezlist tlin"}, ...(all ? out : out.slice(0, MAX)).map(x=>h("li",{}, h("span",{class:"ezst"}, ezIcon(x.st[0]), x.st[1]),
+function tlInside(b, only, side){      // side: "done" or "open" when the two are shown apart
+  const out = tlWork(b).filter(only || (()=>true)); if (!out.length) return null; const key = b.id + (side || ""), all = tlInsideAll === key, MAX = 6;
+  return h("div",{id:"tlInside" + (side === "done" ? "Done" : "")}, h("ul",{class:"ezlist tlin"}, ...(all ? out : out.slice(0, MAX)).map(x=>h("li",{}, h("span",{class:"ezst"}, ezIcon(x.st[0]), x.st[1]),
       h("div",{class:"g"}, x.href ? h("a",{href:x.href,target:"_blank",rel:"noopener noreferrer"}, x.name) : h("button",{type:"button",onclick:x.go}, x.name), h("span",{class:"muted"}, x.who || "No one yet")), h("span",{class:"e"}, x.when)))),
-    out.length > MAX ? h("button",{type:"button",class:"ezlink",id:"tlInsideAll","aria-expanded":String(all),onclick:()=>{ tlInsideAll = all ? "" : b.id; ezRedraw("#tlInsideAll"); }}, all ? "Show fewer" : `Show all ${out.length}`) : null); }
+    out.length > MAX ? h("button",{type:"button",class:"ezlink",id:"tlInsideAll" + (side === "done" ? "Done" : ""),"aria-expanded":String(all),onclick:()=>{ tlInsideAll = all ? "" : key; ezRedraw("#tlInsideAll" + (side === "done" ? "Done" : "")); }}, all ? "Show fewer" : `Show all ${out.length}`) : null); }
 
 // Settings at a glance: where the plan lives, Jira, and every setting with what it's set to now. Each opens its own page.
 function setHead(){
@@ -21178,23 +21625,69 @@ function bdWorkPage(F, o){ const st = o.late ? ["need", "Late"] : o.st, up = o.b
   return [bdScenePage({name:o.name, sub:o.sub, dials:[{pic:bdMarks([bdKind(o)], {icon:{done:"check", need:"late", stuck:"stop", working:"see", todo:"moon"}[st[0]]}), name:st[1], say:o.note}, {pic:bdFacesPic(o.ps), name:o.who || "No one yet", say:o.ps.length === 1 ? "See their work" : "", go:o.ps.length === 1 ? ()=>bdIn("person:" + o.ps[0].id) : null, key:"in:who"}, o.day != null ? {pic:bdCal(o.day), name:o.st[0] === "done" ? "Was due" : o.late ? "Was due" : "Ends", say:o.st[0] === "done" ? fmtDay(o.day) : bdLeft(o.day - F.t)} : null, up ? {pic:bdBarRing(F, up), name:up.name, say:"The project it's in", go:()=>bdIn("bar:" + up.id), key:"in:" + up.id} : null].filter(Boolean)})]; }
 
 // ---- each kind of step: its name for the way back, and what it draws. Null when it's no longer in the plan ----
+// One project: behind the line what has happened, ahead of it what is left. What is at risk or needs a decision leads.
+function bdProject(id, b, F){
+  const r = F.ix.by.get(id) || asReading(()=>tpRow(b)), t = F.t, xs = bdInside(F, b), ps = r.who.map(personById).filter(Boolean), top = F.ix.by.has(id);
+  const s = ezStart(b), e = ezEnd(b), late = !r.done && tlLate(b), stuck = !r.done && isBlocked(b), todo = !r.done && ezStatus(b)[0] === "todo", from = tlEndFrom(b), T = tlForecast(b), pct = tlPct(b);
+  const st = r.done ? ["done","Done"] : stuck ? ["stuck","Stuck"] : late ? ["need","Late"] : ezStatus(b), stale = tlStale(), u = updatesFor("bar:" + id)[0];
+  const befo = (b.dependsOn || []).map(x=>F.ix.by.get(x)).filter(Boolean), next = F.ix.rows.filter(x=>(x.b.dependsOn || []).includes(id)), gates = (b.waitsFor || []).map(g=>bdFindDate(F, "gate", g)).filter(Boolean), ms = S.milestones.filter(m=>(m.after || []).includes(id)).map(m=>bdFindDate(F, "ms", m.id)).filter(Boolean);
+  const {ds, rs} = rdAbout(id), overdue = d => [d.due, d.escalateBy].filter(Boolean).map(isoToDay).some(x=>x <= t);
+  const rd = (kind, x, say) => ({icon:"need", text:say, key:"rd:" + x.id, go:()=>goTo(kind, x.id)}), dec = d => rd("decision", d, `Decision needed${d.due ? ` by ${fmtDay(isoToDay(d.due))}` : ""}: ${ezCut(d.text, 140)}`), risk = x => rd("risk", x, `${x.sev === "high" ? "High risk" : "Risk"}: ${ezCut(x.text, 140)}`);
+  const why = r.done ? [] : ezWhy(b), said = w => ({icon:w.rank <= 1 ? "stuck" : "need", text:w.text, key:"why:" + w.rank + ":" + w.short});
+  const look = [...why.filter(w=>w.rank <= 3).map(said), ...ds.filter(overdue).map(dec), ...rs.filter(x=>x.sev === "high").map(risk), ...why.filter(w=>w.rank > 3).map(said), ...ds.filter(d=>!overdue(d)).map(dec), ...rs.filter(x=>x.sev !== "high").map(risk)];
+  const allLook = !!bdOpenAll.look || look.length <= 4;
+  const open = () => h("button",{type:"button",class:"ezbtn","data-bd":top ? "act:plan" : "act:full",onclick:()=>top ? bdOnPlan(id) : goTo("bar", id)}, top ? tpCan() ? "Change it on The plan" : "See it on The plan" : "Everything about it");
+  const acts = () => h("div",{class:"ezacts"}, ...nonNull(open(), bdJira(b.jira)));
+  const nowCard = look.length ? h("section",{class:"nowb","aria-labelledby":"prjLookH"}, h("h2",{id:"prjLookH"}, look.length === 1 ? "One thing needs a look" : `${look.length} things need a look`),
+    h("ul",{}, ...(allLook ? look : look.slice(0, 3)).map(x=>h("li",{}, x.go ? h("button",{type:"button","data-bd":x.key,onclick:x.go}, ezIcon(x.icon), h("span",{}, x.text)) : h("div",{}, ezIcon(x.icon), h("span",{}, x.text))))),
+    allLook ? null : h("button",{type:"button",class:"ezlink","data-bd":"more:look",onclick:()=>{ bdOpenAll.look = true; bdRedraw(`[data-bd="${CSS.escape(look[3].key)}"]`); }}, `Show all ${look.length}`), acts()) : null;
+  // the strip: one day scale for both sides, so a long past and a short future read as that
+  const ahead = Math.max(0, e - t, (T.likely || 0) - t), had = Math.max(0, t - s), span = Math.max(had / .42, ahead / .58, 14) * 1.12;
+  const pw = n => Math.min(100, n / span / .42 * 100) + "%", aw = n => Math.min(100, n / span / .58 * 100) + "%";
+  const kind = T.none ? " unk" : from === "worked" ? " worked" : "", past = [], fore = [], seg = (list, cls, css) => list.push(h("i",{class:cls,style:css}));
+  if (s < t){
+    const upTo = late ? e + 1 : t;
+    if (upTo > s) seg(past, "had" + (todo ? " todo" : "") + kind, {right:pw(t - upTo), width:pw(upTo - s)});
+    if (late && t > upTo) seg(past, "had over", {right:"0px", width:pw(t - upTo)});
+    if (stuck){ const since = b.blocked.since ? Math.max(s, Math.min(t - 1, isoToDay(String(b.blocked.since).slice(0, 10)))) : s; seg(past, "had stuck", {right:"0px", width:pw(Math.max(1, t - since))}); }
+    past.push(h("span",{style:had / span / .42 > .72 ? {left:"6px"} : {right:pw(had)}}, `${todo ? "Was to start" : "Started"} ${fmtDay(s)}`));
+  }
+  if (e >= t){
+    const a = Math.max(s, t);
+    seg(fore, "ahead" + (todo ? " todo" : "") + kind, {left:aw(a - t), width:aw(e - a + 1)});
+    if (T.likely > e) seg(fore, "ahead likely", {left:aw(e - t + 1), width:aw(T.likely - e)});
+    fore.push(h("span",{style:(Math.max(e, T.likely || 0) - t) / span / .58 > .8 ? {right:"22px"} : {left:aw(e - t + 1)}}, fmtDay(e)));
+  }
+  const endSay = r.done ? `Ended ${fmtDay(e)}` : late ? `${bdDays(t - e)} late, was due ${fmtDay(e)}` : `Ends ${fmtDay(e)}`;
+  // a list of things that open; a long one shows a few
+  const list = (k, title, items, few, empty) => { if (!items.length && !empty) return null; const all = !!bdOpenAll[k] || items.length <= few + 1, shown = all ? items.slice(0, BD_ALL) : items.slice(0, few);
+    return h("section",{class:"bdcol","aria-label":title}, h("h3",{}, title, items.length > 1 ? h("small",{}, items.length.toLocaleString("en-US")) : null),
+      items.length ? h("ul",{class:"pl2"}, ...shown.map(o=>h("li",{}, h("button",{type:"button",class:"bditem","data-bd":o.key,onclick:o.go}, h("b",{}, o.name), h("span",{class:"sub"}, o.face || null, h("span",{}, o.say)))))) : h("p",{class:"muted"}, empty),
+      all ? items.length > BD_ALL ? h("p",{class:"muted"}, `and ${(items.length - BD_ALL).toLocaleString("en-US")} more. `, h("button",{type:"button",class:"ezlink","data-bd":"plan:" + k,onclick:()=>goWs("theplan")}, "The plan has them all")) : null
+        : h("button",{type:"button",class:"ezlink","data-bd":"more:" + k,onclick:()=>{ bdOpenAll[k] = true; bdRedraw(`[data-bd="${CSS.escape(items[few].key)}"]`); }}, `Show all ${items.length.toLocaleString("en-US")}`)); };
+  const work = k => xs.filter(x=>bdKind(x) === k).map(x=>{ const o = bdOfWork(x); return {key:o.key, go:o.go, name:o.name, face:o.who ? bdFace(o.who) : null, say:[o.whoSay || "No one yet", k === "done" ? "" : o.say].filter(Boolean).join(", ")}; });
+  const proj = x => ({key:"in:" + x.id, go:()=>bdIn("bar:" + x.id), name:x.name, say:bdSayRow(x)}), date = d => { const o = bdOfDate(F, d); return {key:o.key, go:o.go, name:o.name, say:o.say}; };
+  const done = work("done").reverse(), going = ["late", "going", "todo"].map(work), count = xs.length ? `${done.length} of ${xs.length} done` : pct != null ? `${pct}% done` : "Nothing inside it yet";
+  const who = ps.map(p=>({key:ps.length === 1 ? "in:who" : "in:p:" + p.id, go:()=>bdIn("person:" + p.id), name:p.name, face:bdFace(p), say:p.role || "On this project"}));
+  const da = top ? (el=>el && el.querySelector("h3") ? h("div",{class:"bdsec bdnow"}, el) : null)(daSection(b, true)) : null;
+  const half = (l, rt, cls = "") => h("div",{class:"pr " + cls}, h("div",{class:cls === "cols" ? "col" : null}, ...l), h("div",{class:cls === "cols" ? "col" : null}, ...rt));
+  return h("div",{class:"prj" + (stale ? " stale" : "")}, h("div",{class:"prjin"},
+    half([h("h1",{id:"bdInH",tabindex:"-1"}, r.name), h("p",{class:"sub"}, [(S.lanes.find(l=>l.id === b.lane) || {}).name, ezSource(sideOf(b, "bar")), daOf(id)?.live.length ? "being worked on now" : ""].filter(Boolean).join(" · "))],
+      [h("p",{class:"pst"}, h("span",{}, ezIcon(st[0]), st[1]), h("span",{}, endSay), T.likely ? h("span",{}, `Likely ${fmtDay(T.likely)}`) : null, T.none ? h("span",{}, "No estimate yet") : null),
+        h("p",{class:"sub"}, [TL_END[from], T.likely ? "Likely end worked out from effort" : "", stale ? `Jira's dates are from ${jiraAge()}` : ""].filter(Boolean).join(". "))]),
+    h("div",{class:"pr strip","aria-hidden":"true"}, h("div",{}, h("div",{class:"pbar"}, ...past)), h("div",{}, h("div",{class:"pbar"}, ...fore)), h("em",{class:"ptag"}, stale ? `As of ${jiraAge()}` : fmtDay(t))),
+    nowCard,
+    half([h("p",{class:"bdsay0"}, count), list("c:done", "Done", done, 3, xs.length ? "Nothing done yet." : ""), u ? h("section",{class:"bdcol","aria-label":"Last update"}, h("h3",{}, "Last update"), h("p",{class:"bdsays"}, ezCut(u.text || "", 400))) : null, da, list("people", "Who's on it", who, 4, "No owner yet.")],
+      [list("c:late", "Stuck or late", going[0], BD_COL), list("c:going", "Going", going[1], BD_COL), list("c:todo", "Not started", going[2], BD_COL),
+        list("before", "What it waits for", [...befo.map(proj), ...gates.map(date)], 6), list("after", "What waits for it", [...ms.map(date), ...next.map(proj)], 6), nowCard ? null : acts()], "cols")));
+}
+
 const BD_IN = {
   teams:(id, F)=>({name:"Every team", draw:()=>{ const xs = [...F.teams].sort((a, b)=>b.late + b.stuck - a.late - a.stuck || b.look - a.look || b.rows.length - a.rows.length); return [bdPlain(`${xs.length} teams`, tpTop(F.ix).title), bdGroup("teams", "", xs.map(x=>bdOfTeam(F, x)), {few:24})]; }}),
   team:(id, F)=>{ const l = S.lanes.find(x=>x.id === id); if (!l) return null; const name = l.name || "Workstream"; return {name, draw:()=>{ const rows = (F.teams.find(x=>x.id === id) || {rows:[]}).rows, n = new Map(); rows.forEach(r=>{ if (!r.done) r.who.forEach(p=>n.set(p, (n.get(p) || 0) + 1)); });
       const ms = bdDates(F).filter(x=>x.kind === "ms" && (S.milestones.find(m=>m.id === x.id) || {}).lane === id), ps = [...n].map(([p, q])=>({p:personById(p), q})).filter(x=>x.p).sort((a, b)=>b.q - a.q || a.p.name.localeCompare(b.p.name));
       return [...bdProjects(F, rows, {name, sub:bdCount(rows)}), bdGroup("dates", "Next dates", ms.map(x=>bdOfDate(F, x)), {few:6}), bdGroup("people", "Who's on it", ps.map(x=>bdOfPerson(x.p, ezN(x.q, "project"))), {few:8}), bdActs(bdAct("See it on The plan", ()=>{ UI.tpBy = "team"; saveUI(); tpSel = ""; tpOnly = ""; tpSince = ""; tpFind = ""; tpGroupOpen = {["l-" + id]:true}; goWs("theplan"); }, "plan"))]; }}; },
-  bar:(id, F)=>{ const b = barById(id); if (!b) return null; return {name:chartLabel(b), draw:()=>{ const r = F.ix.by.get(id) || asReading(()=>tpRow(b)), xs = bdInside(F, b), done = xs.filter(x=>x.st[0] === "done").length, ps = r.who.map(personById).filter(Boolean), left = r.e - F.t, top = F.ix.by.has(id);
-      const befo = (b.dependsOn || []).map(x=>F.ix.by.get(x)).filter(Boolean), next = F.ix.rows.filter(x=>(x.b.dependsOn || []).includes(id)), gates = (b.waitsFor || []).map(g=>bdFindDate(F, "gate", g)).filter(Boolean), ms = S.milestones.filter(m=>(m.after || []).includes(id)).map(m=>bdFindDate(F, "ms", m.id)).filter(Boolean), u = updatesFor("bar:" + id)[0];
-      const why = r.why.filter(w=>w.rank !== 2).slice(0, 4), st = r.done ? "Done" : r.late ? "Late" : r.st[1];
-      return [bdScenePage({name:r.name, sub:[(S.lanes.find(l=>l.id === b.lane) || {}).name, why.length > 1 ? `needs a look for ${why.length} reasons` : why.length ? "needs a look" : "", daOf(id)?.live.length ? "being worked on now" : ""].filter(Boolean).join(", "), each:xs.length ? "One mark for each piece of work" : "", stuck:xs.some(x=>x.st[0] === "stuck"), dials:[
-          {pic:bdCal(r.s), name:r.s > F.t ? "Starts" : "Started", say:bdLeft(r.s - F.t)}, {pic:bdBarRing(F, r), name:xs.length ? `${done} of ${xs.length} done` : st, st:xs.length ? bdSt(r) : null, say:xs.length ? st : "Nothing inside it yet"},
-          {pic:bdCal(r.e), name:r.done ? "Ended" : r.late ? "Was due" : "Ends", st:r.late ? "need" : null, say:r.done ? fmtDay(r.e) : r.late ? `${bdDays(-left)} late` : bdLeft(left)}, {pic:bdFacesPic(ps), name:ps.length ? tpNames(ps.map(p=>p.name), 1) : "No one yet", key:"in:who", say:ps.length === 1 ? "See their work" : "", go:ps.length === 1 ? ()=>bdIn("person:" + ps[0].id) : null}]}),
-        why.length ? h("section",{class:"bdsec","aria-label":"Look at this"}, h("h2",{}, "Look at this"), h("div",{class:"bdlooks"}, ...why.map(w=>{ const k = BD_WHY[w.rank]; return h("div",{class:"bdlook"}, h("span",{class:"p",style:{"--c":BD_INK[k[1]][0], "--k":BD_INK[k[1]][1]}}, bdIcon(k[0])), h("span",{class:"w"}, h("b",{}, w.short), h("span",{class:"sub"}, w.text))); }))) : null,
-        top ? (el=>el && el.querySelector("h3") ? h("div",{class:"bdsec bdnow"}, el) : null)(daSection(b, true)) : null, xs.length ? bdCols(xs) : null,
-        ps.length > 1 ? bdGroup("people", "Who's on it", ps.map(p=>bdOfPerson(p, p.role || "On this project")), {few:8}) : null,
-        bdGroup("before", "What it waits for", [...befo.map(x=>bdOfBar(F, x)), ...gates.map(x=>bdOfDate(F, x))], {few:6}), bdGroup("after", "What waits for it", [...ms.map(x=>bdOfDate(F, x)), ...next.map(x=>bdOfBar(F, x))], {few:6}),
-        u ? h("section",{class:"bdsec","aria-label":"Last update"}, h("h2",{}, "Last update"), h("p",{class:"bdsays"}, ezCut(u.text || "", 400))) : null,
-        bdActs(top ? bdAct(tpCan() ? "Change it on The plan" : "See it on The plan", ()=>bdOnPlan(id), "plan", true) : bdAct("Everything about it", ()=>goTo("bar", id), "full"), bdJira(b.jira))]; }}; },
+  bar:(id, F)=>{ const b = barById(id); return b ? {name:chartLabel(b), draw:()=>[bdProject(id, b, F)]} : null; },
   task:(id, F)=>{ const x = taskById(id); if (!x) return null; const {t, b} = x, name = taskTitle(t); return {name, draw:()=>{ const w = bdInside(F, b).find(y=>y.k === "task:" + id) || {st:["todo", "Not started"], at:F.t}, ps = own(t).map(personById).filter(Boolean), wait = (t.dependsOn || []).map(taskById).filter(Boolean), then = (b.tasks || []).filter(y=>(y.dependsOn || []).includes(id));
       const list = ts => ts.map(y=>bdInside(F, y.b).find(z=>z.k === "task:" + y.t.id)).filter(Boolean).map(z=>({...bdOfWork(z), pic:()=>bdMarks([bdKind(z)], {icon:bdKind(z) === "done" ? "check" : "tool"})}));
       return [...bdWorkPage(F, {...w, name, b, ps, who:tpNames(ps.map(p=>p.name), 1), day:w.at, sub:isBlocked(t) ? `Stuck: ${ezCut(t.blocked.reason || "", 140)}` : "", note:""}), bdGroup("before", "What it waits for", list(wait), {few:6}), bdGroup("after", "What waits for it", list(then.map(y=>({t:y, b}))), {few:6}), bdActs(bdAct("Everything about it", ()=>goTo("task", id), "full", true), bdJira(t.jira))]; }}; },

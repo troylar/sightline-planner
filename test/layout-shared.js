@@ -30,7 +30,7 @@ const WINDOWS = [["Help", "openHelp()"], ["What's new", "document.getElementById
 // outlined button that closes a window or panel, and ROWX, the quiet one that removes (or moves) one row of a table or
 // list: no outline until the pointer or the keyboard is on it.
 const FAMILY = ".btn,.ezbtn,.sdbtn,.seg button,.tpseg button,.qchip,.tchip,.rn-chip,.qst,.qopen,.fyans", LINKS = ".linkish,.ezlink", CLOSE = ".winx", ROWX = ".x";
-const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.top .chip,#addMenu button,#helpNav button,li > button,.bdrib,.bdwk,.bdrib *,.bdwk *,.bdwho *,.bdcard,.bdlook,.bdrow,.bdttl,.bdtab,.late,.now,.dial,.ezit,.ezp,.tpnm,.tplook,.tptile,.tpdt,.tpsp,.rn-item,.fhit,.fytile,.ps,.nm,.ps *,.nm *,.lgopen,.shl,.snh,.snk,.snhome,.snpinx,.ox,.oopt,.vact,#gantt *,.gantt *,#side *:not(.winx),.sidestar,.lg-tg";
+const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.top .chip,#addMenu button,#helpNav button,li > button,.bdrib,.bdwk,.bdrib *,.bdwk *,.bdwho *,.bdcard,.bdlook,.bdrow,.bdttl,.bdtab,.late,.now,.dial,.ezit,.ezp,.tpnm,.tplook,.tptile,.tpdt,.tpsp,.rn-item,.fhit,.fytile,.ps,.nm,.ps *,.nm *,.lgopen,.shl,.snh,.snk,.snhome,.snpinx,.ox,.oopt,.vact,#gantt *,.gantt *,#side *:not(.winx),.sidestar,.lg-tg,.tlg button";
 
 (async()=>{
   const b = await pw.chromium.launch(), errs = [];
@@ -46,7 +46,8 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       if (e.matches(CLOSE)){ if (!circle || !ring) out.push(say + " isn't the outlined round close"); continue; }
       if (e.matches(ROWX)){ if (!circle || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
       if (e.matches(FAMILY)){ const solid = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor), line = s.borderTopStyle === "solid" && s.borderTopWidth === "2px", bare = e.closest(".top");
-        if (!tall || s.borderTopLeftRadius !== "22px" || !(solid || line || bare)) out.push(`${say} h=${Math.round(r.height)} r=${s.borderTopLeftRadius} b=${s.borderTopStyle} ${s.borderTopWidth}`); continue; }
+        const split = document.body.classList.contains("split");      // screens in the Split look have 6px corners and quiet tools (DESIGN.md)
+        if (!tall || s.borderTopLeftRadius !== (split ? "6px" : "22px") || !(solid || line || bare || split)) out.push(`${say} h=${Math.round(r.height)} r=${s.borderTopLeftRadius} b=${s.borderTopStyle} ${s.borderTopWidth}`); continue; }
       if (e.matches(NOT)) continue;
       if (e.matches(LINKS)){ if (!tall) out.push(`${say} h=${Math.round(r.height)}`); continue; }
       out.push(say + " is outside the family");

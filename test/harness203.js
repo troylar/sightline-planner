@@ -50,11 +50,13 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("L", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(10)]}), jira:JIRA}), kept = p.ev("JSON.stringify(planOfRecord(S))"); p.ev("goWs('today')"); p.ev("goPart('tab-timeline')");
     ok("L1 the Timeline opens on the simple view", p.ev("tlSimple()") === true && !p.$("#tlEasy").hidden && p.$("#ws-timeline > .layout").hidden);
-    ok("L2 the headline says how many projects are late", /^10 projects are late$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
-    ok("L3 a row per workstream, with its projects and how many are late", p.$$("#tlRows [data-row^='l-']").length === 2 && /7 projects, 5 late/.test(p.text("#tlRows [data-row='l-l1']")), p.text("#tlRows [data-row='l-l1'] .nm"));
-    const lines = () => new Set(p.$$("#tlRows [data-row='l-l1'] .ezit").map(b=>b.style.top)).size;
-    ok("L4 a workstream takes three lines at most, and says how many more there are", lines() <= 3 && /Show \d+ more/.test(p.text("#tlRows [data-row='l-l1'] .ezmore")), p.text("#tlRows [data-row='l-l1'] .ezmore"));
-    p.$("#tlRows [data-row='l-l1'] .ezmore").click(); ok("L5 …which open them all", p.$$("#tlRows [data-row='l-l1'] .ezit").length === 7, p.$$("#tlRows [data-row='l-l1'] .ezit").length);
+    ok("L2 the headline says what's stuck and late", /^1 stuck, 10 late$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
+    ok("L3 a group per workstream, with its projects and how many are late", p.$$("#tlRows [data-row^='l-']").length === 2 && /7 projects, (\d+ stuck, )?5 late/.test(p.text("#tlRows [data-row='l-l1']")), p.text("#tlRows [data-row='l-l1'] .tlg"));
+    ok("L4 each project has its own line", p.$$("#tlRows [data-row='l-l1'] .ezit").length === 7 && !p.$("#tlRows [data-row='l-l1'] .ezmore"), p.$$("#tlRows [data-row='l-l1'] .ezit").length);
+    const big = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(30)]}), jira:JIRA}); big.ev("goWs('today')"); big.ev("goPart('tab-timeline')");
+    const shown = () => big.$$("#tlRows [data-row='l-l1'] .ezit").length, more = big.text("#tlRows [data-row='l-l1'] .ezmore"), all = Number((/(\d+) in all/.exec(more) || [0, 0])[1]);
+    ok("L5 a long workstream shows ten and says how many more there are", shown() === 10 && /Show \d+ more, \d+ in all/.test(more), shown() + " " + more);
+    big.$("#tlRows [data-row='l-l1'] .ezmore").click(); ok("L5a …which opens them all", shown() === all && all > 10, shown());
     p.$("#tlLate").click(); ok("L6 Late shows only the late ones", p.$$("#tlRows .ezit").length > 0 && p.$$("#tlRows .ezit").every(b=>/Project number/.test(b.textContent)) && p.$("#tlLate").getAttribute("aria-pressed") === "true"); p.$("#tlLate").click();
     const by = p.$("#tlBy"); by.value = "person"; by.dispatchEvent(new p.w.Event("change")); ok("L7 rows can be people", p.$$("#tlRows [data-row^='p-']").length === 2 && p.ev("UI.tlBy") === "person"); p.ev("UI.tlBy = 'lane'; render()");
     p.$$("#tlRows .ezit").find(b=>/Search relevance/.test(b.textContent)).click(); ok("L8 pressing a project shows it in place", /Search relevance/.test(p.text("#ezItemH")) && p.ev("tlSimple()") === true && p.ev("sel") === null);
