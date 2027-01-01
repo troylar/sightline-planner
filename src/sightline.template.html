@@ -290,6 +290,7 @@ td.spname input{width:100%}
 .bar.st-inprogress{border-left-color:#fff}
 .bar.st-done,.tbar.st-done{opacity:1}
 .bar.st-done::after,.tbar.st-done::after{content:"";position:absolute;inset:0;background:var(--surface);opacity:.5;pointer-events:none;border-radius:inherit}
+body.split :is(.bar,.tbar).st-done::after{content:none}body.split :is(.bar,.tbar).st-done{filter:saturate(.35)}      /* done is the check mark and a quieter color, never a veil over the words */
 .bar.st-done .nm,.bar.st-done .tags,.tbar.st-done .nm,.tbar.st-done .tags,.tbar.st-done .who{position:relative;z-index:1;color:var(--ink)}
 .bar.st-done>.bin{position:relative;z-index:1}   /* a name held at the edge is moved with a transform, which would put it under the wash */
 .bar.st-atrisk{border-left-color:var(--warn)}
