@@ -220,7 +220,7 @@ body.hasSel:has(#side.floating) #banners>*{margin-right:min(calc(min(380px,100vw
 .showchip:hover{border-color:var(--ink-3);background:var(--hov)}
 .showchip:hover .sx{background:var(--rule);color:var(--ink)}
 .banner b{font-weight:600}
-.linkish{border:0;background:transparent;color:var(--accent);text-decoration:underline;min-height:44px;padding:12px 0;margin:-12px 0;box-sizing:border-box;font-size:13px;text-align:left}
+.linkish{border:0;background:transparent;color:var(--sightline-hot);text-decoration:underline;min-height:44px;padding:12px 0;margin:-12px 0;box-sizing:border-box;font-size:13px;text-align:left}
 .lwaits .linkish,.rmideas li .linkish{margin:0}
 #side .linkish{min-height:0;padding:0;margin:0}
 
@@ -347,7 +347,7 @@ td.spname input{width:100%}
 .flag.unconfirmed::before{background:var(--surface);border:2px dotted var(--c)}
 .flag.stretch{color:var(--ink-3);font-style:italic;font-weight:500}
 .flag.stretch::before{background:transparent;border:1.5px dashed var(--ink-3)}
-.flag .slip{color:var(--bad);font-weight:600;font-style:normal}.flag .fl-d{flex:none}.flag .fl-t{min-width:0;overflow:hidden;text-overflow:ellipsis}.flag.clip>:not(.fl-t){flex:none}
+.flag .slip{color:var(--bad);font-weight:600;font-style:normal}.flag .fl-d{flex:none}.flag:not(.late) .fl-t{color:var(--sightline-hot)}.flag .fl-t{min-width:0;overflow:hidden;text-overflow:ellipsis}.flag.clip>:not(.fl-t){flex:none}
 .flag.clip:hover,.flag.clip:focus-visible{max-width:none!important;z-index:6;background:var(--surface);box-shadow:0 0 0 1px var(--rule);padding-right:6px}
 .today{position:absolute;bottom:0;border-left:2px solid var(--today);margin-left:-1px;pointer-events:none;z-index:1}
 .nowband{position:absolute;bottom:0;background:var(--nowband);border-inline:1px solid color-mix(in srgb,var(--accent) 30%,transparent);pointer-events:none;z-index:0}
@@ -2077,6 +2077,7 @@ body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
 #standupWs .widget>header{align-items:center}#standupWs .widget>header h3{font-family:var(--font-head);font-size:20px;font-weight:800;letter-spacing:-.01em}#standupWs .widget>header .hint,#standupWs .widget p.hint{font-size:14px}
 #standupWs .bwclist{font-size:16px;margin:0;gap:0}#standupWs .bwc{padding:11px 0;gap:2px 12px;align-items:center;min-height:48px;border-top:1px solid var(--rule)}#standupWs .bwc-ic{width:20px;height:20px}#standupWs .bwc-ic .ezi{width:20px;height:20px;display:block;color:var(--ink)}
 #standupWs .bwc .hint{font-size:14px;color:var(--ink-3)}#standupWs .bwc a{color:inherit;text-underline-offset:3px}
+#standupWs .hot .seg button[aria-pressed="false"]{color:inherit;border-color:currentColor}
 #standupWs .bwcok summary{font-size:16px;font-weight:700;cursor:pointer;min-height:36px;display:list-item;line-height:36px}
 #standupWs .bwcgo input{height:44px;border:2px solid currentColor;border-radius:var(--rad-ctl);background:transparent;color:inherit;padding:0 18px;font:inherit;font-size:15px}#standupWs .bwcgo input::placeholder{color:inherit;opacity:.8}
 #standupWs .bwcgo .btn{min-height:44px;padding:0 20px;font-size:15px;font-weight:700;border-radius:var(--rad-ctl)}
@@ -2422,7 +2423,7 @@ body.split .gantt .bar,body.split .gantt .tbar{border-radius:var(--rad)}
 @media print{.gantt .pastwash{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body.split .gantt .today{z-index:0}body.split .gantt .track{z-index:1}      /* today's line passes behind the bars and their words */
 body.split .gantt .track:is(:hover,:focus-within){z-index:2}body.split .gantt .track:has(.dragging){z-index:3}
-body.split .gweek.tod,body.split .lgrid .hd.tod,body.split .lgrid .hd .nowtag,body.split .gday.tod b{color:var(--sightline-ink);font-weight:800}
+body.split .gweek.tod,body.split .lgrid .hd.tod,body.split .gday.tod b{color:var(--sightline-ink);font-weight:800}
 
 /* ---- one project ---- */
 body.split #boardsWs .ez.bd{background:var(--sightline-page);color:var(--sightline-ink)}
