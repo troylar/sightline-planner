@@ -2286,7 +2286,7 @@ body.split .ezslab .sub{color:var(--sightline-past-muted);font-size:14px;margin-
 body.split #pageTop{min-height:0;background:var(--sightline-past);position:relative}
 body.split #pageTop .pgside{background:transparent}
 body.split:not(.now) #pageTop :is(.pgback,.pgside,.pgbar>.pick){padding:0 22px 10px;margin:0;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:8px}
-body.split:not(.now) #pageTop{display:flex;flex-direction:column}
+body.split:not(.now) #pageTop:not([hidden]){display:flex;flex-direction:column}
 body.split:not(.now) #pageTop .pgback{order:-1;padding-block:10px 0}
 body.now #pageTop{display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
 body.now #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
@@ -2529,7 +2529,7 @@ body.split .prj .ezbtn.second{color:inherit}
   body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-past-ink)}
   body.split:is(.simple,.nobar) #banners:not(:empty){background:var(--sightline-past)}body.split:is(.simple,.nobar) #banners::after{display:none}
   body.split.nobar #noticeLine{padding:0 14px 6px;max-width:none;font-size:13px}
-  body.split #pageTop{display:flex;flex-direction:column;background:var(--sightline-past)}
+  body.split #pageTop:not([hidden]){display:flex;flex-direction:column;background:var(--sightline-past)}
   body.split #pageTop::after{display:none}
   body.split #pageTop .pgback{order:-1;padding:6px 14px 0}
   body.split #pageTop .pgside{padding:4px 14px 8px;gap:6px;color:var(--sightline-past-ink)}
