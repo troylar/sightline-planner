@@ -149,7 +149,7 @@ body:not(.canEdit) .bar .h,body:not(.canEdit) .tbar .h{display:none}
 .linkline line{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
 .linktarget{outline:3px solid var(--accent)!important;outline-offset:2px}
 .linked{outline:2px dashed var(--accent);outline-offset:2px}
-.link-dim{opacity:.3;filter:saturate(.35)}tr.link-dim{opacity:.7}.link-dim:hover,.link-dim:focus-visible,.link-dim.selected{opacity:.85;filter:none}
+.link-dim{opacity:.3;filter:saturate(.35)}tr.link-dim{opacity:.78}.link-dim:hover,.link-dim:focus-visible,.link-dim.selected{opacity:.85;filter:none}
 @media (prefers-reduced-motion:no-preference){.link-dim{transition:opacity .18s ease}}
 .legend i.lg-direct{background:transparent;outline:2px dashed var(--accent);outline-offset:-2px}
 .field .deps label,.field label.fcheck,.deps label{display:flex;gap:7px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;color:var(--ink);line-height:1.35;padding:2px 0}
@@ -2413,6 +2413,8 @@ body.split #side .btn{font-size:14px}
 body.split #side input,body.split #side select,body.split #side textarea{border:1.5px solid var(--sightline-outline);background:var(--sightline-page)}
 body.split #side .jbox,body.split #side .sbox,body.split #side .box,body.split #side .card{border:0;border-top:1px solid var(--sightline-rule);border-radius:0;background:transparent;padding-inline:0}
 body.split .gantt .bar,body.split .gantt .tbar{border-radius:var(--rad)}
+.gantt .pastwash{position:absolute;bottom:0;background:var(--sightline-past);opacity:.5;pointer-events:none;z-index:0}
+@media print{.gantt .pastwash{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body.split .gantt .today{z-index:0}body.split .gantt .track{z-index:1}      /* today's line passes behind the bars and their words */
 body.split .gantt .track:is(:hover,:focus-within){z-index:2}body.split .gantt .track:has(.dragging){z-index:3}
 body.split .gweek.tod,body.split .lgrid .hd.tod,body.split .lgrid .hd .nowtag,body.split .gday.tod b{color:var(--sightline-ink);font-weight:800}
@@ -8233,6 +8235,8 @@ const dropJiraMemos = () => { avMemo = null; noteMemo = null; fitMemo = null; st
 // the highlight moves to the elements tagged data-sel and the rest of the page draws as usual. Anything else draws in full:
 // another page or zoom, an edit, Jira, a new day or width, a kind of item not listed here, an item that isn't drawn yet, or
 // a shelf tile whose shelf is open only because its tile was selected.
+// The days behind today, in the past color, under everything on the chart.
+const pastWash = (frac, top) => h("div",{class:"pastwash","aria-hidden":"true",style:{left:"var(--lw)", width:`calc((100% - var(--lw)) * ${Math.min(1, frac)})`, top}});
 const KEEP_SEL = ["bar", "task", "story", "ms"];
 let chartAt = null, chartSel = null, chartW = 0;   // what the chart on screen was drawn from, the selection it shows, its width
 // Leaving the Timeline empties the chart: it's drawn again when you come back, and a big plan's thousands of hidden bars
@@ -10184,7 +10188,7 @@ const openJiraSetup = () => { UI.planTab = "jira"; goWs("plan"); };      // Jira
 // page shows the one you last picked; anything that points at an item, a date or a zoom opens the chart.
 const tlSimple = () => UI.ws === "timeline" && UI.tl === "projects" && !present && (ezProjects().length > 0 || !S.bars.length && !locked && (!!file.handle || UI.noWelcome === true));
 // The screens that have the Split look (DESIGN.md) so far: the Timeline, and one project.
-const nowPage = () => UI.ws === "timeline" || UI.ws === "boards" && String(bdPath.at(-1) || "").startsWith("bar:");
+const nowPage = () => tlSimple() || UI.ws === "boards" && String(bdPath.at(-1) || "").startsWith("bar:");
 const drawSplit = () => document.body.classList.toggle("now", nowPage());
 function openTimeline(pick){ if (pick) UI.tlPick = pick; if (UI.ws !== "timeline" && UI.ws !== "list" || UI.tlPick !== "chart") sel = null; UI.ws = "timeline"; UI.tl = UI.tlPick === "chart" ? "chart" : "projects"; navShown = false; ezSel = null; saveUI(); render(); }
 const toChart = () => { if (UI.tl === "projects") UI.tl = "chart"; };
@@ -12278,6 +12282,7 @@ function renderGantt(){
   requestAnimationFrame(spillLabels);
   { const top = g.querySelector(".ghead").offsetHeight + "px";
     if (NS && NS.now) g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${NS.w0/W})`, width:`calc((100% - var(--lw)) * ${NS.weeks/W})`, top}}));
+    if (frac > 0) g.prepend(pastWash(frac, top));
     if (frac >= 0 && frac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${frac})`, top}})); }
   { const many = g.getElementsByTagName("*").length > MANY_EL; g.classList.toggle("many", many);      // rows off screen aren't laid out; their height is known, so the scrollbar is right
     if (many) keepHeights(g); }
@@ -13287,6 +13292,7 @@ function renderDays(){
     g.prepend(h("div",{class:"gshades","aria-hidden":"true",style:{top}}, ...shadeEls(true)));
     if (NS && NS.now && NS.z >= cols[0] && NS.a <= cols[N-1]){ const a = colOf(Math.max(NS.a, cols[0])), z = colOf(Math.min(NS.z, cols[N-1]));
       g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${a/N})`, width:`calc((100% - var(--lw)) * ${(z - a + 1)/N})`, top}})); }
+    if (tfrac > 0) g.prepend(pastWash(tfrac, top));
     if (tfrac >= 0 && tfrac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${tfrac})`, top}})); }
   stickLanes(g);
   pinBarLabels(g); pins = null; watchPins(); requestAnimationFrame(pinLabels);

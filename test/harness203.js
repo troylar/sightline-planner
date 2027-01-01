@@ -98,6 +98,16 @@ async function open({ui, hash, plan, jira} = {}){
     put(["Shared name: docs", "Other: copy"]);
     ok("F3 rows that don't share one keep their whole names", rows().length === 2 && rows().every(x=>!x.querySelector(".vh") && !x.title), rows().map(x=>x.innerHTML).join("|"));
   });
+  await sec("G", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA});
+    const now = () => p.d.body.classList.contains("now");
+    p.ev("goWs('today')"); ok("G1 a page with no past and future draws no header line", !now() && p.d.body.classList.contains("split"));
+    p.ev("goPart('tab-timeline')"); ok("G2 the simple Timeline draws it", now(), p.d.body.className);
+    p.$("#tlChart").click(); ok("G3 the full chart draws its own today line instead, with the days behind it washed", !now() && !!p.$("#gantt .pastwash") && !!p.$("#gantt .today"), p.d.body.className);
+    p.ev("goWs('upcoming')"); ok("G4 Coming up washes the days behind today and keeps the today line", !!p.$("#upcomingWs .ezrow .t>b.ezpast") && !!p.$("#upcomingWs .ezrow .t>i"));
+    p.ev("goWs('theplan')"); ok("G5 ...and so does The plan", !!p.$("#theplanWs .tpback i.past"));
+    ok("G6 no page errors", !p.w.errs.length, p.w.errs.join());
+  });
   await sec("T", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:many(12)})}); p.ev("UI.todayScope = 'team'; goWs('today')");
     ok("T1 Today's headline counts what's late, stuck or due", /^12 things are late, stuck or due today$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));

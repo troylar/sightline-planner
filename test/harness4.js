@@ -179,7 +179,7 @@ const until=async(what,f,ms=2000)=>{ const t=Date.now(); while(!f() && Date.now(
   ok("theme remembered", w.localStorage.getItem("timeline-planner-theme")==="dark");
   tb.click(); ok("theme → back to auto", !d.documentElement.hasAttribute("data-theme"));
   const css = [...d.querySelectorAll("style")].map(x=>x.textContent).join("\n");
-  ok("dark tokens under both media query and [data-theme=dark]", /prefers-color-scheme:dark\)\{:root:not\(\[data-theme="light"\]\)\{[^}]*--on-accent/.test(css) && /:root\[data-theme="dark"\]\{[^}]*--tip-bg/.test(css));
+  ok("dark colors from one source: light-dark() tokens, and the switch sets the color scheme", /--sightline-page:light-dark\(/.test(css) && /--sightline-ink:light-dark\(/.test(css) && /:root\[data-theme="dark"\]\{color-scheme:dark\}/.test(css) && /:root\[data-theme="light"\]\{color-scheme:light\}/.test(css));
   ok("no hardcoded light-only text colors left in tooltip/buttons", !/#dragtip\{[^}]*background:var\(--ink\)/.test(css) && /\.btn\.primary, \.btn\.on ?\{[^}]*var\(--surface\)/.test(css.replace(/,(\S)/g, ", $1")));
   // --- milestone dates ---
   ok("parse '~Oct 16' label", ev(`dayToIso(parseLabelDay("~Oct 16"))`)==="2026-10-16");
