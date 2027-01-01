@@ -6,7 +6,7 @@ const path = require("path");
 let pw; try { pw = require(process.env.PLAYWRIGHT || "playwright"); } catch(e){ console.log("FAIL  Playwright isn't installed. Run npm ci, then npx playwright install chromium (or set PLAYWRIGHT)."); console.log("\n0/1 passed"); process.exit(1); }
 const HTML = process.env.SIGHTLINE_HTML || path.join(__dirname, "..", "dist", "sightline.html");
 const R = []; const ok = (n, c, x = "") => R.push(`${c ? "PASS" : "FAIL"}  ${n}${x !== "" ? "  (" + String(x).slice(0, 400) + ")" : ""}`);
-setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 170000).unref();
+setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 280000).unref();
 
 const WHO = ["Avery Stone-Harrington Featherington", "Blake Rivera", "Casey Nguyen", "Morgan Lee"];
 const make = () => ({meta:{title:"A sample plan with a very long name for every team in every country we work in", start:"2026-09-21", weeks:40, sprintWeeks:2, planId:"p-t"},
@@ -34,8 +34,8 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
 
 (async()=>{
   const b = await pw.chromium.launch(), errs = [];
-  const open = async (w, h) => { const p = await (await b.newContext({viewport:{width:w, height:h}, reducedMotion:"reduce", hasTouch:w < 700})).newPage(); p.on("pageerror", e=>errs.push(String(e)));
-    await p.clock.setFixedTime(new Date("2026-10-15T12:00:00")); await p.goto("file://" + HTML); await p.waitForTimeout(400);
+  const open = async (w, h, day = "2026-10-15") => { const p = await (await b.newContext({viewport:{width:w, height:h}, reducedMotion:"reduce", hasTouch:w < 700})).newPage(); p.on("pageerror", e=>errs.push(String(e)));
+    await p.clock.setFixedTime(new Date(day + "T12:00:00")); await p.goto("file://" + HTML); await p.waitForTimeout(400);
     await p.evaluate(t=>{ askWhoOnStart = ()=>{}; stopAuto(); S = normalize(JSON.parse(t), false); resetHistory(); setMe("p0"); UI.todayScope = "team"; UI.noWelcome = true; goWs("boards"); render(); }, JSON.stringify(make())); return p; };
   const go = async (p, id) => { await p.evaluate(id=>{ sel = null; if (["boards","theplan","foryou","more","share","upcoming","projects","team"].includes(id)) goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else document.getElementById(id).click(); render(); window.scrollTo(0, 0); }, id); await p.waitForTimeout(40); };
   const stray = (p, where) => p.evaluate(([where, FAMILY, LINKS, CLOSE, ROWX, NOT])=>{ const out = [];
@@ -187,6 +187,38 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
           return {n:xs.length, rows:new Set(xs.map(r=>Math.round(r.top))).size, gap:Math.min(...xs.slice(1).map((r, i)=>r.left - xs[i].right))}; }, editing);
         ok(`${name}: the top bar's tools are one line with space between them${editing ? ", while editing too" : ""}`, bar.n >= 4 && bar.rows === 1 && bar.gap >= 3.5, JSON.stringify(bar));
       }
+      await p.context().close();
+    }
+    // the second review of PR 215
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900], ["wide", 1920, 1080]]){
+      const p = await open(w, h);
+      for (const scheme of ["light", "dark"]){
+        await p.emulateMedia({colorScheme:scheme});
+        const bar = await p.evaluate(()=>{ goWs("theplan"); const id = ezProjects().find(b=>effStatus(b) === "notstarted").id; tpTry(id, "Moved", s=>act("initiative.move", {id, start:12}, s)); renderEasy();
+          const rgb = v => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
+          const lum = d => d.slice(0, 3).map(v=>{ v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i)=>s + v * [.2126, .7152, .0722][i], 0), ratio = (a, b) => { const [hi, lo] = [lum(rgb(a)), lum(rgb(b))].sort((x, y)=>y - x); return (hi + .05) / (lo + .05); };
+          const paint = e => { for (; e; e = e.parentElement){ const c = getComputedStyle(e).backgroundColor; if (rgb(c)[3] === 255) return c; } return "#fff"; };
+          const low = sel => Math.min(99, ...[...document.querySelectorAll(sel)].map(e=>ratio(getComputedStyle(e).color, paint(e))));
+          const ring = sel => { const box = document.querySelector(sel), e = box && box.querySelector("button, input"); if (!e) return 0; e.focus({focusVisible:true}); return ratio(getComputedStyle(e).outlineColor, paint(box)); };
+          const out = {n:document.querySelectorAll("#theplanWs .tpkeep button").length, text:low("#theplanWs .tpkeep p, #theplanWs .tpkeep p b, #theplanWs .tpkeep .ezbtn"), ring:ring("#theplanWs .tpkeep")}; tpBack(); out.ask = low("#theplanWs .ezask label, #theplanWs .ezask input, #theplanWs .ezask .ezbtn"); out.askRing = ring("#theplanWs .ezask"); return out; });
+        ok(`${name} ${scheme}: the try-a-change bar and the ask bar read at 4.5 to 1, and their focus rings show`, bar.n >= 2 && bar.text >= 4.5 && bar.ask >= 4.5 && bar.ring >= 3 && bar.askRing >= 3, JSON.stringify(bar));
+      }
+      for (const id of ["tab-today", "tab-standup", "tab-roadmap", "cap-load", "delivery-decisions"]){
+        const at = await p.evaluate(x=>{ if (x === "cap-load") goCap("load"); else document.getElementById(x).click(); window.scrollTo(0, 0); const b = document.querySelector("#pageTop .pgbar > .pick button, #pageTop .pgside button"), h1 = document.querySelector("#pageTop h1"); return b && {button:Math.round(b.getBoundingClientRect().left), head:Math.round(h1.getBoundingClientRect().left)}; }, id);
+        ok(`${name}: ${id}: the switches start where the headline does`, !!at && Math.abs(at.button - at.head) <= 1, JSON.stringify(at));
+      }
+      await p.context().close();
+    }
+    // the Timeline's dates each stand on their own Monday: a Monday, a Friday, a Sunday and across the year end
+    for (const day of ["2026-10-12", "2026-10-16", "2026-10-18", "2026-12-31", "2027-01-03"]) for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900]]){
+      const p = await open(w, h, day), bad = []; let seen = 0;
+      for (const old of [false, true]) for (const weeks of [4, 12, 26]){
+        if (old && weeks === 4) await p.evaluate(()=>{ window.jiraHealth = ()=>({handOld:true}); JIRA = {generatedAt:new Date(Date.now() - 864e5).toISOString(), missing:[], issues:{}, rollups:{}, sprints:[], versions:[]}; });
+        const got = await p.evaluate(n=>{ UI.tlWeeks = n; openTimeline("projects"); renderEasy(); const t = todayDay(), marks = [...document.querySelectorAll("#tlRows .tlax span:not(.tltag)")], boxes = [...document.querySelectorAll("#tlRows .tlax span")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).sort((a, b)=>a.left - b.left);
+          return {n:marks.length, wrong:marks.flatMap(e=>{ const m = /([+-]) (\d+) \*/.exec(e.style.left), k = m ? (m[1] === "-" ? -1 : 1) * Number(m[2]) : NaN; return dow(t + k) === 1 && e.textContent === fmtDay(t + k) ? [] : [`${e.textContent} at ${k}`]; }), over:boxes.slice(1).filter((r, i)=>r.left < boxes[i].right - 1).length, cut:boxes.filter(r=>r.left < 0).length}; }, weeks);
+        seen += got.n; if (got.wrong.length || got.over || (w < 500 && got.cut)) bad.push({old, weeks, ...got});
+      }
+      ok(`${name}, today ${day}: every Timeline date stands on its own Monday, none on top of another or cut off on a phone, also beside the wider "As of" tag`, seen > 8 && !bad.length, JSON.stringify(bad));
       await p.context().close();
     }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));

@@ -1,5 +1,28 @@
 [
 {
+  "version": "1.216.0",
+  "date": "2027-01-01",
+  "headline": "A new look, and a Timeline split at today",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Look",
+      "title": "One look on every page",
+      "now": "Pages share one set of teal colors in light and dark, one typeface, squarer buttons and thin lines. Pages with a past and a future tint the days behind you and mark today with a yellow line.",
+      "before": "Pages had a green band across the top, round buttons and several typefaces.",
+      "where": "Every page"
+    },
+    {
+      "kind": "improved",
+      "area": "Timeline",
+      "title": "What happened on one side of today, what is ahead on the other",
+      "now": "Each project has its own row. A yellow line marks today: what has happened is to its left, what is left to do is to its right, with the end date or how late it is. Stuck and late work comes first. Press a project to see its details under its row. All, Stuck and Late narrow the list.",
+      "before": "Projects shared up to three lines in each workstream, across a grid of weeks.",
+      "where": "More, then Timeline"
+    }
+  ]
+},
+{
   "version": "1.215.0",
   "date": "2026-12-26",
   "headline": "Easier on a phone, and one look for every button",

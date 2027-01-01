@@ -1729,7 +1729,7 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .tpsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.tp .tpsum button{display:grid;grid-template-columns:auto 1fr;gap:0 7px;align-items:center;border:0;border-radius:10px;background:var(--bd-side);color:inherit;font:inherit;text-align:left;padding:8px 9px;cursor:pointer;min-width:0}.tpsum b{font-family:var(--bd-h);font-weight:800;font-size:22px;line-height:1.1}.tpsum span{grid-column:1/-1;font-size:15px;line-height:1.2;overflow-wrap:anywhere}.tp .tpsum button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--ez-ink)}.tpls .bdf{width:28px;height:28px}
 .tpedit .ini{display:none}      /* the name is right beside it */
 /* the bar at the bottom: keep it, or put it back */
-.tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:var(--sightline-ask);color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
+.tpkeep{margin-top:auto;border-top:1px solid var(--block-edge);position:sticky;bottom:0;z-index:7;background:var(--sightline-ask);--ez-on:var(--white);color:var(--ez-on);padding:12px var(--ez-gut);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;min-height:68px;box-sizing:border-box}
 .tpkeep p{flex:1 1 320px;font-size:17px;margin:0;overflow-wrap:anywhere}.tpgo{display:flex;gap:10px;flex-wrap:wrap}.tp .tpkeep .ezbtn{background:var(--ez-on);color:var(--sightline-ask);display:inline-flex;align-items:center;text-decoration:none}.tp .tpkeep .ezbtn.second{background:transparent;color:var(--ez-on);border-color:var(--ez-on)}.tp .tpkeep :focus-visible{outline-color:var(--ez-on)}
 @media (max-width:1100px){.tp.carded .ezbody{grid-template-columns:minmax(0,1fr)}.tpcard{position:fixed;top:auto;right:0;bottom:0;left:auto;width:min(460px,100vw);height:calc(100vh - var(--toph,64px));max-height:none;z-index:21;border-radius:0;border-width:0 0 0 1px}.carded .tpkeep{z-index:22}.tp.carded:has(.tpkeep) .tpcard{padding-bottom:120px}}
 @media (max-width:760px){
@@ -1919,7 +1919,7 @@ dialog.bddlg{min-height:0;display:block;border:0;border-radius:var(--rad-card);p
 /* ask. The bar stays at the bottom, so what the keyboard reaches stops above it. */
 @media (min-width:701px){html:has(body.simple){scroll-padding-bottom:90px}}
 .gscroll{scroll-padding-bottom:48px}
-.ezask{margin-top:auto;background:var(--sightline-ask);color:var(--ez-on);padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
+.ezask{margin-top:auto;background:var(--sightline-ask);--ez-on:var(--white);color:var(--ez-on);padding:10px var(--ez-gut);position:sticky;bottom:0;z-index:5}
 :root[data-theme="dark"] .ezask{border-top:1px solid var(--ez-line)}
 .ezask form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .ezask label{font-weight:700;font-size:17px}
@@ -2288,6 +2288,7 @@ body.split #pageTop .pgside{background:transparent}
 body.split:not(.now) #pageTop :is(.pgback,.pgside,.pgbar>.pick){padding:0 22px 10px;margin:0;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:8px}
 body.split:not(.now) #pageTop:not([hidden]){display:flex;flex-direction:column}
 body.split:not(.now) #pageTop .pgback{order:-1;padding-block:10px 0}
+body.split:not(.now) #pageTop .pgside{align-self:stretch}      /* the grid's align-self:end means "right" in a column */
 body.now #pageTop{display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
 body.now #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
 body.split #pageTop .ezslab{background:transparent;align-items:flex-start}
@@ -2532,7 +2533,7 @@ body.split .prj .ezbtn.second{color:inherit}
   body.split #pageTop:not([hidden]){display:flex;flex-direction:column;background:var(--sightline-past)}
   body.split #pageTop::after{display:none}
   body.split #pageTop .pgback{order:-1;padding:6px 14px 0}
-  body.split #pageTop .pgside{padding:4px 14px 8px;gap:6px;color:var(--sightline-past-ink)}
+  body.split #pageTop .pgside{align-self:stretch;padding:4px 14px 8px;gap:6px;color:var(--sightline-past-ink)}
   body.split:not(.now) #pageTop :is(.pgback,.pgside,.pgbar>.pick){padding-inline:14px}
   body.split #pageTop .ezslab{padding:8px 14px 4px}
   body.split .tltools{gap:4px}
@@ -20721,10 +20722,11 @@ function renderTlSimple(){
       dover.length ? h("button",{type:"button",class:"ezlink ezmore" + (narrow && dover.some(p=>p.x.s >= t) ? " ahead" : ""),"data-more":"dates","aria-expanded":String(dopen),style:{top:dlines * 28 + "px"},onclick:()=>{ ezRowOpen.dates = !dopen; ezRedraw('[data-more="dates"]'); }}, dopen ? "Show fewer" : `Show ${dover.length} more`) : null)) : null;
   // the dates along the top, and the yellow tag on the line
   const step = 7 * Math.max(N <= 28 ? 1 : N <= 84 ? 2 : 4, Math.ceil(64 / (7 * dpx))), marks = [];      // dates never closer than 64px
-  for (let k = step; k < N; k += step) marks.push(h("span",{class:"fwd",style:{left:`calc(var(--splitw) + ${k} * var(--d))`}}, fmtDay(mondayOf(t + k))));
-  for (let k = step; k * dpx < o + (narrow ? 0 : 150); k += step) marks.push(h("span",{style:{left:`calc(var(--splitw) - ${k} * var(--d))`}}, fmtDay(mondayOf(t - k))));
-  const stale = tlStale(), src = stale && Date.parse(JIRA.generatedAt);
-  const ax = h("div",{class:"tlax","aria-hidden":"true"}, ...marks, h("span",{class:"tltag",style:{left:"var(--splitw)"}}, stale ? `As of ${fmtDay(isoToDay(dayToIso(Math.floor((src - new Date(src).getTimezoneOffset() * 60000) / 86400000))))}` : fmtDay(t)));
+  const stale = tlStale(), src = stale && Date.parse(JIRA.generatedAt), tag = stale ? `As of ${fmtDay(isoToDay(dayToIso(Math.floor((src - new Date(src).getTimezoneOffset() * 60000) / 86400000))))}` : fmtDay(t);
+  const mon = mondayOf(t) - t, clear = k => Math.abs(k) * dpx >= (ezLabelW(tag) + 18 + ezLabelW("Sep 30")) / 2;      // each date stands on its own Monday; one that would run into today's tag is left out
+  for (let k = mon + step; k < N; k += step) if (clear(k)) marks.push(h("span",{class:"fwd",style:{left:`calc(var(--splitw) + ${k} * var(--d))`}}, fmtDay(t + k)));
+  for (let k = mon; -k * dpx < o + (narrow ? 0 : 150); k -= step) if (k < 0 && clear(k) && (!narrow || -k * dpx + ezLabelW(fmtDay(t + k)) / 2 <= o + 14)) marks.push(h("span",{style:{left:`calc(var(--splitw) - ${-k} * var(--d))`}}, fmtDay(t + k)));
+  const ax = h("div",{class:"tlax","aria-hidden":"true"}, ...marks, h("span",{class:"tltag",style:{left:"var(--splitw)"}}, tag));
   const choose = (id, label, list, val, set) => h("select",{class:"ezbtn sm second",id,"aria-label":label,onchange:e=>{ set(e.target.value); saveUI(); ezRedraw("#" + id); }}, ...list.map(([v, l])=>h("option",{value:v, selected:v === val}, l)));
   const cut = open.length - seen.length, nf = fCount(), sel = ezSel && ezSel.x.kind !== "bar" ? ezItem() : null;
   const key = (cls, words) => h("span",{class:"tlkey"}, h("i",{class:cls,"aria-hidden":"true"}), words);
