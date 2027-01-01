@@ -1525,7 +1525,8 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 .ezrow.weeks .t span{position:absolute;top:4px;white-space:nowrap}
 .ezrow.weeks .t .on{font-weight:700}
 .ezrow .t{position:relative;min-width:0}
-.ezrow .t>i{position:absolute;top:0;bottom:-1px;width:2px;background:var(--ez-ink);pointer-events:none}
+.ezrow .t>i{position:absolute;top:0;bottom:-1px;width:3px;margin-left:-1.5px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent);pointer-events:none}
+.ezrow .t>b.ezpast{position:absolute;left:0;top:0;bottom:-1px;background:var(--sightline-past);opacity:.5;pointer-events:none}
 .ez .ezit{position:absolute;height:32px;border:0;padding:0;background:transparent;color:var(--ez-ink);font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;text-align:left;min-width:12px}
 .ez .ezit.full,.ezit .bx{border-radius:var(--rad-card)}
 .ezit .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -1657,13 +1658,14 @@ dialog textarea{width:100%;height:50vh;font-family:var(--font-code);font-size:12
 /* the picture: a name, a line of time, the day it finishes */
 .tppic{position:relative;isolation:isolate}
 .tpback{position:absolute;top:0;bottom:0;left:var(--tpn);right:var(--tpd);z-index:-1;pointer-events:none}
-.tpback i{position:absolute;top:32px;bottom:44px}.tpback i.wk{background:var(--bd-side);opacity:.6}
+.tpback i{position:absolute;top:32px;bottom:44px}.tpback i.wk{background:var(--sightline-rule);opacity:.45}.tpback i.past{top:0;bottom:0;background:var(--sightline-past);opacity:.5}
 .tpback i.hol{background:color-mix(in srgb,var(--s3) 34%,transparent)}
-.tpback i.now{border-left:2px solid var(--ez-ink);margin-left:-1px}
+.tpback i.now{border-left:3px solid var(--now);margin-left:-1.5px;box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
 .tphd{display:contents}
 .tpticks,.tpband{display:grid;grid-template-columns:var(--tpn) minmax(0,1fr) var(--tpd);align-items:center}
 .tpticks{height:32px;font-size:15px;position:sticky;top:var(--toph,64px);z-index:6;background:var(--ez-bg)}.tpticks .tpt{height:32px}.tpticks .tpt span{position:absolute;top:6px;padding-left:5px;white-space:nowrap;color:var(--ez-muted)}.tpticks .tpt .on{visibility:hidden}
 .tptoday{position:absolute;top:3px;transform:translateX(-50%);background:var(--ez-ink);color:var(--ez-inv);border-radius:var(--rad-ctl);padding:2px 11px;white-space:nowrap;line-height:1.4}
+.tp .tptoday,.tptoday{background:var(--now);color:var(--on-now)}
 .tpt{position:relative;height:100%;min-width:0}
 .tpband{padding:8px 0 6px}.tpband>.tpnm{align-self:start}
 .tpteam{flex:none;display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--c);color:var(--k);box-shadow:inset 0 0 0 1.5px var(--block-edge);font-family:var(--bd-h);font-weight:800;font-size:19px}.tpteam svg{width:26px;height:26px}
@@ -1775,8 +1777,8 @@ button.tptile:hover b{text-decoration:underline;text-underline-offset:3px}.tp .t
 .fyq .fyform{flex-wrap:nowrap;gap:10px}.ez .fyq .fyform input{min-height:60px;padding:0 16px;flex:2 1 0}.fyq .fyform .fyans{flex:1 1 0}
 /* a line of time with only what the question is about */
 .fypic{border-radius:10px;background:var(--ez-bg);padding:38px 18px 12px;overflow:hidden}.fypic.side{padding:38px 12px 4px}.fypic .in{position:relative}.fypic ul{list-style:none;margin:0;padding:0;position:relative}.fypic i{font-style:normal}
-.fypic .ax :is(i,span,b){position:absolute}.fypic .gl{top:-6px;bottom:-12px;width:1px;background:var(--ez-line)}.fypic .td{top:-6px;bottom:-12px;width:2px;margin-left:-1px;background:var(--ez-ink)}.fypic .wk{top:-29px;font-size:15px;color:var(--ez-muted);white-space:nowrap}
-.fypic .tdl{top:-31px;transform:translateX(-50%);background:var(--ez-ink);color:var(--ez-inv);border-radius:var(--rad-ctl);padding:1px 10px;font-size:15px}
+.fypic .ax :is(i,span,b){position:absolute}.fypic .gl{top:-6px;bottom:-12px;width:1px;background:var(--ez-line)}.fypic .td{top:-6px;bottom:-12px;width:3px;margin-left:-1.5px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}.fypic .wk{top:-29px;font-size:15px;color:var(--ez-muted);white-space:nowrap}
+.fypic .tdl{top:-31px;transform:translateX(-50%);background:var(--now);color:var(--on-now);border-radius:var(--rad-ctl);padding:1px 10px;font-size:15px}
 .fypic li{padding:4px 0 10px}.fypic .nm{display:flex;gap:8px;align-items:center;width:max-content;max-width:100%;box-sizing:border-box;min-height:32px;background:var(--ez-bg);padding-right:8px;border-radius:0}.fypic .nm button,.fypic .nm .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.fy .fypic .nm button{border:0;background:transparent;color:inherit;padding:0;min-height:40px;margin:-4px 0;cursor:pointer}.fypic .nm button:hover{text-decoration:underline;text-underline-offset:3px}.fypic .nm small{font-size:15px;color:var(--ez-muted);white-space:nowrap;flex:none}.fypic .bdf{width:28px;height:28px;font-size:15px}
 .fypic .tr{position:relative;height:28px}.fypic .tr>*{position:absolute;top:0;height:28px;box-sizing:border-box}
 .fypic .bl{border-radius:var(--rad);background:var(--c);color:var(--k);box-shadow:inset 0 0 0 1.5px var(--block-edge)}.fypic .bl>i{position:absolute;left:9px;right:9px;bottom:4px;height:4px;border-radius:var(--rad);overflow:hidden;background:color-mix(in srgb,currentColor 28%,transparent)}.fypic .bl>i>i{display:block;height:100%;background:currentColor}.fypic .bl:has(>i)+.in{height:22px}.fypic .bl.open{background:linear-gradient(90deg,var(--c) 7px,transparent 0);box-shadow:inset 0 0 0 1.5px var(--ez-ink)}.fypic .bl.cut{border-top-right-radius:0;border-bottom-right-radius:0}.fypic .bl.cutl{border-top-left-radius:0;border-bottom-left-radius:0}
@@ -20201,7 +20203,7 @@ function ezTrack(k, label, xs, D, W, o = {}){      // o: how many lines, whether
   // what needs a look is never folded away: say how many of the hidden ones do
   const hot = over.filter(p=>p.x.look).length, LH = 38, more = over.length || ezRowOpen[k] && all.some(p=>p.line >= most), t = todayDay(), end = more ? "38px" : null;
   return h("div",{class:"ezrow","data-row":k,role:"group","aria-label":label}, o.name || h("span",{class:"nm","aria-hidden":"true"}, label),
-    h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%", bottom:end}}) : null,
+    h("div",{class:"t",style:{height:(lines + (more ? 1 : 0)) * LH + 8 + "px"}}, t >= D.a ? h("b",{class:"ezpast","aria-hidden":"true",style:{width:Math.min(100, (t - D.a + .5) / (D.z - D.a + 1) * 100) + "%", bottom:end}}) : null, t >= D.a && t <= D.z ? h("i",{style:{left:(t - D.a + .5) / (D.z - D.a + 1) * 100 + "%", bottom:end}}) : null,
       ...all.filter(p=>p.line < cap).map(p=>{ const x = p.x, cls = x.kind === "bar" ? x.look ? "look" : "bar" : x.kind === "away" ? "off" : p.bar ? "soft" : "pt", said = `${x.kind === "away" ? x.name + " away" : x.name}, ${ezSpan(x.s, x.e)}${x.b ? ". " + ezStatus(x.b)[1] : ""}${x.look ? ". Needs a look: " + x.look.short : ""}`;
         const lb = h("span",{class:"lb"}, x.name), ic = x.look ? ezIcon("need", p.full ? "var(--ez-ink)" : "var(--ez-bg)") : x.b ? ezIcon(ezStatus(x.b)[0]) : null,
           to = x.b && p.full && p.w >= ezLabelW(x.name) + 130 ? h("span",{class:"to"}, x.e > D.z ? `to ${fmtDay(x.e)}` : fmtDay(x.e)) : x.b && o.tell && x.e < D.a ? h("span",{class:"to"}, `was due ${fmtDay(x.e)}`) : null, mk = h("span",{class:p.bar ? "bx" : "mk " + (x.kind === "holiday" || k === "ceremonies" ? "ring" : "dia"),style:p.bar ? {width:p.w + "px"} : {}});
@@ -20962,7 +20964,7 @@ function tpPicture(ix, B, C){
   const near = r => !!B || r.done || tpOnly === "need" || r.s <= V.z && (r.e >= V.a || r.late) || !!(tpTrial && tpTrial.moved && tpTrial.moved.has(r.id)), gs = tpGroups(rows).map(g=>({...g, here:g.flat ? g.rows : g.rows.filter(near).sort(tpOrder), later:g.rows.filter(r=>r.s > V.z && !near(r)).length, late:g.rows.filter(r=>r.late).length})).filter(g=>g.pp || g.here.length), many = gs.reduce((n, g)=>n + g.here.length, 0) > TP_OPEN, crowd = gs.length > TP_ROWS;
   if (crowd) gs.sort((p, q)=>!!q.me - !!p.me || q.late - p.late || q.here.length - p.here.length); const seen = crowd && !tpAll.groups ? gs.slice(0, TP_ROWS) : gs, later = gs.reduce((n, g)=>n + g.later, 0), bk = tpBuckets(V.k, V.a, V.z, V.narrow);
   const sel = tpSel && ix.by.get(tpSel), links = new Map(); if (sel){ (sel.b.dependsOn || []).forEach(id=>links.set(id, "Goes before")); ix.rows.forEach(r=>{ if ((r.b.dependsOn || []).includes(tpSel)) links.set(r.id, "Waits for it"); }); }
-  const X = {t, ix, W, pad, person, links, was:tpTrial && tpTrial.base ? tpTrial.base : B ? B.was : null, fresh:B && B.isNew, why:tpOnly === "need"}, back = h("div",{class:"tpback","aria-hidden":"true"}, ...bk.filter((x, i)=>i % 2 === 0).map(([p, q])=>h("i",{class:"wk",style:{left:V.x(p) + "%", width:V.x(q + 1) - V.x(p) + "%"}})),
+  const X = {t, ix, W, pad, person, links, was:tpTrial && tpTrial.base ? tpTrial.base : B ? B.was : null, fresh:B && B.isNew, why:tpOnly === "need"}, back = h("div",{class:"tpback","aria-hidden":"true"}, t >= V.a ? h("i",{class:"past",style:{left:"0%", width:Math.min(100, V.x(t + .5)) + "%"}}) : null, ...bk.filter((x, i)=>i % 2 === 0).map(([p, q])=>h("i",{class:"wk",style:{left:V.x(p) + "%", width:V.x(q + 1) - V.x(p) + "%"}})),
       ...(V.k === "1y" ? [] : (S.holidays || []).map(x=>tpIso(x.date)).filter(d=>d != null && d >= V.a && d <= V.z && !isWeekend(d)).map(d=>h("i",{class:"hol",style:{left:V.x(d) + "%", width:100 / V.N + "%"}}))), h("i",{class:"now",style:{left:V.x(t + .5) + "%"}}));
   const px = r => (V.x(r.e + 1) - V.x(r.s)) / 100 * W, inWeek = (g, [a, z]) => g.here.filter(r=>!r.done && r.s <= z && (r.e >= a || r.late && z >= t && a <= t)).length, most = many ? Math.max(1, ...seen.flatMap(g=>bk.map(x=>inWeek(g, x)))) : 1;
   const body = seen.map(g=>{ const open = g.flat || (g.k in tpGroupOpen ? tpGroupOpen[g.k] : !many), all = !!tpAll[g.k], shown = all ? g.here : g.here.slice(0, TP_ROWS), off = g.pp ? ezAway(g.pp, V.a, V.z) : [], small = person ? `${g.rows.length ? ezN(g.rows.length, "project") : "Nothing yet"}${g.late ? `, ${g.late} late` : ""}` : ezN(g.rows.length, "project") + (g.late ? `, ${g.late} late` : ""), going = open ? 0 : g.rows.filter(r=>!r.done && daOf(r.id)?.live.length).length;
