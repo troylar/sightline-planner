@@ -43,7 +43,8 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       if (!e.checkVisibility({visibilityProperty:true}) || !e.getBoundingClientRect().width || e.closest("[inert],.bdmini")) continue;
       const s = getComputedStyle(e), r = e.getBoundingClientRect(), say = `${where}: ${e.id || e.className || (e.textContent || "").trim().slice(0, 20)} <${e.parentElement.className || e.parentElement.id}>`+(e.id||e.className?"":` in ${e.parentElement.className || e.parentElement.id}`), tall = r.height >= 43.5;
       const circle = tall && r.width >= 43.5 && s.borderTopLeftRadius === "50%", ring = s.borderTopStyle === "solid" && s.borderTopWidth === "2px" && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.borderTopColor);
-      if (e.matches(CLOSE)){ if (!circle || !ring) out.push(say + " isn't the outlined round close"); continue; }
+      if (e.matches(CLOSE)){ const split = document.body.classList.contains("split"), square = split && tall && r.width >= 43.5 && s.borderTopLeftRadius === "6px" && s.borderTopStyle === "solid" && parseFloat(s.borderTopWidth) >= 1;      // square like every other button there
+        if (split ? !square : !circle || !ring) out.push(say + " isn't the outlined close"); continue; }
       if (e.matches(ROWX)){ if (!circle || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
       if (e.matches(FAMILY)){ const solid = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor), line = s.borderTopStyle === "solid" && s.borderTopWidth === "2px", bare = e.closest(".top");
         const split = document.body.classList.contains("split");      // screens in the Split look have 6px corners and quiet tools (DESIGN.md)
@@ -100,11 +101,11 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
           const box = [...document.querySelectorAll("dialog[open]")].pop() || (what === "the side menu" ? document.querySelector("#navToggle").closest("nav, aside, div:not(.snbar)") : what === "a project's details" ? document.querySelector("#theplanWs") : document.querySelector("#side")); if (!box) return ["no window"];
           const closers = [...box.querySelectorAll("button")].filter(vis).filter(e=>!e.matches(".ox,.x")).filter(e=>/^close\b/i.test(e.getAttribute("aria-label") || "") || /^(close|×|✕)$/i.test(e.textContent.trim()));
           if (!closers.length) return ["nothing closes it"];
-          return closers.filter(e=>{ const r = e.getBoundingClientRect(); return !(e.matches(".winx") && r.width >= 43.5 && r.height >= 43.5 && getComputedStyle(e).borderTopLeftRadius === "50%"); }).map(e=>(e.id || e.textContent.trim()) + " isn't the round one"); }, what);
+          return closers.filter(e=>{ const r = e.getBoundingClientRect(); return !(e.matches(".winx") && r.width >= 43.5 && r.height >= 43.5 && getComputedStyle(e).borderTopLeftRadius === (document.body.classList.contains("split") ? "6px" : "50%")); }).map(e=>(e.id || e.textContent.trim()) + " isn't the shared one"); }, what);
         if (c.length) shut.push(`${what}: ${c[0]}`);
         odd.push(...await stray(p, what));
       }
-      ok(`${name}: windows and panels close with the one round button`, !shut.length, shut.join(" | "));
+      ok(`${name}: windows and panels close with the one shared button`, !shut.length, shut.join(" | "));
       await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closeFind(); showNav(false); });
       for (const [what, how] of [["the start window", "openStartWith()"], ["other tools", "openOtherTools()"], ["pasting changes", "openPasteChanges()"], ["capture", "openCapture()"], ["a new project", "openNewProject()"], ["your menu", "if (document.getElementById('meBtn').checkVisibility()) document.getElementById('meBtn').click(); else { goWs('more'); document.getElementById('ph-meBtn').click(); }"]]){
         await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); goWs("boards"); });
@@ -138,6 +139,33 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
           ok(`phone: ${what} opens from More, all on the screen`, r.w > 0 && r.l >= 0 && r.r <= w && r.t >= 0 && r.b <= h + 1, JSON.stringify(r)); await p.keyboard.press("Escape");
         }
       }
+      await p.context().close();
+    }
+    // the Split look: the Timeline and one project
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900]]){
+      const p = await open(w, h); await p.evaluate(()=>openTimeline("projects")); await p.waitForTimeout(300);
+      const t = await p.evaluate(()=>{ const box = e => e.getBoundingClientRect(), tools = [...document.querySelectorAll("#pgTools > *")].map(box), h1 = box(document.querySelector("#pageTop h1")), back = box(document.querySelector("#pgToMore")), cs = getComputedStyle(document.body);
+        const centers = [...document.querySelectorAll("#tlRows .tlrow")].flatMap(r=>{ const a = r.querySelector(".pt i.b:not(.stuck)"), z = r.querySelector(".ft i.b"); return a && z ? [Math.abs(box(a).top + box(a).height / 2 - box(z).top - box(z).height / 2)] : []; });
+        const by = getComputedStyle(document.querySelector("#tlBy")).backgroundImage, weeks = getComputedStyle(document.querySelector("#tlWeeks")).backgroundImage;
+        return {tools:tools.map(r=>({t:Math.round(r.top), l:r.left})), h1r:h1.right, h1b:h1.bottom, h1t:h1.top, back:{l:back.left, b:back.bottom}, pad:cs.paddingLeft + cs.paddingTop, n:centers.length, off:Math.max(0, ...centers), arrows:[by, weeks].every(x=>x.includes("gradient"))}; });
+      ok(`${name}: the Timeline has no outer margin, and the way back is top left, above the headline`, t.pad === "0px0px" && t.back.l <= 24 && t.back.b <= t.h1t + 1, JSON.stringify([t.pad, t.back, t.h1t]));
+      ok(`${name}: the Timeline's four buttons are one row, ${w < 700 ? "under" : "beside"} the headline`, t.tools.length === 4 && new Set(t.tools.map(x=>x.t)).size === 1 && (w < 700 ? t.tools[0].t >= t.h1b : t.tools[0].l > t.h1r && t.tools[0].t < t.h1b + 20), JSON.stringify(t.tools));
+      ok(`${name}: the two menus have their arrow`, t.arrows);
+      ok(`${name}: a project's past and ahead bars share one center line`, t.n > 0 && t.off < 1.1, `${t.n} rows, ${t.off}`);
+      await p.evaluate(()=>{ goWs("boards"); bdPath = []; bdIn("bar:" + ezProjects().find(b=>effStatus(b) === "inprogress" && ezStart(b) < todayDay() && !b.owners?.length || effStatus(b) === "inprogress" && ezStart(b) < todayDay()).id); }); await p.waitForTimeout(300);
+      const q = await p.evaluate(()=>{ const box = e => e.getBoundingClientRect(), left = s => { const e = document.querySelector(s); return e ? Math.round(box(e).left) : null; }, had = document.querySelector(".prj .pbar .had"), label = document.querySelector(".prj .strip .pbar span"), tag = box(document.querySelector(".prj .ptag"));
+        return {edges:[left("#bdBack"), left(".prj h1"), left(".prj .pr.strip ~ .pr .bdsay0") ?? left(".prj .bdsay0"), left(".prj .col h3")], had:box(had).left, label:box(label).left, labelr:box(label).right, line:box(document.querySelector(".prj .strip>div:first-child")).right,
+          covered:[...document.querySelectorAll(".prj .pbar i")].some(i=>{ const r = box(i); return r.left < tag.right && r.right > tag.left && r.top < tag.bottom - 1 && r.bottom > tag.top + 1; })}; });
+      ok(`${name}: the start date sits where its bar does, on the past side, and the date tag covers no bar`, q.label >= 0 && (Math.abs(q.label - q.had) < 2 || q.label < q.had && Math.abs(q.labelr - q.line) < 16) && q.labelr <= q.line + 1 && !q.covered, JSON.stringify(q));
+      if (w < 700) ok("phone: the project page has one left edge", new Set(q.edges.filter(x=>x != null)).size === 1 && q.edges[0] === 14, q.edges.join());
+      await p.evaluate(()=>{ const b = ezProjects().find(x=>effStatus(x) === "inprogress"); b.owners = []; (b.tasks || []).forEach(t=>t.owners = []); render(); goWs("boards"); bdPath = []; bdIn("bar:" + b.id); }); await p.waitForTimeout(300);
+      const one = await p.evaluate(()=>{ const s = [...document.querySelectorAll(".prj section.one")].find(x=>/No owner yet/.test(x.textContent)); if (!s) return null; const mid = e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }; return Math.abs(mid(s.querySelector("h3")) - mid(s.querySelector("p"))); });
+      ok(`${name}: "Who's on it" with no owner is one line`, one != null && one < 6, one);
+      if (w < 700){ await p.context().close(); continue; }     // a phone's chart is too narrow to show a bar under the line
+      await p.evaluate(()=>openTimeline("chart")); await p.waitForTimeout(400);
+      const line = await p.evaluate(()=>{ const t = [...document.querySelectorAll("#gantt .today")].find(e=>e.getBoundingClientRect().height > 20); if (!t) return null; const x = t.getBoundingClientRect().left + 1.5; let over = 0, n = 0;
+        t.style.pointerEvents = "auto"; for (const bar of document.querySelectorAll("#gantt .bar")){ const r = bar.getBoundingClientRect(); if (r.left < x - 2 && r.right > x + 2 && r.top > 60 && r.bottom < innerHeight){ n++; if (document.elementFromPoint(x, r.top + r.height / 2) === t) over++; } } t.style.pointerEvents = ""; return {n, over}; });
+      ok(`${name}: on the full chart today's line passes behind the bars`, !!line && line.n > 0 && !line.over, JSON.stringify(line));
       await p.context().close();
     }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));

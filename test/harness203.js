@@ -74,6 +74,20 @@ async function open({ui, hash, plan, jira} = {}){
     ok("L15a a story that's already a piece of the project is listed once", inside.filter(x=>/Leaf for a story|Story twenty$/.test(x)).length === 1 && inside.includes("Story twenty-one"), inside.join(" | "));
     ok("L16 no page errors", !p.w.errs.length && !e.w.errs.length, p.w.errs.concat(e.w.errs).join());
   });
+  await sec("E", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA}); p.ev("goWs('today')"); p.ev("goPart('tab-timeline')");
+    const esc = (el = p.d.activeElement) => el.dispatchEvent(new p.w.KeyboardEvent("keydown", {key:"Escape", bubbles:true, cancelable:true})), row = () => p.$$("#tlRows .tlrow").find(b=>/Search relevance/.test(b.textContent));
+    ok("E1 the Timeline's buttons and the way back are in the page's top block", !!p.$("#pageTop #pgTools #tlBy") && !!p.$("#pageTop #pgToMore"));
+    if (p.$("#tlBy")) p.$("#tlBy").focus(); p.ev("renderEasyKept()"); ok("E2 ...and a redraw keeps focus on them", !!p.$("#pgTools") && p.d.activeElement.id === "tlBy", p.d.activeElement.id);
+    row().click(); ok("E3 the details say the name to a screen reader only, and take focus", p.$("#ezItemH").classList.contains("vh") && p.d.activeElement.id === "ezItemBox", p.d.activeElement.id);
+    p.ev("renderEasyKept()"); ok("E4 ...and a redraw keeps it there", p.d.activeElement.id === "ezItemBox", p.d.activeElement.id);
+    esc(); ok("E5 Escape closes them and goes back to the row", !p.$(".tldet") && p.d.activeElement === row(), p.d.activeElement.className);
+    p.$("#tlChart").click(); p.ev("select('bar','b1')"); const bar = () => p.$('#gantt [data-sel="bar:b1"]');
+    const box = p.d.createElement("textarea"); p.$("#side").append(box); box.value = "half a thought"; box.dispatchEvent(new p.w.Event("input", {bubbles:true}));
+    p.d.activeElement.blur(); esc(p.d.body); ok("E6 Escape leaves a panel open while something is typed in it", p.ev("!!sel") === true && box.isConnected);
+    box.value = ""; box.focus(); esc(); ok("E7 ...and closes it once there's nothing to lose, back to what opened it", p.ev("sel") === null && p.d.activeElement === bar(), p.d.activeElement.className);
+    ok("E8 no page errors", !p.w.errs.length, p.w.errs.join());
+  });
   await sec("T", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:many(12)})}); p.ev("UI.todayScope = 'team'; goWs('today')");
     ok("T1 Today's headline counts what's late, stuck or due", /^12 things are late, stuck or due today$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));

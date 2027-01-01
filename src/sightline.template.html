@@ -2123,7 +2123,7 @@ body.paged .thead,body.paged .thead .hint,body.paged .dcline{font-size:14px}
 body,.wsbar{background:var(--surface)}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 h1,h2{font-family:var(--font-head)}
-body.simple.viewonly{padding:0;border-radius:0}
+body.simple.viewonly,body.split.viewonly{padding:0;border-radius:0}
 body.newtop #startEdit:not([hidden]){display:inline-flex!important}
 body.newtop:has(.editstrip:is(.mine,.other)) #startEdit:not([hidden]){display:none!important}
 body.newtop .top #startEdit{background:transparent;color:var(--on-brand)}
@@ -2263,6 +2263,7 @@ body.split .btn,body.split .ezbtn{border-radius:var(--rad-ctl);border-width:1.5p
 body.split .btn.primary,body.split .btn.on,body.split .ezbtn:not(.second):not(.onslab):not([aria-pressed="false"]){background:var(--sightline-ink);color:var(--sightline-page);border-color:var(--sightline-ink)}
 body.split .ezbtn[aria-pressed="false"]{background:transparent;color:var(--sightline-ink)}
 body.split .menu{border-radius:var(--rad-card)}
+body.split .winx{border-radius:var(--rad-ctl);border-width:1.5px}
 body.split .timesum{justify-content:flex-start;max-width:min(480px,80vw)}body.split .timesum .timetxt{overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.split input,body.split select,body.split textarea{border-radius:var(--rad-ctl)}
 body.split details>summary{min-height:44px}
@@ -2291,9 +2292,13 @@ body.split.newtop .top .chip i{background:var(--sightline-past-ink)}
 body.split.newtop .top .status{grid-column:2/4;grid-row:2;color:var(--sightline-muted);justify-self:start}
 body.split.newtop .top input.title{grid-column:2/4;grid-row:3;color:var(--sightline-ink)}
 body.split .top>:focus-visible,body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-ink)}
-body.split.simple #banners{background:transparent;color:var(--sightline-ink)}
-body.split.simple #banners:not(:empty){position:relative;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
-body.split.simple #banners:not(:empty)::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none}
+body.split:is(.simple,.nobar) #banners{background:transparent;color:var(--sightline-ink)}
+body.split:is(.simple,.nobar) #banners:not(:empty){position:relative;background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
+body.split:is(.simple,.nobar) #banners:not(:empty)::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none;box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
+body.split.nobar #banners>.banner{position:relative;z-index:1}     /* a warning covers the line; the line never crosses its words */
+body.split:not(.nobar) #noticeLine{padding:6px var(--gut,16px) 0}
+body.split.nobar #noticeLine{padding:2px 22px 6px;font-size:14px;color:var(--sightline-past-ink);max-width:calc(var(--split) - 12px);box-sizing:border-box}
+body.split.nobar #noticeLine :is(.hint,.linkish){color:inherit;font-size:inherit}
 
 /* a page's top block: the headline on the past side, what you can pick on the blank side */
 body.split .ezslab{background:var(--sightline-past);color:var(--sightline-past-ink);padding:18px 22px 10px}
@@ -2302,12 +2307,16 @@ body.split .ezslab>div{padding:0}
 body.split .ezslab h1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;max-width:24ch;text-wrap:balance}
 body.split .ezslab .sub{color:var(--sightline-past-muted);font-size:14px;margin-top:4px}
 body.split #pageTop{min-height:0;display:grid;grid-template-columns:var(--split) minmax(0,1fr);background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split));position:relative}
-body.split #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
+body.split #pageTop::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);box-shadow:-1px 0 0 light-dark(var(--on-now),transparent),1px 0 0 light-dark(var(--on-now),transparent)}
 body.split #pageTop .ezslab{background:transparent;align-items:flex-start}
-body.split #pageTop .pgbar{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;justify-content:flex-start;gap:8px 12px;padding:10px 22px;background:transparent}
-body.split #pageTop .pgbar{max-width:none;width:auto;margin:0}
-body.split #pageTop .pgback{order:9;margin:0 0 0 auto}
-body.split #pageTop .pgback .ezbtn{border:0;background:transparent;color:var(--sightline-ink);padding:0 6px;font-weight:500}
+body.split #pageTop .pgbar{display:contents}
+body.split #pageTop .pgback{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;gap:8px 12px;margin:0;padding:10px 22px 0;color:var(--sightline-past-ink)}
+body.split #pageTop .pgback :is(.ezbtn,.ezlink){color:var(--sightline-past-ink)}
+body.split #pageTop .pgback .ezbtn{border:1.5px solid currentColor;background:transparent}
+body.split #pageTop .ezslab{grid-column:1;grid-row:2;padding-top:8px}
+body.split #pageTop .pgside{grid-column:2;grid-row:1/3;align-self:end;justify-content:flex-start;padding:10px 22px}
+.tltools{display:flex;flex-wrap:wrap;gap:8px}
+body.split :is(.ez,.pl) select.ezbtn.second{appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 19px) 52%,calc(100% - 13px) 52%;background-repeat:no-repeat}
 .tlchips{display:flex;flex-wrap:wrap;gap:4px}
 body.split .tlchips .ezbtn{border:0;background:transparent;color:var(--sightline-ink);padding:0 11px;font-weight:500}
 body.split .tlchips .ezbtn:hover{text-decoration:underline;text-underline-offset:4px}
@@ -2320,7 +2329,6 @@ body.split #tlEasy.ez{background:var(--sightline-page);min-height:0}
 .tl2{container-type:inline-size;position:relative;--nm:222px;--pad:22px;isolation:isolate;
   background:linear-gradient(90deg,var(--sightline-past) var(--split),var(--sightline-page) var(--split))}
 .tl2::after{content:"";position:absolute;left:calc(var(--split) - 1.5px);top:0;bottom:0;width:3px;background:var(--now);pointer-events:none;z-index:2;box-shadow:0 0 0 1px light-dark(var(--on-now),transparent)}
-.tl2 .tltools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px var(--pad) 0 calc(var(--split) + 12px)}
 .tl2 .tlax{position:relative;height:30px}
 .tl2 .tlax span{position:absolute;top:6px;white-space:nowrap;font-size:14px;color:var(--sightline-past-muted);transform:translateX(-50%)}
 .tl2 .tlax span.fwd{color:var(--sightline-muted)}
@@ -2364,10 +2372,10 @@ body.split #tlEasy.ez{background:var(--sightline-page);min-height:0}
 .tl2 .tlrow .pt{position:absolute;left:calc(var(--pad) + var(--nm));right:calc(100% - var(--split));top:0;bottom:0;overflow:hidden}
 .tl2 .tlrow .ft{position:absolute;left:var(--split);right:0;top:0;bottom:0;overflow:hidden}
 .tl2 i.b{position:absolute;display:block;top:11px;height:14px;box-sizing:border-box;min-width:3px}
-.tl2 .pt i.b{right:0;top:23px;height:7px;background:var(--sightline-bar)}
+.tl2 .pt i.b{right:0;top:14px;height:8px;background:var(--sightline-bar)}
 .tl2 .pt i.b.cut{-webkit-mask-image:linear-gradient(90deg,transparent,var(--sightline-ink) 40px);mask-image:linear-gradient(90deg,transparent,var(--sightline-ink) 40px)}
 .tl2 .pt i.b.todo{top:11px;height:14px;background:none;border:2px solid var(--sightline-bar)}
-.tl2 .pt i.b.stuck{top:8px;height:14px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
+.tl2 .pt i.b.stuck{top:11px;height:14px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
 .tl2 .pt i.b.late{top:11px;height:14px;background:repeating-linear-gradient(90deg,var(--sightline-bar) 0 2px,transparent 2px 5px)}
 .tl2 .ft i.b.work{background:var(--sightline-outline)}
 .tl2 .ft i.b.todo{border:2px solid var(--sightline-outline)}
@@ -2396,10 +2404,10 @@ body.split .tl2 .ezitem.tldet{border:0;border-block:1px solid var(--sightline-pa
 .tl2 .tldet dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .tl2 .tldet .src{margin:0;font-size:14px;color:var(--sightline-past-muted)}.tl2 .tldet>div+div .src{color:var(--sightline-muted)}
 .tl2 .tldet .ezacts{margin:4px 0 0}
-.tl2 .tldet .tophd{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.tl2 .tldet>div:first-child{position:relative}.tl2 .tldet .tophd{position:absolute;right:var(--pad);top:8px}.tl2 .tldet>div:first-child>dl{padding-right:52px;min-height:44px}.tl2 .tldet:focus-visible{outline-offset:-3px}.tl2 .tldet .winx{font-size:26px}
 .tl2 .tldet .ezlist{margin:0;padding:0;list-style:none}.tl2 .tldet .ezlist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--sightline-rule);align-items:baseline}
 .tl2 .tldet .ezlist li .g{flex:1;min-width:0;display:flex;flex-direction:column}.tl2 .tldet .ezlist li .g>:first-child{border:0;background:none;padding:0;text-align:left;font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:24px;overflow-wrap:anywhere}
-.tl2 .tldet .ezlist .ezst{flex:none;min-width:112px;display:inline-flex;gap:6px;align-items:center;font-size:14px}.tl2 .tldet .ezlist .muted{color:var(--sightline-muted);font-size:14px}
+.tl2 .tldet .ezlist .ezst{flex:none;min-width:112px;display:inline-flex;gap:6px;align-items:center;font-size:14px}.tl2 .tldet .ezlist .muted{color:var(--sightline-muted);font-size:14px}.tl2 .tldet>div:first-child .ezlist .muted{color:var(--sightline-past-muted)}
 .tl2 .tldet .ezlist .e{font-size:14px;white-space:nowrap}
 .tlbody{padding:0 0 32px;display:flex;flex-direction:column}
 .tlbody>.tlnote{margin:0;padding:10px 22px;color:var(--sightline-muted);font-size:14px}
@@ -2432,6 +2440,9 @@ body.split #side .btn{font-size:14px}
 body.split #side input,body.split #side select,body.split #side textarea{border:1.5px solid var(--sightline-outline);background:var(--sightline-page)}
 body.split #side .jbox,body.split #side .sbox,body.split #side .box,body.split #side .card{border:0;border-top:1px solid var(--sightline-rule);border-radius:0;background:transparent;padding-inline:0}
 body.split .gantt .bar,body.split .gantt .tbar{border-radius:var(--rad)}
+body.split .gantt .today{z-index:0}body.split .gantt .track{z-index:1}      /* today's line passes behind the bars and their words */
+body.split .gantt .track:is(:hover,:focus-within){z-index:2}body.split .gantt .track:has(.dragging){z-index:3}
+body.split .gweek.tod,body.split .lgrid .hd.tod,body.split .lgrid .hd .nowtag,body.split .gday.tod b{color:var(--sightline-ink);font-weight:800}
 
 /* ---- one project ---- */
 body.split #boardsWs .ez.bd{background:var(--sightline-page);color:var(--sightline-ink)}
@@ -2454,7 +2465,7 @@ body.split #boardsWs .bdway #bdBack{border:1.5px solid currentColor;background:t
 .prj h1{font-size:clamp(32px,4.6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:8px 0 10px;overflow-wrap:anywhere;text-wrap:balance;outline:none}
 .prj h2{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0 0 8px}
 .prj h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:0;padding:8px 0}
-.prj h3 small{font-size:14px;font-weight:500}
+.prj h3 small{font-size:14px;font-weight:500}.prj .pr>div:first-child h3 small{color:var(--sightline-past-muted)}
 .prj p{margin:0}
 .prj .sub{font-size:14px;color:var(--sightline-past-muted)}
 .prj .pr>div+div .sub,.prj .pr>div+div .muted{color:var(--sightline-muted)}
@@ -2463,10 +2474,10 @@ body.split #boardsWs .bdway #bdBack{border:1.5px solid currentColor;background:t
 .prj .pst span{display:inline-flex;gap:8px;align-items:center}
 .prj .pbar{height:64px;position:relative}
 .prj .pbar i{position:absolute;display:block;box-sizing:border-box}
-.prj .pbar .had{top:38px;height:10px;background:var(--sightline-bar)}
-.prj .pbar .had.todo{top:30px;height:18px;background:none;border:2px solid var(--sightline-bar)}
-.prj .pbar .had.stuck{top:30px;height:18px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
-.prj .pbar .had.over{top:30px;height:18px;background:repeating-linear-gradient(90deg,var(--sightline-bar) 0 2px,transparent 2px 5px)}
+.prj .pbar .had{top:31px;height:10px;background:var(--sightline-bar)}
+.prj .pbar .had.todo{top:27px;height:18px;background:none;border:2px solid var(--sightline-bar)}
+.prj .pbar .had.stuck{top:27px;height:18px;background:var(--now);box-shadow:inset 0 0 0 1.5px var(--on-now)}
+.prj .pbar .had.over{top:27px;height:18px;background:repeating-linear-gradient(90deg,var(--sightline-bar) 0 2px,transparent 2px 5px)}
 .prj .pbar .ahead{top:24px;height:24px;background:var(--sightline-outline)}
 .prj .pbar .ahead.todo{background:none;border:2px solid var(--sightline-outline)}
 .prj .pbar .ahead.worked{background:none;border:2px dashed var(--sightline-outline)}
@@ -2499,10 +2510,11 @@ body.split .prj .nowb .ezbtn.second{background:transparent;color:var(--on-now);b
 .prj ul.pl2 .bdf,.prj ul.pl2 .sub i{flex:none}
 .prj .ezlink{color:inherit;font-size:14px}
 .prj .strip{align-items:stretch}.prj .strip>div:first-child .pbar{margin-right:-22px}.prj .strip>div+div .pbar{margin-left:-22px}
-.prj .pbar .had.worked{background:none;border:2px dashed var(--sightline-bar);top:30px;height:18px}.prj .pbar .had.unk{background:none;border:2px dotted var(--sightline-bar);top:30px;height:18px}
+.prj .pbar .had.worked{background:none;border:2px dashed var(--sightline-bar);top:27px;height:18px}.prj .pbar .had.unk{background:none;border:2px dotted var(--sightline-bar);top:27px;height:18px}
 body.split #boardsWs .prj ul.pl2 button.bditem{background:transparent;border-radius:0;margin:0;padding:5px 0;min-height:44px;box-shadow:none}
 .prj .bdsay0{font-size:21px;font-weight:800;letter-spacing:-.025em;padding:10px 0 4px}
 .prj h3 small{margin-left:0}.prj .bdsec{margin:0}
+.prj .col section.one{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px}
 .prj .pacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 body.split .prj .ezbtn{display:inline-flex;align-items:center;justify-content:center}
 body.split .prj .ezbtn.second{color:inherit}
@@ -2516,22 +2528,25 @@ body.split .prj .ezbtn.second{color:inherit}
   body.split.newtop .top .brand{padding:0}
   body.split.newtop .eznav{order:5;width:100%}
   body.split.newtop .top .tools{order:2;margin-left:auto}
-  body.split.newtop .top .chip{order:3;margin:0}
+  body.split.newtop .top .chip{order:3;margin:0;align-self:center;flex-wrap:nowrap;align-items:center;align-content:center;white-space:nowrap;min-height:44px}
   body.split .eznav button,body.split .top .tools>.btn,body.split .top .tools>*>.btn,body.split .top #linked>.btn{color:var(--sightline-past-ink)}
   body.split .top #linked>.btn.primary{background:var(--sightline-past-ink);color:var(--sightline-past)}
   body.split.newtop .top .status{order:6;width:100%;color:var(--sightline-past-muted)}
   body.split .top .tools :focus-visible,body.split .eznav :focus-visible{outline-color:var(--sightline-past-ink)}
-  body.split.simple #banners:not(:empty){background:transparent}body.split.simple #banners::after{display:none}
-  body.split #pageTop{display:block;background:var(--sightline-past)}
+  body.split:is(.simple,.nobar) #banners:not(:empty){background:var(--sightline-past)}body.split:is(.simple,.nobar) #banners::after{display:none}
+  body.split.nobar #noticeLine{padding:0 14px 6px;max-width:none;font-size:13px}
+  body.split #pageTop{display:flex;flex-direction:column;background:var(--sightline-past)}
   body.split #pageTop::after{display:none}
-  body.split #pageTop .pgbar{padding:0 10px 8px;color:var(--sightline-past-ink)}
-  body.split #pageTop .ezslab{padding:10px 14px 4px}
+  body.split #pageTop .pgback{order:-1;padding:6px 14px 0}
+  body.split #pageTop .pgside{padding:4px 14px 8px;gap:6px;color:var(--sightline-past-ink)}
+  body.split #pageTop .ezslab{padding:8px 14px 4px}
+  body.split .tltools{gap:4px}
+  body.split #pageTop .tltools .ezbtn{color:var(--sightline-past-ink);border-color:currentColor;padding:0 6px;font-size:14px}
+  body.split #pageTop .tltools select.ezbtn{padding-right:20px;background-position:calc(100% - 13px) 52%,calc(100% - 7px) 52%}
   body.split #pageTop .ezslab h1{font-size:22px}
-  body.split .tlchips .ezbtn,body.split #pageTop .pgback .ezbtn{color:var(--sightline-past-ink)}
+  body.split .tlchips .ezbtn{color:var(--sightline-past-ink)}
   body.split .tlchips .ezbtn[aria-pressed="true"]{background:var(--sightline-past-ink);color:var(--sightline-past)}
   .tl2{--pad:14px;--nm:0px}
-  .tl2 .tltools{position:relative;z-index:3;padding:8px var(--pad);justify-content:flex-start;background:var(--sightline-past);color:var(--sightline-past-ink)}
-  body.split .tl2 .tltools .ezbtn{color:var(--sightline-past-ink);border-color:currentColor;padding:0 10px;font-size:14px}
   .tl2 .ezrow>.nm{position:static;width:var(--split);min-height:24px;padding-left:var(--pad);box-sizing:border-box}
   .tl2 .lane{--o:calc(var(--splitw) - var(--pad));left:var(--pad)}
   .tl2 .tlg button{padding-left:var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-content:center;align-items:center}
@@ -2546,8 +2561,8 @@ body.split .prj .ezbtn.second{color:inherit}
   .tl2 .tlrow .nm{width:var(--split);padding-left:var(--pad);padding-bottom:22px}
   .tl2 .tlrow .pt{left:var(--pad)}
   .tl2 i.b{top:auto;bottom:6px;height:11px}
-  .tl2 .pt i.b{top:auto;bottom:6px;height:6px}
-  .tl2 .pt i.b.todo,.tl2 .pt i.b.stuck,.tl2 .pt i.b.late{top:auto;height:11px}
+  .tl2 .pt i.b{top:auto;bottom:8.5px;height:6px}
+  .tl2 .pt i.b.todo,.tl2 .pt i.b.stuck,.tl2 .pt i.b.late{top:auto;bottom:6px;height:11px}
   .tl2 .ft .rt{top:auto;bottom:20px}
   .tl2 .tldet{display:block;z-index:3}
   .tl2 .tlnote#tlStale{position:relative;z-index:3;margin:0!important;padding:8px 14px!important;background:var(--sightline-past);color:var(--sightline-past-ink)}
@@ -2565,12 +2580,13 @@ body.split .prj .ezbtn.second{color:inherit}
   body.split #boardsWs .bdway ol{max-width:none}
   .prj .pr>div:first-child{background:var(--sightline-past)}
   .prj .strip>div:first-child .pbar{margin-right:0}.prj .strip>div+div .pbar{margin-left:0}
-  .prj .pr>div{padding:0 14px}
-  .prj .pbar{height:44px}
-  .prj .pbar .had,.prj .pbar .had.todo,.prj .pbar .had.over,.prj .pbar .had.stuck{top:12px;height:14px}
+  .prj .pr>div,.prj .pr>div:first-child,.prj .pr>div+div{padding:0 14px}
+  .prj .strip>div:first-child{padding-left:14px!important}.prj .strip>div+div{padding-right:14px!important}
+  .prj .pbar{height:66px}
+  .prj .pbar .had,.prj .pbar .had.todo,.prj .pbar .had.over,.prj .pbar .had.stuck,.prj .pbar .had.worked,.prj .pbar .had.unk{top:26px;height:14px}
   .prj .pr>div+div .pbar{display:block}
-  .prj .pbar .ahead,.prj .pbar .ahead.likely{top:10px;height:18px}
-  .prj .pbar span{top:28px;font-size:14px}
+  .prj .pbar .ahead,.prj .pbar .ahead.likely{top:24px;height:18px}
+  .prj .pbar span{top:44px;font-size:14px}
   .prj .nowb{margin:0;border-radius:0;padding:20px 14px}
   .prj .pr>div+div.col{padding-top:14px}
   body.split #boardsWs .bdway{background:var(--sightline-past);padding:8px 14px;flex-wrap:wrap}
@@ -20040,6 +20056,10 @@ function moreKeys(e){
     if (sel && STAR_TYPES.includes(sel.type) && navFind(sel.type, sel.id)) toggleStar(sel.type, sel.id); else setStatus("Select something to star it. Press / to see your stars."); return true; }
   return false;
 }
+// Escape closes the details panel and goes back to what opened it, but never drops something typed there.
+const sideTyped = () => [...$("#side").querySelectorAll("textarea,input:not([type]),input[type=text]")].some(x=>x.unsent && x.value.trim());
+function sideShut(){ const s = sel; sel = null; render(true); if (s) document.querySelector(`[data-sel="${CSS.escape(s.type + ":" + s.id)}"]`)?.focus({preventScroll:true}); closePeek(); }     // focus alone must not open a hover card that takes the next Escape
+$("#side").addEventListener("input", e=>{ if (!e.target.dataset.typed) e.target.unsent = true; });     // data-typed fields save as you type
 function timeKey(){ if (UI.ws !== "timeline"){ setStatus("The time controls are on the Timeline."); return; } setTimeOpen(!UI.timeOpen); $("#timeSummary")?.focus(); }
 function hiddenDetailsKey(){ const b = $("#hsMore"); if (!b || $("#hiddenStrip").hidden){ setStatus("Nothing needs Details: the Timeline shows one reason or none."); return; } b.click(); $("#hsMore")?.focus(); }
 function showRunway(){ const f = sel && sel.type === "ms" ? $("#f-mrunway") : null; if (!f){ setStatus("Select a milestone to see what leads to it."); return; }
@@ -20049,6 +20069,7 @@ document.addEventListener("keydown", e=>{
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"") || document.activeElement?.isContentEditable || !!document.activeElement?.closest?.('[contenteditable]:not([contenteditable="false"])') || e.isComposing || e.keyCode === 229 || dlg.open || dd.open || !!document.querySelector("dialog[open]");
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (mod && k==="s"){ e.preventDefault(); flushEditing(); if (file.handle) save(); else $("#saveJson").click(); return; }
+  if (e.key === "Escape" && sel && !e.defaultPrevented && !e.isComposing && !document.querySelector("dialog[open]") && $("#side").contains(document.activeElement) && document.activeElement.matches("input,textarea") && !sideTyped()){ sideShut(); return; }
   if (typing) return;
   if (e.key !== "Escape" && e.target && e.target.closest && e.target.closest(".menu")) return;   // keys inside menus belong to the menu
   if (!mod && !e.altKey && e.key.length === 1 && UI.charKeys === false) return;   // single-key shortcuts switched off (Keyboard shortcuts page)
@@ -20088,7 +20109,7 @@ document.addEventListener("keydown", e=>{
   else if (e.key==="Escape" && !$("#peek").hidden){ closePeek(); }
   else if (e.key==="Escape" && !$("#notesMenu").hidden){ closeNotesMenu(true); }
   else if (e.key==="Escape" && !$("#showMenu").hidden){ closeShowMenu(true); }
-  else if (e.key==="Escape"){ if (!$("#filterPop").hidden) closeFilterPop(true); else if (!$("#viewMenu").hidden) closeViewMenu(true); else if (!addMenu.hidden) closeAddMenu(true); else if (!menu.hidden) closeMenu(true); else if (sel){ sel=null; render(true); } else if (present) setPresent(false); }
+  else if (e.key==="Escape"){ if (!$("#filterPop").hidden) closeFilterPop(true); else if (!$("#viewMenu").hidden) closeViewMenu(true); else if (!addMenu.hidden) closeAddMenu(true); else if (!menu.hidden) closeMenu(true); else if (ezSel && $("#ezItemClose")) ezClose(); else if (sel){ if (sideTyped()) setStatus("The panel stays open: what you typed isn't saved yet."); else sideShut(); } else if (present) setPresent(false); }
 });
 document.addEventListener("visibilitychange", ()=>{ if (document.hidden) flushPersist(); else checkSharedWhenReady(); });
 window.addEventListener("focus", checkSharedWhenReady);
@@ -20219,7 +20240,7 @@ function ezTrack(k, label, xs, D, W, o = {}){      // o: how many lines, whether
         ezRowOpen[k] ? "Show fewer" : `Show ${over.length} more${past ? ` that finish after ${fmtDay(ezFriday(D.z))}` : ""}${hot ? `, ${hot} needing a look` : ""}`) : null)); }
 function ezRedraw(focus){ renderEasy(); if (focus) document.querySelector(focus)?.focus({preventScroll:true}); }
 function ezPick(x){ const key = ezKey(x), same = ezSel && ezSel.key === key; ezSel = same ? null : {key, x}; ezRedraw(same ? `[data-ez="${CSS.escape(key)}"]` : null);
-  if (!same){ const el = $("#ezItemH"); if (el){ el.focus({preventScroll:true}); el.closest(".ezitem").scrollIntoView?.({block:"nearest", behavior:calmMotion() ? "auto" : "smooth"}); } } }
+  if (!same){ const el = $("#ezItemH"); if (el){ (el.classList.contains("vh") ? el.closest(".ezitem") : el).focus({preventScroll:true}); el.closest(".ezitem").scrollIntoView?.({block:"nearest", behavior:calmMotion() ? "auto" : "smooth"}); } } }
 const ezPickBar = id => { const b = barById(id); if (b) ezPick({kind:"bar", id, name:chartLabel(b), s:ezStart(b), e:ezEnd(b), src:sideOf(b, "bar"), b}); };
 function ezClose(){ const k = ezSel && ezSel.key; ezSel = null; ezRedraw(k ? `[data-ez="${CSS.escape(k)}"]` : null); }
 // The item again from the plan as it is now, so an edit, an undo or a new sync can't leave old words on screen.
@@ -20386,7 +20407,7 @@ function drawEasy(){
   else if (UI.ws === "timeline"){ if (tlSimple()) renderTlSimple(); else $("#tlEasy").replaceChildren(); }
   drawPageAsk(true); }
 // A redraw (a teammate's save, a sync) keeps what's focused and what's being typed in Ask.
-function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter", "fyIn", "fyAdd", "shIn", "shNote", "shFind", "bdName"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
+function renderEasyKept(){ const a = document.activeElement, root = $(isPaged() && a && a.closest("#pageAsk") ? "#pageAsk" : a && a.closest("#pgTools") ? "#pgTools" : "#ws-" + UI.ws), inIt = a && root.contains(a), at = inIt && ["ezAskIn", "tpFind", "tpStuck", "tpAfter", "fyIn", "fyAdd", "shIn", "shNote", "shFind", "bdName"].includes(a.id) ? [a.selectionStart, a.selectionEnd] : null;
   const attr = inIt && !a.id ? ["data-bd","data-fya","data-fyall","data-fyon","data-fypr","data-fygo","data-fykind","data-fyscope","data-shl","data-shon","data-shwho","data-shpick","data-tp","data-tpg","data-tpw","data-tpby","data-tpspan","data-tpall","data-tpd","data-tpneed","data-set","data-all","data-tlg","data-ez","data-next","data-need","data-more","data-rowon","data-page","data-outcome"].find(k=>a.hasAttribute(k)) : null, key = inIt ? a.id ? "#" + CSS.escape(a.id) : attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "" : "";
   renderEasy(); if (key){ const el = root.querySelector(key); if (el){ el.focus({preventScroll:true}); if (at) try { el.setSelectionRange(...at); } catch(e){} } } }
 // The page you're on, and how many questions wait on For you. Counting them reads the whole plan, so on other pages it's done once the page is drawn.
@@ -20560,7 +20581,7 @@ function pageSide(){      // what this page lets you switch, at the right of the
   if (UI.ws === "today"){ const me = meId(), mine = todayScope() === "me";
     out.push(pick("Whose work", one("tTeam", "Whole team", !mine, ()=>{ UI.todayScope = "team"; saveUI(); render(); }), one("tMe", me ? "Just mine" : "Just mine…", mine, ()=>{ if (!me){ whoAmI(null, ()=>{ UI.todayScope = "me"; saveUI(); render(); }); return; } UI.todayScope = "me"; saveUI(); render(); }))); }
   return chips ? [chips, ...out] : out; }
-let pageTopKey = "";
+let pageTopKey = "", tlTools = [];     // the simple Timeline's buttons sit beside its headline, in the page's top block
 function renderPageTop(){
   const top = $("#pageTop"), on = isPaged(); top.hidden = $("#pageAsk").hidden = !on;
   if (!on){ if (pageTopKey){ pageTopKey = ""; top.replaceChildren(); $("#pageAsk").replaceChildren(); } return; }
@@ -20572,7 +20593,7 @@ function renderPageTop(){
       h("div",{class:"pgback"}, to("pgToMore", "More", "more"), inSettings ? to("pgSettings", "Settings", "settings") : null,
         back ? h("button",{type:"button",class:"ezlink",id:"pgBack",title:"Put the page, filters, zoom and scroll back as they were before you went there",onclick:()=>backWhereIWas()}, "Back to where I was") : null),
       inEasy ? homeSwitch() : null,
-      h("div",{class:"pgside"}, ...pageSide())));
+      h("div",{class:"pgside"}, ...pageSide(), tlSimple() ? h("div",{class:"tltools",id:"pgTools"}, ...tlTools) : null)));
     if (id) $("#" + CSS.escape(id))?.focus({preventScroll:true}); }
   drawPageAsk(); }
 function drawPageAsk(force){ const box = $("#pageAsk"); if (!isPaged()) return; const key = `${ezAskNote}|${!!(AM && AM.dir)}`; if (!force && box.dataset.key === key && box.childElementCount) return;
@@ -20642,8 +20663,8 @@ function tlRow(b, G){
 function tlDetail(){
   const x = ezFresh(ezSel.x); if (!x){ ezSel = null; return null; } const b = x.b, F = tlForecast(b), from = tlEndFrom(b), u = updatesFor("bar:" + b.id)[0];
   const dl = rows => h("dl",{}, ...rows.filter(r=>r[1]).flatMap(([k, v])=>[h("dt",{}, k), h("dd",{}, v)]));
-  return h("div",{class:"ezitem tldet",role:"group","aria-labelledby":"ezItemH"},
-    h("div",{}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",tabindex:"-1"}, x.name), closeX({id:"ezItemClose",onclick:ezClose})),
+  return h("div",{class:"ezitem tldet",id:"ezItemBox",role:"group",tabindex:"-1","aria-labelledby":"ezItemH"},
+    h("div",{}, h("div",{class:"tophd"}, h("h2",{id:"ezItemH",class:"vh",tabindex:"-1"}, x.name), closeX({id:"ezItemClose",onclick:ezClose})),
       dl([["When", ezSpan(x.s, x.e)], ["Done", ezProgress(b)], ["Last update", u ? ezCut(u.text || "", 240) : ""]]), tlInside(b, y=>y.st[0] === "done", "done")),
     h("div",{}, dl([["Status", ezStatusEl(b)], ["Owner", ezNames(effOwnerIds(b))], ...ezWhy(b).map((w, i)=>[i ? "" : "Needs a look", w.text]),
         ["End date", `${fmtDay(x.e)}. ${TL_END[from]}`], ["Likely end", F.likely ? `${fmtDay(F.likely)}, worked out from effort` : ""], ["Estimate", F.none ? "No estimate yet" : ""], ["Source", ezSource(x.src)]]),
@@ -20656,7 +20677,7 @@ function drawOpening(){ const host = $("#ws-timeline"), on = UI.ws === "timeline
   const sk = ws => h("div",{class:"sk","aria-hidden":"true"}, ...ws.map(w=>h("i",{style:{width:w + "%"}})));
   host.prepend(h("div",{class:"spstate",id:"tlOpening",role:"status"}, h("div",{}, h("h2",{}, "Opening your plan"), sk([78, 61, 44, 61])), h("div",{}, sk([70, 55, 41, 55])))); }
 function renderTlSimple(){
-  const host = $("#tlEasy"); if (!ezProjects().length){ host.replaceChildren(h("div",{class:"ezbody"}, tlEmpty())); return; }
+  const host = $("#tlEasy"), mount = (...k) => { tlTools = k; $("#pgTools")?.replaceChildren(...k); }; if (!ezProjects().length){ mount(); host.replaceChildren(h("div",{class:"ezbody"}, tlEmpty())); return; }
   const {w} = tlSpan(), full = $("#ws-timeline").clientWidth || 1200, narrow = full <= 660, N = w * 7, split = narrow ? .46 : .42, room = narrow ? 70 : 140, dpx = Math.max(.5, (full * (1 - split) - room) / N);
   const t = todayDay(), R = fRangeDays(), back = Math.max(0, Math.floor((full * split - (narrow ? 14 : (full <= 900 ? 192 : 244))) / dpx)), a = t - back, z = t + N - 1, G = {t, N, back, dpx, room:full * (1 - split) - 12};
   const D = ezData(a, z, true), open = tlOpen(), seen = open.filter(b=>barVisible(b, UI.filter, R)), late = seen.filter(tlLate), stuck = seen.filter(isBlocked);
@@ -20703,11 +20724,11 @@ function renderTlSimple(){
   const choose = (id, label, list, val, set) => h("select",{class:"ezbtn sm second",id,"aria-label":label,onchange:e=>{ set(e.target.value); saveUI(); ezRedraw("#" + id); }}, ...list.map(([v, l])=>h("option",{value:v, selected:v === val}, l)));
   const cut = open.length - seen.length, nf = fCount(), sel = ezSel && ezSel.x.kind !== "bar" ? ezItem() : null;
   const key = (cls, words) => h("span",{class:"tlkey"}, h("i",{class:cls,"aria-hidden":"true"}), words);
-  host.replaceChildren(h("div",{class:"ezbody"}, h("div",{class:"tl2" + (stale ? " stale" : ""),id:"tlRows",style:{"--d":`calc((100cqw - var(--splitw) - ${room}px) / ${N})`}},
-    h("div",{class:"tltools"},
+  mount(
       h("button",{type:"button",class:"ezbtn sm" + (nf ? "" : " second"),id:"tlFilter","data-for":"filterBtn viewBtn","aria-haspopup":"dialog",onclick:e=>{ e.stopPropagation(); $("#filterPop").hidden ? openFilterPop() : closeFilterPop(); }}, nf ? `Filter (${nf})` : "Filter"),
       choose("tlBy", "Rows", [["lane", "By workstream"], ["person", "By person"]], by, v=>{ UI.tlBy = v; }), choose("tlWeeks", "Weeks ahead", TL_WEEKS, w, v=>{ UI.tlWeeks = +v; }),
-      h("button",{type:"button",class:"ezbtn second sm",id:"tlChart",title:"Every task and date, to move things around",onclick:()=>openTimeline("chart")}, "Full chart")),
+      h("button",{type:"button",class:"ezbtn second sm",id:"tlChart",title:"Every task and date, to move things around",onclick:()=>openTimeline("chart")}, "Full chart"));
+  host.replaceChildren(h("div",{class:"ezbody"}, h("div",{class:"tl2" + (stale ? " stale" : ""),id:"tlRows",style:{"--d":`calc((100cqw - var(--splitw) - ${room}px) / ${N})`}},
     stale ? h("p",{class:"tlnote",id:"tlStale",role:"status",style:{margin:"6px 0 0",padding:"0 22px 0 calc(var(--split) + 12px)"}}, `Jira's dates are from ${jiraAge()}. `, jiraDir ? h("button",{type:"button",class:"ezlink",id:"tlReload",onclick:async ()=>{ await readJiraDir(jiraDir); render(); }}, "Reload") : h("button",{type:"button",class:"ezlink",id:"tlReload",onclick:()=>openJiraSetup()}, "See the Jira connection")) : null,
     ax, sprintRow, dateRow, sel, ...blocks,
     !blocks.length ? h("p",{class:"tlnote",id:"tlNone",style:{padding:"16px 22px 16px calc(var(--split) + 12px)"}}, "No open projects to show in these weeks.") : null,
@@ -21643,7 +21664,7 @@ function bdProject(id, b, F){
     h("ul",{}, ...(allLook ? look : look.slice(0, 3)).map(x=>h("li",{}, x.go ? h("button",{type:"button","data-bd":x.key,onclick:x.go}, ezIcon(x.icon), h("span",{}, x.text)) : h("div",{}, ezIcon(x.icon), h("span",{}, x.text))))),
     allLook ? null : h("button",{type:"button",class:"ezlink","data-bd":"more:look",onclick:()=>{ bdOpenAll.look = true; bdRedraw(`[data-bd="${CSS.escape(look[3].key)}"]`); }}, `Show all ${look.length}`), acts()) : null;
   // the strip: one day scale for both sides, so a long past and a short future read as that
-  const ahead = Math.max(0, e - t, (T.likely || 0) - t), had = Math.max(0, t - s), span = Math.max(had / .42, ahead / .58, 14) * 1.12;
+  const ahead = Math.max(0, e - t, (T.likely || 0) - t), had = Math.max(0, t - s), span = Math.max(had / .42, ahead / .58, 14);
   const pw = n => Math.min(100, n / span / .42 * 100) + "%", aw = n => Math.min(100, n / span / .58 * 100) + "%";
   const kind = T.none ? " unk" : from === "worked" ? " worked" : "", past = [], fore = [], seg = (list, cls, css) => list.push(h("i",{class:cls,style:css}));
   if (s < t){
@@ -21651,7 +21672,8 @@ function bdProject(id, b, F){
     if (upTo > s) seg(past, "had" + (todo ? " todo" : "") + kind, {right:pw(t - upTo), width:pw(upTo - s)});
     if (late && t > upTo) seg(past, "had over", {right:"0px", width:pw(t - upTo)});
     if (stuck){ const since = b.blocked.since ? Math.max(s, Math.min(t - 1, isoToDay(String(b.blocked.since).slice(0, 10)))) : s; seg(past, "had stuck", {right:"0px", width:pw(Math.max(1, t - since))}); }
-    past.push(h("span",{style:had / span / .42 > .72 ? {left:"6px"} : {right:pw(had)}}, `${todo ? "Was to start" : "Started"} ${fmtDay(s)}`));
+    const began = `${todo ? "Was to start" : "Started"} ${fmtDay(s)}`;     // starts where its bar does; a short one keeps clear of the line
+    past.push(h("span",{style:{left:`max(0px, min(calc(100% - ${pw(had)}), calc(100% - ${began.length * .56 + .6}em)))`}}, began));
   }
   if (e >= t){
     const a = Math.max(s, t);
@@ -21662,7 +21684,7 @@ function bdProject(id, b, F){
   const endSay = r.done ? `Ended ${fmtDay(e)}` : late ? `${bdDays(t - e)} late, was due ${fmtDay(e)}` : `Ends ${fmtDay(e)}`;
   // a list of things that open; a long one shows a few
   const list = (k, title, items, few, empty) => { if (!items.length && !empty) return null; const all = !!bdOpenAll[k] || items.length <= few + 1, shown = all ? items.slice(0, BD_ALL) : items.slice(0, few);
-    return h("section",{class:"bdcol","aria-label":title}, h("h3",{}, title, items.length > 1 ? h("small",{}, items.length.toLocaleString("en-US")) : null),
+    return h("section",{class:"bdcol" + (items.length ? "" : " one"),"aria-label":title}, h("h3",{}, title, items.length > 1 ? h("small",{}, items.length.toLocaleString("en-US")) : null),
       items.length ? h("ul",{class:"pl2"}, ...shown.map(o=>h("li",{}, h("button",{type:"button",class:"bditem","data-bd":o.key,onclick:o.go}, h("b",{}, o.name), h("span",{class:"sub"}, o.face || null, h("span",{}, o.say)))))) : h("p",{class:"muted"}, empty),
       all ? items.length > BD_ALL ? h("p",{class:"muted"}, `and ${(items.length - BD_ALL).toLocaleString("en-US")} more. `, h("button",{type:"button",class:"ezlink","data-bd":"plan:" + k,onclick:()=>goWs("theplan")}, "The plan has them all")) : null
         : h("button",{type:"button",class:"ezlink","data-bd":"more:" + k,onclick:()=>{ bdOpenAll[k] = true; bdRedraw(`[data-bd="${CSS.escape(items[few].key)}"]`); }}, `Show all ${items.length.toLocaleString("en-US")}`)); };
