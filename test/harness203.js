@@ -50,11 +50,13 @@ async function open({ui, hash, plan, jira} = {}){
   await sec("L", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(10)]}), jira:JIRA}), kept = p.ev("JSON.stringify(planOfRecord(S))"); p.ev("goWs('today')"); p.ev("goPart('tab-timeline')");
     ok("L1 the Timeline opens on the simple view", p.ev("tlSimple()") === true && !p.$("#tlEasy").hidden && p.$("#ws-timeline > .layout").hidden);
-    ok("L2 the headline says how many projects are late", /^10 projects are late$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
-    ok("L3 a row per workstream, with its projects and how many are late", p.$$("#tlRows [data-row^='l-']").length === 2 && /7 projects, 5 late/.test(p.text("#tlRows [data-row='l-l1']")), p.text("#tlRows [data-row='l-l1'] .nm"));
-    const lines = () => new Set(p.$$("#tlRows [data-row='l-l1'] .ezit").map(b=>b.style.top)).size;
-    ok("L4 a workstream takes three lines at most, and says how many more there are", lines() <= 3 && /Show \d+ more/.test(p.text("#tlRows [data-row='l-l1'] .ezmore")), p.text("#tlRows [data-row='l-l1'] .ezmore"));
-    p.$("#tlRows [data-row='l-l1'] .ezmore").click(); ok("L5 …which open them all", p.$$("#tlRows [data-row='l-l1'] .ezit").length === 7, p.$$("#tlRows [data-row='l-l1'] .ezit").length);
+    ok("L2 the headline says what's stuck and late", /^1 stuck, 10 late$/.test(p.text("#pageTop h1")), p.text("#pageTop h1"));
+    ok("L3 a group per workstream, with its projects and how many are late", p.$$("#tlRows [data-row^='l-']").length === 2 && /7 projects, (\d+ stuck, )?5 late/.test(p.text("#tlRows [data-row='l-l1']")), p.text("#tlRows [data-row='l-l1'] .tlg"));
+    ok("L4 each project has its own line", p.$$("#tlRows [data-row='l-l1'] .ezit").length === 7 && !p.$("#tlRows [data-row='l-l1'] .ezmore"), p.$$("#tlRows [data-row='l-l1'] .ezit").length);
+    const big = await open({plan:PLAN({lanes:two, bars:[...PLAN().bars, ...many(30)]}), jira:JIRA}); big.ev("goWs('today')"); big.ev("goPart('tab-timeline')");
+    const shown = () => big.$$("#tlRows [data-row='l-l1'] .ezit").length, more = big.text("#tlRows [data-row='l-l1'] .ezmore"), all = Number((/(\d+) in all/.exec(more) || [0, 0])[1]);
+    ok("L5 a long workstream shows ten and says how many more there are", shown() === 10 && /Show \d+ more, \d+ in all/.test(more), shown() + " " + more);
+    big.$("#tlRows [data-row='l-l1'] .ezmore").click(); ok("L5a …which opens them all", shown() === all && all > 10, shown());
     p.$("#tlLate").click(); ok("L6 Late shows only the late ones", p.$$("#tlRows .ezit").length > 0 && p.$$("#tlRows .ezit").every(b=>/Project number/.test(b.textContent)) && p.$("#tlLate").getAttribute("aria-pressed") === "true"); p.$("#tlLate").click();
     const by = p.$("#tlBy"); by.value = "person"; by.dispatchEvent(new p.w.Event("change")); ok("L7 rows can be people", p.$$("#tlRows [data-row^='p-']").length === 2 && p.ev("UI.tlBy") === "person"); p.ev("UI.tlBy = 'lane'; render()");
     p.$$("#tlRows .ezit").find(b=>/Search relevance/.test(b.textContent)).click(); ok("L8 pressing a project shows it in place", /Search relevance/.test(p.text("#ezItemH")) && p.ev("tlSimple()") === true && p.ev("sel") === null);
@@ -71,6 +73,40 @@ async function open({ui, hash, plan, jira} = {}){
     const inside = q.ev(`(b => { const el = tlInside(b); return el ? [...el.querySelectorAll("li .g > :first-child")].map(x=>x.textContent) : []; })(S.bars.find(b=>b.id === "${par.id}"))`);
     ok("L15a a story that's already a piece of the project is listed once", inside.filter(x=>/Leaf for a story|Story twenty$/.test(x)).length === 1 && inside.includes("Story twenty-one"), inside.join(" | "));
     ok("L16 no page errors", !p.w.errs.length && !e.w.errs.length, p.w.errs.concat(e.w.errs).join());
+  });
+  await sec("E", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA}); p.ev("goWs('today')"); p.ev("goPart('tab-timeline')");
+    const esc = (el = p.d.activeElement) => el.dispatchEvent(new p.w.KeyboardEvent("keydown", {key:"Escape", bubbles:true, cancelable:true})), row = () => p.$$("#tlRows .tlrow").find(b=>/Search relevance/.test(b.textContent));
+    ok("E1 the Timeline's buttons and the way back are in the page's top block", !!p.$("#pageTop #pgTools #tlBy") && !!p.$("#pageTop #pgToMore"));
+    if (p.$("#tlBy")) p.$("#tlBy").focus(); p.ev("renderEasyKept()"); ok("E2 ...and a redraw keeps focus on them", !!p.$("#pgTools") && p.d.activeElement.id === "tlBy", p.d.activeElement.id);
+    row().click(); ok("E3 the details say the name to a screen reader only, and take focus", p.$("#ezItemH").classList.contains("vh") && p.d.activeElement.id === "ezItemBox", p.d.activeElement.id);
+    p.ev("renderEasyKept()"); ok("E4 ...and a redraw keeps it there", p.d.activeElement.id === "ezItemBox", p.d.activeElement.id);
+    esc(); ok("E5 Escape closes them and goes back to the row", !p.$(".tldet") && p.d.activeElement === row(), p.d.activeElement.className);
+    p.$("#tlChart").click(); p.ev("select('bar','b1')"); const bar = () => p.$('#gantt [data-sel="bar:b1"]');
+    const box = p.d.createElement("textarea"); p.$("#side").append(box); box.value = "half a thought"; box.dispatchEvent(new p.w.Event("input", {bubbles:true}));
+    p.d.activeElement.blur(); esc(p.d.body); ok("E6 Escape leaves a panel open while something is typed in it", p.ev("!!sel") === true && box.isConnected);
+    box.value = ""; box.focus(); esc(); ok("E7 ...and closes it once there's nothing to lose, back to what opened it", p.ev("sel") === null && p.d.activeElement === bar(), p.d.activeElement.className);
+    ok("E8 no page errors", !p.w.errs.length, p.w.errs.join());
+  });
+  await sec("F", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA});
+    const put = names => p.ev(`(()=>{ const b = barById("b1"); b.tasks = ${JSON.stringify(names)}.map((label, i)=>({id:"tn" + i, label, start:S.meta.start, days:1, owners:[], jira:"", status:"notstarted"})); render(); goWs("boards"); bdPath = []; bdIn("bar:b1"); })()`);
+    const rows = () => p.$$("#boardsWs .prj .bditem b").filter(x=>/docs|copy/.test(x.textContent));
+    put(["Shared name: docs", "Shared name: copy"]);
+    ok("F1 a start every row has is left off the screen", rows().length === 2 && rows().every(x=>x.querySelector(".vh")?.textContent === "Shared name: "), rows().map(x=>x.innerHTML).join("|"));
+    ok("F2 ...and the whole name stays for screen readers and on hover", rows().every(x=>x.textContent.startsWith("Shared name: ") && x.title === x.textContent));
+    put(["Shared name: docs", "Other: copy"]);
+    ok("F3 rows that don't share one keep their whole names", rows().length === 2 && rows().every(x=>!x.querySelector(".vh") && !x.title), rows().map(x=>x.innerHTML).join("|"));
+  });
+  await sec("G", async()=>{
+    const p = await open({plan:PLAN({lanes:two}), jira:JIRA});
+    const now = () => p.d.body.classList.contains("now");
+    p.ev("goWs('today')"); ok("G1 a page with no past and future draws no header line", !now() && p.d.body.classList.contains("split"));
+    p.ev("goPart('tab-timeline')"); ok("G2 the simple Timeline draws it", now(), p.d.body.className);
+    p.$("#tlChart").click(); ok("G3 the full chart draws its own today line instead, with the days behind it washed", !now() && !!p.$("#gantt .pastwash") && !!p.$("#gantt .today"), p.d.body.className);
+    p.ev("goWs('upcoming')"); ok("G4 Coming up washes the days behind today and keeps the today line", !!p.$("#upcomingWs .ezrow .t>b.ezpast") && !!p.$("#upcomingWs .ezrow .t>i"));
+    p.ev("goWs('theplan')"); ok("G5 ...and so does The plan", !!p.$("#theplanWs .tpback i.past"));
+    ok("G6 no page errors", !p.w.errs.length, p.w.errs.join());
   });
   await sec("T", async()=>{
     const p = await open({plan:PLAN({lanes:two, bars:many(12)})}); p.ev("UI.todayScope = 'team'; goWs('today')");

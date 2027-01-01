@@ -39,22 +39,22 @@ async function page(opts = {}){
     const decl = (selRe, prop) => rules.filter(r=>selRe.test(r.sel)).map(r=>(new RegExp(`(?:^|[;{\\s])${prop}:\\s*([^;}]+)`).exec(r.text) || [])[1]).filter(Boolean);
 
     // ---- type ----
-    ok("T1 the interface font is Rethink Sans, embedded, with tabular figures", /--font-ui:\s*"Rethink Sans"/.test(css) && /@font-face\{font-family:"Rethink Sans"[^}]*src:url\(data:font\/woff2;base64,/.test(css.replace(/\s+/g, " ").replace(/: /g, ":")) && decl(/^body$/, "font-variant-numeric").includes("tabular-nums"));
+    ok("T1 the interface font is Schibsted Grotesk, embedded, with tabular figures", /--font-ui:\s*"Schibsted Grotesk"/.test(css) && /@font-face\{font-family:"Schibsted Grotesk"[^}]*src:url\(data:font\/woff2;base64,/.test(css.replace(/\s+/g, " ").replace(/: /g, ":")) && decl(/^body$/, "font-variant-numeric").includes("tabular-nums"));
     ok("T1 …and nothing names IBM Plex or a font server", !/IBM Plex/.test(html) && !/fonts\.(googleapis|gstatic)\.com/.test(html));
-    ok("T2 one family for the words and one for headlines: no third font is embedded, and nothing asks for a width it doesn't have", [...new Set((css.match(/@font-face\s*\{\s*font-family:\s*"[^"]+"/g) || []).map(x=>x.split('"')[1]))].sort().join() === "Fraunces Headline,Rethink Sans" && /--font-head:\s*"Fraunces Headline"/.test(css) && !rules.some(r=>/font-stretch/.test(r.text) && !/normal/.test(r.text)));
-    ok("T2 the label fit is measured in the same face", /\$\{tsSize\(11\)\}px "Rethink Sans"/.test(html));
+    ok("T2 one font: no other is embedded, headlines use it too, and nothing asks for a width it doesn't have", [...new Set((css.match(/@font-face\s*\{\s*font-family:\s*"[^"]+"/g) || []).map(x=>x.split('"')[1]))].sort().join() === "Schibsted Grotesk" && /--font-head:\s*"Schibsted Grotesk"/.test(css) && !rules.some(r=>/font-stretch/.test(r.text) && !/normal/.test(r.text)));
+    ok("T2 the label fit is measured in the same face", /\$\{tsSize\(11\)\}px "Schibsted Grotesk"/.test(html));
     // ---- Color blocks: one look on every page ----
     ok("B1 every corner comes from the shared sizes: a circle, a switcher tile (10px), or --rad, --rad-card or --rad-ctl", !rules.some(r=>/border-radius:\s*(?!\s|0|50%|10px|inherit|var\(--rad(-card|-ctl)?\))[^;}]/.test(r.text)), rules.filter(r=>/border-radius:\s*(?!\s|0|50%|10px|inherit|var\(--rad(-card|-ctl)?\))[^;}]/.test(r.text)).slice(0, 3).map(r=>r.sel).join(" | "));
-    ok("B2 the top bar is the olive block on every page, not only the simple ones", rules.some(r=>/(^|, )\.top(,|$)/.test(r.sel) && /background:\s*var\(--brand\)/.test(r.text)) && (css.match(/--brand:\s*#3f6212/g) || []).length === 3);
+    ok("B2 the top bar is the past color on every page, and no olive is left", rules.some(r=>/^body\.split\.newtop \.top$/.test(r.sel) && /background:\s*var\(--sightline-past\)/.test(r.text)) && !/#3f6212/i.test(css));
     ok("B3 a warning is the solid black bar", rules.some(r=>/^\.banner\.bad, \.banner\.warn$/.test(r.sel) && /background:\s*var\(--ink\)/.test(r.text)));
     ok("B4 no page writes a missing part as the word null", (()=>{ const out = []; for (const id of ["tab-today", "tab-timeline", "tab-list", "tab-people", "delivery-snapshots", "delivery-activity", "delivery-status", "delivery-risks", "tab-roadmap", "tab-standup"]){ d.getElementById(id).click(); const t = d.createTreeWalker(d.body, 4); while (t.nextNode()) if (/^(null|undefined|false)$/.test(t.currentNode.data)) out.push(id); } ev('goWs("timeline")'); return !out.length || out.join(); })() === true);
     ok("T3 code-like text (Jira keys, commands, key hints) uses the system monospace", /--font-code:\s*ui-monospace/.test(css) && decl(/^\.jkey$/, "font-family").some(v=>/var\(--font-code\)/.test(v)) && decl(/^\.jcmd$/, "font-family").some(v=>/var\(--font-code\)/.test(v)));
 
     // ---- tokens ----
     const tokens = ["--track", "--edge", "--hov", "--prs", "--lift", "--ring", "--state", "--fast"];
-    const blocks = css.split(/@media \(prefers-color-scheme:\s*dark\)|:root\[data-theme="dark"\]\{/);
-    ok("K1 one set of state tokens on :root", tokens.every(t=>new RegExp(t + ":").test(blocks[0])));
-    ok("K1 …with dark values in both dark blocks (the system setting and the switch)", ["--track", "--edge", "--hov", "--prs", "--lift"].every(t=>(css.match(new RegExp(t + ":", "g")) || []).length >= 3));
+
+    ok("K1 one set of state tokens on :root", tokens.every(t=>new RegExp("^:root\\{[^}]*" + t + ":", "m").test(css)), tokens.filter(t=>!new RegExp("^:root\\{[^}]*" + t + ":", "m").test(css)).join());
+    ok("K1 …with dark values from one source: light-dark() colors, and the switch sets the color scheme", ["--sightline-past", "--sightline-page", "--sightline-ink", "--sightline-rule"].every(t=>new RegExp(t + ":\\s*light-dark\\(").test(css)) && /:root\[data-theme="dark"\]\{color-scheme:dark\}/.test(css.replace(/\s+/g, "").replace("color-scheme:dark}", "color-scheme:dark}")));
 
     // ---- the broken corners and the dead hover ----
     const seg = decl(/^\.seg$/, "overflow"), segBorder = decl(/^\.seg$/, "border");

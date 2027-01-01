@@ -1,0 +1,16 @@
+{
+  "family": "Schibsted Grotesk",
+  "version": "cut from google/fonts, as shipped in Flightdeck",
+  "license": "SIL Open Font License 1.1 (OFL-schibsted-grotesk.txt)",
+  "source": "https://github.com/schibsted/schibsted-grotesk",
+  "weight": "400 900",
+  "stretch": "100%",
+  "files": [
+    {
+      "file": "schibsted-grotesk.woff2",
+      "style": "normal",
+      "unicodeRange": "U+0000-024F, U+02B9-02DC, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2190-2199, U+2212, U+FEFF, U+FFFD",
+      "sha256": "db6f1cca12d61f7f31249a35b226d7f5b85b51b492d9d23f3ce0b96920d41564"
+    }
+  ]
+}

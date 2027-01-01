@@ -6,7 +6,7 @@ const path = require("path");
 let pw; try { pw = require(process.env.PLAYWRIGHT || "playwright"); } catch(e){ console.log("FAIL  Playwright isn't installed. Run npm ci, then npx playwright install chromium (or set PLAYWRIGHT)."); console.log("\n0/1 passed"); process.exit(1); }
 const HTML = process.env.SIGHTLINE_HTML || path.join(__dirname, "..", "dist", "sightline.html");
 const R = []; const ok = (n, c, x = "") => R.push(`${c ? "PASS" : "FAIL"}  ${n}${x !== "" ? "  (" + String(x).slice(0, 400) + ")" : ""}`);
-setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 170000).unref();
+setTimeout(()=>{ console.log(R.join("\n")); console.log("TIMEOUT"); process.exit(1); }, 280000).unref();
 
 const WHO = ["Avery Stone-Harrington Featherington", "Blake Rivera", "Casey Nguyen", "Morgan Lee"];
 const make = () => ({meta:{title:"A sample plan with a very long name for every team in every country we work in", start:"2026-09-21", weeks:40, sprintWeeks:2, planId:"p-t"},
@@ -30,12 +30,12 @@ const WINDOWS = [["Help", "openHelp()"], ["What's new", "document.getElementById
 // outlined button that closes a window or panel, and ROWX, the quiet one that removes (or moves) one row of a table or
 // list: no outline until the pointer or the keyboard is on it.
 const FAMILY = ".btn,.ezbtn,.sdbtn,.seg button,.tpseg button,.qchip,.tchip,.rn-chip,.qst,.qopen,.fyans", LINKS = ".linkish,.ezlink", CLOSE = ".winx", ROWX = ".x";
-const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.top .chip,#addMenu button,#helpNav button,li > button,.bdrib,.bdwk,.bdrib *,.bdwk *,.bdwho *,.bdcard,.bdlook,.bdrow,.bdttl,.bdtab,.late,.now,.dial,.ezit,.ezp,.tpnm,.tplook,.tptile,.tpdt,.tpsp,.rn-item,.fhit,.fytile,.ps,.nm,.ps *,.nm *,.lgopen,.shl,.snh,.snk,.snhome,.snpinx,.ox,.oopt,.vact,#gantt *,.gantt *,#side *:not(.winx),.sidestar,.lg-tg";
+const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.top .chip,#addMenu button,#helpNav button,li > button,.bdrib,.bdwk,.bdrib *,.bdwk *,.bdwho *,.bdcard,.bdlook,.bdrow,.bdttl,.bdtab,.late,.now,.dial,.ezit,.ezp,.tpnm,.tplook,.tptile,.tpdt,.tpsp,.rn-item,.fhit,.fytile,.ps,.nm,.ps *,.nm *,.lgopen,.shl,.snh,.snk,.snhome,.snpinx,.ox,.oopt,.vact,#gantt *,.gantt *,#side *:not(.winx),.sidestar,.lg-tg,.tlg button";
 
 (async()=>{
   const b = await pw.chromium.launch(), errs = [];
-  const open = async (w, h) => { const p = await (await b.newContext({viewport:{width:w, height:h}, reducedMotion:"reduce", hasTouch:w < 700})).newPage(); p.on("pageerror", e=>errs.push(String(e)));
-    await p.clock.setFixedTime(new Date("2026-10-15T12:00:00")); await p.goto("file://" + HTML); await p.waitForTimeout(400);
+  const open = async (w, h, day = "2026-10-15") => { const p = await (await b.newContext({viewport:{width:w, height:h}, reducedMotion:"reduce", hasTouch:w < 700})).newPage(); p.on("pageerror", e=>errs.push(String(e)));
+    await p.clock.setFixedTime(new Date(day + "T12:00:00")); await p.goto("file://" + HTML); await p.waitForTimeout(400);
     await p.evaluate(t=>{ askWhoOnStart = ()=>{}; stopAuto(); S = normalize(JSON.parse(t), false); resetHistory(); setMe("p0"); UI.todayScope = "team"; UI.noWelcome = true; goWs("boards"); render(); }, JSON.stringify(make())); return p; };
   const go = async (p, id) => { await p.evaluate(id=>{ sel = null; if (["boards","theplan","foryou","more","share","upcoming","projects","team"].includes(id)) goWs(id); else if (id === "cap-load" || id === "cap-forecast") goCap(id.slice(4)); else document.getElementById(id).click(); render(); window.scrollTo(0, 0); }, id); await p.waitForTimeout(40); };
   const stray = (p, where) => p.evaluate(([where, FAMILY, LINKS, CLOSE, ROWX, NOT])=>{ const out = [];
@@ -43,10 +43,12 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       if (!e.checkVisibility({visibilityProperty:true}) || !e.getBoundingClientRect().width || e.closest("[inert],.bdmini")) continue;
       const s = getComputedStyle(e), r = e.getBoundingClientRect(), say = `${where}: ${e.id || e.className || (e.textContent || "").trim().slice(0, 20)} <${e.parentElement.className || e.parentElement.id}>`+(e.id||e.className?"":` in ${e.parentElement.className || e.parentElement.id}`), tall = r.height >= 43.5;
       const circle = tall && r.width >= 43.5 && s.borderTopLeftRadius === "50%", ring = s.borderTopStyle === "solid" && s.borderTopWidth === "2px" && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.borderTopColor);
-      if (e.matches(CLOSE)){ if (!circle || !ring) out.push(say + " isn't the outlined round close"); continue; }
-      if (e.matches(ROWX)){ if (!circle || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
+      if (e.matches(CLOSE)){ const split = document.body.classList.contains("split"), square = split && tall && r.width >= 43.5 && s.borderTopLeftRadius === "6px" && s.borderTopStyle === "solid" && parseFloat(s.borderTopWidth) >= 1;      // square like every other button there
+        if (split ? !square : !circle || !ring) out.push(say + " isn't the outlined close"); continue; }
+      if (e.matches(ROWX)){ const shape = document.body.classList.contains("split") ? tall && r.width >= 43.5 && s.borderTopLeftRadius === "6px" : circle; if (!shape || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
       if (e.matches(FAMILY)){ const solid = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor), line = s.borderTopStyle === "solid" && s.borderTopWidth === "2px", bare = e.closest(".top");
-        if (!tall || s.borderTopLeftRadius !== "22px" || !(solid || line || bare)) out.push(`${say} h=${Math.round(r.height)} r=${s.borderTopLeftRadius} b=${s.borderTopStyle} ${s.borderTopWidth}`); continue; }
+        const split = document.body.classList.contains("split");      // screens in the Split look have 6px corners and quiet tools (DESIGN.md)
+        if (!tall || s.borderTopLeftRadius !== (split ? "6px" : "22px") || !(solid || line || bare || split)) out.push(`${say} h=${Math.round(r.height)} r=${s.borderTopLeftRadius} b=${s.borderTopStyle} ${s.borderTopWidth}`); continue; }
       if (e.matches(NOT)) continue;
       if (e.matches(LINKS)){ if (!tall) out.push(`${say} h=${Math.round(r.height)}`); continue; }
       out.push(say + " is outside the family");
@@ -99,11 +101,11 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
           const box = [...document.querySelectorAll("dialog[open]")].pop() || (what === "the side menu" ? document.querySelector("#navToggle").closest("nav, aside, div:not(.snbar)") : what === "a project's details" ? document.querySelector("#theplanWs") : document.querySelector("#side")); if (!box) return ["no window"];
           const closers = [...box.querySelectorAll("button")].filter(vis).filter(e=>!e.matches(".ox,.x")).filter(e=>/^close\b/i.test(e.getAttribute("aria-label") || "") || /^(close|×|✕)$/i.test(e.textContent.trim()));
           if (!closers.length) return ["nothing closes it"];
-          return closers.filter(e=>{ const r = e.getBoundingClientRect(); return !(e.matches(".winx") && r.width >= 43.5 && r.height >= 43.5 && getComputedStyle(e).borderTopLeftRadius === "50%"); }).map(e=>(e.id || e.textContent.trim()) + " isn't the round one"); }, what);
+          return closers.filter(e=>{ const r = e.getBoundingClientRect(); return !(e.matches(".winx") && r.width >= 43.5 && r.height >= 43.5 && getComputedStyle(e).borderTopLeftRadius === (document.body.classList.contains("split") ? "6px" : "50%")); }).map(e=>(e.id || e.textContent.trim()) + " isn't the shared one"); }, what);
         if (c.length) shut.push(`${what}: ${c[0]}`);
         odd.push(...await stray(p, what));
       }
-      ok(`${name}: windows and panels close with the one round button`, !shut.length, shut.join(" | "));
+      ok(`${name}: windows and panels close with the one shared button`, !shut.length, shut.join(" | "));
       await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closeFind(); showNav(false); });
       for (const [what, how] of [["the start window", "openStartWith()"], ["other tools", "openOtherTools()"], ["pasting changes", "openPasteChanges()"], ["capture", "openCapture()"], ["a new project", "openNewProject()"], ["your menu", "if (document.getElementById('meBtn').checkVisibility()) document.getElementById('meBtn').click(); else { goWs('more'); document.getElementById('ph-meBtn').click(); }"]]){
         await p.evaluate(()=>{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); goWs("boards"); });
@@ -137,6 +139,86 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
           ok(`phone: ${what} opens from More, all on the screen`, r.w > 0 && r.l >= 0 && r.r <= w && r.t >= 0 && r.b <= h + 1, JSON.stringify(r)); await p.keyboard.press("Escape");
         }
       }
+      await p.context().close();
+    }
+    // the Split look: the Timeline and one project
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900]]){
+      const p = await open(w, h); await p.evaluate(()=>openTimeline("projects")); await p.waitForTimeout(300);
+      const t = await p.evaluate(()=>{ const box = e => e.getBoundingClientRect(), tools = [...document.querySelectorAll("#pgTools > *")].map(box), h1 = box(document.querySelector("#pageTop h1")), back = box(document.querySelector("#pgToMore")), cs = getComputedStyle(document.body);
+        const centers = [...document.querySelectorAll("#tlRows .tlrow")].flatMap(r=>{ const a = r.querySelector(".pt i.b:not(.stuck)"), z = r.querySelector(".ft i.b"); return a && z ? [Math.abs(box(a).top + box(a).height / 2 - box(z).top - box(z).height / 2)] : []; });
+        const by = getComputedStyle(document.querySelector("#tlBy")).backgroundImage, weeks = getComputedStyle(document.querySelector("#tlWeeks")).backgroundImage;
+        return {tools:tools.map(r=>({t:Math.round(r.top), l:r.left})), h1r:h1.right, h1b:h1.bottom, h1t:h1.top, back:{l:back.left, b:back.bottom}, pad:cs.paddingLeft + cs.paddingTop, n:centers.length, off:Math.max(0, ...centers), arrows:[by, weeks].every(x=>x.includes("gradient"))}; });
+      ok(`${name}: the Timeline has no outer margin, and the way back is top left, above the headline`, t.pad === "0px0px" && t.back.l <= 24 && t.back.b <= t.h1t + 1, JSON.stringify([t.pad, t.back, t.h1t]));
+      ok(`${name}: the Timeline's four buttons are one row, ${w < 700 ? "under" : "beside"} the headline`, t.tools.length === 4 && new Set(t.tools.map(x=>x.t)).size === 1 && (w < 700 ? t.tools[0].t >= t.h1b : t.tools[0].l > t.h1r && t.tools[0].t < t.h1b + 20), JSON.stringify(t.tools));
+      ok(`${name}: the two menus have their arrow`, t.arrows);
+      ok(`${name}: a project's past and ahead bars share one center line`, t.n > 0 && t.off < 1.1, `${t.n} rows, ${t.off}`);
+      await p.evaluate(()=>{ goWs("boards"); bdPath = []; bdIn("bar:" + ezProjects().find(b=>effStatus(b) === "inprogress" && ezStart(b) < todayDay() && !b.owners?.length || effStatus(b) === "inprogress" && ezStart(b) < todayDay()).id); }); await p.waitForTimeout(300);
+      const q = await p.evaluate(()=>{ const box = e => e.getBoundingClientRect(), left = s => { const e = document.querySelector(s); return e ? Math.round(box(e).left) : null; }, had = document.querySelector(".prj .pbar .had"), label = document.querySelector(".prj .strip .pbar span"), tag = box(document.querySelector(".prj .ptag"));
+        return {edges:[left("#bdBack"), left(".prj h1"), left(".prj .pr.strip ~ .pr .bdsay0") ?? left(".prj .bdsay0"), left(".prj .col h3")], had:box(had).left, label:box(label).left, labelr:box(label).right, line:box(document.querySelector(".prj .strip>div:first-child")).right,
+          covered:[...document.querySelectorAll(".prj .pbar i")].some(i=>{ const r = box(i); return r.left < tag.right && r.right > tag.left && r.top < tag.bottom - 1 && r.bottom > tag.top + 1; })}; });
+      ok(`${name}: the start date sits where its bar does, on the past side, and the date tag covers no bar`, q.label >= 0 && (Math.abs(q.label - q.had) < 2 || q.label < q.had && Math.abs(q.labelr - q.line) < 16) && q.labelr <= q.line + 1 && !q.covered, JSON.stringify(q));
+      if (w < 700) ok("phone: the project page has one left edge", new Set(q.edges.filter(x=>x != null)).size === 1 && q.edges[0] === 14, q.edges.join());
+      await p.evaluate(()=>{ const b = ezProjects().find(x=>effStatus(x) === "inprogress"); b.owners = []; (b.tasks || []).forEach(t=>t.owners = []); render(); goWs("boards"); bdPath = []; bdIn("bar:" + b.id); }); await p.waitForTimeout(300);
+      const one = await p.evaluate(()=>{ const s = [...document.querySelectorAll(".prj section.one")].find(x=>/No owner yet/.test(x.textContent)); if (!s) return null; const mid = e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }; return Math.abs(mid(s.querySelector("h3")) - mid(s.querySelector("p"))); });
+      ok(`${name}: "Who's on it" with no owner is one line`, one != null && one < 6, one);
+      if (w < 700){ await p.context().close(); continue; }     // a phone's chart is too narrow to show a bar under the line
+      await p.evaluate(()=>openTimeline("chart")); await p.waitForTimeout(400);
+      const line = await p.evaluate(()=>{ const t = [...document.querySelectorAll("#gantt .today")].find(e=>e.getBoundingClientRect().height > 20); if (!t) return null; const x = t.getBoundingClientRect().left + 1.5; let over = 0, n = 0;
+        t.style.pointerEvents = "auto"; for (const bar of document.querySelectorAll("#gantt .bar")){ const r = bar.getBoundingClientRect(); if (r.left < x - 2 && r.right > x + 2 && r.top > 60 && r.bottom < innerHeight){ n++; if (document.elementFromPoint(x, r.top + r.height / 2) === t) over++; } } t.style.pointerEvents = ""; return {n, over}; });
+      ok(`${name}: on the full chart today's line passes behind the bars`, !!line && line.n > 0 && !line.over, JSON.stringify(line));
+      await p.context().close();
+    }
+    // the review of PR 215: each fix, as drawn
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900], ["wide", 1920, 1080]]){
+      const p = await open(w, h);
+      const tile = await p.evaluate(()=>{ S.milestones.push({id:"m-long", what:"Loyalty rewards, gift cards and the new checkout for every storefront", lane:S.lanes[0].id, at:(todayDay() + 6 - isoToDay(S.meta.start)) / 7, status:"commit"}); render(); goWs("boards"); [...document.querySelectorAll(".bdtab")][2].click(); const e = document.querySelector(".bdt .bdrow:has(.bdcal):has(.nm1)"); if (!e) return null;
+        const box = s => e.querySelector(s).getBoundingClientRect(), cal = box(".bdcal"), nm = box(".nm1"), sub = e.querySelector(".sub"); return {below:nm.top >= cal.bottom - 1, wide:nm.width >= e.getBoundingClientRect().width - 2, lines:sub ? Math.round(sub.getBoundingClientRect().height / parseFloat(getComputedStyle(sub).lineHeight)) : 1, over:e.scrollWidth - e.clientWidth}; });
+      ok(`${name}: the next big date keeps its name on a line of its own, and "days to go" on one`, !!tile && tile.below && tile.wide && tile.lines === 1 && tile.over <= 0, JSON.stringify(tile));
+      for (const id of ["tab-today", "delivery-status", "set-team"]){
+        const back = await p.evaluate(x=>{ document.getElementById(x).click(); window.scrollTo(0, 0); return {back:document.querySelector("#pageTop .pgback").getBoundingClientRect().bottom, head:document.querySelector("#pageTop h1").getBoundingClientRect().top}; }, id);
+        ok(`${name}: ${id}: the way back is above the headline`, back.back <= back.head + 1, JSON.stringify(back));
+      }
+      const said = await p.evaluate(()=>{ const seen = []; for (const [id, sel] of [["delivery-status", ".jhead h2"], ["tab-roadmap", ".rmhead h2 > span"]]){ document.getElementById(id).click(); const e = document.querySelector(sel); seen.push(!!e && e.getBoundingClientRect().width <= 2); }
+        const frames = []; for (const id of ["cap-load", "cap-forecast", "work-cards", "delivery-status", "set-jira", "tab-roadmap"]){ if (id.startsWith("cap-")) goCap(id.slice(4)); else document.getElementById(id).click(); for (const e of document.querySelectorAll("#ws-plan .sections>.panel, #ws-people>.panel, #ws-roadmap>.panel")) if (e.checkVisibility() && parseFloat(getComputedStyle(e).borderLeftWidth)) frames.push(id); } return {seen, frames}; });
+      ok(`${name}: Status update and Roadmap don't say their name twice`, said.seen.every(Boolean), JSON.stringify(said.seen));
+      ok(`${name}: no outer frame under the headline`, !said.frames.length, said.frames.join());
+      if (w === 1080) for (const editing of [false, true]){
+        const bar = await p.evaluate(on=>{ if (on){ locked = false; file.holdLock = true; } openTimeline("chart"); render(); const xs = [...document.querySelectorAll(".top .tools .btn")].filter(e=>e.checkVisibility() && e.getBoundingClientRect().width).map(e=>e.getBoundingClientRect()).sort((a, b)=>a.left - b.left);
+          return {n:xs.length, rows:new Set(xs.map(r=>Math.round(r.top))).size, gap:Math.min(...xs.slice(1).map((r, i)=>r.left - xs[i].right))}; }, editing);
+        ok(`${name}: the top bar's tools are one line with space between them${editing ? ", while editing too" : ""}`, bar.n >= 4 && bar.rows === 1 && bar.gap >= 3.5, JSON.stringify(bar));
+      }
+      await p.context().close();
+    }
+    // the second review of PR 215
+    for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900], ["wide", 1920, 1080]]){
+      const p = await open(w, h);
+      for (const scheme of ["light", "dark"]){
+        await p.emulateMedia({colorScheme:scheme});
+        const bar = await p.evaluate(()=>{ goWs("theplan"); const id = ezProjects().find(b=>effStatus(b) === "notstarted").id; tpTry(id, "Moved", s=>act("initiative.move", {id, start:12}, s)); renderEasy();
+          const rgb = v => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
+          const lum = d => d.slice(0, 3).map(v=>{ v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i)=>s + v * [.2126, .7152, .0722][i], 0), ratio = (a, b) => { const [hi, lo] = [lum(rgb(a)), lum(rgb(b))].sort((x, y)=>y - x); return (hi + .05) / (lo + .05); };
+          const paint = e => { for (; e; e = e.parentElement){ const c = getComputedStyle(e).backgroundColor; if (rgb(c)[3] === 255) return c; } return "#fff"; };
+          const low = sel => Math.min(99, ...[...document.querySelectorAll(sel)].map(e=>ratio(getComputedStyle(e).color, paint(e))));
+          const ring = sel => { const box = document.querySelector(sel), e = box && box.querySelector("button, input"); if (!e) return 0; e.focus({focusVisible:true}); return ratio(getComputedStyle(e).outlineColor, paint(box)); };
+          const out = {n:document.querySelectorAll("#theplanWs .tpkeep button").length, text:low("#theplanWs .tpkeep p, #theplanWs .tpkeep p b, #theplanWs .tpkeep .ezbtn"), ring:ring("#theplanWs .tpkeep")}; tpBack(); out.ask = low("#theplanWs .ezask label, #theplanWs .ezask input, #theplanWs .ezask .ezbtn"); out.askRing = ring("#theplanWs .ezask"); return out; });
+        ok(`${name} ${scheme}: the try-a-change bar and the ask bar read at 4.5 to 1, and their focus rings show`, bar.n >= 2 && bar.text >= 4.5 && bar.ask >= 4.5 && bar.ring >= 3 && bar.askRing >= 3, JSON.stringify(bar));
+      }
+      for (const id of ["tab-today", "tab-standup", "tab-roadmap", "cap-load", "delivery-decisions"]){
+        const at = await p.evaluate(x=>{ if (x === "cap-load") goCap("load"); else document.getElementById(x).click(); window.scrollTo(0, 0); const b = document.querySelector("#pageTop .pgbar > .pick button, #pageTop .pgside button"), h1 = document.querySelector("#pageTop h1"); return b && {button:Math.round(b.getBoundingClientRect().left), head:Math.round(h1.getBoundingClientRect().left)}; }, id);
+        ok(`${name}: ${id}: the switches start where the headline does`, !!at && Math.abs(at.button - at.head) <= 1, JSON.stringify(at));
+      }
+      await p.context().close();
+    }
+    // the Timeline's dates each stand on their own Monday: a Monday, a Friday, a Sunday and across the year end
+    for (const day of ["2026-10-12", "2026-10-16", "2026-10-18", "2026-12-31", "2027-01-03"]) for (const [name, w, h] of [["phone", 400, 860], ["desktop", 1080, 900]]){
+      const p = await open(w, h, day), bad = []; let seen = 0;
+      for (const old of [false, true]) for (const weeks of [4, 12, 26]){
+        if (old && weeks === 4) await p.evaluate(()=>{ window.jiraHealth = ()=>({handOld:true}); JIRA = {generatedAt:new Date(Date.now() - 864e5).toISOString(), missing:[], issues:{}, rollups:{}, sprints:[], versions:[]}; });
+        const got = await p.evaluate(n=>{ UI.tlWeeks = n; openTimeline("projects"); renderEasy(); const t = todayDay(), marks = [...document.querySelectorAll("#tlRows .tlax span:not(.tltag)")], boxes = [...document.querySelectorAll("#tlRows .tlax span")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).sort((a, b)=>a.left - b.left);
+          return {n:marks.length, wrong:marks.flatMap(e=>{ const m = /([+-]) (\d+) \*/.exec(e.style.left), k = m ? (m[1] === "-" ? -1 : 1) * Number(m[2]) : NaN; return dow(t + k) === 1 && e.textContent === fmtDay(t + k) ? [] : [`${e.textContent} at ${k}`]; }), over:boxes.slice(1).filter((r, i)=>r.left < boxes[i].right - 1).length, cut:boxes.filter(r=>r.left < 0).length}; }, weeks);
+        seen += got.n; if (got.wrong.length || got.over || (w < 500 && got.cut)) bad.push({old, weeks, ...got});
+      }
+      ok(`${name}, today ${day}: every Timeline date stands on its own Monday, none on top of another or cut off on a phone, also beside the wider "As of" tag`, seen > 8 && !bad.length, JSON.stringify(bad));
       await p.context().close();
     }
     ok("no page errors", !errs.length, errs.slice(0, 3).join(" | "));

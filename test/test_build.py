@@ -169,16 +169,13 @@ ok("the page says so if its code is blocked", 'id="bootfail"' in page and "Sight
 
 # The font is embedded from src/fonts, pinned by SHA-256: no font request, and a changed file fails the build.
 code, out, page = build(GOOD)
-fm = json.loads((ROOT / "src" / "fonts" / "rethink-sans.json").read_text(encoding="utf-8"))
-faces = re.findall(r'@font-face\{font-family:"Rethink Sans";font-style:(\w+);[^}]*src:url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)', page)
-ok("the page embeds each pinned font file, byte for byte", len(faces) == len(fm["files"]) == 2 and all(base64.b64decode(b) == (ROOT / "src" / "fonts" / f["file"]).read_bytes() and st == f["style"] for (st, b), f in zip(faces, fm["files"])), str(len(faces)))
+fm = json.loads((ROOT / "src" / "fonts" / "schibsted-grotesk.json").read_text(encoding="utf-8"))
+faces = re.findall(r'@font-face\{font-family:"Schibsted Grotesk";font-style:(\w+);[^}]*src:url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)', page)
+ok("the page embeds each pinned font file, byte for byte", len(faces) == len(fm["files"]) == 1 and all(base64.b64decode(b) == (ROOT / "src" / "fonts" / f["file"]).read_bytes() and st == f["style"] for (st, b), f in zip(faces, fm["files"])), str(len(faces)))
 pol = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', page).group(1)
 ok("fonts come only from the page itself (font-src data:)", re.search(r"font-src ([^;]+);", pol).group(1).strip() == "data:" and "googleapis" not in pol and "gstatic" not in pol, pol)
 ok("the page names no font server at all", "fonts.googleapis.com" not in page and "fonts.gstatic.com" not in page)
-ok("the font's copyright and license travel with it", "Copyright 2022 The Rethink Sans Project Authors" in page and "SIL Open Font License 1.1" in page)
-hm = json.loads((ROOT / "src" / "fonts" / "fraunces.json").read_text(encoding="utf-8"))
-heads = re.findall(r'@font-face\{font-family:"Fraunces Headline";[^}]*src:url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)', page)
-ok("the headline font is embedded the same way, with its copyright", len(heads) == len(hm["files"]) == 1 and base64.b64decode(heads[0]) == (ROOT / "src" / "fonts" / hm["files"][0]["file"]).read_bytes() and "The Fraunces Project Authors" in page, str(len(heads)))
+ok("the font's copyright and license travel with it", "Copyright 2023 The Schibsted-Grotesk Project Authors" in page and "SIL Open Font License 1.1" in page)
 def swap_font(src):
     f = src / "fonts" / fm["files"][0]["file"]; b = bytearray(f.read_bytes()); b[-1] ^= 1; f.write_bytes(bytes(b))
 code, out, _ = build(GOOD, src_mutator=swap_font)

@@ -38,6 +38,7 @@ const wait = ms => new Promise(r=>setTimeout(r, ms));
       // one after another (A to B), then closing the panel, each compared with a full redraw of the same selection
       for (const k of [...items, null]){ const i = k ? k.indexOf(":") : -1;
         ev(k ? `__draws = 0; select(${JSON.stringify(k.slice(0, i))}, ${JSON.stringify(k.slice(i + 1))})` : "__draws = 0; document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}))");
+        if (!k) ev("document.activeElement.blur(); closePeek()");     // Escape puts focus back on the item, whose hover card isn't part of the drawing
         const fast = ev("__snap()"), drew = ev("__draws");
         ev("chartAt = null; render()"); const full = ev("__snap()");
         if (!drew) kept++; if (k) kinds.add(k.slice(0, i));

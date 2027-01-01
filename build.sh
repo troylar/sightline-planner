@@ -52,12 +52,10 @@ y = open("src/js-yaml.min.js", encoding="utf-8").read()
 t = s.replace("<script>/*__JSYAML__*/</script>",
   "<script>/* js-yaml 4.1.0 · MIT · embedded so the app works offline and loads no remote code */\n" + y + "\n</script>")
 assert t != s, "js-yaml placeholder not found in template"
-# The interface and headline fonts (Rethink Sans and Fraunces, SIL OFL 1.1), embedded so the page makes
-# no font request and looks the same everywhere. Each file is pinned by its SHA-256 in its manifest; a changed or missing
-# file fails the build.
+# The font (Schibsted Grotesk, SIL OFL 1.1), embedded so the page makes no font request and looks the same everywhere.
+# Each file is pinned by its SHA-256 in its manifest; a changed or missing file fails the build.
 font_css = ""
-for manifest, notice in (("rethink-sans.json", "Rethink Sans, Copyright 2022 The Rethink Sans Project Authors (github.com/hans-thiessen/Rethink-Sans)"),
-    ("fraunces.json", "Fraunces, Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)"),):
+for manifest, notice in (("schibsted-grotesk.json", "Schibsted Grotesk, Copyright 2023 The Schibsted-Grotesk Project Authors (github.com/schibsted/schibsted-grotesk)"),):
     fm = json.load(open("src/fonts/" + manifest, encoding="utf-8"))
     faces = []
     for f in fm["files"]:
