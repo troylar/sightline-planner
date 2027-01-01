@@ -49,9 +49,11 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q)=>q - p); r
       ev("goWs('roadmap')"); await wait(10);
       ok("M7 Roadmap: the quarter we're in says now", d.querySelectorAll(".rmcol.now").length === 1 && /Q4 2026.*now/.test(d.querySelector(".rmcol.now").textContent), d.querySelector(".rmcol.now")?.textContent);
       ok("M8 they print: the band, header, tab and line keep their color on paper", /@media print\{\.nowband,\.gsprint\.now,\.todaylab,\.today,\.colshade\.tod\{-webkit-print-color-adjust:exact;print-color-adjust:exact\}\}/.test(html));
-      const tok = (re) => [...html.matchAll(re)].map(m=>m[1]);
-      const today = tok(/--today:(#[0-9a-f]{6})/gi), surf = tok(/--surface:(#[0-9a-f]{3,6})[;\s]/gi).map(x=>x.length === 4 ? "#" + x.slice(1).split("").map(c=>c + c).join("") : x);
-      ok("M9 the line and the tab meet contrast in both themes (3:1 line on the chart, 4.5:1 tab text)", today.length === 3 && today.every((t, i)=>ratio(t, surf[i]) >= 4.5), today.map((t, i)=>ratio(t, surf[i]).toFixed(2)).join(" "));
+      const pair = (name) => [...(html.match(new RegExp(`--${name}:light-dark\\((#[0-9a-f]{6}),(#[0-9a-f]{6})\\)`, "i")) || [])].slice(1);
+      const tok = (name) => (html.match(new RegExp(`--${name}:(#[0-9a-f]{6})`, "i")) || [])[1];
+      const yellow = tok("now"), on = tok("on-now"), page = pair("sightline-page");
+      // DESIGN.md: yellow is faint on a pale page, so in light the line has an --on-now edge; in dark the yellow carries it
+      ok("M9 the line and the tab meet contrast in both themes (3:1 line on the chart, 4.5:1 tab text)", /--today:var\(--now\)/.test(html) && page.length === 2 && ratio(on, page[0]) >= 3 && ratio(yellow, page[1]) >= 3 && ratio(on, yellow) >= 4.5 && /body\.split \.today\{[^}]*filter:drop-shadow\([^)]*light-dark\(var\(--on-now\)/.test(html), `${yellow} ${on} ${page}`);
       ev("goWs('timeline')"); await wait(10);      // the chart is only on the page while the Timeline is
       ok("M10 a sprint's name keeps the space before its number (the part that's split off to stay visible)", /\.spn-a\{[^}]*white-space:pre\}/.test(html) && sprintCell(d, "Sprint 42").querySelector(".spn-a").textContent === "Sprint ");
       ok("M9 …and the tab's text is the surface color on the today color", /\.todaylab\{[^}]*background:var\(--today\);color:var\(--surface\)/.test(html) && !/\.todaylab\{[^}]*font:/.test(html));

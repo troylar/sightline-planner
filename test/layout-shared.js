@@ -45,7 +45,7 @@ const NOT_BUTTONS = "#ezNav button,.menu button:not(.winx),.top .tools button,.t
       const circle = tall && r.width >= 43.5 && s.borderTopLeftRadius === "50%", ring = s.borderTopStyle === "solid" && s.borderTopWidth === "2px" && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.borderTopColor);
       if (e.matches(CLOSE)){ const split = document.body.classList.contains("split"), square = split && tall && r.width >= 43.5 && s.borderTopLeftRadius === "6px" && s.borderTopStyle === "solid" && parseFloat(s.borderTopWidth) >= 1;      // square like every other button there
         if (split ? !square : !circle || !ring) out.push(say + " isn't the outlined close"); continue; }
-      if (e.matches(ROWX)){ if (!circle || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
+      if (e.matches(ROWX)){ const shape = document.body.classList.contains("split") ? tall && r.width >= 43.5 && s.borderTopLeftRadius === "6px" : circle; if (!shape || ring && !e.matches(":hover,:focus-visible")) out.push(say + " isn't a quiet 44px row button"); continue; }
       if (e.matches(FAMILY)){ const solid = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor), line = s.borderTopStyle === "solid" && s.borderTopWidth === "2px", bare = e.closest(".top");
         const split = document.body.classList.contains("split");      // screens in the Split look have 6px corners and quiet tools (DESIGN.md)
         if (!tall || s.borderTopLeftRadius !== (split ? "6px" : "22px") || !(solid || line || bare || split)) out.push(`${say} h=${Math.round(r.height)} r=${s.borderTopLeftRadius} b=${s.borderTopStyle} ${s.borderTopWidth}`); continue; }

@@ -2500,6 +2500,14 @@ body.split #boardsWs .prj ul.pl2 button.bditem{background:transparent;border-rad
 body.split .prj .ezbtn{display:inline-flex;align-items:center;justify-content:center}
 body.split .prj .ezbtn.second{color:inherit}
 
+/* the page limit is 1320px; The plan, Coming up, the chart and the Timeline draw time, so they keep the full width */
+@media (min-width:1365px){
+  body.split :is(#foryouWs,#shareWs,#projectsWs,#teamWs,#moreWs,#settingsWs,#pageAsk) :is(.ezslab,.ezbody,.ezask){padding-inline:max(var(--ez-gut),(100% - 1320px) / 2)}
+  body.split:not(.now):has(> :is(#ws-plan,#ws-people,#ws-settings,#ws-today,#ws-standup,#ws-list,#ws-roadmap):not([hidden])) #pageTop :is(.ezslab,.pgback,.pgside,.pgbar>.pick),body.split:has(> :is(#ws-plan,#ws-people,#ws-settings,#ws-today,#ws-standup,#ws-list,#ws-roadmap):not([hidden])) #wsbar{padding-inline:max(22px,(100% - 1320px) / 2)}
+  body.split:has(> :is(#ws-plan,#ws-people,#ws-settings,#ws-today,#ws-standup,#ws-list,#ws-roadmap):not([hidden])) #noticeLine{padding-inline:max(22px,(100% - 1320px) / 2);max-width:none}
+  body.split #ws-plan{padding-inline:max(32px,(100% - 1320px) / 2)}
+  body.split :is(#ws-people,#ws-today,#ws-standup,#ws-list,#ws-roadmap){padding-inline:max(0px,(100% - 1320px) / 2)}
+}
 /* ---- narrower screens ---- */
 @media (max-width:1100px){body.split.newtop .top{column-gap:6px;padding-right:6px}body.split.newtop .top .tools>*{margin:0}body.split.newtop .eznav{gap:0 7px}body.split.newtop .eznav button{font-size:15px;padding-inline:2px}body.split.newtop .top .tools{gap:0}body.split.newtop .top .tools .btn{padding:4px;font-size:14px}}
 @media (max-width:900px){.tl2{--nm:170px}}
@@ -12292,8 +12300,8 @@ function renderGantt(){
   addColGrip(g);
   requestAnimationFrame(spillLabels);
   { const top = g.querySelector(".ghead").offsetHeight + "px";
-    if (NS && NS.now) g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${NS.w0/W})`, width:`calc((100% - var(--lw)) * ${NS.weeks/W})`, top}}));
     if (frac > 0) g.prepend(pastWash(frac, top));
+    if (NS && NS.now) g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${NS.w0/W})`, width:`calc((100% - var(--lw)) * ${NS.weeks/W})`, top}}));
     if (frac >= 0 && frac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${frac})`, top}})); }
   { const many = g.getElementsByTagName("*").length > MANY_EL; g.classList.toggle("many", many);      // rows off screen aren't laid out; their height is known, so the scrollbar is right
     if (many) keepHeights(g); }
@@ -13301,9 +13309,9 @@ function renderDays(){
   if (!S.bars.length) g.append(h("div",{class:"empty"}, "No initiatives yet. Switch to Weeks and double-click a workstream to add one."));
   { const top = g.querySelector(".ghead").offsetHeight + "px";
     g.prepend(h("div",{class:"gshades","aria-hidden":"true",style:{top}}, ...shadeEls(true)));
+    if (tfrac > 0) g.prepend(pastWash(tfrac, top));
     if (NS && NS.now && NS.z >= cols[0] && NS.a <= cols[N-1]){ const a = colOf(Math.max(NS.a, cols[0])), z = colOf(Math.min(NS.z, cols[N-1]));
       g.prepend(h("div",{class:"nowband","aria-hidden":"true",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${a/N})`, width:`calc((100% - var(--lw)) * ${(z - a + 1)/N})`, top}})); }
-    if (tfrac > 0) g.prepend(pastWash(tfrac, top));
     if (tfrac >= 0 && tfrac <= 1) g.append(h("div",{class:"today",title:"Today",style:{left:`calc(var(--lw) + (100% - var(--lw)) * ${tfrac})`, top}})); }
   stickLanes(g);
   pinBarLabels(g); pins = null; watchPins(); requestAnimationFrame(pinLabels);
